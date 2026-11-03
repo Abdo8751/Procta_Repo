@@ -1,7 +1,4 @@
 track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
-R3S4,head_turned,68.13,65.12,0.895,1.0,1.703,-2.050,0.000,P6,OBSERVE pause: R3S4 (not confirmed before leaving)
-R4S2,head_turned,122.72,119.71,0.566,0.745,6.500,2.050,-3.142,P3,OBSERVE at P3
-R1S3+R1S4,material_exchange,123.36,122.34,0.61,0.75,6.500,2.050,-3.142,P3,OBSERVE at P3
-R2S4,head_turned,125.79,122.46,0.599,0.865,6.500,2.050,-3.142,P3,OBSERVE extend: R2S4 (not confirmed before leaving)
-R5S4,phone_in_hand,143.20,140.19,0.535,0.723,4.125,2.050,3.055,P5,RE-OBSERVE R5S4 -> P5
-R4S3,head_turned,163.62,160.61,0.536,0.702,4.438,-2.050,-3.142,P5,RE-OBSERVE invigilator ahead
+R3S4,head_turned,72.16,69.15,0.822,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R3S4 (not confirmed before leaving)
+R5S4,phone_in_hand,137.12,134.11,0.704,0.851,1.495,-2.050,-3.142,R4,RE-OBSERVE -> R4
+R4S6,head_turned,184.74,181.73,0.508,0.638,-0.969,0.000,0.000,P0,OBSERVE pause: R4S6 (not confirmed before leaving)

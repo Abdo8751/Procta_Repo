@@ -1,0 +1,20 @@
+{
+  "person_miss_near": 0.05,
+  "person_miss_far": 0.65,
+  "near_m": 3.0,
+  "far_m": 12.0,
+  "object_miss_near": 0.1,
+  "object_miss_far": 0.9,
+  "object_far_m": 10.0,
+  "min_object_px": 6.0,
+  "miss_burst_s": 0.4,
+  "head_sigma": 0.07,
+  "head_turn_thr": 0.45,
+  "face_visible_cos": -0.15,
+  "calc_as_phone": 0.12,
+  "fp_rate_per_min": 0.12,
+  "fp_mean_s": 0.8,
+  "conf_jitter": 0.08,
+  "exchange_reach_m": 0.55,
+  "clock_cone_rad": 0.35
+}

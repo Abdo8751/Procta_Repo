@@ -1,0 +1,33 @@
+{
+ "name": "demo",
+ "duration": 100.0,
+ "events": [
+  {
+   "kind": "phone",
+   "seat": "R5S2",
+   "start": 8.0,
+   "duration": 72.0
+  },
+  {
+   "kind": "calculator",
+   "seat": "R4S3",
+   "start": 15.0,
+   "duration": 30.0
+  },
+  {
+   "kind": "head_turn",
+   "seat": "R4S4",
+   "start": 64.0,
+   "duration": 20.0,
+   "towards": "right"
+  }
+ ],
+ "invigilator_walks": [
+  {
+   "start": 58.0,
+   "aisle": 2
+  }
+ ],
+ "dim_lights": [],
+ "blocked_aisles": []
+}

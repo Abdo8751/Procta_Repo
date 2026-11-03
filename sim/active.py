@@ -87,8 +87,9 @@ def torso_yaw_to(robot_pose, seat):
 
 class ActiveObserver:
     def __init__(self, graph, params=None):
+        import settings
         self.g = graph
-        self.p = params or ActiveParams()
+        self.p = params or ActiveParams(**settings.load("robot")["active"])
         self.walks_this_loop = 0
         self.last_seen = {}          # key -> last time the signal was on
         self.tries = {}              # key -> cheap looks (pause / dwell extension) already spent on it

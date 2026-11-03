@@ -138,12 +138,13 @@ def run_scenario(g1, cfg, out):
     robot = g1.robot
     show = cfg.get("display", True)          # batch runs switch the in-sim display off (speed)
     seed = cfg.get("seed", 1)
-    brain = Brain(g1, cond, out, 1 if seed == "demo" else int(seed), simcfg.ROOT / "results",
+    brain = Brain(g1, cond, out, seed if isinstance(seed, int) else 1, simcfg.ROOT / "results",
                   hud=robot.getDevice("hud") if show else None, minimap=robot.getDevice("map") if show else None,
                   perception=cfg.get("perception", "sim_sensor"),
                   evidence=cfg.get("evidence", True), clips=cfg.get("clips", True),
-                  snapshots_s=float(cfg.get("snapshots_s", 0)), start_point=cfg.get("start_point"))
-    duration = 100.0 if cfg.get("seed") == "demo" else S.DURATION_S
+                  snapshots_s=float(cfg.get("snapshots_s", 0)), start_point=cfg.get("start_point"),
+                  strategy=cfg.get("strategy"))
+    duration = S.resolve(cfg).duration
     try:
         while brain.step() and brain.t() < duration - 0.2:
             pass
@@ -159,7 +160,9 @@ def run_scenario(g1, cfg, out):
 def main():
     cfg = simcfg.load()
     out = cfg["out_dir"]
-    g1 = WebotsG1(Supervisor(), camera_period_ms=cfg["camera_period_ms"])
+    import settings
+    g1 = WebotsG1(Supervisor(), camera_period_ms=cfg.get("camera_period_ms_override")
+                  or settings.load("robot")["camera_period_ms"])
     if cfg["mode"] == "perception_check":
         perception_check(g1, out)
         (out / "robot_done.flag").write_text("done", encoding="utf-8")

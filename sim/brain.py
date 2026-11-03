@@ -23,18 +23,21 @@ from hud import draw_hud, draw_map, to_display
 from perception import SimSensor, seen_from_webots
 from pipeline import Pipeline
 
-DWELL_S = 8.0
-WALK_LOOK = 1.3                 # torso yaw (rad) used to look sideways while walking to the front
-PAUSE_S = 3.5                   # condition C: stop and look at an unconfirmed candidate while walking (v2:
+import settings
+
+_R = settings.load("robot")
+DWELL_S = _R["patrol_dwell_s"]
+WALK_LOOK = _R["walk_look_rad"]                 # torso yaw (rad) used to look sideways while walking to the front
+PAUSE_S = _R["pause_s"]                   # condition C: stop and look at an unconfirmed candidate while walking (v2:
                                 # any candidate seen >= 1 s, not only far / low-confidence ones)
-PAUSE_EVERY_S = 6.0
-SWEEP = 0.45                    # torso sweep (rad) while dwelling
+PAUSE_EVERY_S = _R["pause_every_s"]
+SWEEP = _R["patrol_sweep_rad"]                    # torso sweep (rad) while dwelling
 SHOW_S = 1.5                    # how long CONFIRMED / REJECTED / BLOCKED stay on the display
 
 
 class Brain:
     def __init__(self, g1, cond, out, seed, results_dir, hud=None, minimap=None, perception="sim_sensor",
-                 evidence=True, clips=True, snapshots_s=0.0, start_point=None):
+                 evidence=True, clips=True, snapshots_s=0.0, start_point=None, strategy=None):
         self.g1, self.cond = g1, cond
         self.cam = g1.cam
         self.period = self.cam.getSamplingPeriod() / 1000
@@ -69,6 +72,15 @@ class Brain:
             g1.teleport(px, py, pyaw)
             self.order_i = H.PATROL_ORDER.index(start_point)
         self.goal = H.PATROL_ORDER[self.order_i]
+        self.strategy = strategy or _R["strategy"]
+        start_point = start_point or _R["start_point"]
+        if self.strategy == "overview":              # watch the whole hall from the front first
+            self.goal = "P0"
+            if start_point == "P0":
+                g1.teleport(*H.OVERVIEW_POINT)
+        self.sweep_t0 = 0.0
+        self.look_until = -1.0
+        self.looks = 0
         self.pause_kind = "point"        # dwell at a patrol point, or a pause while walking (C)
         self.last_pause = -1e9
         self.waypoints, self.final_yaw, self.prev_node, self.next_node = [], 0.0, "START", None
@@ -142,6 +154,14 @@ class Brain:
             self.until = self.t() + hold
 
     def _next_patrol(self):
+        if self.strategy == "overview":              # back to the overview point
+            if self.active:
+                self.active.new_loop()                 # walk budget per investigation
+            if self._plan("P0"):
+                self._set("PATROL", "-> P0 (overview)")
+            else:
+                self._set("BLOCKED", "overview point not reachable", hold=5.0)
+            return
         for _ in range(len(H.PATROL_ORDER)):
             self.order_i = (self.order_i + 1) % len(H.PATROL_ORDER)
             if self.order_i == 0:
@@ -309,9 +329,46 @@ class Brain:
                 return
         if self._advance():
             self.pause_kind = "point"
+            if self.strategy == "overview" and self.goal == "P0":
+                self.sweep_t0, self.look_until = t, -1.0
+                self._set("OVERVIEW", "sweeping the hall")
+                self.pipe.observe(t, "P0", "arrive", "overview from the front")
+                return
             self._set("OBSERVE", f"at {self.goal}", hold=DWELL_S)
             self.t_arrived, self.extended, self.torso_goal = t, 0.0, -SWEEP
             self.pipe.observe(t, self.goal, "arrive", f"dwell at {self.goal}")
+
+    def _do_overview(self, t):
+        """Strategy overview: sweep the whole hall from the front. Condition C investigates an
+        unconfirmed candidate: one look (torso to the seat), then walk to the best point if needed."""
+        if t < self.look_until:
+            return                                     # looking at a seat
+        ph = 2 * math.pi * (t - self.sweep_t0) / _R["overview_sweep_period_s"]
+        if self.active is None:
+            self.g1.turn_torso(_R["overview_sweep_rad"] * math.sin(ph))
+            self.detail = "sweeping the hall"
+            return
+        cands = candidates_from(self.pipe.episodes(), t)
+        act = self.active.decide(cands, self.pose(), t, "P0", 0.0, leaving=True)
+        if act[0] == "extend":
+            _, seat, yaw, reason = act
+            self.g1.turn_torso(yaw)
+            self.look_until = t + PAUSE_S
+            self.looks += 1
+            self.detail = f"look: {seat} ({reason})"
+            self.pipe.observe(t, "P0", "look", f"{seat}: {reason}")
+            return
+        if act[0] == "goto":
+            _, seat, point, reason, key = act
+            self.reobs = {"seat": seat, "key": key, "point": point, "reason": reason, "t_start": t,
+                          "t_arrived": None, "from": "P0"}
+            self.pipe.observe(t, "P0", "reobserve", f"{seat} {key[1]}: {reason}; going to {point}")
+            self.g1.turn_torso(0.0)
+            self._plan(point)
+            self._set("RE-OBSERVE", f"{seat} -> {point}")
+            return
+        self.g1.turn_torso(_R["overview_sweep_rad"] * math.sin(ph))
+        self.detail = "sweeping the hall"
 
     def _resume_route(self):
         self.pause_kind = "point"
@@ -388,7 +445,8 @@ class Brain:
     _do_rejected = _do_confirmed
 
     def metrics(self):
-        return {"condition": self.cond, "distance_walked_m": round(self.g1.distance_walked, 2),
+        return {"condition": self.cond, "strategy": self.strategy, "looks": self.looks,
+                "distance_walked_m": round(self.g1.distance_walked, 2),
                 "patrol_loops": self.loops,
                 "observation_seat_seconds_per_row": {r: round(v, 1) for r, v in sorted(self.row_seat_s.items())},
                 "time_in_state_s": {k: round(v, 1) for k, v in self.state_s.items()},

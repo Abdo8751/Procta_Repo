@@ -197,8 +197,7 @@ def main():
         photo.disable()
     elif cfg["mode"] == "scenario":
         import scenario as S
-        seed = cfg.get("seed", S.TUNING_SEEDS[0])
-        scn = S.demo() if seed == "demo" else S.generate(int(seed))
+        scn = S.resolve(cfg)
         scn.write(out)
         print(f"[director] scenario seed {scn.seed}: {len(scn.events)} events, {scn.duration:.0f} s")
         if cfg.get("photos"):

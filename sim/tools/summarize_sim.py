@@ -89,7 +89,8 @@ def main():
         agg = aggregate(evals, [DURATION] * len(evals))
         rm = {}
         if c != "S":
-            rm = {"distance_walked_m": round(st.mean(r["distance_walked_m"] for r in robot), 1),
+            rm = {"strategy": robot[0].get("strategy", "patrol"), "looks": sum(r.get("looks", 0) for r in robot),
+                  "distance_walked_m": round(st.mean(r["distance_walked_m"] for r in robot), 1),
                   "patrol_loops": round(st.mean(r["patrol_loops"] for r in robot), 1),
                   "reobservations": sum(len(r["reobservations"]) for r in robot),
                   "reobservations_confirmed": sum(r["reobservations_confirmed"] for r in robot),

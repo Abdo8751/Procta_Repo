@@ -24,15 +24,17 @@ def run_static(sup, cam, cfg, out):
     period = cam.getSamplingPeriod() / 1000
     cam.recognitionEnable(cam.getSamplingPeriod())
     node = sup.getFromDevice(cam._tag)
-    sensor = SimSensor(mode="context", seed=int(cfg.get("seed", 1)), dt=period)
-    pipe = Pipeline("S", out, int(cfg.get("seed", 1)), simcfg.ROOT / "results", evidence=cfg.get("evidence", True),
+    seed = cfg.get("seed", 1) if isinstance(cfg.get("seed", 1), int) else 1
+    sensor = SimSensor(mode="context", seed=seed, dt=period)
+    pipe = Pipeline("S", out, seed, simcfg.ROOT / "results", evidence=cfg.get("evidence", True),
                     clips=cfg.get("clips", True), camera="static front camera",
                     resolution=f"{cam.getWidth()}x{cam.getHeight()}")
     hud = sup.getDevice("hud") if cfg.get("display", True) else None
     pos = tuple(node.getPosition())
     last = -1.0
     try:
-        while sup.step(dt) != -1 and sup.getTime() < S.DURATION_S - 0.2:
+        duration = S.resolve(cfg).duration
+        while sup.step(dt) != -1 and sup.getTime() < duration - 0.2:
             t = sup.getTime()
             if t - last < period - 1e-6:
                 continue

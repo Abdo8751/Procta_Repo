@@ -16,7 +16,7 @@ EV_SHORT = {"phone_in_hand": "phone", "phone_on_desk": "phone desk", "head_turne
             "unusual_seat_movement": "seat move"}
 STATE_COL = {"PATROL": (200, 200, 200), "OBSERVE": (255, 200, 80), "RE-OBSERVE": (0, 200, 255),
              "CONFIRMED": (60, 60, 255), "REJECTED": (180, 180, 180), "BLOCKED": (0, 140, 255),
-             "WAIT": (0, 200, 255), "STATIC": (255, 200, 80)}
+             "WAIT": (0, 200, 255), "STATIC": (255, 200, 80), "OVERVIEW": (255, 200, 80)}
 RED, GREEN, YELLOW, WHITE = (40, 40, 230), (60, 200, 60), (0, 210, 255), (255, 255, 255)
 
 

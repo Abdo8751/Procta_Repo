@@ -98,11 +98,17 @@ class NoiseModel:
     clock_cone_rad: float = 0.35        # gaze within this angle of the clock = looking at the clock
 
 
+def default_noise():
+    """NoiseModel with the values of sim/configs/sensor.json."""
+    import settings
+    return NoiseModel(**settings.load("sensor"))
+
+
 class SimSensor:
     FP_EVENTS = ("phone_in_hand", "head_turned")
 
     def __init__(self, noise=None, mode="improved", seed=0, dt=0.064):
-        self.n = noise or NoiseModel()
+        self.n = noise or default_noise()
         self.mode = mode                         # frame / baseline / improved / context (context adds notes)
         self.rng = random.Random(seed)
         self.dt = dt

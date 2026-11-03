@@ -128,7 +128,11 @@ def furniture(rng, rigid):
 
 def robots():
     sx, sy, syaw = H.ROBOT_START
+    import settings
+    rc = settings.load("robot")
     out = [f'DEF G1 G1 {{ translation {v(sx, sy, 0.793)} rotation 0 0 1 {syaw:.4f} controller "g1_patrol" '
+           f'cameraRotation 0 1 0 {rc["camera_pitch_rad"]} cameraFieldOfView {rc["camera_fov_rad"]} '
+           f'cameraWidth {rc["camera_width"]} cameraHeight {rc["camera_height"]} '
            f'cameraRecognition Recognition {{ maxRange 14 maxObjects 200 occlusion 2 frameThickness 0 }} '
            f'bodySlot [ Display {{ name "hud" width 960 height 540 }} Display {{ name "map" width 320 height 240 }} ] }}']
     c = H.STATIC_CAMERA
@@ -147,10 +151,11 @@ def robots():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rigid-students", action="store_true", help="no students (performance baseline)")
-    ap.add_argument("--seed", type=int, default=7, help="clothing colours")
+    ap.add_argument("--seed", type=int, default=None, help="clothing colours (default: hall.json)")
     ap.add_argument("--out", default=str(SIM / "worlds/exam_hall.wbt"))
     args = ap.parse_args()
-    rng = random.Random(args.seed)
+    import settings
+    rng = random.Random(args.seed if args.seed is not None else settings.load("hall")["seed_for_clothes"])
     eye, tgt = (-8.5, -7.3, 3.3), (2.5, 0.5, 0.4)
     lines = ["#VRML_SIM R2025a utf8", ""] + [f'EXTERNPROTO "{p}"' for p in EXTERN] + [""]
     lines += ['WorldInfo { info [ "PROCTA exam hall: 30 students, Unitree G1 patrol robot, static front camera" ] '

@@ -1,0 +1,13 @@
+{
+  "rows": 5,
+  "seats_per_row": 6,
+  "desk_width_m": 0.8,
+  "desk_depth_m": 0.5,
+  "desk_height_m": 0.74,
+  "gap_m": 1.25,
+  "side_aisle_m": 2.475,
+  "front_zone_m": 3.75,
+  "back_zone_m": 7.25,
+  "ceiling_m": 3.6,
+  "seed_for_clothes": 7
+}

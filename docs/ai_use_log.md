@@ -148,3 +148,15 @@ looking_down or material_exchange signal. Speed: 0.33 s per processed frame (~22
 | `sim/scenario.py`, `sim/controllers/*`, `sim/robot_interface.py` | Demo scenario, follow-cam movie recording, start point / teleport for the demo, display switch for batch runs. |
 | `sim/tools/build_world.py` | Grey floor (user request). |
 | `tests/test_sim_decision.py` | One cheap look per candidate, drop for 30 s when nothing better is reachable. |
+
+## Webots simulation, editable + overview strategy (2026-11-03)
+
+| file | AI-written change |
+|---|---|
+| `sim/settings.py`, `sim/configs/{hall,robot,sensor}.json` | New. Editable settings with defaults and typo checks; hall layout, robot (strategy, start point, speeds, camera, sweeps, active thresholds) and sensor noise read from them. |
+| `sim/hall_layout.py` | Derived from hall.json (any rows / seats / gap); overview point P0; points derived from the layout. |
+| `sim/scenario_files.py`, `sim/scenarios/example.json`, `sim/scenarios/demo.json`, `sim/scenario.py` | New. Hand-editable scenario files (validated, ground truth derived, save from a generated seed); `resolve()` used by all controllers. |
+| `sim/run.py` | New. One command: run / watch / compare conditions on a scenario file or seed, create or check scenario files, rebuild the world after hall / robot changes. |
+| `sim/brain.py`, `sim/hud.py`, `sim/controllers/*`, `sim/robot_interface.py`, `sim/perception.py`, `sim/active.py`, `sim/tools/build_world.py` | Overview strategy (OVERVIEW state: sweep from the front, look, investigate, return), settings plumbing, scenario files in the controllers. |
+| `sim/tools/summarize_sim.py`, `sim/tools/sim_dashboard.py`, `sim/README.md` | Strategy in the summary, overview-vs-patrol table in the dashboard, editing guide, why the camera catches little. |
+| `tests/test_sim_editable.py` | New. Settings merge / typos, example scenario, every scenario-file error reported, round trip, resolve, a 4 x 4 hall. |

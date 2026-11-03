@@ -5,6 +5,41 @@ reacts to uncertainty and logs evidence for a human invigilator. The decision co
 the PROCTA pipeline (`procta/temporal.py`, `events.py`, `evaluation.py`, `alert_log.py`,
 `scripts/dashboard.py`). Status: **Phase 1 done** (hall, robot, students, perception feasibility), **Phase 2 done** (two perception modes), **Phase 3 done** (scripted scenarios + ground truth), **Phase 4 done** (patrol, conditions S/A/B/C, active re-observation, in-sim display), **Phase 5 done** (batch experiment, summary, dashboard, demo video).
 
+## Edit and run your own scenarios
+
+```powershell
+python sim\run.py --scenario sim\scenarios\example.json --condition C --watch   # watch it in Webots
+python sim\run.py --scenario sim\scenarios\example.json --condition S A B C     # fast, then a score table
+python sim\run.py --new-scenario sim\scenarios\mine.json --seed 7               # editable copy of a generated exam
+python sim\run.py --check sim\scenarios\mine.json                               # validate + show the ground truth
+```
+
+| file | what you change | applied |
+|---|---|---|
+| `sim/scenarios/*.json` | what happens: events (`phone`, `head_turn`, `pass_paper`, `calculator`, `look_clock`, `glance`, `hand_to_invigilator`, `raise_hand`) with seat, start, duration; invigilator walks; dimmed lights; blocked aisles (every kind is documented in `sim/scenario_files.py`) | next run; ground truth is derived |
+| `sim/configs/hall.json` | rows, seats per row, desk size, the gap between desks, aisle widths, ceiling | `run.py` rebuilds the world |
+| `sim/configs/robot.json` | `strategy` (`overview` = watch from the front, investigate when something is seen; `patrol` = walk the loop), start point, speeds, camera pitch / FOV / resolution / frame rate, sweeps, the active re-observation thresholds | next run (camera: world rebuilt) |
+| `sim/configs/sensor.json` | the simulated detector: misses by distance, burst length, false positives, confidence noise, calculator-phone confusion, head-turn threshold | next run |
+
+Unknown keys are rejected (typos), keys starting with `_` are comments. `python sim\run.py --init-configs`
+writes the files with every default. Results go to `results/sim_runs/<scenario>_<condition>/`
+and the dashboard (`python scripts\dashboard.py`).
+
+## Why the camera catches so little
+
+* **Field of view:** the head camera (D435 RGB) sees 69 deg; the hall is 16 m wide. From the front
+  the robot must sweep (+-1 rad) to cover it, so each seat is in view only part of the time
+  (patrol: 33-61 s of 240 s per seat; the front rows least, because the robot walks past them).
+* **Distance:** the back rows are 8-11 m from the front. The simulated detector (`sensor.json`)
+  misses a person 5 % of the time up to 3 m and 65 % at 12 m, small objects (a phone) 10 % up to
+  3 m and 90 % at 10 m, anything under 6 px always - chosen to match what YOLOv8 did on the
+  rendered frames in Phase 1 (persons 75-81 % at 2-6 m, 22 % at 10-12 m; phones not at all).
+* **Faces:** head direction is only measurable when the face is towards the camera.
+* **The 3 s rule:** PROCTA alerts only when a behaviour is seen for >= 3 s with >= 60 % of the
+  frames on. A phone glimpsed for 1-2 s while the camera sweeps past is (correctly) not an alert.
+  Frame-level alerting (A) does catch 64 % of the events - together with 1131 false alerts per hour.
+That is the trade-off the research question is about; condition C attacks it by going to look.
+
 ## Setup (once, Windows / PowerShell)
 
 ```powershell
@@ -242,6 +277,26 @@ the invigilator walks down the aisle in between - not confirmed (missed).
 Record: run_config `{"mode": "scenario", "seed": "demo", "condition": "C", "start_point": "P3",
 "snapshots_s": 0.25, "movie": "<abs path>/procta_demo.mp4", "out": "results/sim_demo",
 "quit_when_done": true}`, start Webots **without** `--minimize`, then `python sim\tools\compose_demo.py`.
+
+## Strategy: overview vs patrol (test seeds 101-105)
+
+`robot.json` "strategy": **overview** (default) = the robot stands at the centre of the front aisle
+(P0) and sweeps the hall (+-1 rad); in C it looks at an unconfirmed candidate once and walks to
+the best permitted point if that does not confirm it, then returns to P0. **patrol** = the loop
+P3 -> P1 -> P2 -> P5 -> P6 -> P4 (results in `results/sim_eval_patrol/`).
+
+| condition | overview: caught / precision / false per h | patrol: caught / precision / false per h |
+|---|---|---|
+| A frame-level | 42 / 50, 0.22, 2898 | 32 / 50, 0.31, 1131 |
+| B temporal | 9 / 50, 0.60, 18 | 8 / 50, 0.89, 3 |
+| C active | 11 / 50, 0.92, 3 | 14 / 50, 0.93, 3 |
+
+The overview keeps every seat in view longer (64-98 s of 240 s vs 33-61 s), so frame-level
+detection sees 84 % of the events, but from the front the back rows are 8-11 m away: B confirms
+little and raises more false head-turn alerts. C's investigations (18 walks, 1 confirmed) mostly
+arrive after the event ended (~15-20 s of walking). With these settings the patrol works better
+for C; both are kept so the trade-off can be explored (e.g. faster walking, a closer overview
+point, longer events in a scenario file).
 
 ## Component status
 

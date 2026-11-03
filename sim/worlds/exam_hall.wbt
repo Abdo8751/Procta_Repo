@@ -193,6 +193,6 @@ DEF INVIGILATOR Pedestrian { translation 8.3 -1 1.27 rotation 0 0 1 3.1416 name 
 Blackboard { translation 8.98 1 1 rotation 0 0 1 3.1416 name "board" }
 Clock { translation 1 7.94 2.5 rotation 0 0 1 -1.5708 name "wall clock" }
 Cabinet { translation -8.75 -3.5 0 name "cabinet" }
-DEF G1 G1 { translation -7 0 0.793 rotation 0 0 1 0.0000 controller "g1_patrol" cameraRecognition Recognition { maxRange 14 maxObjects 200 occlusion 2 frameThickness 0 } bodySlot [ Display { name "hud" width 960 height 540 } Display { name "map" width 320 height 240 } ] }
+DEF G1 G1 { translation -7 0 0.793 rotation 0 0 1 0.0000 controller "g1_patrol" cameraRotation 0 1 0 0.12 cameraFieldOfView 1.204 cameraWidth 960 cameraHeight 540 cameraRecognition Recognition { maxRange 14 maxObjects 200 occlusion 2 frameThickness 0 } bodySlot [ Display { name "hud" width 960 height 540 } Display { name "map" width 320 height 240 } ] }
 DEF STATIC_CAM Robot { translation 8.85 0 3.3 rotation 0.2085 0 -0.978 3.142 name "static camera" controller "static_camera" supervisor TRUE children [ Shape { appearance PBRAppearance { baseColor 0.1 0.1 0.1 } geometry Box { size 0.12 0.1 0.08 } } Camera { name "camera" fieldOfView 1.75 width 1280 height 720 far 30 recognition Recognition { maxRange 20 maxObjects 200 occlusion 2 frameThickness 0 } } Display { name "hud" width 1280 height 720 } ] }
 DEF DIRECTOR Robot { translation -8.5 -7.3 3.3 name "director" controller "hall_director" supervisor TRUE children [ Camera { name "photo" fieldOfView 1.0 width 1280 height 720 far 40 } ] }

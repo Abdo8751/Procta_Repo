@@ -1,0 +1,3 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R3S4,head_turned,48.03,45.02,0.806,1.0,6.500,0.000,-3.139,walking,OVERVIEW sweeping the hall
+R3S1,head_turned,108.26,105.25,0.439,0.745,6.500,0.000,-3.139,walking,OVERVIEW sweeping the hall

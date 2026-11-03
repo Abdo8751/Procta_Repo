@@ -1,21 +1,102 @@
 {
  "condition": "C",
- "distance_walked_m": 54.63,
- "patrol_loops": 1,
+ "strategy": "overview",
+ "looks": 0,
+ "distance_walked_m": 71.52,
+ "patrol_loops": 0,
  "observation_seat_seconds_per_row": {
-  "1": 212.1,
-  "2": 245.4,
-  "3": 287.1,
-  "4": 337.6,
-  "5": 357.2
+  "1": 286.4,
+  "2": 273.5,
+  "3": 279.4,
+  "4": 314.7,
+  "5": 334.3
  },
  "time_in_state_s": {
-  "PATROL": 138.9,
-  "OBSERVE": 100.9
+  "PATROL": 48.1,
+  "OVERVIEW": 31.8,
+  "RE-OBSERVE": 132.8,
+  "REJECTED": 7.5,
+  "OBSERVE": 19.6
  },
- "dwell_extensions": 0,
- "pauses": 7,
- "reobservations": [],
+ "dwell_extensions": 1,
+ "pauses": 5,
+ "reobservations": [
+  {
+   "seat": "R5S4",
+   "key": [
+    "R5S4",
+    "head_turned"
+   ],
+   "point": "P5",
+   "reason": "far seat",
+   "t_start": 20.64,
+   "t_arrived": 36.896,
+   "from": "P0",
+   "outcome": "rejected",
+   "t_end": 40.4,
+   "duration": 19.8
+  },
+  {
+   "seat": "R5S6",
+   "key": [
+    "R5S6",
+    "head_turned"
+   ],
+   "point": "R4",
+   "reason": "low confidence",
+   "t_start": 67.168,
+   "t_arrived": 89.76,
+   "from": "P0",
+   "outcome": "rejected",
+   "t_end": 93.3,
+   "duration": 26.1
+  },
+  {
+   "seat": "R2S1",
+   "key": [
+    "R2S1",
+    "head_turned"
+   ],
+   "point": "P3",
+   "reason": "low confidence",
+   "t_start": 118.816,
+   "t_arrived": 132.288,
+   "from": "P0",
+   "outcome": "rejected",
+   "t_end": 135.8,
+   "duration": 17.0
+  },
+  {
+   "seat": "R5S5",
+   "key": [
+    "R5S5",
+    "head_turned"
+   ],
+   "point": "R4",
+   "reason": "far seat",
+   "t_start": 153.248,
+   "t_arrived": 171.232,
+   "from": "P0",
+   "outcome": "rejected",
+   "t_end": 174.8,
+   "duration": 21.5
+  },
+  {
+   "seat": "R5S1",
+   "key": [
+    "R5S1",
+    "head_turned"
+   ],
+   "point": "R2",
+   "reason": "low confidence",
+   "t_start": 182.112,
+   "t_arrived": 212.48000000000002,
+   "from": "P0",
+   "outcome": "rejected",
+   "t_end": 216.0,
+   "duration": 33.9
+  }
+ ],
  "reobservations_confirmed": 0,
  "blocked_aisles": [],
  "blocked_recoveries": 0,

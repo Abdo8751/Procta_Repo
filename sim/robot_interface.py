@@ -13,8 +13,11 @@ yaw = heading in radians (0 = facing the front of the hall).
 import math
 from abc import ABC, abstractmethod
 
-MAX_SPEED = 0.6          # m/s, walking speed limit (the real G1 walks up to ~2 m/s)
-MAX_TURN = 0.9           # rad/s, heading change limit
+import settings
+
+_R = settings.load("robot")
+MAX_SPEED = _R["max_speed_mps"]    # m/s, walking speed limit (the real G1 walks up to ~2 m/s)
+MAX_TURN = _R["max_turn_rps"]      # rad/s, heading change limit
 MAX_BACK_SPEED = 0.4     # m/s, walking backwards
 WAIST_YAW_LIMIT = 2.618  # rad, G1 waist_yaw_joint range (+-150 deg)
 WAIST_YAW_SPEED = 1.2    # rad/s, torso turn speed used here

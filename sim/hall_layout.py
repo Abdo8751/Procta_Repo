@@ -1,28 +1,35 @@
 """Exam-hall geometry, shared by the world builder, the controllers and the evaluation.
 
-Frame (Webots ENU, metres): x = towards the FRONT of the hall (board, invigilator desk),
-y = to the students' left, z = up. Students face +x. The hall spans x in [-9, 9], y in [-8, 8].
+Everything is derived from sim/configs/hall.json (defaults in sim/settings.py): change the number
+of rows / seats, the desk size or the gap there and rebuild the world (python sim/run.py does it).
 
-  * 5 rows x 6 single desks (one student each); row 1 is nearest the front.
-  * every desk is separated from its neighbours by a clear gap of 1.25 m, sideways and
+Frame (Webots ENU, metres): x = towards the FRONT of the hall (board, invigilator desk),
+y = to the students' left, z = up. Students face +x. The hall is centred on (0, 0).
+
+  * ROWS x SEATS single desks (one student each); row 1 is nearest the front.
+  * every desk is separated from its neighbours by a clear gap (default 1.25 m), sideways and
     front-to-back (exam spacing rule). Every sideways gap is a walkable aisle: on its centre
-    line the robot is 1.025 m from the nearest student.
+    line the robot is (gap + desk width) / 2 from the nearest student.
   * seat ids R<row>S<seat>; S1 is the seat with the largest y (students' left, image right
-    when the room is seen from the front), S6 the smallest y.
+    when the room is seen from the front), S<SEATS> the smallest y.
   * side aisles along the walls, a front cross-aisle and a back area where the robot starts.
 """
 
 import math
 
-HALL_X, HALL_Y, HALL_Z = 18.0, 16.0, 3.6          # inner size
-X_MIN, X_MAX, Y_MIN, Y_MAX = -9.0, 9.0, -8.0, 8.0
+import settings
 
-ROWS, SEATS = 5, 6
-DESK_W, DESK_D, DESK_H = 0.80, 0.50, 0.74          # single desk: width (y), depth (x), height
-GAP = 1.25                                           # clear gap between neighbouring desks
-COL_PITCH = DESK_W + GAP                             # 2.05 m between desk centres sideways
-ROW_PITCH = DESK_D + GAP                             # 1.75 m between desk centres front-to-back
-ROW1_DESK_X = 5.25                                   # desk centre of row 1
+_C = settings.load("hall")
+ROWS, SEATS = int(_C["rows"]), int(_C["seats_per_row"])
+DESK_W, DESK_D, DESK_H = _C["desk_width_m"], _C["desk_depth_m"], _C["desk_height_m"]
+GAP = _C["gap_m"]                                    # clear gap between neighbouring desks
+COL_PITCH = DESK_W + GAP                             # between desk centres sideways
+ROW_PITCH = DESK_D + GAP                             # between desk centres front-to-back
+HALL_X = (ROWS - 1) * ROW_PITCH + _C["front_zone_m"] + _C["back_zone_m"]
+HALL_Y = (SEATS - 1) * COL_PITCH + DESK_W + 2 * _C["side_aisle_m"]
+HALL_Z = _C["ceiling_m"]
+X_MIN, X_MAX, Y_MIN, Y_MAX = -HALL_X / 2, HALL_X / 2, -HALL_Y / 2, HALL_Y / 2
+ROW1_DESK_X = X_MAX - _C["front_zone_m"]             # desk centre of row 1
 SEAT_BACK = 0.50                                     # student pelvis is this far behind the desk centre
 SEAT_H = 0.46                                        # chair seat height
 
@@ -64,46 +71,55 @@ def side_neighbours(seat):
 
 
 # ---------------------------------------------------------------- aisles and patrol
-# centre lines of the gaps between desk columns (S1|S2, S2|S3, ... S5|S6), largest y first
+# centre lines of the gaps between desk columns (S1|S2, S2|S3, ...), largest y first
 GAP_Y = tuple((desk_xy(f"R1S{s}")[1] + desk_xy(f"R1S{s + 1}")[1]) / 2 for s in range(1, SEATS))
 SIDE_AISLE_Y = ((desk_xy("R1S1")[1] + DESK_W / 2 + Y_MAX) / 2, (desk_xy(f"R1S{SEATS}")[1] - DESK_W / 2 + Y_MIN) / 2)
 FRONT_AISLE_X = ROW1_DESK_X + DESK_D / 2 + 1.0
 BACK_AISLE_X = student_xy(f"R{ROWS}S1")[0] - 1.3
-ROBOT_START = (-7.0, 0.0, 0.0)                     # back of the hall, facing the front
-INNER_AISLE_Y = (GAP_Y[1], GAP_Y[3])               # the two gaps the default patrol uses
+ROBOT_START = (X_MIN + 2.0, 0.0, 0.0)              # back of the hall, facing the front
+_N = len(GAP_Y)
+_GA = round((_N - 1) / 4) if _N > 1 else 0         # the two main gaps of the patrol (default S2|S3, S4|S5)
+_GB = _N - 1 - _GA
+INNER_AISLE_Y = (GAP_Y[_GA], GAP_Y[_GB]) if _N else (0.0, 0.0)
+
+
+def _between(r):
+    """x between row r (its students) and row r + 1 (its desks)."""
+    return (student_xy(f"R{r}S1")[0] + desk_xy(f"R{r + 1}S1")[0]) / 2
+
 
 # Permitted observation points (x, y, yaw the robot faces). Every point faces the back of the
 # hall (yaw = pi), i.e. the students' faces: from behind neither head direction nor a phone held
-# in front of the body is visible. P1-P6 lie on the two main gaps (S2|S3 and S4|S5) and form the
-# patrol loop; R1-R4 lie on the outer gaps and are used only for re-observation (close, frontal
-# view of the outer columns). On a gap centre line the robot is >= 1.025 m from every student.
-_X_12 = (student_xy("R1S1")[0] + desk_xy("R2S1")[0]) / 2            # between rows 1 and 2
-_X_34 = (student_xy("R3S1")[0] + desk_xy("R4S1")[0]) / 2            # between rows 3 and 4
-_X_23 = (student_xy("R2S1")[0] + desk_xy("R3S1")[0]) / 2
-_X_45 = (student_xy("R4S1")[0] + desk_xy("R5S1")[0]) / 2
+# in front of the body is visible.
+#   P0      overview point: centre of the front aisle (strategy "overview")
+#   P1-P6   patrol loop on the two main gaps (strategy "patrol")
+#   R1-R4   on the outer gaps, used for re-observation (close, frontal view of the outer columns)
+_R_A, _R_B = 1, max(2, ROWS - 2)                   # default: between rows 1-2 and 3-4
+_R_C, _R_D = min(2, ROWS - 1), ROWS - 1            # default: between rows 2-3 and 4-5
+OVERVIEW_POINT = (FRONT_AISLE_X, min(list(GAP_Y) or [0.0], key=abs), math.pi)
 OBSERVATION_POINTS = {
-    "P1": (_X_12, GAP_Y[1], math.pi),
-    "P2": (_X_34, GAP_Y[1], math.pi),
-    "P3": (FRONT_AISLE_X, GAP_Y[1], math.pi),
-    "P4": (FRONT_AISLE_X, GAP_Y[3], math.pi),
-    "P5": (_X_34, GAP_Y[3], math.pi),
-    "P6": (_X_12, GAP_Y[3], math.pi),
+    "P1": (_between(_R_A), INNER_AISLE_Y[0], math.pi),
+    "P2": (_between(_R_B), INNER_AISLE_Y[0], math.pi),
+    "P3": (FRONT_AISLE_X, INNER_AISLE_Y[0], math.pi),
+    "P4": (FRONT_AISLE_X, INNER_AISLE_Y[1], math.pi),
+    "P5": (_between(_R_B), INNER_AISLE_Y[1], math.pi),
+    "P6": (_between(_R_A), INNER_AISLE_Y[1], math.pi),
 }
 REOBSERVATION_POINTS = {
-    "R1": (_X_23, GAP_Y[0], math.pi),
-    "R2": (_X_45, GAP_Y[0], math.pi),
-    "R3": (_X_23, GAP_Y[4], math.pi),
-    "R4": (_X_45, GAP_Y[4], math.pi),
-}
-PERMITTED_POINTS = {**OBSERVATION_POINTS, **REOBSERVATION_POINTS}
+    "R1": (_between(_R_C), GAP_Y[0], math.pi),
+    "R2": (_between(_R_D), GAP_Y[0], math.pi),
+    "R3": (_between(_R_C), GAP_Y[-1], math.pi),
+    "R4": (_between(_R_D), GAP_Y[-1], math.pi),
+} if _N >= 2 and ROWS >= 3 else {}
+PERMITTED_POINTS = {"P0": OVERVIEW_POINT, **OBSERVATION_POINTS, **REOBSERVATION_POINTS}
 PATROL_ORDER = ["P3", "P1", "P2", "P5", "P6", "P4"]
 
 # Static baseline camera: high on the front wall, looking back over the hall.
-STATIC_CAMERA = {"position": (X_MAX - 0.15, 0.0, 3.3), "pitch": 0.42, "yaw": math.pi,
+STATIC_CAMERA = {"position": (X_MAX - 0.15, 0.0, HALL_Z - 0.3), "pitch": 0.42, "yaw": math.pi,
                  "fov": 1.75, "width": 1280, "height": 720}
 
-CLOCK_POS = (1.0, Y_MAX - 0.06, 2.5)               # on the left side wall
-INVIGILATOR_DESK = (7.7, 0.0)
+CLOCK_POS = (1.0, Y_MAX - 0.06, min(2.5, HALL_Z - 0.6))   # on the left side wall
+INVIGILATOR_DESK = (X_MAX - 1.3, 0.0)
 
 MIN_STUDENT_DIST = 1.0                             # robot never closer to a student centre
 

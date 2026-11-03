@@ -1,23 +1,104 @@
 {
  "condition": "C",
- "distance_walked_m": 58.73,
- "patrol_loops": 2,
+ "strategy": "overview",
+ "looks": 0,
+ "distance_walked_m": 64.96,
+ "patrol_loops": 0,
  "observation_seat_seconds_per_row": {
-  "1": 221.0,
-  "2": 234.0,
-  "3": 258.3,
-  "4": 311.1,
-  "5": 353.7
+  "1": 373.6,
+  "2": 303.7,
+  "3": 265.9,
+  "4": 271.4,
+  "5": 255.5
  },
  "time_in_state_s": {
-  "PATROL": 149.1,
-  "OBSERVE": 90.7
+  "PATROL": 61.0,
+  "OVERVIEW": 45.2,
+  "RE-OBSERVE": 101.8,
+  "REJECTED": 7.5,
+  "OBSERVE": 24.3
  },
  "dwell_extensions": 0,
- "pauses": 2,
- "reobservations": [],
+ "pauses": 7,
+ "reobservations": [
+  {
+   "seat": "R4S2",
+   "key": [
+    "R4S2",
+    "head_turned"
+   ],
+   "point": "P2",
+   "reason": "far seat",
+   "t_start": 37.728,
+   "t_arrived": 53.984,
+   "from": "P0",
+   "outcome": "rejected",
+   "t_end": 57.5,
+   "duration": 19.8
+  },
+  {
+   "seat": "R4S3",
+   "key": [
+    "R4S3",
+    "phone_in_hand"
+   ],
+   "point": "P2",
+   "reason": "far seat",
+   "t_start": 86.112,
+   "t_arrived": 102.36800000000001,
+   "from": "P0",
+   "outcome": "rejected",
+   "t_end": 105.9,
+   "duration": 19.8
+  },
+  {
+   "seat": "R4S6",
+   "key": [
+    "R4S6",
+    "head_turned"
+   ],
+   "point": "R3",
+   "reason": "far seat",
+   "t_start": 123.424,
+   "t_arrived": 147.648,
+   "from": "P0",
+   "outcome": "rejected",
+   "t_end": 151.2,
+   "duration": 27.7
+  },
+  {
+   "seat": "R1S1",
+   "key": [
+    "R1S1",
+    "head_turned"
+   ],
+   "point": "P3",
+   "reason": "low confidence",
+   "t_start": 172.704,
+   "t_arrived": 183.392,
+   "from": "P0",
+   "outcome": "rejected",
+   "t_end": 186.9,
+   "duration": 14.2
+  },
+  {
+   "seat": "R4S6",
+   "key": [
+    "R4S6",
+    "head_turned"
+   ],
+   "point": "R3",
+   "reason": "far seat",
+   "t_start": 202.336,
+   "t_arrived": 219.072,
+   "from": "P0",
+   "outcome": "rejected",
+   "t_end": 222.6,
+   "duration": 20.3
+  }
+ ],
  "reobservations_confirmed": 0,
  "blocked_aisles": [],
  "blocked_recoveries": 0,
- "alerts": 3
+ "alerts": 2
 }

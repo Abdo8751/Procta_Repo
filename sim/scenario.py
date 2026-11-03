@@ -313,3 +313,13 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def resolve(cfg):
+    """The scenario a run plays: run_config "scenario" (editable file), "seed": "demo", or a seed."""
+    if cfg.get("scenario"):
+        import scenario_files
+        p = Path(cfg["scenario"])
+        return scenario_files.load(p if p.is_absolute() else Path(__file__).resolve().parents[1] / p)
+    seed = cfg.get("seed", TUNING_SEEDS[0])
+    return demo() if seed == "demo" else generate(int(seed))

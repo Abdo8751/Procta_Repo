@@ -14,8 +14,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 TARGETS = (("phone_in_hand", "Phone in hand"), ("head_turned", "Head turned to a neighbour"),
            ("material_exchange", "Paper passed"))
-DESCR = {"S": "Static front camera, temporal confirmation", "A": "Robot patrols, alert on every detection",
-         "B": "Robot patrols, temporal confirmation + merging", "C": "B + active re-observation of uncertain events"}
+DESCR = {"S": "Static front camera, temporal confirmation", "A": "Robot {how}, alert on every detection",
+         "B": "Robot {how}, temporal confirmation + merging", "C": "B + the robot goes to look at uncertain events"}
+HOW = {"overview": "watches the hall from the front", "patrol": "patrols the aisles"}
 e = html.escape
 
 
@@ -41,14 +42,16 @@ def bars(title, unit, rows, vmax=None, fmt=pct, note=""):
             + "".join(out) + "</figure>")
 
 
-def page(res, image_b64, v1=None):
+def page(res, image_b64, v1=None, other=None):
     conds = res["conditions"]
+    strat = next((conds[c]["robot"].get("strategy", "patrol") for c in conds if conds[c]["robot"]), "patrol")
+    how = HOW.get(strat, strat)
     order = [c for c in ("S", "A", "B", "C") if c in conds]
     allm = {c: conds[c]["metrics"]["ALL"] for c in order}
     label = {c: f"{c} · {conds[c]['name']}" for c in order}
     n_seeds = len(res["seeds"])
     tiles = "".join(
-        f'<div class="card tile"><div class="cond">{c}</div><div class="cname">{e(DESCR[c])}</div>'
+        f'<div class="card tile"><div class="cond">{c}</div><div class="cname">{e(DESCR[c].format(how=how))}</div>'
         f'<div class="kpis"><div><span class="big">{pct(allm[c]["recall"])}</span><span class="lbl">events caught</span></div>'
         f'<div><span class="big">{pct(allm[c]["precision"])}</span><span class="lbl">alerts correct</span></div>'
         f'<div><span class="big">{num(allm[c]["false_alerts_per_hour"], 0)}</span><span class="lbl">false alerts / hour</span></div></div>'
@@ -75,10 +78,27 @@ def page(res, image_b64, v1=None):
     robot_rows = "".join(
         f"<tr><td>{label[c]}</td><td>{conds[c]['robot']['distance_walked_m']} m</td>"
         f"<td>{conds[c]['robot']['reobservations']} ({conds[c]['robot']['reobservations_confirmed']} confirmed)</td>"
-        f"<td>{conds[c]['robot'].get('pauses', 0)} / {conds[c]['robot']['dwell_extensions']}</td>"
+        f"<td>{conds[c]['robot'].get('looks', 0) + conds[c]['robot'].get('pauses', 0)} / {conds[c]['robot']['dwell_extensions']}</td>"
         f"<td>{conds[c]['robot']['blocked_recoveries']} of {conds[c]['robot']['blocked_aisles']}</td>"
         f"<td>{' · '.join(f'{v:.0f}' for v in conds[c]['robot']['observation_s_per_seat_by_row'].values())}</td></tr>"
         for c in robot)
+    cmp = ""
+    if other:
+        oc = other["conditions"]
+        ostrat = next((oc[c]["robot"].get("strategy", "patrol") for c in oc if oc[c]["robot"]), "patrol")
+        rows_c = ""
+        for c in ("A", "B", "C"):
+            if c in conds and c in oc:
+                a, b = conds[c]["metrics"]["ALL"], oc[c]["metrics"]["ALL"]
+                rows_c += (f"<tr><td>{label[c]}</td><td>{a['detected']} / {a['target_episodes']}<small>{pct(a['recall'])}</small></td>"
+                           f"<td>{pct(a['precision'])}</td><td>{num(a['false_alerts_per_hour'], 0)}</td>"
+                           f"<td>{b['detected']} / {b['target_episodes']}<small>{pct(b['recall'])}</small></td>"
+                           f"<td>{pct(b['precision'])}</td><td>{num(b['false_alerts_per_hour'], 0)}</td></tr>")
+        cmp = (f'<section class="card"><h2>Robot strategy: {e(strat)} vs {e(ostrat)}</h2>'
+               f'<p class="muted">Same exams, same decision code. {e(strat).capitalize()}: {e(HOW.get(strat, strat))}; '
+               f'{e(ostrat)}: {e(HOW.get(ostrat, ostrat))}.</p><div class="wrap"><table>'
+               f'<tr><th>Condition</th><th>{e(strat)}: caught</th><th>correct</th><th>false / h</th>'
+               f'<th>{e(ostrat)}: caught</th><th>correct</th><th>false / h</th></tr>{rows_c}</table></div></section>')
     img = (f'<figure class="card"><img src="data:image/jpeg;base64,{image_b64}" alt="In-simulation display: camera view '
            f'with detections, confirmation bars, alerts, robot state and hall map"><figcaption>In-simulation display '
            f'(condition C): an alert being confirmed, then the robot re-routing around a bag in the aisle.</figcaption></figure>'
@@ -86,7 +106,7 @@ def page(res, image_b64, v1=None):
     v1_note = ""
     if v1 and "C" in v1.get("conditions", {}):
         m = v1["conditions"]["C"]["metrics"]["ALL"]
-        v1_note = (f"<li>A first version of C (it only paused for far or low-confidence candidates) caught "
+        v1_note = (f"<li>Patrol strategy history: a first version of C (it only paused for far or low-confidence candidates) caught "
                    f"{m['detected']} of {m['target_episodes']} events ({pct(m['recall'])}, precision {pct(m['precision'])}) "
                    "on the same test seeds. The pause-when-leaving rule shown here was then tuned on seeds 1-3 only. "
                    "That first batch also re-detected an already-known bag repeatedly; this was fixed and A, B and C "
@@ -126,7 +146,7 @@ ul {{ margin:6px 0 0; padding-left:20px; }} li {{ margin:3px 0; max-width:80ch; 
 .muted {{ color:var(--ink2); font-size:14px; }}
 </style></head><body><main>
 <header><h1>PROCTA in simulation: does an active robot catch more?</h1>
-<p class="sub">A Unitree G1 patrols a simulated exam hall with 30 students. Each condition watched the same {n_seeds}
+<p class="sub">A Unitree G1 watches a simulated exam hall with 30 students. Each condition watched the same {n_seeds}
 scripted 4-minute exams (test seeds {", ".join(map(str, res["seeds"]))}), each with 10 target events (phone in hand, head
 turned to a neighbour's desk, paper passed) and about 10 harmless lookalikes. An alert counts as correct only if
 both the event and the seat are right. Generated {date.today():%d %b %Y}.</p></header>
@@ -141,8 +161,9 @@ both the event and the seat are right. Generated {date.today():%d %b %Y}.</p></h
 <tr><th>Condition</th><th>Alerts</th><th>Correct</th><th>False</th><th>Delay after event start</th><th>Duplicates</th></tr>
 {detail_rows}</table></div></section>
 <section class="card"><h2>What the robot did</h2><div class="wrap"><table>
-<tr><th>Condition</th><th>Walked / exam</th><th>Re-observations</th><th>Pauses / dwell extensions</th><th>Blocked aisle recovered</th><th>Seconds watched per seat, rows 1–5</th></tr>
+<tr><th>Condition</th><th>Walked / exam</th><th>Walks to a better view</th><th>Looks / dwell extensions</th><th>Blocked aisle recovered</th><th>Seconds watched per seat, rows 1–5</th></tr>
 {robot_rows}</table></div><p class="muted">Distance is the mean per exam; the other counts are totals over all exams.</p></section>
+{cmp}
 {img}
 <section class="card"><h2>How to read this</h2><ul>
 <li>Perception is the simulated sensor (Webots line-of-sight recognition plus a noise model with distance-dependent,
@@ -161,6 +182,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", default="results/sim_eval")
     ap.add_argument("--image", default="results/sim_phase4/phase4_display.jpg")
+    ap.add_argument("--compare", default="results/sim_eval_patrol/summary.json", help="second strategy (optional)")
     args = ap.parse_args()
     d = ROOT / args.dir
     res = json.loads((d / "summary.json").read_text(encoding="utf-8"))
@@ -168,7 +190,9 @@ def main():
     b64 = base64.b64encode(img.read_bytes()).decode() if img.exists() else ""
     v1p = ROOT / "results/sim_eval_v1/summary_v1.json"
     v1 = json.loads(v1p.read_text(encoding="utf-8")) if v1p.exists() else None
-    (d / "dashboard.html").write_text(page(res, b64, v1), encoding="utf-8")
+    cp = ROOT / args.compare
+    other = json.loads(cp.read_text(encoding="utf-8")) if cp.exists() else None
+    (d / "dashboard.html").write_text(page(res, b64, v1, other), encoding="utf-8")
     print(f"-> {d / 'dashboard.html'}")
 
 

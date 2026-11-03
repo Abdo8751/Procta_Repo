@@ -1,0 +1,19 @@
+{
+ "_comment": "Edit me. Kinds: phone, head_turn (towards left|right), pass_paper (to left|right), calculator, look_clock, glance (< 2 s), hand_to_invigilator, raise_hand. Seats R1S1..R5S6 (row 1 = front, S1 = students' left). Aisles 0..4 = gaps between desk columns from the students' left. Times in seconds. Check with: python sim/run.py --check sim/scenarios/example.json",
+ "name": "example",
+ "duration": 150,
+ "events": [
+  {"kind": "phone", "seat": "R5S2", "start": 10, "duration": 25},
+  {"kind": "calculator", "seat": "R2S5", "start": 15, "duration": 20},
+  {"kind": "head_turn", "seat": "R3S4", "start": 40, "duration": 10, "towards": "right"},
+  {"kind": "glance", "seat": "R1S3", "start": 45, "duration": 1.5, "towards": "left"},
+  {"kind": "look_clock", "seat": "R4S1", "start": 55, "duration": 5},
+  {"kind": "pass_paper", "seat": "R2S3", "start": 70, "duration": 4, "to": "right"},
+  {"kind": "phone", "seat": "R1S6", "start": 85, "duration": 15},
+  {"kind": "hand_to_invigilator", "seat": "R3S1", "start": 105, "duration": 4},
+  {"kind": "head_turn", "seat": "R5S5", "start": 120, "duration": 12, "towards": "left"}
+ ],
+ "invigilator_walks": [{"start": 60, "aisle": 2}],
+ "dim_lights": [{"start": 90, "duration": 30, "level": 0.35}],
+ "blocked_aisles": [{"start": 0, "aisle": 1, "between_rows": [2, 3]}]
+}
