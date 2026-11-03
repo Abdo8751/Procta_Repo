@@ -33,7 +33,10 @@ class ActiveParams:
     reject_after_s: float = 3.5
     min_gain: float = 0.8            # a new point must be this much better (view_score) to walk there
     max_detour_m: float = 14.0       # ~25 s of walking; enough to reach the outer re-observation points
-    min_on_time_s: float = 1.0       # ignore blips: candidates seen for less (most false-positive bursts)
+    min_on_time_s: float = 0.5       # ignore blips: candidates seen for less
+    look_max_m: float = 6.0          # look first (torso) only at seats this close; farther: walk there
+    walk_min_on_time_s: float = 1.2  # walk only for a candidate seen this long ...
+    walk_min_conf: float = 0.4       # ... with at least this mean confidence (false-positive bursts are short, weak)
     max_per_loop: int = 3            # re-observation walks per patrol loop
 
 
@@ -124,9 +127,11 @@ class ActiveObserver:
             return ("leave",) if leaving else ("none",)
         seat = c.seat
         # one cheap look (pause or dwell extension) per candidate; if that did not confirm it, go closer
-        if self.tries.get(c.key, 0) < 1 and extended_s < self.p.max_extend_s and reason != "occluded" and                 seat_distance(robot_pose[:2], seat) <= self.p.far_m:
+        if self.tries.get(c.key, 0) < 1 and extended_s < self.p.max_extend_s and reason != "occluded" and                 seat_distance(robot_pose[:2], seat) <= min(self.p.far_m, self.p.look_max_m):
             self.tries[c.key] = self.tries.get(c.key, 0) + 1
             return ("extend", seat, torso_yaw_to(robot_pose, seat), reason)
+        if c.on_time < self.p.walk_min_on_time_s or c.conf < self.p.walk_min_conf:
+            return ("leave",) if leaving else ("none",)            # not convincing enough to walk for (yet)
         if self.walks_this_loop >= self.p.max_per_loop:
             self.ignore_until[c.key] = t + 30.0
             return ("leave",) if leaving else ("none",)

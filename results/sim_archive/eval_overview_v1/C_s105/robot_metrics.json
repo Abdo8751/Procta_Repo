@@ -1,0 +1,89 @@
+{
+ "condition": "C",
+ "strategy": "overview",
+ "looks": 2,
+ "distance_walked_m": 53.92,
+ "patrol_loops": 0,
+ "observation_seat_seconds_per_row": {
+  "1": 393.4,
+  "2": 376.5,
+  "3": 354.8,
+  "4": 325.4,
+  "5": 305.6
+ },
+ "time_in_state_s": {
+  "PATROL": 41.1,
+  "OVERVIEW": 88.9,
+  "RE-OBSERVE": 89.7,
+  "REJECTED": 6.0,
+  "OBSERVE": 14.1
+ },
+ "dwell_extensions": 0,
+ "pauses": 4,
+ "reobservations": [
+  {
+   "seat": "R5S5",
+   "key": [
+    "R5S5",
+    "head_turned"
+   ],
+   "point": "R4",
+   "reason": "low confidence",
+   "t_start": 59.04,
+   "t_arrived": 81.632,
+   "from": "P0",
+   "outcome": "rejected",
+   "t_end": 85.2,
+   "duration": 26.1
+  },
+  {
+   "seat": "R1S1",
+   "key": [
+    "R1S1",
+    "head_turned"
+   ],
+   "point": "P3",
+   "reason": "low confidence",
+   "t_start": 110.49600000000001,
+   "t_arrived": 124.70400000000001,
+   "from": "P0",
+   "outcome": "rejected",
+   "t_end": 128.2,
+   "duration": 17.7
+  },
+  {
+   "seat": "R5S3",
+   "key": [
+    "R5S3",
+    "head_turned"
+   ],
+   "point": "P2",
+   "reason": "far seat",
+   "t_start": 167.45600000000002,
+   "t_arrived": 183.71200000000002,
+   "from": "P0",
+   "outcome": "rejected",
+   "t_end": 187.2,
+   "duration": 19.8
+  },
+  {
+   "seat": "R5S6",
+   "key": [
+    "R5S6",
+    "head_turned"
+   ],
+   "point": "R4",
+   "reason": "far seat",
+   "t_start": 210.848,
+   "t_arrived": 233.44,
+   "from": "P0",
+   "outcome": "rejected",
+   "t_end": 237.0,
+   "duration": 26.1
+  }
+ ],
+ "reobservations_confirmed": 0,
+ "blocked_aisles": [],
+ "blocked_recoveries": 0,
+ "alerts": 2
+}

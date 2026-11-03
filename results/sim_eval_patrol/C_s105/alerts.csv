@@ -1,2 +1,4 @@
 track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
-R5S3,head_turned,165.60,162.59,0.559,0.766,4.457,-2.050,-3.142,P6,RE-OBSERVE invigilator ahead
+R4S4,head_turned,134.82,131.81,0.603,0.957,4.177,2.050,-3.142,walking,PATROL -> P1
+R3S4,head_turned,144.54,141.54,0.675,1.0,4.125,2.050,-3.142,P1,OBSERVE extend: R3S4 (not confirmed before leaving)
+R4S5,head_turned,193.57,190.56,0.874,1.0,0.625,-2.050,-3.139,P5,OBSERVE at P5

@@ -1,2 +1,5 @@
 track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
-R5S6,head_turned,199.20,196.19,0.522,0.617,-3.550,-1.478,-1.571,walking,PATROL -> P5
+R5S6,phone_in_hand,41.18,38.18,0.515,0.66,-3.550,-2.050,-1.571,walking,PATROL -> P5
+R5S1+R5S2,material_exchange,58.98,57.95,0.755,1.0,-1.244,-2.050,0.000,walking,PATROL -> P5
+R4S1,head_turned,153.06,149.86,0.476,0.66,6.500,2.050,-3.142,P3,OBSERVE at P3
+R5S6,head_turned,199.33,196.32,0.712,0.851,-3.550,-1.555,-1.571,walking,PATROL -> P5

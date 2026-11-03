@@ -1,4 +1,5 @@
 track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
-R2S2,phone_in_hand,130.27,127.26,0.815,0.936,4.125,2.050,-3.142,P1,OBSERVE at P1
-R4S6,head_turned,203.17,200.16,0.745,0.957,4.125,-2.050,-3.139,P6,OBSERVE at P6
-R1S6,phone_in_hand,208.22,205.22,0.689,0.851,4.125,-2.050,-0.778,P4,OBSERVE pause: R1S6 (not confirmed before leaving)
+R2S6,head_turned,40.61,37.60,0.442,0.638,-3.550,0.276,-1.571,P5,OBSERVE pause: R4S5 (low confidence)
+R2S2,phone_in_hand,135.58,132.58,0.792,0.957,6.116,2.050,-3.142,P1,OBSERVE pause: R2S2 (not confirmed before leaving)
+R4S6,head_turned,200.80,197.79,0.91,1.0,0.625,-2.050,-2.016,P6,OBSERVE pause: R4S6 (not confirmed before leaving)
+R1S6,phone_in_hand,210.02,205.34,0.466,0.603,2.241,-2.050,0.000,P4,RE-OBSERVE R1S6 -> P4

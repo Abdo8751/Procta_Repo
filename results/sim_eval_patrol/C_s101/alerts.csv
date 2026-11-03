@@ -1,3 +1,4 @@
 track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
-R5S4,head_turned,22.82,19.81,0.642,0.766,0.624,2.050,-2.909,P2,OBSERVE pause: R5S4 (not confirmed before leaving)
-R4S4,head_turned,180.83,177.63,0.7,0.8,-1.526,-2.050,0.000,P5,OBSERVE pause: R4S4 (not confirmed before leaving)
+R5S4,head_turned,27.10,22.43,0.512,0.603,-0.124,2.050,-3.142,P5,RE-OBSERVE R5S4 -> P5
+R4S4,head_turned,179.87,176.86,0.904,1.0,0.625,-2.050,-3.139,P5,OBSERVE at P5
+R4S5,phone_in_hand,184.48,181.47,0.584,0.681,0.625,-2.050,-3.139,P5,OBSERVE at P5

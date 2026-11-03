@@ -12,18 +12,229 @@
    "name": "static camera",
    "metrics": {
     "head_turned": {
-     "alerts": 17,
+     "alerts": 11,
+     "true_alerts": 4,
+     "false_alerts": 7,
+     "target_episodes": 17,
+     "detected": 4,
+     "precision": 0.36363636363636365,
+     "recall": 0.23529411764705882,
+     "missed_event_rate": 0.7647058823529411,
+     "false_alarms_per_min": 0.35,
+     "false_alerts_per_hour": 21.0,
+     "duplicate_alerts": 0,
+     "mean_latency_s": 6.785,
+     "alerts_per_episode": 1.0
+    },
+    "material_exchange": {
+     "alerts": 2,
+     "true_alerts": 2,
+     "false_alerts": 0,
+     "target_episodes": 14,
+     "detected": 2,
+     "precision": 1.0,
+     "recall": 0.14285714285714285,
+     "missed_event_rate": 0.8571428571428572,
+     "false_alarms_per_min": 0.0,
+     "false_alerts_per_hour": 0.0,
+     "duplicate_alerts": 0,
+     "mean_latency_s": 2.0899999999999963,
+     "alerts_per_episode": 1.0
+    },
+    "phone_in_hand": {
+     "alerts": 1,
+     "true_alerts": 1,
+     "false_alerts": 0,
+     "target_episodes": 19,
+     "detected": 1,
+     "precision": 1.0,
+     "recall": 0.05263157894736842,
+     "missed_event_rate": 0.9473684210526316,
+     "false_alarms_per_min": 0.0,
+     "false_alerts_per_hour": 0.0,
+     "duplicate_alerts": 0,
+     "mean_latency_s": 11.050000000000004,
+     "alerts_per_episode": 1.0
+    },
+    "ALL": {
+     "alerts": 14,
+     "true_alerts": 7,
+     "false_alerts": 7,
+     "target_episodes": 50,
+     "detected": 7,
+     "precision": 0.5,
+     "recall": 0.14,
+     "missed_event_rate": 0.86,
+     "false_alarms_per_min": 0.35,
+     "false_alerts_per_hour": 21.0,
+     "duplicate_alerts": 0,
+     "mean_latency_s": 6.0528571428571425,
+     "alerts_per_episode": 1.0
+    }
+   },
+   "lookalike_false_alarms": {
+    "clock": 3
+   },
+   "robot": {},
+   "per_seed": {
+    "101": {
+     "precision": null,
+     "recall": 0.0,
+     "alerts": 0
+    },
+    "102": {
+     "precision": 0.5,
+     "recall": 0.3,
+     "alerts": 6
+    },
+    "103": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "alerts": 1
+    },
+    "104": {
+     "precision": 0.4,
+     "recall": 0.2,
+     "alerts": 5
+    },
+    "105": {
+     "precision": 1.0,
+     "recall": 0.2,
+     "alerts": 2
+    }
+   }
+  },
+  "A": {
+   "name": "frame-level",
+   "metrics": {
+    "head_turned": {
+     "alerts": 253,
+     "true_alerts": 92,
+     "false_alerts": 161,
+     "target_episodes": 17,
+     "detected": 17,
+     "precision": 0.36363636363636365,
+     "recall": 1.0,
+     "missed_event_rate": 0.0,
+     "false_alarms_per_min": 8.05,
+     "false_alerts_per_hour": 483.0,
+     "duplicate_alerts": 75,
+     "mean_latency_s": 1.158235294117649,
+     "alerts_per_episode": 5.411764705882353
+    },
+    "material_exchange": {
+     "alerts": 14,
+     "true_alerts": 13,
+     "false_alerts": 1,
+     "target_episodes": 14,
+     "detected": 6,
+     "precision": 0.9285714285714286,
+     "recall": 0.42857142857142855,
+     "missed_event_rate": 0.5714285714285714,
+     "false_alarms_per_min": 0.05,
+     "false_alerts_per_hour": 3.0,
+     "duplicate_alerts": 7,
+     "mean_latency_s": 1.404999999999994,
+     "alerts_per_episode": 2.1666666666666665
+    },
+    "phone_in_hand": {
+     "alerts": 223,
+     "true_alerts": 152,
+     "false_alerts": 71,
+     "target_episodes": 19,
+     "detected": 19,
+     "precision": 0.6816143497757847,
+     "recall": 1.0,
+     "missed_event_rate": 0.0,
+     "false_alarms_per_min": 3.55,
+     "false_alerts_per_hour": 213.0,
+     "duplicate_alerts": 133,
+     "mean_latency_s": 3.6394736842105244,
+     "alerts_per_episode": 8.0
+    },
+    "ALL": {
+     "alerts": 490,
+     "true_alerts": 257,
+     "false_alerts": 233,
+     "target_episodes": 50,
+     "detected": 42,
+     "precision": 0.5244897959183673,
+     "recall": 0.84,
+     "missed_event_rate": 0.16000000000000003,
+     "false_alarms_per_min": 11.65,
+     "false_alerts_per_hour": 699.0,
+     "duplicate_alerts": 215,
+     "mean_latency_s": 2.3159523809523797,
+     "alerts_per_episode": 6.119047619047619
+    }
+   },
+   "lookalike_false_alarms": {
+    "calculator": 40,
+    "clock": 12
+   },
+   "robot": {
+    "strategy": "overview",
+    "looks": 0,
+    "distance_walked_m": 0.0,
+    "patrol_loops": 0,
+    "reobservations": 0,
+    "reobservations_confirmed": 0,
+    "dwell_extensions": 0,
+    "pauses": 0,
+    "blocked_aisles": 0,
+    "blocked_recoveries": 0,
+    "observation_s_per_seat_by_row": {
+     "1": 93.7,
+     "2": 97.5,
+     "3": 87.9,
+     "4": 76.9,
+     "5": 62.6
+    }
+   },
+   "per_seed": {
+    "101": {
+     "precision": 0.43564356435643564,
+     "recall": 0.8,
+     "alerts": 101
+    },
+    "102": {
+     "precision": 0.5,
+     "recall": 0.9,
+     "alerts": 94
+    },
+    "103": {
+     "precision": 0.6810344827586207,
+     "recall": 0.9,
+     "alerts": 116
+    },
+    "104": {
+     "precision": 0.6282051282051282,
+     "recall": 0.8,
+     "alerts": 78
+    },
+    "105": {
+     "precision": 0.37623762376237624,
+     "recall": 0.8,
+     "alerts": 101
+    }
+   }
+  },
+  "B": {
+   "name": "temporal",
+   "metrics": {
+    "head_turned": {
+     "alerts": 12,
      "true_alerts": 6,
-     "false_alerts": 11,
+     "false_alerts": 6,
      "target_episodes": 17,
      "detected": 6,
-     "precision": 0.35294117647058826,
+     "precision": 0.5,
      "recall": 0.35294117647058826,
      "missed_event_rate": 0.6470588235294117,
-     "false_alarms_per_min": 0.55,
-     "false_alerts_per_hour": 33.0,
+     "false_alarms_per_min": 0.3,
+     "false_alerts_per_hour": 18.0,
      "duplicate_alerts": 0,
-     "mean_latency_s": 4.163333333333334,
+     "mean_latency_s": 7.216666666666666,
      "alerts_per_episode": 1.0
     },
     "material_exchange": {
@@ -42,217 +253,6 @@
      "alerts_per_episode": null
     },
     "phone_in_hand": {
-     "alerts": 2,
-     "true_alerts": 2,
-     "false_alerts": 0,
-     "target_episodes": 19,
-     "detected": 2,
-     "precision": 1.0,
-     "recall": 0.10526315789473684,
-     "missed_event_rate": 0.8947368421052632,
-     "false_alarms_per_min": 0.0,
-     "false_alerts_per_hour": 0.0,
-     "duplicate_alerts": 0,
-     "mean_latency_s": 6.050000000000001,
-     "alerts_per_episode": 1.0
-    },
-    "ALL": {
-     "alerts": 19,
-     "true_alerts": 8,
-     "false_alerts": 11,
-     "target_episodes": 50,
-     "detected": 8,
-     "precision": 0.42105263157894735,
-     "recall": 0.16,
-     "missed_event_rate": 0.84,
-     "false_alarms_per_min": 0.55,
-     "false_alerts_per_hour": 33.0,
-     "duplicate_alerts": 0,
-     "mean_latency_s": 4.635000000000001,
-     "alerts_per_episode": 1.0
-    }
-   },
-   "lookalike_false_alarms": {
-    "clock": 4
-   },
-   "robot": {},
-   "per_seed": {
-    "101": {
-     "precision": null,
-     "recall": 0.0,
-     "alerts": 0
-    },
-    "102": {
-     "precision": 0.375,
-     "recall": 0.3,
-     "alerts": 8
-    },
-    "103": {
-     "precision": 0.3333333333333333,
-     "recall": 0.1,
-     "alerts": 3
-    },
-    "104": {
-     "precision": 0.3333333333333333,
-     "recall": 0.2,
-     "alerts": 6
-    },
-    "105": {
-     "precision": 1.0,
-     "recall": 0.2,
-     "alerts": 2
-    }
-   }
-  },
-  "A": {
-   "name": "frame-level",
-   "metrics": {
-    "head_turned": {
-     "alerts": 987,
-     "true_alerts": 96,
-     "false_alerts": 891,
-     "target_episodes": 17,
-     "detected": 17,
-     "precision": 0.0972644376899696,
-     "recall": 1.0,
-     "missed_event_rate": 0.0,
-     "false_alarms_per_min": 44.55,
-     "false_alerts_per_hour": 2673.0,
-     "duplicate_alerts": 79,
-     "mean_latency_s": 1.0805882352941185,
-     "alerts_per_episode": 5.647058823529412
-    },
-    "material_exchange": {
-     "alerts": 17,
-     "true_alerts": 17,
-     "false_alerts": 0,
-     "target_episodes": 14,
-     "detected": 6,
-     "precision": 1.0,
-     "recall": 0.42857142857142855,
-     "missed_event_rate": 0.5714285714285714,
-     "false_alarms_per_min": 0.0,
-     "false_alerts_per_hour": 0.0,
-     "duplicate_alerts": 11,
-     "mean_latency_s": 1.1716666666666598,
-     "alerts_per_episode": 2.8333333333333335
-    },
-    "phone_in_hand": {
-     "alerts": 235,
-     "true_alerts": 160,
-     "false_alerts": 75,
-     "target_episodes": 19,
-     "detected": 19,
-     "precision": 0.6808510638297872,
-     "recall": 1.0,
-     "missed_event_rate": 0.0,
-     "false_alarms_per_min": 3.75,
-     "false_alerts_per_hour": 225.0,
-     "duplicate_alerts": 141,
-     "mean_latency_s": 3.1105263157894716,
-     "alerts_per_episode": 8.421052631578947
-    },
-    "ALL": {
-     "alerts": 1239,
-     "true_alerts": 273,
-     "false_alerts": 966,
-     "target_episodes": 50,
-     "detected": 42,
-     "precision": 0.22033898305084745,
-     "recall": 0.84,
-     "missed_event_rate": 0.16000000000000003,
-     "false_alarms_per_min": 48.3,
-     "false_alerts_per_hour": 2898.0,
-     "duplicate_alerts": 231,
-     "mean_latency_s": 2.01190476190476,
-     "alerts_per_episode": 6.5
-    }
-   },
-   "lookalike_false_alarms": {
-    "calculator": 52,
-    "clock": 13
-   },
-   "robot": {
-    "strategy": "overview",
-    "looks": 0,
-    "distance_walked_m": 0.0,
-    "patrol_loops": 0,
-    "reobservations": 0,
-    "reobservations_confirmed": 0,
-    "dwell_extensions": 0,
-    "pauses": 0,
-    "blocked_aisles": 0,
-    "blocked_recoveries": 0,
-    "observation_s_per_seat_by_row": {
-     "1": 93.6,
-     "2": 97.8,
-     "3": 88.8,
-     "4": 77.8,
-     "5": 63.7
-    }
-   },
-   "per_seed": {
-    "101": {
-     "precision": 0.1975806451612903,
-     "recall": 0.8,
-     "alerts": 248
-    },
-    "102": {
-     "precision": 0.21212121212121213,
-     "recall": 0.9,
-     "alerts": 231
-    },
-    "103": {
-     "precision": 0.29844961240310075,
-     "recall": 0.9,
-     "alerts": 258
-    },
-    "104": {
-     "precision": 0.1927710843373494,
-     "recall": 0.8,
-     "alerts": 249
-    },
-    "105": {
-     "precision": 0.1976284584980237,
-     "recall": 0.8,
-     "alerts": 253
-    }
-   }
-  },
-  "B": {
-   "name": "temporal",
-   "metrics": {
-    "head_turned": {
-     "alerts": 11,
-     "true_alerts": 5,
-     "false_alerts": 6,
-     "target_episodes": 17,
-     "detected": 5,
-     "precision": 0.45454545454545453,
-     "recall": 0.29411764705882354,
-     "missed_event_rate": 0.7058823529411764,
-     "false_alarms_per_min": 0.3,
-     "false_alerts_per_hour": 18.0,
-     "duplicate_alerts": 0,
-     "mean_latency_s": 4.889999999999999,
-     "alerts_per_episode": 1.0
-    },
-    "material_exchange": {
-     "alerts": 1,
-     "true_alerts": 1,
-     "false_alerts": 0,
-     "target_episodes": 14,
-     "detected": 1,
-     "precision": 1.0,
-     "recall": 0.07142857142857142,
-     "missed_event_rate": 0.9285714285714286,
-     "false_alarms_per_min": 0.0,
-     "false_alerts_per_hour": 0.0,
-     "duplicate_alerts": 0,
-     "mean_latency_s": 2.030000000000001,
-     "alerts_per_episode": 1.0
-    },
-    "phone_in_hand": {
      "alerts": 3,
      "true_alerts": 3,
      "false_alerts": 0,
@@ -264,7 +264,7 @@
      "false_alarms_per_min": 0.0,
      "false_alerts_per_hour": 0.0,
      "duplicate_alerts": 0,
-     "mean_latency_s": 7.8999999999999915,
+     "mean_latency_s": 6.966666666666659,
      "alerts_per_episode": 1.0
     },
     "ALL": {
@@ -279,7 +279,7 @@
      "false_alarms_per_min": 0.3,
      "false_alerts_per_hour": 18.0,
      "duplicate_alerts": 0,
-     "mean_latency_s": 5.575555555555552,
+     "mean_latency_s": 7.13333333333333,
      "alerts_per_episode": 1.0
     }
    },
@@ -298,28 +298,28 @@
     "blocked_aisles": 0,
     "blocked_recoveries": 0,
     "observation_s_per_seat_by_row": {
-     "1": 93.6,
-     "2": 97.8,
-     "3": 88.8,
-     "4": 77.8,
-     "5": 63.7
+     "1": 93.7,
+     "2": 97.5,
+     "3": 87.9,
+     "4": 76.9,
+     "5": 62.6
     }
    },
    "per_seed": {
     "101": {
-     "precision": null,
-     "recall": 0.0,
-     "alerts": 0
+     "precision": 1.0,
+     "recall": 0.1,
+     "alerts": 1
     },
     "102": {
-     "precision": 0.6666666666666666,
-     "recall": 0.2,
-     "alerts": 3
+     "precision": 0.75,
+     "recall": 0.3,
+     "alerts": 4
     },
     "103": {
-     "precision": 0.3333333333333333,
-     "recall": 0.1,
-     "alerts": 3
+     "precision": 0.0,
+     "recall": 0.0,
+     "alerts": 2
     },
     "104": {
      "precision": 0.5714285714285714,
@@ -328,8 +328,8 @@
     },
     "105": {
      "precision": 1.0,
-     "recall": 0.2,
-     "alerts": 2
+     "recall": 0.1,
+     "alerts": 1
     }
    }
   },
@@ -337,33 +337,33 @@
    "name": "active re-observation",
    "metrics": {
     "head_turned": {
-     "alerts": 7,
-     "true_alerts": 6,
-     "false_alerts": 1,
+     "alerts": 14,
+     "true_alerts": 10,
+     "false_alerts": 4,
      "target_episodes": 17,
-     "detected": 6,
-     "precision": 0.8571428571428571,
-     "recall": 0.35294117647058826,
-     "missed_event_rate": 0.6470588235294117,
-     "false_alarms_per_min": 0.05,
-     "false_alerts_per_hour": 3.0,
+     "detected": 10,
+     "precision": 0.7142857142857143,
+     "recall": 0.5882352941176471,
+     "missed_event_rate": 0.4117647058823529,
+     "false_alarms_per_min": 0.2,
+     "false_alerts_per_hour": 12.0,
      "duplicate_alerts": 0,
-     "mean_latency_s": 7.081666666666667,
+     "mean_latency_s": 5.588000000000005,
      "alerts_per_episode": 1.0
     },
     "material_exchange": {
-     "alerts": 2,
-     "true_alerts": 2,
+     "alerts": 3,
+     "true_alerts": 3,
      "false_alerts": 0,
      "target_episodes": 14,
-     "detected": 2,
+     "detected": 3,
      "precision": 1.0,
-     "recall": 0.14285714285714285,
-     "missed_event_rate": 0.8571428571428572,
+     "recall": 0.21428571428571427,
+     "missed_event_rate": 0.7857142857142857,
      "false_alarms_per_min": 0.0,
      "false_alerts_per_hour": 0.0,
      "duplicate_alerts": 0,
-     "mean_latency_s": 2.859999999999985,
+     "mean_latency_s": 2.749999999999995,
      "alerts_per_episode": 1.0
     },
     "phone_in_hand": {
@@ -378,43 +378,45 @@
      "false_alarms_per_min": 0.0,
      "false_alerts_per_hour": 0.0,
      "duplicate_alerts": 0,
-     "mean_latency_s": 8.076666666666668,
+     "mean_latency_s": 10.110000000000008,
      "alerts_per_episode": 1.0
     },
     "ALL": {
-     "alerts": 12,
-     "true_alerts": 11,
-     "false_alerts": 1,
+     "alerts": 20,
+     "true_alerts": 16,
+     "false_alerts": 4,
      "target_episodes": 50,
-     "detected": 11,
-     "precision": 0.9166666666666666,
-     "recall": 0.22,
-     "missed_event_rate": 0.78,
-     "false_alarms_per_min": 0.05,
-     "false_alerts_per_hour": 3.0,
+     "detected": 16,
+     "precision": 0.8,
+     "recall": 0.32,
+     "missed_event_rate": 0.6799999999999999,
+     "false_alarms_per_min": 0.2,
+     "false_alerts_per_hour": 12.0,
      "duplicate_alerts": 0,
-     "mean_latency_s": 6.585454545454542,
+     "mean_latency_s": 5.903750000000004,
      "alerts_per_episode": 1.0
     }
    },
-   "lookalike_false_alarms": {},
+   "lookalike_false_alarms": {
+    "clock": 1
+   },
    "robot": {
     "strategy": "overview",
-    "looks": 7,
-    "distance_walked_m": 59.1,
+    "looks": 14,
+    "distance_walked_m": 35.2,
     "patrol_loops": 0,
-    "reobservations": 18,
-    "reobservations_confirmed": 1,
-    "dwell_extensions": 1,
-    "pauses": 20,
-    "blocked_aisles": 2,
-    "blocked_recoveries": 2,
+    "reobservations": 17,
+    "reobservations_confirmed": 6,
+    "dwell_extensions": 0,
+    "pauses": 11,
+    "blocked_aisles": 1,
+    "blocked_recoveries": 1,
     "observation_s_per_seat_by_row": {
-     "1": 61.7,
-     "2": 58.4,
-     "3": 54.3,
-     "4": 53.4,
-     "5": 51.4
+     "1": 72.5,
+     "2": 78.4,
+     "3": 73.4,
+     "4": 69.9,
+     "5": 61.0
     }
    },
    "per_seed": {
@@ -424,24 +426,24 @@
      "alerts": 2
     },
     "102": {
-     "precision": 1.0,
-     "recall": 0.3,
-     "alerts": 3
+     "precision": 0.7142857142857143,
+     "recall": 0.5,
+     "alerts": 7
     },
     "103": {
-     "precision": 1.0,
+     "precision": 0.6,
      "recall": 0.3,
-     "alerts": 3
+     "alerts": 5
     },
     "104": {
      "precision": 1.0,
-     "recall": 0.2,
-     "alerts": 2
+     "recall": 0.1,
+     "alerts": 1
     },
     "105": {
-     "precision": 0.5,
-     "recall": 0.1,
-     "alerts": 2
+     "precision": 1.0,
+     "recall": 0.5,
+     "alerts": 5
     }
    }
   }

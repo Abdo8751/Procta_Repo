@@ -189,8 +189,7 @@ both cameras and Recognition runs at ~0.9x real time.
 
 Run one condition on one scenario (`sim/run_config.json`):
 `{"mode": "scenario", "seed": 1, "condition": "C", "snapshots_s": 2, "out": "results/sim_phase4/C_s1", "quit_when_done": true}`
-then `powershell -ExecutionPolicy Bypass -File sim
-un_webots.ps1 -Batch` (or without `-Batch` to
+then `powershell -ExecutionPolicy Bypass -File sim\run_webots.ps1 -Batch` (or without `-Batch` to
 watch it), and `python sim\tools\eval_run.py results\sim_phase4\C_s1`.
 
 | condition | camera | decision |
@@ -246,7 +245,8 @@ robot pose per alert, `robot_metrics.json`, `gt_<seed>.csv`, `scenario_<seed>.js
 to `results/alerts.db` (`scripts/dashboard.py`). Batch runs switch the in-sim display, evidence
 images and clips off (speed); the decisions are the same.
 
-Results on the test seeds 101-105 (5 exams x 10 target events per condition, 240 s each):
+Results of the first (patrol) version on the test seeds 101-105 (5 exams x 10 target events per
+condition, 240 s each; the current results are in the next section):
 
 | condition | events caught | precision | false alerts / h | lookalike false alarms |
 |---|---|---|---|---|
@@ -278,25 +278,50 @@ Record: run_config `{"mode": "scenario", "seed": "demo", "condition": "C", "star
 "snapshots_s": 0.25, "movie": "<abs path>/procta_demo.mp4", "out": "results/sim_demo",
 "quit_when_done": true}`, start Webots **without** `--minimize`, then `python sim\tools\compose_demo.py`.
 
-## Strategy: overview vs patrol (test seeds 101-105)
+## Strategy: overview first, then investigate (test seeds 101-105)
 
-`robot.json` "strategy": **overview** (default) = the robot stands at the centre of the front aisle
-(P0) and sweeps the hall (+-1 rad); in C it looks at an unconfirmed candidate once and walks to
-the best permitted point if that does not confirm it, then returns to P0. **patrol** = the loop
-P3 -> P1 -> P2 -> P5 -> P6 -> P4 (results in `results/sim_eval_patrol/`).
+`robot.json` "strategy": **overview** (default) - the robot works like an invigilator at the front:
+
+1. It starts at P0 (centre of the front aisle, facing the hall) and sweeps its torso +-1 rad, so
+   every seat is in view most of the time (61-78 s of 240 s per seat, rows 1-5).
+2. In C, every frame it checks the open, unconfirmed episodes (seen >= 0.5 s):
+   * **near seat (<= 6 m): look** - the torso turns to the seat for 3.5 s (once per candidate);
+   * **far seat, or the look did not confirm it: walk** - only for a convincing candidate (seen
+     >= 1.2 s, mean confidence >= 0.4; false-positive bursts are short and weak) to the permitted
+     point with the best view of the seat (`navigation.best_point_for`), through the aisles, never
+     closer than 1 m to a student;
+   * **while walking the camera stays on the target seat**, so the episode keeps accumulating; if
+     the alert fires on the way the walk stops (CONFIRMED). Otherwise CONFIRMED / REJECTED at the point.
+3. After an investigation it goes straight to the next convincing candidate, otherwise back to P0.
+
+The in-sim display (window "G1: hud") shows this live: detection boxes, the 3 s confirmation bars,
+the state banner and a **decision panel** (top left) with the last five decisions, e.g.
+`13.0s R5S2 phone_in_hand: far seat -> walk to R2 (12 m)` / `R5S2 phone_in_hand: CONFIRMED after 9 s`.
+The display is always drawn when Webots runs in its window; only fast batch runs switch it off.
+
+**patrol** - the loop P3 -> P1 -> P2 -> P5 -> P6 -> P4 (results in `results/sim_eval_patrol/`).
+
+Both strategies re-run with the same code (incl. head-direction tracking, `sensor.json`
+"head_smoothing"); S is the same static camera in both:
 
 | condition | overview: caught / precision / false per h | patrol: caught / precision / false per h |
 |---|---|---|
-| A frame-level | 42 / 50, 0.22, 2898 | 32 / 50, 0.31, 1131 |
-| B temporal | 9 / 50, 0.60, 18 | 8 / 50, 0.89, 3 |
-| C active | 11 / 50, 0.92, 3 | 14 / 50, 0.93, 3 |
+| S static camera | 7 / 50, 0.50, 21 | (same) |
+| A frame-level | 42 / 50, 0.52, 699 | 32 / 50, 0.58, 321 |
+| B temporal | 9 / 50, 0.60, 18 | 12 / 50, 0.86, 6 |
+| C active | **16 / 50, 0.80, 12** | 14 / 50, 0.82, 9 |
 
-The overview keeps every seat in view longer (64-98 s of 240 s vs 33-61 s), so frame-level
-detection sees 84 % of the events, but from the front the back rows are 8-11 m away: B confirms
-little and raises more false head-turn alerts. C's investigations (18 walks, 1 confirmed) mostly
-arrive after the event ended (~15-20 s of walking). With these settings the patrol works better
-for C; both are kept so the trade-off can be explored (e.g. faster walking, a closer overview
-point, longer events in a scenario file).
+* Overview + C catches the most events of all temporal conditions (16 / 50; B from the same
+  position 9 / 50) and has fewer false alerts than B (12 vs 18 per h): walking closer turns far,
+  ambiguous head turns into confirmed or rejected ones. 11 looks, 17 walks (6 confirmed), 35 m.
+* From the front alone (B) the back rows are 8-11 m away: frame-level detection sees 84 % of the
+  events but the 3 s / 60 % confirmation fails and gaze is judged badly (more false head turns).
+* Patrol B is the most precise (0.86) but sees each seat only 33-62 s; precision of C is similar in
+  both strategies. 5 exams is a small sample: per seed C >= B in 4 of 5 (overview).
+* Earlier versions are archived in `results/sim_archive/` (overview v1: C 11 / 50).
+
+Watch it: `python sim\run.py --scenario sim\scenarios\example.json --condition C --watch`
+(on this scenario: C 4 / 5 targets, 0 false; B 1 / 5).
 
 ## Component status
 

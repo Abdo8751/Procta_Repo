@@ -28,7 +28,7 @@ def _text(img, s, org, scale=0.45, col=WHITE, thick=1, bg=None):
     cv2.putText(img, s, org, cv2.FONT_HERSHEY_SIMPLEX, scale, col, thick, cv2.LINE_AA)
 
 
-def draw_hud(frame, dets, episodes, records, state, detail, cond, t, robot_pose=None, alerted=()):
+def draw_hud(frame, dets, episodes, records, state, detail, cond, t, robot_pose=None, alerted=(), log_lines=()):
     """frame: BGR camera image. dets: Perception.dets. episodes: Pipeline.episodes().
     records: [(t, seat, event, conf)] logged alerts. Returns a new BGR image."""
     img = frame.copy()
@@ -54,6 +54,17 @@ def draw_hud(frame, dets, episodes, records, state, detail, cond, t, robot_pose=
     _text(img, f"{state} {detail}".strip(), (290, 20), 0.6, col, 2)
     if robot_pose is not None:
         _text(img, f"robot ({robot_pose[0]:+.1f}, {robot_pose[1]:+.1f})", (w - 190, 20), 0.45, (180, 180, 180), 1)
+
+    # left panel: the robot's last decisions (why it looks / walks / confirms / rejects)
+    if log_lines:
+        lines = list(log_lines)[-5:]
+        x0, y0 = 6, 38
+        w_panel = max(cv2.getTextSize(s_, cv2.FONT_HERSHEY_SIMPLEX, 0.4, 1)[0][0] for s_ in lines) + 14
+        cv2.rectangle(img, (x0 - 4, y0 - 4), (x0 + max(w_panel, 160), y0 + 16 + 17 * len(lines)), (20, 20, 20), -1)
+        _text(img, "decisions", (x0, y0 + 9), 0.4, (200, 200, 200))
+        for i, s_ in enumerate(lines):
+            col = RED if "CONFIRMED" in s_ else (170, 170, 170) if "REJECTED" in s_ else (0, 210, 255)
+            _text(img, s_, (x0, y0 + 26 + 17 * i), 0.4, col)
 
     # right panel: temporal progress of open episodes
     eps = sorted(episodes, key=lambda e: -e[1] / max(e[2], 1e-6))[:7]

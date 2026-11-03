@@ -136,7 +136,9 @@ def run_scenario(g1, cfg, out):
             pass
         return
     robot = g1.robot
-    show = cfg.get("display", True)          # batch runs switch the in-sim display off (speed)
+    # the display is always drawn when Webots runs in its window (real time / paused); batch runs in
+    # fast mode may switch it off for speed ("display": false in run_config)
+    show = cfg.get("display", True) or robot.simulationGetMode() != robot.SIMULATION_MODE_FAST
     seed = cfg.get("seed", 1)
     brain = Brain(g1, cond, out, seed if isinstance(seed, int) else 1, simcfg.ROOT / "results",
                   hud=robot.getDevice("hud") if show else None, minimap=robot.getDevice("map") if show else None,

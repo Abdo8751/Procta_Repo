@@ -160,3 +160,13 @@ looking_down or material_exchange signal. Speed: 0.33 s per processed frame (~22
 | `sim/brain.py`, `sim/hud.py`, `sim/controllers/*`, `sim/robot_interface.py`, `sim/perception.py`, `sim/active.py`, `sim/tools/build_world.py` | Overview strategy (OVERVIEW state: sweep from the front, look, investigate, return), settings plumbing, scenario files in the controllers. |
 | `sim/tools/summarize_sim.py`, `sim/tools/sim_dashboard.py`, `sim/README.md` | Strategy in the summary, overview-vs-patrol table in the dashboard, editing guide, why the camera catches little. |
 | `tests/test_sim_editable.py` | New. Settings merge / typos, example scenario, every scenario-file error reported, round trip, resolve, a 4 x 4 hall. |
+
+## Webots simulation, smart overview strategy + live HUD (2026-11-03)
+
+| file | AI-written change |
+|---|---|
+| `sim/brain.py`, `sim/active.py` | Overview first: look at near candidates (<= 6 m), walk to far or unconfirmed ones only when convincing (seen >= 1.2 s, conf >= 0.4); camera kept on the target while walking, early CONFIRMED; chain to the next candidate before returning to P0; decision log. |
+| `sim/perception.py`, `sim/settings.py`, `sim/configs/*.json` | Head-direction tracking (exponential smoothing), new active / sensor settings. |
+| `sim/hud.py`, `sim/controllers/g1_patrol/g1_patrol.py`, `sim/controllers/static_camera/static_camera.py` | Decision panel on the in-sim display; display always drawn when Webots is not in fast mode (black HUD fix). |
+| `sim/tools/run_batch.py`, `sim/tools/sim_dashboard.py`, `sim/README.md` | `--strategy` option, archive path, re-run results for both strategies. |
+| `tests/test_sim_decision.py`, `tests/test_sim_perception.py` | Walks only for convincing candidates; tracked head direction flickers less. |

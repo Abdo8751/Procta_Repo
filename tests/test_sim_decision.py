@@ -143,3 +143,18 @@ def test_one_cheap_look_per_candidate_then_walk_or_drop_it():
     assert second[0] in ("goto", "leave")
     if second[0] == "leave":                                   # nothing better reachable: dropped for 30 s
         assert obs.pick([c], pose, 13.0, True) == (None, None)
+
+
+def test_walks_only_for_convincing_candidates():
+    obs = ActiveObserver(N.AisleGraph())
+    p0 = H.PERMITTED_POINTS["P0"]
+    weak = cand("R5S2", conf=0.3, on=0.7, seen=10.0)                 # a short, weak blip at the back
+    obs.last_seen[weak.key] = 10.0
+    assert obs.decide([weak], p0, 10.0, "P0", 0.0, True) == ("leave",)
+    strong = cand("R5S1", conf=0.7, on=1.5, seen=10.0)                # seen 1.5 s, far: walk at once
+    obs.last_seen[strong.key] = 10.0
+    act = obs.decide([strong], p0, 10.0, "P0", 0.0, True)
+    assert act[0] == "goto"
+    near = cand("R1S3", conf=0.7, on=0.8, seen=10.0)                  # near the front: look first
+    obs.last_seen[near.key] = 10.0
+    assert obs.decide([near], p0, 10.0, "P0", 0.0, True)[0] == "extend"

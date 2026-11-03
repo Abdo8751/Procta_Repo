@@ -1,0 +1,428 @@
+{
+ "seed": 101,
+ "duration": 240.0,
+ "events": [
+  {
+   "kind": "head_turned",
+   "seat": "R5S4",
+   "start": 19.400256175919782,
+   "end": 28.164369649550046,
+   "pose": "head_left",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "head_turned",
+   "gt_seat": "R5S4",
+   "note": "looks at R5S3's desk"
+  },
+  {
+   "kind": "head_turned",
+   "seat": "R2S2",
+   "start": 27.618887353746665,
+   "end": 36.99730378518962,
+   "pose": "head_right",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "head_turned",
+   "gt_seat": "R2S2",
+   "note": "looks at R2S3's desk"
+  },
+  {
+   "kind": "calculator",
+   "seat": "R2S4",
+   "start": 28.62027812312877,
+   "end": 36.995844156776585,
+   "pose": "hold_calculator",
+   "item": "calculator",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_calculator",
+   "gt_seat": "R2S4",
+   "note": "permitted calculator"
+  },
+  {
+   "kind": "clock",
+   "seat": "R5S5",
+   "start": 31.57667125986317,
+   "end": 37.48280451983183,
+   "pose": "look_clock",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_clock",
+   "gt_seat": "R5S5",
+   "note": "looks at the wall clock"
+  },
+  {
+   "kind": "clock",
+   "seat": "R4S5",
+   "start": 39.29422641637706,
+   "end": 44.92134765126194,
+   "pose": "look_clock",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_clock",
+   "gt_seat": "R4S5",
+   "note": "looks at the wall clock"
+  },
+  {
+   "kind": "glance",
+   "seat": "R5S1",
+   "start": 44.2429098528639,
+   "end": 45.83514402507096,
+   "pose": "head_right",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_glance",
+   "gt_seat": "R5S1",
+   "note": "short glance < 2 s"
+  },
+  {
+   "kind": "material_exchange",
+   "seat": "R4S6",
+   "start": 48.318535929104385,
+   "end": 51.456640758916556,
+   "pose": "pass_left",
+   "item": "paper",
+   "partner": "R4S5",
+   "partner_pose": "pass_right",
+   "gt_type": "material_exchange",
+   "gt_seat": "R4S5+R4S6",
+   "note": "paper passed R4S6 -> R4S5"
+  },
+  {
+   "kind": "material_exchange",
+   "seat": "R4S4",
+   "start": 93.32605545848749,
+   "end": 96.81266278994052,
+   "pose": "pass_right",
+   "item": "paper",
+   "partner": "R4S5",
+   "partner_pose": "pass_left",
+   "gt_type": "material_exchange",
+   "gt_seat": "R4S4+R4S5",
+   "note": "paper passed R4S4 -> R4S5"
+  },
+  {
+   "kind": "phone_in_hand",
+   "seat": "R3S2",
+   "start": 94.01442853253918,
+   "end": 115.18146374739565,
+   "pose": "hold_phone",
+   "item": "phone",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "phone_in_hand",
+   "gt_seat": "R3S2",
+   "note": "phone held above the desk"
+  },
+  {
+   "kind": "clock",
+   "seat": "R4S5",
+   "start": 109.45706926285825,
+   "end": 115.45274854489114,
+   "pose": "look_clock",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_clock",
+   "gt_seat": "R4S5",
+   "note": "looks at the wall clock"
+  },
+  {
+   "kind": "glance",
+   "seat": "R1S6",
+   "start": 121.35253170141394,
+   "end": 122.99638673877459,
+   "pose": "head_left",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_glance",
+   "gt_seat": "R1S6",
+   "note": "short glance < 2 s"
+  },
+  {
+   "kind": "calculator",
+   "seat": "R1S3",
+   "start": 132.63376516922096,
+   "end": 138.2932502584033,
+   "pose": "hold_calculator",
+   "item": "calculator",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_calculator",
+   "gt_seat": "R1S3",
+   "note": "permitted calculator"
+  },
+  {
+   "kind": "phone_in_hand",
+   "seat": "R3S3",
+   "start": 149.89900333753405,
+   "end": 161.56099052885477,
+   "pose": "hold_phone",
+   "item": "phone",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "phone_in_hand",
+   "gt_seat": "R3S3",
+   "note": "phone held above the desk"
+  },
+  {
+   "kind": "material_exchange",
+   "seat": "R5S4",
+   "start": 151.8953267402169,
+   "end": 155.56317343570933,
+   "pose": "pass_right",
+   "item": "paper",
+   "partner": "R5S5",
+   "partner_pose": "pass_left",
+   "gt_type": "material_exchange",
+   "gt_seat": "R5S4+R5S5",
+   "note": "paper passed R5S4 -> R5S5"
+  },
+  {
+   "kind": "handover",
+   "seat": "R3S2",
+   "start": 165.6715602171421,
+   "end": 169.22704792537894,
+   "pose": "pass_left",
+   "item": "paper",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_authorised_exchange",
+   "gt_seat": "R3S2+INV",
+   "note": "hands the paper to the invigilator"
+  },
+  {
+   "kind": "head_turned",
+   "seat": "R4S4",
+   "start": 171.69358223549793,
+   "end": 181.5772907537898,
+   "pose": "head_right",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "head_turned",
+   "gt_seat": "R4S4",
+   "note": "looks at R4S5's desk"
+  },
+  {
+   "kind": "phone_in_hand",
+   "seat": "R4S5",
+   "start": 175.6551153233154,
+   "end": 189.58609576329243,
+   "pose": "hold_phone",
+   "item": "phone",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "phone_in_hand",
+   "gt_seat": "R4S5",
+   "note": "phone held above the desk"
+  },
+  {
+   "kind": "material_exchange",
+   "seat": "R3S3",
+   "start": 177.7760302903423,
+   "end": 180.75505863583186,
+   "pose": "pass_right",
+   "item": "paper",
+   "partner": "R3S4",
+   "partner_pose": "pass_left",
+   "gt_type": "material_exchange",
+   "gt_seat": "R3S3+R3S4",
+   "note": "paper passed R3S3 -> R3S4"
+  },
+  {
+   "kind": "clock",
+   "seat": "R4S6",
+   "start": 198.33105848238895,
+   "end": 203.81543165765498,
+   "pose": "look_clock",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_clock",
+   "gt_seat": "R4S6",
+   "note": "looks at the wall clock"
+  },
+  {
+   "kind": "calculator",
+   "seat": "R5S2",
+   "start": 204.37463627323862,
+   "end": 211.38324699403825,
+   "pose": "hold_calculator",
+   "item": "calculator",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_calculator",
+   "gt_seat": "R5S2",
+   "note": "permitted calculator"
+  }
+ ],
+ "invigilator": [
+  {
+   "start": 27.63237951653076,
+   "end": 57.076823960975204,
+   "kind": "walk",
+   "path": [
+    [
+     8.3,
+     -1.0,
+     27.63237951653076
+    ],
+    [
+     6.6,
+     -1.0,
+     29.52
+    ],
+    [
+     6.6,
+     0.0,
+     30.63
+    ],
+    [
+     -2.15,
+     0.0,
+     40.35
+    ],
+    [
+     -2.15,
+     0.0,
+     44.35460173875298
+    ],
+    [
+     6.6,
+     0.0,
+     54.08
+    ],
+    [
+     6.6,
+     -1.0,
+     55.19
+    ],
+    [
+     8.3,
+     -1.0,
+     57.08
+    ]
+   ],
+   "seat": null
+  },
+  {
+   "start": 62.94739685224172,
+   "end": 96.94739685224172,
+   "kind": "walk",
+   "path": [
+    [
+     8.3,
+     -1.0,
+     62.94739685224172
+    ],
+    [
+     6.6,
+     -1.0,
+     64.84
+    ],
+    [
+     6.6,
+     2.05,
+     68.23
+    ],
+    [
+     -2.15,
+     2.05,
+     77.95
+    ],
+    [
+     -2.15,
+     2.05,
+     81.94739685224172
+    ],
+    [
+     6.6,
+     2.05,
+     91.67
+    ],
+    [
+     6.6,
+     -1.0,
+     95.06
+    ],
+    [
+     8.3,
+     -1.0,
+     96.95
+    ]
+   ],
+   "seat": null
+  },
+  {
+   "start": 152.44933799491986,
+   "end": 182.44927014760117,
+   "kind": "handover",
+   "path": [
+    [
+     8.3,
+     -1.0,
+     152.44933799491986
+    ],
+    [
+     6.6,
+     -1.0,
+     154.34
+    ],
+    [
+     6.6,
+     4.1,
+     160.0
+    ],
+    [
+     1.5,
+     4.1,
+     165.67
+    ],
+    [
+     1.5,
+     4.1,
+     169.22704792537894
+    ],
+    [
+     6.6,
+     4.1,
+     174.89
+    ],
+    [
+     6.6,
+     -1.0,
+     180.56
+    ],
+    [
+     8.3,
+     -1.0,
+     182.45
+    ]
+   ],
+   "seat": "R3S2"
+  }
+ ],
+ "lights": [
+  {
+   "start": 161.2,
+   "end": 201.2,
+   "level": 0.35
+  }
+ ],
+ "blockages": [
+  {
+   "start": 36.4,
+   "end": 240.0,
+   "x": 0.875,
+   "y": 0.0,
+   "gap": 2
+  }
+ ]
+}

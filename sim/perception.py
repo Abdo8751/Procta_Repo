@@ -96,6 +96,7 @@ class NoiseModel:
     conf_jitter: float = 0.08
     exchange_reach_m: float = 0.55      # paper this far sideways from the passer's centre = between two seats
     clock_cone_rad: float = 0.35        # gaze within this angle of the clock = looking at the clock
+    head_smoothing: float = 0.5         # head yaw tracked over frames: new = a * measured + (1 - a) * previous
 
 
 def default_noise():
@@ -114,6 +115,7 @@ class SimSensor:
         self.dt = dt
         self.fp_until = {}                       # (seat, event) -> end time of a running FP burst
         self.missing = {}                        # detection key -> currently in a miss burst
+        self.head_track = {}                     # seat -> (smoothed yaw, time last measured)
 
     # -- probabilities
     def _lerp(self, d, lo, hi, d0, d1):
@@ -147,6 +149,7 @@ class SimSensor:
         """seen: [Seen] from this frame; cam_pos: camera position (world); t: sim time (s)."""
         res = Perception()
         rng, n = self.rng, self.n
+        self._t = t
         students = {}
         for s in seen:
             if s.model == "student":
@@ -191,6 +194,11 @@ class SimSensor:
             return
         sigma = self.n.head_sigma * (1 + max(0.0, d - self.n.near_m) / 4) * (1.8 if facing < 0.3 else 1.0)
         yaw = math.atan2(s.fwd[1], s.fwd[0]) + self.rng.gauss(0, sigma)
+        prev = self.head_track.get(seat)
+        if prev is not None and self._t - prev[1] < 0.5:            # tracked: smooth over frames
+            a = self.n.head_smoothing
+            yaw = a * yaw + (1 - a) * prev[0]
+        self.head_track[seat] = (yaw, self._t)
         if abs(yaw) < self.n.head_turn_thr:
             return
         gaze_to_clock = self._angle(s.fwd, [c - p for c, p in zip(CLOCK_XYZ, s.pos)])

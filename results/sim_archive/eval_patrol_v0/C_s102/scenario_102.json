@@ -1,0 +1,524 @@
+{
+ "seed": 102,
+ "duration": 240.0,
+ "events": [
+  {
+   "kind": "calculator",
+   "seat": "R3S5",
+   "start": 43.70737125387055,
+   "end": 52.855930834407985,
+   "pose": "hold_calculator",
+   "item": "calculator",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_calculator",
+   "gt_seat": "R3S5",
+   "note": "permitted calculator"
+  },
+  {
+   "kind": "calculator",
+   "seat": "R1S4",
+   "start": 45.695029410936556,
+   "end": 51.883611054649954,
+   "pose": "hold_calculator",
+   "item": "calculator",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_calculator",
+   "gt_seat": "R1S4",
+   "note": "permitted calculator"
+  },
+  {
+   "kind": "handover",
+   "seat": "R2S1",
+   "start": 61.4557298623941,
+   "end": 65.08531519478524,
+   "pose": "pass_right",
+   "item": "paper",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_authorised_exchange",
+   "gt_seat": "R2S1+INV",
+   "note": "hands the paper to the invigilator"
+  },
+  {
+   "kind": "head_turned",
+   "seat": "R3S4",
+   "start": 63.952208827113715,
+   "end": 75.31455261934323,
+   "pose": "head_right",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "head_turned",
+   "gt_seat": "R3S4",
+   "note": "looks at R3S5's desk"
+  },
+  {
+   "kind": "clock",
+   "seat": "R2S2",
+   "start": 65.00921436213353,
+   "end": 68.03970399493338,
+   "pose": "look_clock",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_clock",
+   "gt_seat": "R2S2",
+   "note": "looks at the wall clock"
+  },
+  {
+   "kind": "material_exchange",
+   "seat": "R3S5",
+   "start": 92.55914075584414,
+   "end": 96.89741866557853,
+   "pose": "pass_left",
+   "item": "paper",
+   "partner": "R3S4",
+   "partner_pose": "pass_right",
+   "gt_type": "material_exchange",
+   "gt_seat": "R3S4+R3S5",
+   "note": "paper passed R3S5 -> R3S4"
+  },
+  {
+   "kind": "phone_in_hand",
+   "seat": "R5S4",
+   "start": 98.93738593061485,
+   "end": 113.32943307704296,
+   "pose": "hold_phone",
+   "item": "phone",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "phone_in_hand",
+   "gt_seat": "R5S4",
+   "note": "phone held above the desk"
+  },
+  {
+   "kind": "clock",
+   "seat": "R3S1",
+   "start": 112.93626115699863,
+   "end": 116.29408091396186,
+   "pose": "look_clock",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_clock",
+   "gt_seat": "R3S1",
+   "note": "looks at the wall clock"
+  },
+  {
+   "kind": "glance",
+   "seat": "R2S3",
+   "start": 113.0514822263032,
+   "end": 114.49071738562843,
+   "pose": "head_right",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_glance",
+   "gt_seat": "R2S3",
+   "note": "short glance < 2 s"
+  },
+  {
+   "kind": "head_turned",
+   "seat": "R4S2",
+   "start": 119.22667500395093,
+   "end": 130.94086468419403,
+   "pose": "head_left",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "head_turned",
+   "gt_seat": "R4S2",
+   "note": "looks at R4S1's desk"
+  },
+  {
+   "kind": "material_exchange",
+   "seat": "R1S3",
+   "start": 119.93057030054109,
+   "end": 124.14963829494356,
+   "pose": "pass_right",
+   "item": "paper",
+   "partner": "R1S4",
+   "partner_pose": "pass_left",
+   "gt_type": "material_exchange",
+   "gt_seat": "R1S3+R1S4",
+   "note": "paper passed R1S3 -> R1S4"
+  },
+  {
+   "kind": "handover",
+   "seat": "R2S4",
+   "start": 122.15583690929799,
+   "end": 126.71317980900884,
+   "pose": "pass_left",
+   "item": "paper",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_authorised_exchange",
+   "gt_seat": "R2S4+INV",
+   "note": "hands the paper to the invigilator"
+  },
+  {
+   "kind": "phone_in_hand",
+   "seat": "R5S4",
+   "start": 134.00425666779728,
+   "end": 151.9560305805909,
+   "pose": "hold_phone",
+   "item": "phone",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "phone_in_hand",
+   "gt_seat": "R5S4",
+   "note": "phone held above the desk"
+  },
+  {
+   "kind": "phone_in_hand",
+   "seat": "R2S6",
+   "start": 135.70296972217858,
+   "end": 154.53513378294042,
+   "pose": "hold_phone",
+   "item": "phone",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "phone_in_hand",
+   "gt_seat": "R2S6",
+   "note": "phone held above the desk"
+  },
+  {
+   "kind": "head_turned",
+   "seat": "R2S2",
+   "start": 151.24548581689535,
+   "end": 163.7270997540864,
+   "pose": "head_left",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "head_turned",
+   "gt_seat": "R2S2",
+   "note": "looks at R2S1's desk"
+  },
+  {
+   "kind": "head_turned",
+   "seat": "R4S3",
+   "start": 159.38419864597543,
+   "end": 166.74168522506076,
+   "pose": "head_right",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "head_turned",
+   "gt_seat": "R4S3",
+   "note": "looks at R4S4's desk"
+  },
+  {
+   "kind": "handover",
+   "seat": "R3S3",
+   "start": 162.904074753631,
+   "end": 166.6855396767201,
+   "pose": "pass_left",
+   "item": "paper",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_authorised_exchange",
+   "gt_seat": "R3S3+INV",
+   "note": "hands the paper to the invigilator"
+  },
+  {
+   "kind": "head_turned",
+   "seat": "R4S6",
+   "start": 178.3122408815351,
+   "end": 185.3797610772323,
+   "pose": "head_left",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "head_turned",
+   "gt_seat": "R4S6",
+   "note": "looks at R4S5's desk"
+  },
+  {
+   "kind": "clock",
+   "seat": "R3S6",
+   "start": 212.9023661550711,
+   "end": 217.74733454346276,
+   "pose": "look_clock",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_clock",
+   "gt_seat": "R3S6",
+   "note": "looks at the wall clock"
+  },
+  {
+   "kind": "glance",
+   "seat": "R5S6",
+   "start": 218.24383963913286,
+   "end": 219.57751008568582,
+   "pose": "head_left",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_glance",
+   "gt_seat": "R5S6",
+   "note": "short glance < 2 s"
+  }
+ ],
+ "invigilator": [
+  {
+   "start": 16.01939211296568,
+   "end": 45.57494766852123,
+   "kind": "walk",
+   "path": [
+    [
+     8.3,
+     -1.0,
+     16.01939211296568
+    ],
+    [
+     6.6,
+     -1.0,
+     17.91
+    ],
+    [
+     6.6,
+     -2.05,
+     19.07
+    ],
+    [
+     -2.15,
+     -2.05,
+     28.8
+    ],
+    [
+     -2.15,
+     -2.05,
+     32.797169890743454
+    ],
+    [
+     6.6,
+     -2.05,
+     42.52
+    ],
+    [
+     6.6,
+     -1.0,
+     43.69
+    ],
+    [
+     8.3,
+     -1.0,
+     45.57
+    ]
+   ],
+   "seat": null
+  },
+  {
+   "start": 50.17795208461632,
+   "end": 76.36309297256301,
+   "kind": "handover",
+   "path": [
+    [
+     8.3,
+     -1.0,
+     50.17795208461632
+    ],
+    [
+     6.6,
+     -1.0,
+     52.07
+    ],
+    [
+     6.6,
+     4.1,
+     57.73
+    ],
+    [
+     3.25,
+     4.1,
+     61.46
+    ],
+    [
+     3.25,
+     4.1,
+     65.08531519478524
+    ],
+    [
+     6.6,
+     4.1,
+     68.81
+    ],
+    [
+     6.6,
+     -1.0,
+     74.47
+    ],
+    [
+     8.3,
+     -1.0,
+     76.36
+    ]
+   ],
+   "seat": "R2S1"
+  },
+  {
+   "start": 115.43361468707576,
+   "end": 133.43540203123106,
+   "kind": "handover",
+   "path": [
+    [
+     8.3,
+     -1.0,
+     115.43361468707576
+    ],
+    [
+     6.6,
+     -1.0,
+     117.32
+    ],
+    [
+     6.6,
+     0.0,
+     118.43
+    ],
+    [
+     3.25,
+     0.0,
+     122.16
+    ],
+    [
+     3.25,
+     0.0,
+     126.71317980900884
+    ],
+    [
+     6.6,
+     0.0,
+     130.44
+    ],
+    [
+     6.6,
+     -1.0,
+     131.55
+    ],
+    [
+     8.3,
+     -1.0,
+     133.44
+    ]
+   ],
+   "seat": "R2S4"
+  },
+  {
+   "start": 151.95963030918654,
+   "end": 177.62998412116457,
+   "kind": "handover",
+   "path": [
+    [
+     8.3,
+     -1.0,
+     151.95963030918654
+    ],
+    [
+     6.6,
+     -1.0,
+     153.85
+    ],
+    [
+     6.6,
+     2.05,
+     157.24
+    ],
+    [
+     1.5,
+     2.05,
+     162.9
+    ],
+    [
+     1.5,
+     2.05,
+     166.6855396767201
+    ],
+    [
+     6.6,
+     2.05,
+     172.35
+    ],
+    [
+     6.6,
+     -1.0,
+     175.74
+    ],
+    [
+     8.3,
+     -1.0,
+     177.63
+    ]
+   ],
+   "seat": "R3S3"
+  },
+  {
+   "start": 179.9072841564265,
+   "end": 213.9072841564265,
+   "kind": "walk",
+   "path": [
+    [
+     8.3,
+     -1.0,
+     179.9072841564265
+    ],
+    [
+     6.6,
+     -1.0,
+     181.8
+    ],
+    [
+     6.6,
+     2.05,
+     185.19
+    ],
+    [
+     -2.15,
+     2.05,
+     194.91
+    ],
+    [
+     -2.15,
+     2.05,
+     198.9072841564265
+    ],
+    [
+     6.6,
+     2.05,
+     208.63
+    ],
+    [
+     6.6,
+     -1.0,
+     212.02
+    ],
+    [
+     8.3,
+     -1.0,
+     213.91
+    ]
+   ],
+   "seat": null
+  }
+ ],
+ "lights": [
+  {
+   "start": 100.9,
+   "end": 140.9,
+   "level": 0.35
+  }
+ ],
+ "blockages": [
+  {
+   "start": 57.7,
+   "end": 240.0,
+   "x": 2.625,
+   "y": -4.1,
+   "gap": 4
+  }
+ ]
+}

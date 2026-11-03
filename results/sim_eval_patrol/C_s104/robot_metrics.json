@@ -1,23 +1,43 @@
 {
  "condition": "C",
- "distance_walked_m": 58.73,
+ "strategy": "patrol",
+ "looks": 0,
+ "distance_walked_m": 58.76,
  "patrol_loops": 2,
  "observation_seat_seconds_per_row": {
-  "1": 221.0,
-  "2": 234.0,
-  "3": 258.3,
-  "4": 311.1,
-  "5": 353.7
+  "1": 229.6,
+  "2": 250.6,
+  "3": 272.9,
+  "4": 305.5,
+  "5": 328.3
  },
  "time_in_state_s": {
-  "PATROL": 149.1,
-  "OBSERVE": 90.7
+  "PATROL": 141.0,
+  "OBSERVE": 96.6,
+  "RE-OBSERVE": 0.6,
+  "CONFIRMED": 1.5
  },
  "dwell_extensions": 0,
- "pauses": 2,
- "reobservations": [],
- "reobservations_confirmed": 0,
+ "pauses": 7,
+ "reobservations": [
+  {
+   "seat": "R1S6",
+   "key": [
+    "R1S6",
+    "phone_in_hand"
+   ],
+   "point": "P4",
+   "reason": "not confirmed before leaving",
+   "t_start": 209.376,
+   "t_arrived": null,
+   "from": "P6",
+   "outcome": "confirmed",
+   "t_end": 210.0,
+   "duration": 0.6
+  }
+ ],
+ "reobservations_confirmed": 1,
  "blocked_aisles": [],
  "blocked_recoveries": 0,
- "alerts": 3
+ "alerts": 4
 }

@@ -1,1 +1,2 @@
 track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R3S2,phone_in_hand,97.31,94.11,0.494,0.66,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall

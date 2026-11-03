@@ -136,3 +136,18 @@ def test_yolo_mode_seats_come_from_the_projected_head_positions():
         persons.append({"box": [u - 40, v - 20, u + 40, v + 200], "conf": 0.8})
     persons.append({"box": [5, 5, 30, 60], "conf": 0.5})          # nobody's head: invigilator / unknown
     assert assign_seats_by_projection(persons, eye, rot, wh, fov) == ["R2S2", "R3S3", "INV"]
+
+
+def test_tracked_head_direction_flickers_less_near_the_threshold():
+    """A head turn just above the threshold: per-frame noise alone would switch the signal on and off;
+    tracking (smoothing) keeps it on more steadily - fewer on/off switches."""
+    def switches(smoothing):
+        s = SimSensor(NoiseModel(head_smoothing=smoothing, **NO_FP, person_miss_near=0.0), seed=9)
+        seen = [student("R2S3"), head("R2S3", yaw=0.55)]
+        prev, n = None, 0
+        for i in range(600):
+            on = ("R2S3", "head_turned") in s(seen, FRONT_CAM, i * 0.064).signals
+            n += prev is not None and on != prev
+            prev = on
+        return n
+    assert switches(0.5) < switches(1.0)

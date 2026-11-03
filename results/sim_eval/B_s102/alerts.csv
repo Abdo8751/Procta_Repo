@@ -1,4 +1,5 @@
 track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
-R3S4,head_turned,72.16,69.15,0.569,0.702,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
-R4S2,head_turned,123.17,119.58,0.439,0.607,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
-R1S3,head_turned,123.42,120.03,0.56,0.736,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S4,head_turned,72.16,69.15,0.695,0.872,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S3,head_turned,123.23,120.22,0.724,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S2,head_turned,124.83,119.52,0.434,0.602,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S6,head_turned,185.38,182.37,0.506,0.745,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall

@@ -1,4 +1,4 @@
 track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
-R3S4,head_turned,95.78,92.77,0.46,0.702,6.500,-2.050,-3.139,P4,OBSERVE at P4
-R4S2,head_turned,122.40,119.39,0.797,1.0,4.196,2.050,-3.142,walking,PATROL -> P1
-R4S3,head_turned,164.06,161.06,0.658,0.787,-1.852,-2.050,0.000,walking,PATROL -> P5
+R3S4,head_turned,95.90,92.90,0.52,0.83,6.500,-2.050,-3.139,P4,OBSERVE at P4
+R4S2,head_turned,122.53,119.52,0.759,0.936,4.125,2.050,-3.142,walking,PATROL -> P1
+R4S3,head_turned,164.19,160.99,0.767,0.9,-1.776,-2.050,0.000,walking,PATROL -> P5

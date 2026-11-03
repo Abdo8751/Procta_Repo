@@ -24,7 +24,10 @@
     "reject_after_s": 3.5,
     "min_gain": 0.8,
     "max_detour_m": 14.0,
-    "min_on_time_s": 1.0,
-    "max_per_loop": 3
+    "min_on_time_s": 0.5,
+    "max_per_loop": 3,
+    "look_max_m": 6.0,
+    "walk_min_on_time_s": 1.2,
+    "walk_min_conf": 0.4
   }
 }

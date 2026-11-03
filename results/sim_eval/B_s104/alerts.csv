@@ -1,8 +1,8 @@
 track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
-R4S2,head_turned,40.86,36.70,0.332,0.6,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
-R1S4,phone_in_hand,45.41,42.40,0.777,0.915,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
-R1S6,head_turned,60.70,57.70,0.618,0.957,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
-R1S3,head_turned,68.64,65.63,0.746,0.83,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
-R2S2,phone_in_hand,136.42,133.41,0.611,0.766,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
-R4S6,head_turned,200.22,197.09,0.497,0.735,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
-R1S6,phone_in_hand,201.31,198.24,0.505,0.667,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S2,head_turned,39.97,36.96,0.373,0.66,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,45.41,42.40,0.699,0.83,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S6,head_turned,45.92,42.91,0.722,0.915,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S6,head_turned,60.58,57.57,0.419,0.66,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S3,head_turned,68.77,65.76,0.89,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S2,phone_in_hand,137.70,134.30,0.485,0.604,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S6,head_turned,201.31,197.09,0.402,0.606,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall

@@ -50,7 +50,9 @@ ROBOT = {
     "pause_every_s": 6.0,
     "active": {                # condition C (sim/active.py ActiveParams)
         "low_conf": 0.55, "far_m": 7.0, "occluded_s": 0.6, "max_extend_s": 6.0, "reobserve_s": 8.0,
-        "reject_after_s": 3.5, "min_gain": 0.8, "max_detour_m": 14.0, "min_on_time_s": 1.0,
+        "reject_after_s": 3.5, "min_gain": 0.8, "max_detour_m": 14.0, "min_on_time_s": 0.5,
+        "look_max_m": 6.0,     # nearer seats: look first (torso); farther: walk there straight away
+        "walk_min_on_time_s": 1.2, "walk_min_conf": 0.4,
         "max_per_loop": 3,
     },
 }
@@ -60,7 +62,7 @@ SENSOR = {                     # sim/perception.py NoiseModel
     "object_miss_near": 0.10, "object_miss_far": 0.90, "object_far_m": 10.0, "min_object_px": 6.0,
     "miss_burst_s": 0.4, "head_sigma": 0.07, "head_turn_thr": 0.45, "face_visible_cos": -0.15,
     "calc_as_phone": 0.12, "fp_rate_per_min": 0.12, "fp_mean_s": 0.8, "conf_jitter": 0.08,
-    "exchange_reach_m": 0.55, "clock_cone_rad": 0.35,
+    "exchange_reach_m": 0.55, "clock_cone_rad": 0.35, "head_smoothing": 0.5,
 }
 
 

@@ -1,9 +1,7 @@
 track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
-R3S4,head_turned,68.51,65.50,0.461,0.66,8.850,0.000,3.142,front wall,STATIC
-R1S3,head_turned,123.17,120.16,0.618,0.915,8.850,0.000,3.142,front wall,STATIC
-R1S4,head_turned,123.23,120.22,0.664,1.0,8.850,0.000,3.142,front wall,STATIC
-R2S4,head_turned,125.73,122.72,0.413,0.638,8.850,0.000,3.142,front wall,STATIC
-R2S2,head_turned,155.87,151.65,0.43,0.606,8.850,0.000,3.142,front wall,STATIC
-R4S3,head_turned,162.91,159.90,0.44,0.66,8.850,0.000,3.142,front wall,STATIC
-R3S3,head_turned,166.18,163.17,0.449,0.787,8.850,0.000,3.142,front wall,STATIC
-R3S6,head_turned,216.29,213.28,0.46,0.681,8.850,0.000,3.142,front wall,STATIC
+R3S4,head_turned,68.70,64.22,0.424,0.6,8.850,0.000,3.142,front wall,STATIC
+R3S1,head_turned,116.06,112.22,0.379,0.6,8.850,0.000,3.142,front wall,STATIC
+R1S3+R1S4,material_exchange,122.34,121.31,0.532,0.687,8.850,0.000,3.142,front wall,STATIC
+R1S3,head_turned,123.17,120.16,0.617,0.957,8.850,0.000,3.142,front wall,STATIC
+R1S4,head_turned,123.23,120.16,0.556,0.812,8.850,0.000,3.142,front wall,STATIC
+R2S2,head_turned,160.29,151.46,0.45,0.601,8.850,0.000,3.142,front wall,STATIC

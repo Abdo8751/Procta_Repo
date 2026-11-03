@@ -1,0 +1,21 @@
+event_type,start_s,end_s,seat,note
+head_turned,19.4,28.16,R5S4,looks at R5S3's desk
+head_turned,27.62,37.0,R2S2,looks at R2S3's desk
+lookalike_calculator,28.62,37.0,R2S4,permitted calculator
+lookalike_clock,31.58,37.48,R5S5,looks at the wall clock
+lookalike_clock,39.29,44.92,R4S5,looks at the wall clock
+lookalike_glance,44.24,45.84,R5S1,short glance < 2 s
+material_exchange,48.32,51.46,R4S5+R4S6,paper passed R4S6 -> R4S5
+material_exchange,93.33,96.81,R4S4+R4S5,paper passed R4S4 -> R4S5
+phone_in_hand,94.01,115.18,R3S2,phone held above the desk
+lookalike_clock,109.46,115.45,R4S5,looks at the wall clock
+lookalike_glance,121.35,123.0,R1S6,short glance < 2 s
+lookalike_calculator,132.63,138.29,R1S3,permitted calculator
+phone_in_hand,149.9,161.56,R3S3,phone held above the desk
+material_exchange,151.9,155.56,R5S4+R5S5,paper passed R5S4 -> R5S5
+lookalike_authorised_exchange,165.67,169.23,R3S2+INV,hands the paper to the invigilator
+head_turned,171.69,181.58,R4S4,looks at R4S5's desk
+phone_in_hand,175.66,189.59,R4S5,phone held above the desk
+material_exchange,177.78,180.76,R3S3+R3S4,paper passed R3S3 -> R3S4
+lookalike_clock,198.33,203.82,R4S6,looks at the wall clock
+lookalike_calculator,204.37,211.38,R5S2,permitted calculator

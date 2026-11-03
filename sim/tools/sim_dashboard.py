@@ -15,7 +15,8 @@ ROOT = Path(__file__).resolve().parents[2]
 TARGETS = (("phone_in_hand", "Phone in hand"), ("head_turned", "Head turned to a neighbour"),
            ("material_exchange", "Paper passed"))
 DESCR = {"S": "Static front camera, temporal confirmation", "A": "Robot {how}, alert on every detection",
-         "B": "Robot {how}, temporal confirmation + merging", "C": "B + the robot goes to look at uncertain events"}
+         "B": "Robot {how}, temporal confirmation + merging",
+         "C": "B + looks at what it spots, walks to far events through the aisles"}
 HOW = {"overview": "watches the hall from the front", "patrol": "patrols the aisles"}
 e = html.escape
 
@@ -188,7 +189,7 @@ def main():
     res = json.loads((d / "summary.json").read_text(encoding="utf-8"))
     img = ROOT / args.image
     b64 = base64.b64encode(img.read_bytes()).decode() if img.exists() else ""
-    v1p = ROOT / "results/sim_eval_v1/summary_v1.json"
+    v1p = ROOT / "results/sim_archive/eval_patrol_v0/summary_v1.json"
     v1 = json.loads(v1p.read_text(encoding="utf-8")) if v1p.exists() else None
     cp = ROOT / args.compare
     other = json.loads(cp.read_text(encoding="utf-8")) if cp.exists() else None

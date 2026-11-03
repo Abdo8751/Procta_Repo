@@ -1,13 +1,15 @@
 {
  "condition": "A",
+ "strategy": "patrol",
+ "looks": 0,
  "distance_walked_m": 60.32,
  "patrol_loops": 2,
  "observation_seat_seconds_per_row": {
-  "1": 210.6,
-  "2": 235.5,
-  "3": 293.1,
-  "4": 334.3,
-  "5": 368.6
+  "1": 206.9,
+  "2": 233.5,
+  "3": 295.6,
+  "4": 328.5,
+  "5": 371.3
  },
  "time_in_state_s": {
   "PATROL": 151.8,
@@ -19,5 +21,5 @@
  "reobservations_confirmed": 0,
  "blocked_aisles": [],
  "blocked_recoveries": 0,
- "alerts": 112
+ "alerts": 49
 }

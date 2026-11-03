@@ -1,0 +1,4 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R4S5,head_turned,51.68,48.48,0.475,0.6,4.963,-1.329,-2.432,P5,RE-OBSERVE invigilator ahead
+R2S1+R2S2,material_exchange,165.60,164.58,0.579,0.687,6.166,4.100,-3.142,R2,RE-OBSERVE invigilator ahead
+R5S6,head_turned,201.76,198.69,0.36,0.604,4.176,4.100,0.000,P0,OBSERVE pause: R2S6 (low confidence)

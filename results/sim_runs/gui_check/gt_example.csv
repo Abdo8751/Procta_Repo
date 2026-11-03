@@ -1,0 +1,10 @@
+event_type,start_s,end_s,seat,note
+phone_in_hand,10.0,35.0,R5S2,phone
+lookalike_calculator,15.0,35.0,R2S5,calculator
+head_turned,40.0,50.0,R3S4,head turn
+lookalike_glance,45.0,46.5,R1S3,glance
+lookalike_clock,55.0,60.0,R4S1,look clock
+material_exchange,70.0,74.0,R2S3+R2S4,pass paper
+phone_in_hand,85.0,100.0,R1S6,phone
+lookalike_authorised_exchange,105.0,109.0,R3S1+INV,hand to invigilator
+head_turned,120.0,132.0,R5S5,head turn

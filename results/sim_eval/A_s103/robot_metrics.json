@@ -5,11 +5,11 @@
  "distance_walked_m": 0.0,
  "patrol_loops": 0,
  "observation_seat_seconds_per_row": {
-  "1": 560.5,
-  "2": 577.7,
-  "3": 522.6,
-  "4": 482.0,
-  "5": 371.6
+  "1": 567.0,
+  "2": 586.2,
+  "3": 523.8,
+  "4": 465.1,
+  "5": 386.3
  },
  "time_in_state_s": {
   "PATROL": 0.0,
@@ -21,5 +21,5 @@
  "reobservations_confirmed": 0,
  "blocked_aisles": [],
  "blocked_recoveries": 0,
- "alerts": 258
+ "alerts": 116
 }

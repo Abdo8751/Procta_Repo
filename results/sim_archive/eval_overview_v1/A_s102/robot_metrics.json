@@ -1,0 +1,25 @@
+{
+ "condition": "A",
+ "strategy": "overview",
+ "looks": 0,
+ "distance_walked_m": 0.0,
+ "patrol_loops": 0,
+ "observation_seat_seconds_per_row": {
+  "1": 566.4,
+  "2": 586.8,
+  "3": 533.3,
+  "4": 463.9,
+  "5": 391.0
+ },
+ "time_in_state_s": {
+  "PATROL": 0.0,
+  "OVERVIEW": 239.8
+ },
+ "dwell_extensions": 0,
+ "pauses": 0,
+ "reobservations": [],
+ "reobservations_confirmed": 0,
+ "blocked_aisles": [],
+ "blocked_recoveries": 0,
+ "alerts": 231
+}

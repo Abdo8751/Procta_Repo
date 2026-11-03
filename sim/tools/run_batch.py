@@ -26,13 +26,15 @@ import scenario as S  # noqa: E402
 WEBOTS = Path(os.environ.get("WEBOTS_HOME", r"C:\Program Files\Webots")) / "msys64/mingw64/bin/webots.exe"
 
 
-def run_one(seed, cond, out_rel, timeout_s):
+def run_one(seed, cond, out_rel, timeout_s, strategy=None):
     out = ROOT / out_rel
     if (out / "robot_metrics.json").exists() and (out / "alerts.csv").exists():
         print(f"  {cond} seed {seed}: done already")
         return True
     cfg = {"mode": "scenario", "seed": seed, "condition": cond, "out": out_rel, "quit_when_done": True,
            "display": False, "evidence": False, "clips": False}
+    if strategy:
+        cfg["strategy"] = strategy
     (SIM / "run_config.json").write_text(json.dumps(cfg), encoding="utf-8")
     env = dict(os.environ)
     env["PATH"] = str(ROOT / ".venv" / "Scripts") + os.pathsep + env["PATH"]
@@ -57,13 +59,14 @@ def main():
     ap.add_argument("--conditions", nargs="+", default=["S", "A", "B", "C"])
     ap.add_argument("--out", default="results/sim_eval")
     ap.add_argument("--timeout", type=int, default=900)
+    ap.add_argument("--strategy", choices=["overview", "patrol"], help="override sim/configs/robot.json")
     args = ap.parse_args()
     seeds = args.seeds or list((S.TUNING_SEEDS if args.tuning else S.TEST_SEEDS)[:args.n])
     print(f"seeds {seeds} x conditions {args.conditions} -> {args.out}")
     failed = []
     for seed in seeds:
         for cond in args.conditions:
-            if not run_one(seed, cond, f"{args.out}/{cond}_s{seed}", args.timeout):
+            if not run_one(seed, cond, f"{args.out}/{cond}_s{seed}", args.timeout, args.strategy):
                 failed.append((cond, seed))
     print(f"finished; failed: {failed or 'none'}")
 

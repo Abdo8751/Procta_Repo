@@ -81,6 +81,7 @@ class Brain:
         self.sweep_t0 = 0.0
         self.look_until = -1.0
         self.looks = 0
+        self.decisions = []
         self.pause_kind = "point"        # dwell at a patrol point, or a pause while walking (C)
         self.last_pause = -1e9
         self.waypoints, self.final_yaw, self.prev_node, self.next_node = [], 0.0, "START", None
@@ -154,9 +155,15 @@ class Brain:
             self.until = self.t() + hold
 
     def _next_patrol(self):
-        if self.strategy == "overview":              # back to the overview point
+        if self.strategy == "overview":              # next candidate, else back to the overview point
             if self.active:
                 self.active.new_loop()                 # walk budget per investigation
+                t = self.t()
+                act = self.active.decide(candidates_from(self.pipe.episodes(), t), self.pose(), t, None, 6.0, True)
+                if act[0] == "goto":
+                    _, seat, point, reason, key = act
+                    self._start_reobs(t, seat, point, reason, key, "after an investigation")
+                    return
             if self._plan("P0"):
                 self._set("PATROL", "-> P0 (overview)")
             else:
@@ -190,7 +197,8 @@ class Brain:
             self.active.update_seen(perc.signals, t)
         alerted = {r[1] for r in self.pipe.records}
         annotated = draw_hud(frame, perc.dets, self.pipe.episodes(), self.pipe.records, self.state, self.detail,
-                             self.cond, t, self.pose(), alerted)
+                             self.cond, t, self.pose(), alerted,
+                             log_lines=self.decisions)
         point = self.goal if self.state in ("OBSERVE", "RE-OBSERVE") else "walking"
         new = self.pipe.step(t, perc, annotated, self.pose(), point, f"{self.state} {self.detail}".strip())
         if self.hud is not None:
@@ -356,19 +364,29 @@ class Brain:
             self.look_until = t + PAUSE_S
             self.looks += 1
             self.detail = f"look: {seat} ({reason})"
+            self.log(t, f"{seat}: {reason} -> look ({PAUSE_S:.1f} s)")
             self.pipe.observe(t, "P0", "look", f"{seat}: {reason}")
             return
         if act[0] == "goto":
             _, seat, point, reason, key = act
-            self.reobs = {"seat": seat, "key": key, "point": point, "reason": reason, "t_start": t,
-                          "t_arrived": None, "from": "P0"}
-            self.pipe.observe(t, "P0", "reobserve", f"{seat} {key[1]}: {reason}; going to {point}")
-            self.g1.turn_torso(0.0)
-            self._plan(point)
-            self._set("RE-OBSERVE", f"{seat} -> {point}")
+            self._start_reobs(t, seat, point, reason, key, "from the overview")
             return
         self.g1.turn_torso(_R["overview_sweep_rad"] * math.sin(ph))
         self.detail = "sweeping the hall"
+
+    def _start_reobs(self, t, seat, point, reason, key, origin):
+        self.reobs = {"seat": seat, "key": key, "point": point, "reason": reason, "t_start": t,
+                      "t_arrived": None, "from": origin}
+        self.pipe.observe(t, "walking", "reobserve", f"{seat} {key[1]}: {reason}; going to {point}")
+        path = self.graph.shortest_path(self.graph.nearest(*self.pose()[:2]), point)
+        self.log(t, f"{seat} {key[1]}: {reason} -> walk to {point} ({self.graph.length(path):.0f} m)")
+        self._plan(point)
+        self._set("RE-OBSERVE", f"{seat} -> {point}")
+
+    def log(self, t, text):
+        """Decision log shown on the in-sim display."""
+        self.decisions.append(f"{t:5.1f}s  {text}")
+        self.decisions = self.decisions[-5:]
 
     def _resume_route(self):
         self.pause_kind = "point"
@@ -415,7 +433,14 @@ class Brain:
     def _do_re_observe(self, t):
         r = self.reobs
         if r["t_arrived"] is None:
-            self._walk_torso(t)
+            # keep the camera on the target while walking there: the episode keeps accumulating
+            rel = ((N.facing(self.pose()[:2], H.student_xy(r["seat"])) - self.pose()[2] + math.pi) % (2 * math.pi)) - math.pi
+            self.g1.turn_torso(rel)
+            alerted = {(rec[1], rec[2]) for rec in self.pipe.records}
+            if self.active.outcome(r["key"], t, r["t_start"], alerted) == "confirmed":
+                self.g1.stop()
+                self._finish_reobs("confirmed")
+                return
             if self._advance():
                 r["t_arrived"] = t
                 self.g1.turn_torso(N.facing(self.pose()[:2], H.student_xy(r["seat"])) - self.pose()[2])
@@ -435,6 +460,7 @@ class Brain:
         kind = "reobserve_confirmed" if outcome == "confirmed" else "reobserve_rejected"
         self.pipe.observe(t, r["point"], kind, f"{r['seat']} {r['key'][1]}: {outcome}")
         self.reobs = None
+        self.log(t, f"{r['seat']} {r['key'][1]}: {outcome.upper()} after {t - r['t_start']:.0f} s")
         self.g1.turn_torso(0.0)
         self._set("CONFIRMED" if outcome == "confirmed" else "REJECTED", f"{r['seat']} {r['key'][1]}", hold=SHOW_S)
 

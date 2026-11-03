@@ -1,27 +1,26 @@
 {
  "condition": "C",
  "strategy": "overview",
- "looks": 1,
- "distance_walked_m": 65.34,
+ "looks": 4,
+ "distance_walked_m": 24.21,
  "patrol_loops": 0,
  "observation_seat_seconds_per_row": {
-  "1": 376.6,
-  "2": 376.0,
-  "3": 328.1,
-  "4": 317.7,
-  "5": 296.4
+  "1": 470.6,
+  "2": 512.3,
+  "3": 463.5,
+  "4": 421.6,
+  "5": 358.4
  },
  "time_in_state_s": {
-  "PATROL": 57.5,
-  "OVERVIEW": 73.6,
-  "RE-OBSERVE": 92.1,
-  "BLOCKED": 1.5,
+  "PATROL": 24.8,
+  "OVERVIEW": 154.1,
+  "RE-OBSERVE": 42.3,
   "CONFIRMED": 1.5,
-  "REJECTED": 3.0,
-  "OBSERVE": 10.6
+  "OBSERVE": 14.1,
+  "REJECTED": 3.0
  },
  "dwell_extensions": 0,
- "pauses": 3,
+ "pauses": 4,
  "reobservations": [
   {
    "seat": "R4S5",
@@ -31,60 +30,46 @@
    ],
    "point": "P5",
    "reason": "far seat",
-   "t_start": 46.496,
-   "t_arrived": 98.048,
-   "from": "P0",
+   "t_start": 46.304,
+   "t_arrived": null,
+   "from": "from the overview",
    "outcome": "confirmed",
-   "t_end": 98.1,
-   "duration": 51.6
+   "t_end": 48.1,
+   "duration": 1.8
   },
   {
-   "seat": "R5S1",
+   "seat": "R4S1",
    "key": [
-    "R5S1",
+    "R4S1",
     "head_turned"
    ],
-   "point": "R2",
-   "reason": "low confidence",
-   "t_start": 155.168,
-   "t_arrived": 177.76,
-   "from": "P0",
+   "point": "R1",
+   "reason": "far seat",
+   "t_start": 154.336,
+   "t_arrived": 165.248,
+   "from": "from the overview",
    "outcome": "rejected",
-   "t_end": 181.3,
+   "t_end": 168.8,
+   "duration": 14.4
+  },
+  {
+   "seat": "R5S6",
+   "key": [
+    "R5S6",
+    "head_turned"
+   ],
+   "point": "R4",
+   "reason": "far seat",
+   "t_start": 199.96800000000002,
+   "t_arrived": 222.56,
+   "from": "from the overview",
+   "outcome": "rejected",
+   "t_end": 226.1,
    "duration": 26.1
-  },
-  {
-   "seat": "R1S6",
-   "key": [
-    "R1S6",
-    "head_turned"
-   ],
-   "point": "P4",
-   "reason": "low confidence",
-   "t_start": 210.464,
-   "t_arrived": 222.848,
-   "from": "P0",
-   "outcome": "rejected",
-   "t_end": 226.4,
-   "duration": 15.9
   }
  ],
  "reobservations_confirmed": 1,
- "blocked_aisles": [
-  {
-   "t": 55.2,
-   "at": [
-    0.85,
-    -2.05
-   ],
-   "edge": [
-    "P5",
-    "P6"
-   ],
-   "goal": "P5",
-   "rerouted": true
-  }
- ],
- "blocked_recoveries": 1,
- "alerts": 3
+ "blocked_aisles": [],
+ "blocked_recoveries": 0,
+ "alerts": 5
 }
