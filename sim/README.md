@@ -3,7 +3,7 @@
 A Unitree G1 humanoid patrols an exam hall with 30 students, detects observable behaviour,
 reacts to uncertainty and logs evidence for a human invigilator. The decision code reuses
 the PROCTA pipeline (`procta/temporal.py`, `events.py`, `evaluation.py`, `alert_log.py`,
-`scripts/dashboard.py`). Status: **Phase 1 done** (hall, robot, students, perception feasibility).
+`scripts/dashboard.py`). Status: **Phase 1 done** (hall, robot, students, perception feasibility), **Phase 2 done** (two perception modes).
 
 ## Setup (once, Windows / PowerShell)
 
@@ -41,6 +41,9 @@ in `sim/simcfg.py`) and log to `results/sim_phase1/logs/`.
 | `controllers/static_camera` | front-wall baseline camera |
 | `controllers/pose_test`, `worlds/pose_test.wbt` | one student, every pose photographed (tuning aid) |
 | `tools/feasibility.py` | runs YOLOv8n-pose and the PROCTA phone detectors on the saved frames, per row / distance |
+| `perception.py` | Phase 2: `yolo` and `sim_sensor` perception, both -> PROCTA signals `{(seat, event): conf}` |
+| `configs/exam_context_sim.json` | exam rules for the simulated exam (calculator permitted) and observation points P1-P6 |
+| `tools/perception_report.py` | Phase 2: both modes vs the scripted behaviour -> `results/sim_phase2/perception_check.md` |
 
 ## Hall frame and conventions
 
@@ -89,6 +92,32 @@ Phase 2 therefore implements both perception modes behind the same signals: `yol
 pipeline, kept as a demonstrator) and `sim_sensor` (Webots Recognition + noise model), which
 the decision-making experiments use.
 
+## Phase 2: perception modes (`sim/perception.py`)
+
+Both modes output PROCTA signals for the unchanged temporal policies; identity is the seat
+(`R4S2`) or a sorted pair (`R2S5+R2S6`) for material exchange.
+
+* `yolo`: camera frame -> procta `Detector` -> every person box gets the seat whose head,
+  projected with the known camera pose, lies inside it -> procta `SignalExtractor` (re-calibrated
+  at every observation point, because the viewpoint changes).
+* `sim_sensor`: Webots `Recognition` on the head camera (`occlusion 2` = line of sight through
+  people and furniture) reports students, heads, phones, calculators, paper sheets and the
+  invigilator's staff badge. `NoiseModel` turns them into signals: person misses 10 % up to 3 m
+  rising to 80 % at 12 m, object misses 15 % -> 95 % at 9 m, objects under 6 px never seen,
+  head direction only when the face is towards the camera (noise grows with distance and when
+  seen from the side), false-positive bursts (0.25 / min / student / event, ~0.8 s), confidence
+  jitter, 12 % chance per frame that a calculator is reported as a phone. Paper held more than
+  0.55 m sideways = exchange with that neighbour; paper next to the invigilator = exchange that
+  the context mode logs as authorised. In context mode a head turn whose gaze hits the clock and
+  a calculator are logged as notes instead of signals.
+
+Check (`results/sim_phase2/perception_check.md`, scripted scene, 6 robot positions, 4 s each):
+sim_sensor turned 7 target behaviours into sustained signals (phones in rows 1, 3 and 5, two
+head turns seen from the front), produced no false signals, flagged the clock look as a head
+turn without context and only noted it with context. yolo produced no signals (no phone
+detections on rendered frames, and head yaw needs 30 calibration frames per position - the
+check gave it 6). Recognition + both cameras: 0.9x real time.
+
 ## Component status
 
 | component | status |
@@ -96,4 +125,6 @@ the decision-making experiments use.
 | exam hall (single desks, 1.25 m gaps), 30 students with 9 poses, invigilator, static camera | implemented & tested in simulation |
 | G1 model, kinematic walking, torso turn, head camera | simulation only (kinematic; no balance / contact) |
 | `RobotInterface` / `WebotsG1` | implemented & unit-tested (fake Supervisor) |
+| perception `sim_sensor` (Recognition + noise model) | simulation only; unit-tested |
+| perception `yolo` (seat by camera-pose projection) | implemented & tested; works on real camera frames, fails on simulated phones |
 | `UnitreeG1Real` | stub: needs the physical robot (unitree_sdk2 loco + arm_sdk, D435, localisation) |

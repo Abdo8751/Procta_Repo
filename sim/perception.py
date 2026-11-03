@@ -1,0 +1,284 @@
+"""Perception for the simulated exam hall: two interchangeable modes, one output.
+
+Both modes turn what the camera sees into PROCTA signals - {(identity, event_type): confidence}
+for the current frame - which the unchanged temporal policies in procta/temporal.py consume.
+Identity is the seat id ("R4S2"), or a sorted pair ("R2S5+R2S6") for material_exchange.
+
+  yolo        the real pipeline: camera frame -> procta Detector (YOLOv8n-pose + phone detector)
+              -> each person box gets the seat whose head, projected with the known camera pose,
+              lies inside it -> procta SignalExtractor. Phase 1 showed that photo-trained
+              detectors do not find simulated phones, so this mode is a demonstrator.
+  sim_sensor  Webots Recognition (students, heads, phones, calculators, paper sheets, the
+              invigilator; occlusion = line of sight) converted to the same signals through a
+              noise model (NoiseModel): misses that grow with distance, a minimum size on the
+              image, false-positive bursts, confidence jitter, calculator-to-phone confusion and
+              unreliable head direction when the face points away from the camera.
+
+Webots-free: the controller converts recognition objects with seen_from_webots(); everything
+else is plain Python so it is unit-tested.
+"""
+
+import math
+import random
+from dataclasses import dataclass, field
+
+import hall_layout as H
+from geometry import axis_angle_to_matrix, project, rows
+
+INVIGILATOR = "INV"
+CLOCK_XYZ = H.CLOCK_POS
+
+
+@dataclass
+class Seen:
+    """One object the camera recognised, in the hall frame."""
+    model: str                     # student | head | phone | calculator | paper | invigilator
+    pos: tuple                     # (x, y, z) world
+    fwd: tuple = (1.0, 0.0, 0.0)   # object's +x axis in the world (head: face direction)
+    size: tuple = (0.0, 0.0)       # metres (recognition size)
+    uv: tuple = (0.0, 0.0)         # centre on the image (px)
+    size_px: tuple = (0.0, 0.0)    # size on the image (px)
+
+
+@dataclass
+class Perception:
+    signals: dict = field(default_factory=dict)      # (identity, event) -> confidence, this frame
+    present: set = field(default_factory=set)        # seats seen in this frame
+    dets: list = field(default_factory=list)         # for the in-sim display: {seat, label, uv, size_px, conf}
+    notes: list = field(default_factory=list)        # (identity, kind, text) logged, not alerted (context)
+
+
+def seen_from_webots(objects, cam_pos, cam_rot_flat):
+    """Webots CameraRecognitionObject list -> [Seen] in the hall frame."""
+    R = rows(cam_rot_flat)
+    out = []
+    for o in objects:
+        p = list(o.getPosition())
+        pos = tuple(cam_pos[i] + sum(R[i][k] * p[k] for k in range(3)) for i in range(3))
+        Ro = axis_angle_to_matrix(*o.getOrientation())
+        fwd_cam = (Ro[0][0], Ro[1][0], Ro[2][0])
+        fwd = tuple(sum(R[i][k] * fwd_cam[k] for k in range(3)) for i in range(3))
+        out.append(Seen(o.getModel(), pos, fwd, tuple(o.getSize()), tuple(o.getPositionOnImage()),
+                        tuple(o.getSizeOnImage())))
+    return out
+
+
+def nearest_seat(xy, max_d=0.7):
+    best = min(H.seat_ids(), key=lambda s: math.dist(xy, H.student_xy(s)))
+    return best if math.dist(xy, H.student_xy(best)) <= max_d else None
+
+
+def pair_id(a, b):
+    return "+".join(sorted((a, b)))
+
+
+# ---------------------------------------------------------------- sim_sensor
+@dataclass
+class NoiseModel:
+    """Detector behaviour for sim_sensor. Defaults loosely follow the Phase-1 YOLO measurements on
+    rendered frames (person recall ~80 % at 2-6 m falling to ~20 % at 10-12 m)."""
+    person_miss_near: float = 0.10      # miss probability up to near_m
+    person_miss_far: float = 0.80       # miss probability at far_m (linear in between)
+    near_m: float = 3.0
+    far_m: float = 12.0
+    object_miss_near: float = 0.15      # phone / calculator / paper, extra on top of the person
+    object_miss_far: float = 0.95
+    object_far_m: float = 9.0
+    min_object_px: float = 6.0          # smaller on the image = never detected
+    head_sigma: float = 0.07            # rad, head-yaw measurement noise at near_m (grows with distance)
+    head_turn_thr: float = 0.45         # rad, |head yaw| counted as turned (~26 deg)
+    face_visible_cos: float = -0.15     # face must point at most ~100 deg away from the camera
+    calc_as_phone: float = 0.12         # per-frame chance a visible calculator is reported as a phone
+    fp_rate_per_min: float = 0.25       # false-positive bursts per visible student and event type per minute
+    fp_mean_s: float = 0.8              # mean burst length (short: the temporal policy should reject most)
+    conf_jitter: float = 0.08
+    exchange_reach_m: float = 0.55      # paper this far sideways from the passer's centre = between two seats
+    clock_cone_rad: float = 0.35        # gaze within this angle of the clock = looking at the clock
+
+
+class SimSensor:
+    FP_EVENTS = ("phone_in_hand", "head_turned")
+
+    def __init__(self, noise=None, mode="improved", seed=0, dt=0.064):
+        self.n = noise or NoiseModel()
+        self.mode = mode                         # frame / baseline / improved / context (context adds notes)
+        self.rng = random.Random(seed)
+        self.dt = dt
+        self.fp_until = {}                       # (seat, event) -> end time of a running FP burst
+
+    # -- probabilities
+    def _lerp(self, d, lo, hi, d0, d1):
+        return lo + (hi - lo) * min(1.0, max(0.0, (d - d0) / max(d1 - d0, 1e-6)))
+
+    def p_person_miss(self, d):
+        return self._lerp(d, self.n.person_miss_near, self.n.person_miss_far, self.n.near_m, self.n.far_m)
+
+    def p_object_miss(self, d, size_px):
+        if max(size_px) < self.n.min_object_px:
+            return 1.0
+        return self._lerp(d, self.n.object_miss_near, self.n.object_miss_far, self.n.near_m, self.n.object_far_m)
+
+    def _conf(self, d, base=0.85):
+        c = base - 0.035 * max(0.0, d - self.n.near_m) + self.rng.gauss(0, self.n.conf_jitter)
+        return round(min(0.99, max(0.05, c)), 3)
+
+    def __call__(self, seen, cam_pos, t):
+        """seen: [Seen] from this frame; cam_pos: camera position (world); t: sim time (s)."""
+        res = Perception()
+        rng, n = self.rng, self.n
+        students = {}
+        for s in seen:
+            if s.model == "student":
+                seat = nearest_seat(s.pos[:2])
+                if seat is None:
+                    continue
+                d = math.dist(cam_pos, H.head_xyz(seat))
+                if rng.random() >= self.p_person_miss(d):
+                    students[seat] = d
+                    res.present.add(seat)
+                    res.dets.append({"seat": seat, "label": "student", "uv": s.uv, "size_px": s.size_px,
+                                     "conf": self._conf(d, 0.8)})
+        invig = [s for s in seen if s.model == "invigilator"]
+
+        for s in seen:
+            if s.model == "head":
+                self._head(s, students, cam_pos, res)
+            elif s.model in ("phone", "calculator", "paper") and max(s.size) > 0.02:
+                self._object(s, students, invig, cam_pos, res)
+
+        # false-positive bursts on students that are in view
+        p_start = n.fp_rate_per_min / 60.0 * self.dt
+        for seat in students:
+            for ev in self.FP_EVENTS:
+                key = (seat, ev)
+                if t < self.fp_until.get(key, -1):
+                    res.signals.setdefault(key, round(rng.uniform(0.25, 0.5), 3))
+                elif rng.random() < p_start:
+                    self.fp_until[key] = t + rng.expovariate(1.0 / n.fp_mean_s)
+                    res.signals.setdefault(key, round(rng.uniform(0.25, 0.5), 3))
+        return res
+
+    def _head(self, s, students, cam_pos, res):
+        seat = nearest_seat(s.pos[:2], 0.6)
+        if seat not in students:                     # the person itself was not detected
+            return
+        d = students[seat]
+        to_cam = [c - p for c, p in zip(cam_pos, s.pos)]
+        nc = math.sqrt(sum(c * c for c in to_cam)) or 1.0
+        facing = sum(f * c for f, c in zip(s.fwd, to_cam)) / nc
+        if facing < self.n.face_visible_cos:          # back of the head: no reliable direction
+            return
+        sigma = self.n.head_sigma * (1 + max(0.0, d - self.n.near_m) / 4) * (1.8 if facing < 0.3 else 1.0)
+        yaw = math.atan2(s.fwd[1], s.fwd[0]) + self.rng.gauss(0, sigma)
+        if abs(yaw) < self.n.head_turn_thr:
+            return
+        gaze_to_clock = self._angle(s.fwd, [c - p for c, p in zip(CLOCK_XYZ, s.pos)])
+        conf = self._conf(d, 0.55 + min(0.35, abs(yaw) - self.n.head_turn_thr))
+        if self.mode == "context" and gaze_to_clock < self.n.clock_cone_rad:
+            res.notes.append((seat, "allowed_look", "looking at the wall clock"))
+            return
+        res.signals[(seat, "head_turned")] = max(res.signals.get((seat, "head_turned"), 0), conf)
+        res.dets.append({"seat": seat, "label": f"head {'left' if yaw > 0 else 'right'}", "uv": s.uv,
+                         "size_px": s.size_px, "conf": conf})
+
+    def _object(self, s, students, invig, cam_pos, res):
+        owner = nearest_seat(s.pos[:2], 1.2)
+        d = math.dist(cam_pos, s.pos)
+        if owner is None or owner not in students or self.rng.random() < self.p_object_miss(d, s.size_px):
+            return
+        conf = self._conf(d)
+        if s.model == "phone":
+            res.signals[(owner, "phone_in_hand")] = max(res.signals.get((owner, "phone_in_hand"), 0), conf)
+            res.dets.append({"seat": owner, "label": "phone", "uv": s.uv, "size_px": s.size_px, "conf": conf})
+        elif s.model == "calculator":
+            if self.rng.random() < self.n.calc_as_phone:      # lookalike confusion (detector error)
+                c = round(conf * 0.7, 3)
+                res.signals[(owner, "phone_in_hand")] = max(res.signals.get((owner, "phone_in_hand"), 0), c)
+                res.dets.append({"seat": owner, "label": "phone?", "uv": s.uv, "size_px": s.size_px, "conf": c})
+            else:
+                res.dets.append({"seat": owner, "label": "calculator", "uv": s.uv, "size_px": s.size_px, "conf": conf})
+                if self.mode == "context":
+                    res.notes.append((owner, "permitted_device", "calculator in hand (permitted)"))
+        elif s.model == "paper":
+            dy = s.pos[1] - H.student_xy(owner)[1]
+            if any(math.dist(s.pos[:2], v.pos[:2]) < 0.9 for v in invig):
+                if self.mode == "context":
+                    res.notes.append((owner, "authorised_exchange", "paper handed to the invigilator"))
+                else:
+                    key = (pair_id(owner, INVIGILATOR), "material_exchange")
+                    res.signals[key] = max(res.signals.get(key, 0), conf)
+                return
+            if abs(dy) < self.n.exchange_reach_m:
+                return                                  # sheet at the student's own desk
+            other = H.neighbour(owner, "left" if dy > 0 else "right")
+            if other is None:
+                return
+            key = (pair_id(owner, other), "material_exchange")
+            res.signals[key] = max(res.signals.get(key, 0), conf)
+            res.dets.append({"seat": key[0], "label": "paper exchange", "uv": s.uv, "size_px": s.size_px, "conf": conf})
+
+    @staticmethod
+    def _angle(a, b):
+        na = math.sqrt(sum(c * c for c in a)) or 1.0
+        nb = math.sqrt(sum(c * c for c in b)) or 1.0
+        return math.acos(max(-1.0, min(1.0, sum(x * y for x, y in zip(a, b)) / (na * nb))))
+
+
+# ---------------------------------------------------------------- yolo
+def assign_seats_by_projection(persons, cam_pos, cam_rot, wh, fov):
+    """Give every person box the seat whose projected head lies inside it (nearest box centre
+    wins, one person per seat); a box with no seat head inside is the invigilator / unknown."""
+    heads = {}
+    for seat in H.seat_ids():
+        p = project(H.head_xyz(seat), cam_pos, cam_rot, wh[0], wh[1], fov)
+        if p is not None and 0 <= p[0] < wh[0] and 0 <= p[1] < wh[1]:
+            heads[seat] = p
+    taken = {}
+    for j, pe in enumerate(persons):
+        x1, y1, x2, y2 = pe["box"]
+        best = None
+        for seat, (u, v, d) in heads.items():
+            if x1 - 5 <= u <= x2 + 5 and y1 - 15 <= v <= y1 + 0.45 * (y2 - y1):
+                score = abs((x1 + x2) / 2 - u) + 0.02 * d
+                if best is None or score < best[0]:
+                    best = (score, seat)
+        if best and (best[1] not in taken or taken[best[1]][0] > best[0]):
+            taken[best[1]] = (best[0], j)
+    seat_of = {j: seat for seat, (_, j) in taken.items()}
+    return [seat_of.get(j, INVIGILATOR) for j in range(len(persons))]
+
+
+class YoloPerception:
+    """Real detector + PROCTA SignalExtractor on camera frames, seats from the camera pose."""
+
+    def __init__(self, cfg, mode, context, point, detector=None):
+        from procta.detect import Detector
+        from procta.signals import SignalExtractor
+        from procta.temporal import signal_mode
+        self.det = detector or Detector(cfg)
+        self.sig = SignalExtractor(cfg, signal_mode(mode), context=context, point=point)
+
+    def set_point(self, point):
+        """New observation point = new viewpoint: the head-pose calibration restarts."""
+        self.sig.set_point(point)
+
+    def __call__(self, frame, cam_pos, cam_rot_flat, fov, t):
+        h, w = frame.shape[:2]
+        dets = self.det(frame, t)
+        seats = assign_seats_by_projection(dets["persons"], cam_pos, rows(cam_rot_flat), (w, h), fov)
+        for pe, seat in zip(dets["persons"], seats):
+            pe["id"] = seat                       # identity = seat (no seat zones on a moving camera)
+        signals = self.sig(dets)
+        res = Perception(signals=dict(signals), present=set(self.sig.present))
+        for pe in dets["persons"]:
+            if pe["id"] != INVIGILATOR:
+                x1, y1, x2, y2 = pe["box"]
+                res.dets.append({"seat": pe["id"], "label": "student", "uv": ((x1 + x2) / 2, (y1 + y2) / 2),
+                                 "size_px": (x2 - x1, y2 - y1), "conf": pe["conf"]})
+        for ph in dets["phones"]:
+            x1, y1, x2, y2 = ph["box"]
+            res.dets.append({"seat": "", "label": "phone", "uv": ((x1 + x2) / 2, (y1 + y2) / 2),
+                             "size_px": (x2 - x1, y2 - y1), "conf": ph["conf"]})
+        res.notes = [(who, kind, text) for _, who, kind, text in self.sig.notes]
+        self.sig.notes.clear()
+        return res

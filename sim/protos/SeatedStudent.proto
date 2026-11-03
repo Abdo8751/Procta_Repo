@@ -1,7 +1,7 @@
 #VRML_SIM R2025a utf8
 # license: Apache-2.0 (this file); geometry: Webots Pedestrian model (Cyberbotics, Webots assets licence)
 # A seated exam student built from the Webots Pedestrian meshes, with the joints the PROCTA
-# scenarios need: head yaw + pitch, shoulder pitch + roll and elbow for both arms. Legs are fixed
+# scenarios need: sideways torso lean, head yaw + pitch, shoulder pitch + roll and elbow for both arms. Legs are fixed
 # in a seated pose. Every joint angle is a hidden field, so a Supervisor can animate 30 students
 # from one controller without regenerating the node. All angles default to 0 = the
 # Pedestrian mesh rest pose (arms down, head straight): Webots treats the default as the pose
@@ -54,6 +54,7 @@ Robot {
   rotation IS rotation
   name IS name
   controller "<none>"
+  model "student"
   recognitionColors [ 0.9 0.2 0.2 ]
   children [
     # ---- upper body: leans sideways about the hips (passing paper across the gap)
@@ -80,6 +81,8 @@ Robot {
                     jointParameters HingeJointParameters { position IS headPitch anchor 0.01 0 0.37 axis 0 1 0 }
                     endPoint Solid {
                       name "head"
+                      model "head"
+                      recognitionColors [ 1 0.8 0.6 ]
                       children [
                         Shape { appearance USE SKIN_APP geometry PedestrianHead { } }
                         # face and hair, so pose estimators find eyes / nose / ears and the head direction is visible

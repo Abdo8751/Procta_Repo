@@ -1,0 +1,53 @@
+{
+ "exam": "PROCTA simulated written exam (calculator allowed, no phones)",
+ "permitted_devices": [
+  "calculator"
+ ],
+ "permitted_materials": [
+  "exam paper",
+  "pen"
+ ],
+ "authorised_interactions": [
+  "handing paper to the invigilator"
+ ],
+ "consolidation_window_s": 30.0,
+ "insufficient_view_s": 4.0,
+ "observation_points": [
+  {
+   "id": "P1",
+   "name": "aisle point P1",
+   "dwell_s": 6.0,
+   "on_route": true
+  },
+  {
+   "id": "P2",
+   "name": "aisle point P2",
+   "dwell_s": 6.0,
+   "on_route": true
+  },
+  {
+   "id": "P3",
+   "name": "aisle point P3",
+   "dwell_s": 6.0,
+   "on_route": true
+  },
+  {
+   "id": "P4",
+   "name": "aisle point P4",
+   "dwell_s": 6.0,
+   "on_route": true
+  },
+  {
+   "id": "P5",
+   "name": "aisle point P5",
+   "dwell_s": 6.0,
+   "on_route": true
+  },
+  {
+   "id": "P6",
+   "name": "aisle point P6",
+   "dwell_s": 6.0,
+   "on_route": true
+  }
+ ]
+}

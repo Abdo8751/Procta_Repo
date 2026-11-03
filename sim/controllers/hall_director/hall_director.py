@@ -88,7 +88,8 @@ def main():
     print(f"[director] {len(students.nodes)} students found")
     for seat in students.nodes:
         students.set_pose(seat, "writing")
-    if cfg["mode"] == "feasibility":
+    static_poses = cfg["mode"] in ("feasibility", "perception_check")
+    if static_poses:
         for seat, (pose, item) in FEASIBILITY_POSES.items():
             students.set_pose(seat, pose, item)
             if pose == "pass_right":             # the right-hand neighbour reaches for the sheet
@@ -101,7 +102,7 @@ def main():
     photo = sup.getDevice("photo")
     photo.enable(64)
     busy = set(FEASIBILITY_POSES) | {H.neighbour(s, "right") for s, (p, _) in FEASIBILITY_POSES.items() if p == "pass_right"}
-    idle = [s for s in students.nodes if s not in busy] if cfg["mode"] == "feasibility" else list(students.nodes)
+    idle = [s for s in students.nodes if s not in busy] if static_poses else list(students.nodes)
     for _ in range(int(1000 / dt)):                # 1 s for the poses to settle
         sup.step(dt)
     take_photos(sup, photo, out, "t1")
@@ -124,7 +125,7 @@ def main():
             (out / "perf.json").write_text(json.dumps(perf, indent=1), encoding="utf-8")
             print(f"[director] speed: {perf}")
             perf_written = True
-        if cfg["mode"] == "feasibility" and (out / "robot_done.flag").exists() and perf_written:
+        if static_poses and (out / "robot_done.flag").exists() and perf_written:
             (out / "robot_done.flag").unlink()
             if cfg["quit_when_done"]:
                 sup.simulationQuit(0)

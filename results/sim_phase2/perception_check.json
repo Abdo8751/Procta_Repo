@@ -1,0 +1,187 @@
+{
+ "A_back_aisle": {
+  "robot_pose": [
+   -3.55,
+   2.05,
+   0.0
+  ],
+  "frames": {
+   "sim_improved": 63,
+   "sim_context": 63,
+   "yolo": 6
+  },
+  "rate": {
+   "sim_improved": {
+    "R3S2|phone_in_hand": 0.41
+   },
+   "sim_context": {
+    "R3S2|phone_in_hand": 0.41
+   },
+   "yolo": {}
+  },
+  "context_notes": {},
+  "recognised_models": {
+   "head": 17,
+   "student": 20,
+   "phone": 2,
+   "invigilator": 1,
+   "pedestrian": 1
+  }
+ },
+ "B_mid_aisle": {
+  "robot_pose": [
+   2.0,
+   2.05,
+   -3.139199999999993
+  ],
+  "frames": {
+   "sim_improved": 63,
+   "sim_context": 63,
+   "yolo": 6
+  },
+  "rate": {
+   "sim_improved": {
+    "R5S3|phone_in_hand": 0.56,
+    "R4S3|phone_in_hand": 0.02
+   },
+   "sim_context": {
+    "R5S3|phone_in_hand": 0.56,
+    "R4S3|phone_in_hand": 0.02
+   },
+   "yolo": {}
+  },
+  "context_notes": {},
+  "recognised_models": {
+   "student": 8,
+   "head": 4,
+   "phone": 1
+  }
+ },
+ "B_mid_aisle_torso_left": {
+  "robot_pose": [
+   2.0,
+   2.05,
+   -3.139199999999993
+  ],
+  "frames": {
+   "sim_improved": 63,
+   "sim_context": 63,
+   "yolo": 6
+  },
+  "rate": {
+   "sim_improved": {
+    "R3S2|phone_in_hand": 0.7
+   },
+   "sim_context": {
+    "R3S2|phone_in_hand": 0.7
+   },
+   "yolo": {}
+  },
+  "context_notes": {},
+  "recognised_models": {
+   "student": 6,
+   "head": 5,
+   "phone": 1
+  }
+ },
+ "B_mid_aisle_torso_right": {
+  "robot_pose": [
+   2.0,
+   2.05,
+   -3.139199999999993
+  ],
+  "frames": {
+   "sim_improved": 63,
+   "sim_context": 63,
+   "yolo": 6
+  },
+  "rate": {
+   "sim_improved": {
+    "R5S3|phone_in_hand": 0.6,
+    "R5S6|head_turned": 0.52
+   },
+   "sim_context": {
+    "R5S3|phone_in_hand": 0.6
+   },
+   "yolo": {}
+  },
+  "context_notes": {
+   "R5S6|allowed_look": 0.52
+  },
+  "recognised_models": {
+   "head": 8,
+   "student": 10,
+   "phone": 1
+  }
+ },
+ "C_front": {
+  "robot_pose": [
+   6.5,
+   2.05,
+   -3.139199999999993
+  ],
+  "frames": {
+   "sim_improved": 63,
+   "sim_context": 63,
+   "yolo": 6
+  },
+  "rate": {
+   "sim_improved": {
+    "R1S2|phone_in_hand": 0.78,
+    "R2S3|head_turned": 0.78,
+    "R4S4|head_turned": 0.54,
+    "R3S2|phone_in_hand": 0.41,
+    "R5S3|head_turned": 0.03
+   },
+   "sim_context": {
+    "R1S2|phone_in_hand": 0.78,
+    "R2S3|head_turned": 0.78,
+    "R4S4|head_turned": 0.54,
+    "R3S2|phone_in_hand": 0.41,
+    "R5S3|head_turned": 0.03
+   },
+   "yolo": {}
+  },
+  "context_notes": {},
+  "recognised_models": {
+   "head": 17,
+   "phone": 3,
+   "student": 20
+  }
+ },
+ "C_front_torso": {
+  "robot_pose": [
+   6.5,
+   2.05,
+   -3.139199999999993
+  ],
+  "frames": {
+   "sim_improved": 63,
+   "sim_context": 63,
+   "yolo": 6
+  },
+  "rate": {
+   "sim_improved": {
+    "R1S2|phone_in_hand": 0.7,
+    "R3S2|phone_in_hand": 0.38,
+    "R2S1|head_turned": 0.02,
+    "R5S1|head_turned": 0.03,
+    "R4S1|phone_in_hand": 0.11
+   },
+   "sim_context": {
+    "R1S2|phone_in_hand": 0.7,
+    "R3S2|phone_in_hand": 0.38,
+    "R2S1|head_turned": 0.02,
+    "R5S1|head_turned": 0.03,
+    "R4S1|phone_in_hand": 0.11
+   },
+   "yolo": {}
+  },
+  "context_notes": {},
+  "recognised_models": {
+   "head": 11,
+   "student": 15,
+   "phone": 2
+  }
+ }
+}

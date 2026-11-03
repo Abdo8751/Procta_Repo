@@ -104,3 +104,15 @@ looking_down or material_exchange signal. Speed: 0.33 s per processed frame (~22
 | `sim/worlds/pose_test.wbt`, `sim/README.md`, `pytest.ini`, `.gitignore` | New / changed. Pose-test world, run instructions and results, tests limited to `tests/`, simulation outputs and G1 meshes not in git. |
 | `tests/test_sim_phase1.py` | New. Layout, clearances, projection, G1 speed/turn limits and torso limits with a fake Supervisor. |
 | `sim/hall_layout.py`, `sim/tools/build_world.py`, `sim/protos/SeatedStudent.proto`, `sim/controllers/*`, `tests/test_sim_phase1.py`, `sim/README.md` | Bigger hall (18 x 16 m) with single desks and 1.25 m clear gaps (user request); every gap a walkable aisle; torso-lean joint so paper can be passed across the gap; idle animation at 8 Hz; tests for the gaps. |
+
+## Webots simulation, Phase 2 (2026-11-03)
+
+| file | AI-written change |
+|---|---|
+| `sim/perception.py` | New. `yolo` mode (procta Detector + seat by projecting the known seat heads with the camera pose + procta SignalExtractor) and `sim_sensor` mode (Webots Recognition -> NoiseModel -> PROCTA signals, with context notes). |
+| `sim/protos/SeatedStudent.proto`, `sim/tools/build_world.py` | Recognition models (student, head; phone/calculator/paper already), invigilator staff badge, Recognition nodes on the G1 and static cameras (`occlusion 2`; `TRUE` made Webots reject the world). |
+| `sim/configs/exam_context_sim.json` | New. Exam rules and observation points for the simulated exam. |
+| `sim/controllers/g1_patrol/g1_patrol.py`, `sim/controllers/hall_director/hall_director.py` | `perception_check` mode: both perception modes at the feasibility positions, annotated frames. |
+| `sim/tools/perception_report.py` | New. Both modes vs the scripted behaviour. |
+| `sim/run_webots.ps1` | Batch mode prints the controller logs while running and warns when no controller starts (world failed to load). |
+| `tests/test_sim_perception.py` | New. Distance-dependent misses, tiny/hidden objects, head from behind, clock look with/without context, calculator confusion, exchanges (neighbour, invigilator), false-positive rate, seat by projection. |

@@ -116,7 +116,10 @@ def furniture(rng, rigid):
     out.append(f'OfficeChair {{ translation {v(ix + 0.6, iy, 0)} rotation 0 0 1 3.1416 name "invigilator chair" }}')
     out.append(f'DEF INVIGILATOR Pedestrian {{ translation {v(ix + 0.6, iy - 1.0, 1.27)} rotation 0 0 1 3.1416 '
                f'name "invigilator" controller "<none>" controllerArgs ["animated"] '
-               f'shirtColor 0.85 0.85 0.85 pantsColor 0.15 0.15 0.18 }}')
+               f'shirtColor 0.85 0.85 0.85 pantsColor 0.15 0.15 0.18 bodySlot [ Solid {{ translation 0.13 -0.1 0.12 '
+               f'name "staff badge" model "invigilator" recognitionColors [ 0 0.4 1 ] children [ Shape {{ '
+               f'appearance PBRAppearance {{ baseColor 0.1 0.35 0.9 roughness 0.5 metalness 0 }} '
+               f'geometry Box {{ size 0.01 0.07 0.1 }} }} ] }} ] }}')
     out.append(f'Blackboard {{ translation {v(H.X_MAX - 0.02, 1.0, 1.0)} rotation 0 0 1 3.1416 name "board" }}')
     cx, cy, cz = H.CLOCK_POS
     out.append(f'Clock {{ translation {v(cx, cy, cz)} rotation 0 0 1 -1.5708 name "wall clock" }}')
@@ -127,13 +130,15 @@ def furniture(rng, rigid):
 def robots():
     sx, sy, syaw = H.ROBOT_START
     out = [f'DEF G1 G1 {{ translation {v(sx, sy, 0.793)} rotation 0 0 1 {syaw:.4f} controller "g1_patrol" '
+           f'cameraRecognition Recognition {{ maxRange 14 maxObjects 200 occlusion 2 frameThickness 0 }} '
            f'bodySlot [ Display {{ name "hud" width 960 height 540 }} Display {{ name "map" width 320 height 240 }} ] }}']
     c = H.STATIC_CAMERA
     px, py, pz = c["position"]
     out.append(f'DEF STATIC_CAM Robot {{ translation {v(px, py, pz)} rotation {v(*yaw_pitch_axis_angle(c["yaw"], c["pitch"]))} '
                f'name "static camera" controller "static_camera" supervisor TRUE children [ '
                f'Shape {{ appearance PBRAppearance {{ baseColor 0.1 0.1 0.1 }} geometry Box {{ size 0.12 0.1 0.08 }} }} '
-               f'Camera {{ name "camera" fieldOfView {c["fov"]} width {c["width"]} height {c["height"]} far 30 }} ] }}')
+               f'Camera {{ name "camera" fieldOfView {c["fov"]} width {c["width"]} height {c["height"]} far 30 '
+               f'recognition Recognition {{ maxRange 20 maxObjects 200 occlusion 2 frameThickness 0 }} }} ] }}')
     out.append('DEF DIRECTOR Robot { translation -8.5 -7.3 3.3 name "director" controller "hall_director" '
                'supervisor TRUE children [ Camera { name "photo" fieldOfView 1.0 width 1280 height 720 far 40 } ] }')
     return out
