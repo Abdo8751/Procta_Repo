@@ -1,36 +1,36 @@
 {
  "g1_A_back_aisle": {
-  "seats_in_view": 16,
-  "persons_detected": 12,
+  "seats_in_view": 15,
+  "persons_detected": 9,
   "per_row": {
    "1": {
-    "in_view": 6,
-    "detected": 4,
+    "in_view": 5,
+    "detected": 0,
     "face_kps": 0,
-    "dist": "7.7-9.2"
+    "dist": "8.4-9.8"
    },
    "2": {
     "in_view": 4,
-    "detected": 2,
+    "detected": 3,
     "face_kps": 0,
-    "dist": "6.1-6.3"
+    "dist": "6.6-7.2"
    },
    "3": {
     "in_view": 4,
-    "detected": 3,
+    "detected": 4,
     "face_kps": 0,
-    "dist": "4.5-4.8"
+    "dist": "4.9-5.7"
    },
    "4": {
     "in_view": 2,
     "detected": 1,
     "face_kps": 0,
-    "dist": "3.0-3.0"
+    "dist": "3.2-3.2"
    }
   },
   "seats": {
    "R1S1": {
-    "dist": 7.84,
+    "dist": 8.84,
     "person": false,
     "conf": null,
     "face_kps": false,
@@ -39,25 +39,25 @@
     "phone_world": null
    },
    "R1S2": {
-    "dist": 7.68,
-    "person": true,
-    "conf": 0.283,
+    "dist": 8.36,
+    "person": false,
+    "conf": null,
     "face_kps": false,
     "yaw": null,
     "phone_coco": null,
     "phone_world": null
    },
    "R1S3": {
-    "dist": 7.69,
-    "person": true,
-    "conf": 0.377,
+    "dist": 8.36,
+    "person": false,
+    "conf": null,
     "face_kps": false,
     "yaw": null,
     "phone_coco": null,
     "phone_world": null
    },
    "R1S4": {
-    "dist": 7.85,
+    "dist": 8.85,
     "person": false,
     "conf": null,
     "face_kps": false,
@@ -66,43 +66,7 @@
     "phone_world": null
    },
    "R1S5": {
-    "dist": 8.75,
-    "person": true,
-    "conf": 0.75,
-    "face_kps": false,
-    "yaw": null,
-    "phone_coco": null,
-    "phone_world": null
-   },
-   "R1S6": {
-    "dist": 9.17,
-    "person": true,
-    "conf": 0.622,
-    "face_kps": false,
-    "yaw": null,
-    "phone_coco": null,
-    "phone_world": null
-   },
-   "R2S1": {
-    "dist": 6.31,
-    "person": true,
-    "conf": 0.563,
-    "face_kps": false,
-    "yaw": null,
-    "phone_coco": null,
-    "phone_world": null
-   },
-   "R2S2": {
-    "dist": 6.11,
-    "person": true,
-    "conf": 0.487,
-    "face_kps": false,
-    "yaw": null,
-    "phone_coco": null,
-    "phone_world": null
-   },
-   "R2S3": {
-    "dist": 6.11,
+    "dist": 9.76,
     "person": false,
     "conf": null,
     "face_kps": false,
@@ -110,8 +74,35 @@
     "phone_coco": null,
     "phone_world": null
    },
+   "R2S1": {
+    "dist": 7.23,
+    "person": true,
+    "conf": 0.57,
+    "face_kps": false,
+    "yaw": null,
+    "phone_coco": null,
+    "phone_world": null
+   },
+   "R2S2": {
+    "dist": 6.62,
+    "person": true,
+    "conf": 0.531,
+    "face_kps": false,
+    "yaw": null,
+    "phone_coco": null,
+    "phone_world": null
+   },
+   "R2S3": {
+    "dist": 6.63,
+    "person": true,
+    "conf": 0.301,
+    "face_kps": false,
+    "yaw": null,
+    "phone_coco": null,
+    "phone_world": null
+   },
    "R2S4": {
-    "dist": 6.32,
+    "dist": 7.24,
     "person": false,
     "conf": null,
     "face_kps": false,
@@ -120,54 +111,54 @@
     "phone_world": null
    },
    "R3S1": {
-    "dist": 4.81,
-    "person": false,
-    "conf": null,
+    "dist": 5.69,
+    "person": true,
+    "conf": 0.713,
     "face_kps": false,
     "yaw": null,
     "phone_coco": null,
     "phone_world": null
    },
    "R3S2": {
-    "dist": 4.55,
+    "dist": 4.9,
     "person": true,
-    "conf": 0.492,
+    "conf": 0.414,
     "face_kps": false,
     "yaw": null,
     "phone_coco": null,
     "phone_world": null
    },
    "R3S3": {
-    "dist": 4.56,
+    "dist": 4.91,
     "person": true,
-    "conf": 0.786,
+    "conf": 0.776,
     "face_kps": false,
     "yaw": null,
     "phone_coco": null,
     "phone_world": null
    },
    "R3S4": {
-    "dist": 4.83,
+    "dist": 5.71,
     "person": true,
-    "conf": 0.311,
+    "conf": 0.86,
     "face_kps": false,
     "yaw": null,
     "phone_coco": null,
     "phone_world": null
    },
    "R4S2": {
-    "dist": 3.03,
-    "person": false,
-    "conf": null,
+    "dist": 3.21,
+    "person": true,
+    "conf": 0.306,
     "face_kps": false,
     "yaw": null,
     "phone_coco": null,
     "phone_world": null
    },
    "R4S3": {
-    "dist": 3.04,
-    "person": true,
-    "conf": 0.328,
+    "dist": 3.22,
+    "person": false,
+    "conf": null,
     "face_kps": false,
     "yaw": null,
     "phone_coco": null,
@@ -176,114 +167,87 @@
   }
  },
  "g1_B_mid_aisle": {
-  "seats_in_view": 6,
-  "persons_detected": 7,
+  "seats_in_view": 4,
+  "persons_detected": 5,
   "per_row": {
    "4": {
     "in_view": 2,
     "detected": 2,
     "face_kps": 2,
-    "dist": "2.7-2.7"
+    "dist": "2.6-2.6"
    },
    "5": {
-    "in_view": 4,
+    "in_view": 2,
     "detected": 2,
     "face_kps": 2,
-    "dist": "4.2-4.5"
+    "dist": "4.3-4.3"
    }
   },
   "seats": {
    "R4S2": {
-    "dist": 2.68,
+    "dist": 2.61,
     "person": true,
-    "conf": 0.423,
+    "conf": 0.603,
     "face_kps": true,
-    "yaw": -0.0,
+    "yaw": -0.02,
     "phone_coco": null,
     "phone_world": null
    },
    "R4S3": {
-    "dist": 2.66,
+    "dist": 2.6,
     "person": true,
-    "conf": 0.769,
+    "conf": 0.827,
     "face_kps": true,
-    "yaw": -0.07,
-    "phone_coco": null,
-    "phone_world": null
-   },
-   "R5S1": {
-    "dist": 4.47,
-    "person": false,
-    "conf": null,
-    "face_kps": false,
-    "yaw": null,
+    "yaw": -0.09,
     "phone_coco": null,
     "phone_world": null
    },
    "R5S2": {
-    "dist": 4.17,
+    "dist": 4.28,
     "person": true,
-    "conf": 0.822,
+    "conf": 0.793,
     "face_kps": true,
-    "yaw": 0.04,
+    "yaw": -0.06,
     "phone_coco": null,
     "phone_world": null
    },
    "R5S3": {
-    "dist": 4.16,
+    "dist": 4.27,
     "person": true,
-    "conf": 0.539,
+    "conf": 0.818,
     "face_kps": true,
-    "yaw": -0.12,
-    "phone_coco": null,
-    "phone_world": null
-   },
-   "R5S4": {
-    "dist": 4.45,
-    "person": false,
-    "conf": null,
-    "face_kps": false,
-    "yaw": null,
+    "yaw": -0.1,
     "phone_coco": null,
     "phone_world": null
    }
   }
  },
  "g1_B_mid_aisle_torso_left": {
-  "seats_in_view": 6,
-  "persons_detected": 3,
+  "seats_in_view": 5,
+  "persons_detected": 4,
   "per_row": {
    "3": {
-    "in_view": 2,
+    "in_view": 1,
     "detected": 0,
     "face_kps": 0,
-    "dist": "1.4-2.1"
+    "dist": "1.2-1.2"
    },
    "4": {
     "in_view": 2,
     "detected": 2,
-    "face_kps": 1,
-    "dist": "2.7-3.1"
+    "face_kps": 2,
+    "dist": "2.6-3.9"
    },
    "5": {
     "in_view": 2,
-    "detected": 1,
-    "face_kps": 1,
-    "dist": "4.2-4.5"
+    "detected": 2,
+    "face_kps": 2,
+    "dist": "4.3-5.2"
    }
   },
   "seats": {
-   "R3S1": {
-    "dist": 2.12,
-    "person": false,
-    "conf": null,
-    "face_kps": false,
-    "yaw": null,
-    "phone_coco": null,
-    "phone_world": null
-   },
    "R3S2": {
-    "dist": 1.41,
+    "dist": 1.2,
     "person": false,
     "conf": null,
     "face_kps": false,
@@ -292,132 +256,123 @@
     "phone_world": null
    },
    "R4S1": {
-    "dist": 3.1,
+    "dist": 3.89,
     "person": true,
     "conf": 0.611,
-    "face_kps": false,
-    "yaw": null,
+    "face_kps": true,
+    "yaw": -0.23,
     "phone_coco": null,
     "phone_world": null
    },
    "R4S2": {
-    "dist": 2.66,
+    "dist": 2.6,
     "person": true,
-    "conf": 0.84,
+    "conf": 0.802,
     "face_kps": true,
-    "yaw": 0.1,
+    "yaw": 0.03,
     "phone_coco": null,
     "phone_world": null
    },
    "R5S1": {
-    "dist": 4.45,
-    "person": false,
-    "conf": null,
-    "face_kps": false,
-    "yaw": null,
+    "dist": 5.15,
+    "person": true,
+    "conf": 0.843,
+    "face_kps": true,
+    "yaw": 0.34,
     "phone_coco": null,
     "phone_world": null
    },
    "R5S2": {
-    "dist": 4.16,
+    "dist": 4.27,
     "person": true,
-    "conf": 0.878,
+    "conf": 0.838,
     "face_kps": true,
-    "yaw": 0.04,
+    "yaw": 0.0,
     "phone_coco": null,
     "phone_world": null
    }
   }
  },
  "g1_B_mid_aisle_torso_right": {
-  "seats_in_view": 10,
-  "persons_detected": 7,
+  "seats_in_view": 8,
+  "persons_detected": 5,
   "per_row": {
    "3": {
-    "in_view": 2,
+    "in_view": 1,
     "detected": 1,
     "face_kps": 0,
-    "dist": "1.4-2.1"
+    "dist": "1.2-1.2"
    },
    "4": {
-    "in_view": 4,
-    "detected": 3,
-    "face_kps": 2,
-    "dist": "2.7-5.6"
+    "in_view": 3,
+    "detected": 2,
+    "face_kps": 1,
+    "dist": "2.6-5.6"
    },
    "5": {
     "in_view": 4,
     "detected": 2,
     "face_kps": 2,
-    "dist": "4.2-6.5"
+    "dist": "4.3-8.3"
    }
   },
   "seats": {
    "R3S3": {
-    "dist": 1.39,
+    "dist": 1.19,
     "person": true,
-    "conf": 0.252,
-    "face_kps": false,
-    "yaw": null,
-    "phone_coco": null,
-    "phone_world": null
-   },
-   "R3S4": {
-    "dist": 2.1,
-    "person": false,
-    "conf": null,
+    "conf": 0.601,
     "face_kps": false,
     "yaw": null,
     "phone_coco": null,
     "phone_world": null
    },
    "R4S3": {
-    "dist": 2.67,
+    "dist": 2.61,
     "person": true,
-    "conf": 0.848,
+    "conf": 0.89,
     "face_kps": true,
-    "yaw": -0.17,
+    "yaw": -0.06,
     "phone_coco": null,
     "phone_world": null
    },
    "R4S4": {
-    "dist": 3.09,
-    "person": true,
-    "conf": 0.475,
+    "dist": 3.88,
+    "person": false,
+    "conf": null,
     "face_kps": false,
     "yaw": null,
     "phone_coco": null,
     "phone_world": null
    },
    "R4S5": {
-    "dist": 4.92,
-    "person": true,
-    "conf": 0.387,
-    "face_kps": true,
-    "yaw": -0.56,
-    "phone_coco": null,
-    "phone_world": null
-   },
-   "R4S6": {
     "dist": 5.63,
-    "person": false,
-    "conf": null,
+    "person": true,
+    "conf": 0.922,
     "face_kps": false,
     "yaw": null,
     "phone_coco": null,
     "phone_world": null
    },
    "R5S3": {
-    "dist": 4.17,
+    "dist": 4.28,
     "person": true,
-    "conf": 0.815,
+    "conf": 0.753,
     "face_kps": true,
-    "yaw": -0.1,
+    "yaw": -0.14,
     "phone_coco": null,
     "phone_world": null
    },
    "R5S4": {
-    "dist": 4.46,
+    "dist": 5.15,
+    "person": true,
+    "conf": 0.87,
+    "face_kps": true,
+    "yaw": -0.38,
+    "phone_coco": null,
+    "phone_world": null
+   },
+   "R5S5": {
+    "dist": 6.57,
     "person": false,
     "conf": null,
     "face_kps": false,
@@ -425,17 +380,8 @@
     "phone_coco": null,
     "phone_world": null
    },
-   "R5S5": {
-    "dist": 5.87,
-    "person": true,
-    "conf": 0.767,
-    "face_kps": true,
-    "yaw": -0.64,
-    "phone_coco": null,
-    "phone_world": null
-   },
    "R5S6": {
-    "dist": 6.48,
+    "dist": 8.26,
     "person": false,
     "conf": null,
     "face_kps": false,
@@ -446,37 +392,52 @@
   }
  },
  "g1_C_front": {
-  "seats_in_view": 19,
-  "persons_detected": 14,
+  "seats_in_view": 17,
+  "persons_detected": 11,
   "per_row": {
+   "1": {
+    "in_view": 2,
+    "detected": 0,
+    "face_kps": 0,
+    "dist": "1.9-1.9"
+   },
    "2": {
-    "in_view": 4,
-    "detected": 3,
-    "face_kps": 1,
-    "dist": "3.4-3.7"
+    "in_view": 2,
+    "detected": 2,
+    "face_kps": 2,
+    "dist": "3.5-3.5"
    },
    "3": {
     "in_view": 4,
-    "detected": 3,
-    "face_kps": 2,
-    "dist": "4.9-5.2"
-   },
-   "4": {
-    "in_view": 5,
     "detected": 2,
     "face_kps": 2,
-    "dist": "6.5-7.7"
+    "dist": "5.2-6.0"
+   },
+   "4": {
+    "in_view": 4,
+    "detected": 3,
+    "face_kps": 2,
+    "dist": "7.0-7.6"
    },
    "5": {
-    "in_view": 6,
+    "in_view": 5,
     "detected": 3,
     "face_kps": 3,
-    "dist": "8.0-9.4"
+    "dist": "8.7-10.0"
    }
   },
   "seats": {
-   "R2S1": {
-    "dist": 3.72,
+   "R1S2": {
+    "dist": 1.95,
+    "person": false,
+    "conf": null,
+    "face_kps": false,
+    "yaw": null,
+    "phone_coco": null,
+    "phone_world": null
+   },
+   "R1S3": {
+    "dist": 1.93,
     "person": false,
     "conf": null,
     "face_kps": false,
@@ -485,34 +446,25 @@
     "phone_world": null
    },
    "R2S2": {
-    "dist": 3.37,
+    "dist": 3.55,
     "person": true,
-    "conf": 0.858,
+    "conf": 0.789,
     "face_kps": true,
-    "yaw": 0.1,
+    "yaw": 0.02,
     "phone_coco": null,
     "phone_world": null
    },
    "R2S3": {
-    "dist": 3.35,
+    "dist": 3.54,
     "person": true,
-    "conf": 0.71,
-    "face_kps": false,
-    "yaw": null,
-    "phone_coco": null,
-    "phone_world": null
-   },
-   "R2S4": {
-    "dist": 3.71,
-    "person": true,
-    "conf": 0.347,
-    "face_kps": false,
-    "yaw": null,
+    "conf": 0.764,
+    "face_kps": true,
+    "yaw": 0.07,
     "phone_coco": null,
     "phone_world": null
    },
    "R3S1": {
-    "dist": 5.15,
+    "dist": 6.0,
     "person": false,
     "conf": null,
     "face_kps": false,
@@ -521,34 +473,43 @@
     "phone_world": null
    },
    "R3S2": {
-    "dist": 4.89,
+    "dist": 5.25,
     "person": true,
-    "conf": 0.286,
+    "conf": 0.316,
     "face_kps": true,
-    "yaw": 0.02,
+    "yaw": -0.05,
     "phone_coco": null,
     "phone_world": null
    },
    "R3S3": {
-    "dist": 4.89,
+    "dist": 5.24,
     "person": true,
-    "conf": 0.312,
+    "conf": 0.288,
     "face_kps": true,
-    "yaw": -0.13,
+    "yaw": -0.11,
     "phone_coco": null,
     "phone_world": null
    },
    "R3S4": {
-    "dist": 5.13,
-    "person": true,
-    "conf": 0.702,
+    "dist": 5.99,
+    "person": false,
+    "conf": null,
     "face_kps": false,
     "yaw": null,
     "phone_coco": null,
     "phone_world": null
    },
    "R4S1": {
-    "dist": 6.65,
+    "dist": 7.56,
+    "person": true,
+    "conf": 0.546,
+    "face_kps": true,
+    "yaw": 0.26,
+    "phone_coco": null,
+    "phone_world": null
+   },
+   "R4S2": {
+    "dist": 6.97,
     "person": false,
     "conf": null,
     "face_kps": false,
@@ -556,71 +517,44 @@
     "phone_coco": null,
     "phone_world": null
    },
-   "R4S2": {
-    "dist": 6.46,
-    "person": true,
-    "conf": 0.288,
-    "face_kps": true,
-    "yaw": 0.04,
-    "phone_coco": null,
-    "phone_world": null
-   },
    "R4S3": {
-    "dist": 6.45,
+    "dist": 6.97,
     "person": true,
-    "conf": 0.326,
+    "conf": 0.47,
     "face_kps": true,
     "yaw": -0.03,
     "phone_coco": null,
     "phone_world": null
    },
    "R4S4": {
-    "dist": 6.64,
-    "person": false,
-    "conf": null,
-    "face_kps": false,
-    "yaw": null,
-    "phone_coco": null,
-    "phone_world": null
-   },
-   "R4S5": {
-    "dist": 7.67,
-    "person": false,
-    "conf": null,
+    "dist": 7.54,
+    "person": true,
+    "conf": 0.704,
     "face_kps": false,
     "yaw": null,
     "phone_coco": null,
     "phone_world": null
    },
    "R5S1": {
-    "dist": 8.19,
-    "person": false,
-    "conf": null,
-    "face_kps": false,
-    "yaw": null,
-    "phone_coco": null,
-    "phone_world": null
-   },
-   "R5S2": {
-    "dist": 8.04,
+    "dist": 9.18,
     "person": true,
-    "conf": 0.553,
+    "conf": 0.647,
     "face_kps": true,
     "yaw": 0.06,
     "phone_coco": null,
     "phone_world": null
    },
-   "R5S3": {
-    "dist": 8.03,
+   "R5S2": {
+    "dist": 8.71,
     "person": true,
-    "conf": 0.35,
+    "conf": 0.309,
     "face_kps": true,
-    "yaw": 0.01,
+    "yaw": -0.01,
     "phone_coco": null,
     "phone_world": null
    },
-   "R5S4": {
-    "dist": 8.18,
+   "R5S3": {
+    "dist": 8.7,
     "person": false,
     "conf": null,
     "face_kps": false,
@@ -628,17 +562,17 @@
     "phone_coco": null,
     "phone_world": null
    },
-   "R5S5": {
-    "dist": 9.04,
+   "R5S4": {
+    "dist": 9.17,
     "person": true,
-    "conf": 0.75,
+    "conf": 0.771,
     "face_kps": true,
-    "yaw": -0.23,
+    "yaw": -0.1,
     "phone_coco": null,
     "phone_world": null
    },
-   "R5S6": {
-    "dist": 9.45,
+   "R5S5": {
+    "dist": 10.04,
     "person": false,
     "conf": null,
     "face_kps": false,
@@ -650,44 +584,44 @@
  },
  "g1_C_front_torso": {
   "seats_in_view": 10,
-  "persons_detected": 8,
+  "persons_detected": 6,
   "per_row": {
    "1": {
     "in_view": 2,
-    "detected": 2,
-    "face_kps": 1,
-    "dist": "1.9-2.5"
+    "detected": 0,
+    "face_kps": 0,
+    "dist": "1.9-3.5"
    },
    "2": {
     "in_view": 2,
-    "detected": 2,
-    "face_kps": 2,
-    "dist": "3.4-3.7"
+    "detected": 1,
+    "face_kps": 1,
+    "dist": "3.5-4.6"
    },
    "3": {
     "in_view": 2,
-    "detected": 2,
+    "detected": 1,
     "face_kps": 1,
-    "dist": "4.9-5.1"
+    "dist": "5.2-6.0"
    },
    "4": {
     "in_view": 2,
-    "detected": 1,
+    "detected": 2,
     "face_kps": 1,
-    "dist": "6.5-6.6"
+    "dist": "7.0-7.5"
    },
    "5": {
     "in_view": 2,
-    "detected": 1,
-    "face_kps": 1,
-    "dist": "8.0-8.2"
+    "detected": 2,
+    "face_kps": 2,
+    "dist": "8.7-9.2"
    }
   },
   "seats": {
    "R1S1": {
-    "dist": 2.5,
-    "person": true,
-    "conf": 0.43,
+    "dist": 3.48,
+    "person": false,
+    "conf": null,
     "face_kps": false,
     "yaw": null,
     "phone_coco": null,
@@ -695,82 +629,82 @@
    },
    "R1S2": {
     "dist": 1.93,
-    "person": true,
-    "conf": 0.735,
-    "face_kps": true,
-    "yaw": 0.11,
+    "person": false,
+    "conf": null,
+    "face_kps": false,
+    "yaw": null,
     "phone_coco": null,
     "phone_world": null
    },
    "R2S1": {
-    "dist": 3.71,
-    "person": true,
-    "conf": 0.684,
-    "face_kps": true,
-    "yaw": 0.24,
+    "dist": 4.57,
+    "person": false,
+    "conf": null,
+    "face_kps": false,
+    "yaw": null,
     "phone_coco": null,
     "phone_world": null
    },
    "R2S2": {
-    "dist": 3.35,
+    "dist": 3.54,
     "person": true,
-    "conf": 0.856,
+    "conf": 0.869,
     "face_kps": true,
-    "yaw": -0.02,
+    "yaw": 0.03,
     "phone_coco": null,
     "phone_world": null
    },
    "R3S1": {
-    "dist": 5.14,
-    "person": true,
-    "conf": 0.352,
+    "dist": 5.99,
+    "person": false,
+    "conf": null,
     "face_kps": false,
     "yaw": null,
     "phone_coco": null,
     "phone_world": null
    },
    "R3S2": {
-    "dist": 4.89,
+    "dist": 5.24,
     "person": true,
-    "conf": 0.58,
+    "conf": 0.365,
     "face_kps": true,
     "yaw": 0.04,
     "phone_coco": null,
     "phone_world": null
    },
    "R4S1": {
-    "dist": 6.64,
+    "dist": 7.55,
     "person": true,
-    "conf": 0.267,
-    "face_kps": true,
-    "yaw": 0.06,
+    "conf": 0.723,
+    "face_kps": false,
+    "yaw": null,
     "phone_coco": null,
     "phone_world": null
    },
    "R4S2": {
-    "dist": 6.45,
-    "person": false,
-    "conf": null,
-    "face_kps": false,
-    "yaw": null,
+    "dist": 6.97,
+    "person": true,
+    "conf": 0.285,
+    "face_kps": true,
+    "yaw": 0.03,
     "phone_coco": null,
     "phone_world": null
    },
    "R5S1": {
-    "dist": 8.18,
-    "person": false,
-    "conf": null,
-    "face_kps": false,
-    "yaw": null,
+    "dist": 9.17,
+    "person": true,
+    "conf": 0.482,
+    "face_kps": true,
+    "yaw": 0.26,
     "phone_coco": null,
     "phone_world": null
    },
    "R5S2": {
-    "dist": 8.03,
+    "dist": 8.7,
     "person": true,
-    "conf": 0.586,
+    "conf": 0.501,
     "face_kps": true,
-    "yaw": 0.2,
+    "yaw": 0.08,
     "phone_coco": null,
     "phone_world": null
    }
@@ -778,42 +712,42 @@
  },
  "static_front": {
   "seats_in_view": 30,
-  "persons_detected": 24,
+  "persons_detected": 14,
   "per_row": {
    "1": {
     "in_view": 6,
     "detected": 3,
-    "face_kps": 2,
-    "dist": "4.6-5.8"
+    "face_kps": 1,
+    "dist": "4.7-6.9"
    },
    "2": {
     "in_view": 6,
-    "detected": 6,
-    "face_kps": 5,
-    "dist": "6.2-7.1"
+    "detected": 5,
+    "face_kps": 1,
+    "dist": "6.2-8.0"
    },
    "3": {
     "in_view": 6,
-    "detected": 5,
-    "face_kps": 5,
-    "dist": "7.7-8.5"
+    "detected": 4,
+    "face_kps": 2,
+    "dist": "7.9-9.4"
    },
    "4": {
     "in_view": 6,
-    "detected": 4,
-    "face_kps": 4,
-    "dist": "9.3-9.9"
+    "detected": 2,
+    "face_kps": 2,
+    "dist": "9.6-10.8"
    },
    "5": {
     "in_view": 6,
-    "detected": 3,
-    "face_kps": 3,
-    "dist": "10.8-11.4"
+    "detected": 0,
+    "face_kps": 0,
+    "dist": "11.3-12.4"
    }
   },
   "seats": {
    "R1S1": {
-    "dist": 5.82,
+    "dist": 6.86,
     "person": false,
     "conf": null,
     "face_kps": false,
@@ -822,34 +756,7 @@
     "phone_world": null
    },
    "R1S2": {
-    "dist": 5.37,
-    "person": true,
-    "conf": 0.439,
-    "face_kps": false,
-    "yaw": null,
-    "phone_coco": null,
-    "phone_world": null
-   },
-   "R1S3": {
-    "dist": 4.63,
-    "person": true,
-    "conf": 0.641,
-    "face_kps": true,
-    "yaw": 0.02,
-    "phone_coco": null,
-    "phone_world": null
-   },
-   "R1S4": {
-    "dist": 4.63,
-    "person": true,
-    "conf": 0.737,
-    "face_kps": true,
-    "yaw": 0.05,
-    "phone_coco": null,
-    "phone_world": null
-   },
-   "R1S5": {
-    "dist": 5.37,
+    "dist": 5.49,
     "person": false,
     "conf": null,
     "face_kps": false,
@@ -857,8 +764,35 @@
     "phone_coco": null,
     "phone_world": null
    },
+   "R1S3": {
+    "dist": 4.67,
+    "person": true,
+    "conf": 0.786,
+    "face_kps": false,
+    "yaw": null,
+    "phone_coco": 0.16,
+    "phone_world": null
+   },
+   "R1S4": {
+    "dist": 4.67,
+    "person": true,
+    "conf": 0.805,
+    "face_kps": true,
+    "yaw": -0.18,
+    "phone_coco": null,
+    "phone_world": null
+   },
+   "R1S5": {
+    "dist": 5.49,
+    "person": true,
+    "conf": 0.363,
+    "face_kps": false,
+    "yaw": null,
+    "phone_coco": null,
+    "phone_world": null
+   },
    "R1S6": {
-    "dist": 5.82,
+    "dist": 6.86,
     "person": false,
     "conf": null,
     "face_kps": false,
@@ -867,61 +801,25 @@
     "phone_world": null
    },
    "R2S1": {
-    "dist": 7.09,
+    "dist": 8.01,
     "person": true,
-    "conf": 0.604,
-    "face_kps": true,
-    "yaw": 0.26,
-    "phone_coco": null,
-    "phone_world": null
-   },
-   "R2S2": {
-    "dist": 6.72,
-    "person": true,
-    "conf": 0.755,
-    "face_kps": true,
-    "yaw": 0.13,
-    "phone_coco": null,
-    "phone_world": null
-   },
-   "R2S3": {
-    "dist": 6.15,
-    "person": true,
-    "conf": 0.734,
-    "face_kps": true,
-    "yaw": 0.35,
-    "phone_coco": null,
-    "phone_world": null
-   },
-   "R2S4": {
-    "dist": 6.15,
-    "person": true,
-    "conf": 0.655,
-    "face_kps": true,
-    "yaw": 0.04,
-    "phone_coco": null,
-    "phone_world": null
-   },
-   "R2S5": {
-    "dist": 6.72,
-    "person": true,
-    "conf": 0.724,
+    "conf": 0.668,
     "face_kps": false,
     "yaw": null,
     "phone_coco": null,
     "phone_world": null
    },
-   "R2S6": {
-    "dist": 7.09,
+   "R2S2": {
+    "dist": 6.89,
     "person": true,
-    "conf": 0.566,
-    "face_kps": true,
-    "yaw": 0.25,
+    "conf": 0.59,
+    "face_kps": false,
+    "yaw": null,
     "phone_coco": null,
     "phone_world": null
    },
-   "R3S1": {
-    "dist": 8.47,
+   "R2S3": {
+    "dist": 6.25,
     "person": false,
     "conf": null,
     "face_kps": false,
@@ -929,71 +827,107 @@
     "phone_coco": null,
     "phone_world": null
    },
-   "R3S2": {
-    "dist": 8.16,
+   "R2S4": {
+    "dist": 6.25,
     "person": true,
-    "conf": 0.532,
+    "conf": 0.53,
     "face_kps": true,
-    "yaw": 0.05,
+    "yaw": 0.07,
+    "phone_coco": null,
+    "phone_world": null
+   },
+   "R2S5": {
+    "dist": 6.89,
+    "person": true,
+    "conf": 0.367,
+    "face_kps": false,
+    "yaw": null,
+    "phone_coco": null,
+    "phone_world": null
+   },
+   "R2S6": {
+    "dist": 8.01,
+    "person": true,
+    "conf": 0.46,
+    "face_kps": false,
+    "yaw": null,
+    "phone_coco": null,
+    "phone_world": null
+   },
+   "R3S1": {
+    "dist": 9.36,
+    "person": true,
+    "conf": 0.323,
+    "face_kps": false,
+    "yaw": null,
+    "phone_coco": null,
+    "phone_world": null
+   },
+   "R3S2": {
+    "dist": 8.41,
+    "person": false,
+    "conf": null,
+    "face_kps": false,
+    "yaw": null,
     "phone_coco": null,
     "phone_world": null
    },
    "R3S3": {
-    "dist": 7.7,
-    "person": true,
-    "conf": 0.521,
-    "face_kps": true,
-    "yaw": -0.01,
+    "dist": 7.9,
+    "person": false,
+    "conf": null,
+    "face_kps": false,
+    "yaw": null,
     "phone_coco": null,
     "phone_world": null
    },
    "R3S4": {
-    "dist": 7.7,
+    "dist": 7.9,
     "person": true,
-    "conf": 0.776,
+    "conf": 0.277,
     "face_kps": true,
-    "yaw": 0.04,
+    "yaw": 0.03,
     "phone_coco": null,
     "phone_world": null
    },
    "R3S5": {
-    "dist": 8.16,
+    "dist": 8.41,
     "person": true,
-    "conf": 0.769,
+    "conf": 0.739,
     "face_kps": true,
-    "yaw": -0.09,
+    "yaw": -0.04,
     "phone_coco": null,
     "phone_world": null
    },
    "R3S6": {
-    "dist": 8.47,
+    "dist": 9.36,
     "person": true,
-    "conf": 0.773,
-    "face_kps": true,
-    "yaw": -0.05,
+    "conf": 0.292,
+    "face_kps": false,
+    "yaw": null,
     "phone_coco": null,
     "phone_world": null
    },
    "R4S1": {
-    "dist": 9.91,
-    "person": true,
-    "conf": 0.361,
-    "face_kps": true,
-    "yaw": 0.16,
+    "dist": 10.82,
+    "person": false,
+    "conf": null,
+    "face_kps": false,
+    "yaw": null,
     "phone_coco": null,
     "phone_world": null
    },
    "R4S2": {
-    "dist": 9.65,
+    "dist": 10.01,
     "person": true,
-    "conf": 0.309,
+    "conf": 0.266,
     "face_kps": true,
-    "yaw": 0.2,
+    "yaw": 0.19,
     "phone_coco": null,
     "phone_world": null
    },
    "R4S3": {
-    "dist": 9.26,
+    "dist": 9.58,
     "person": false,
     "conf": null,
     "face_kps": false,
@@ -1002,7 +936,7 @@
     "phone_world": null
    },
    "R4S4": {
-    "dist": 9.26,
+    "dist": 9.58,
     "person": false,
     "conf": null,
     "face_kps": false,
@@ -1011,25 +945,25 @@
     "phone_world": null
    },
    "R4S5": {
-    "dist": 9.65,
+    "dist": 10.01,
     "person": true,
-    "conf": 0.796,
+    "conf": 0.6,
     "face_kps": true,
-    "yaw": -0.04,
+    "yaw": 0.13,
     "phone_coco": null,
     "phone_world": null
    },
    "R4S6": {
-    "dist": 9.91,
-    "person": true,
-    "conf": 0.51,
-    "face_kps": true,
-    "yaw": -0.06,
+    "dist": 10.82,
+    "person": false,
+    "conf": null,
+    "face_kps": false,
+    "yaw": null,
     "phone_coco": null,
     "phone_world": null
    },
    "R5S1": {
-    "dist": 11.4,
+    "dist": 12.36,
     "person": false,
     "conf": null,
     "face_kps": false,
@@ -1038,16 +972,16 @@
     "phone_world": null
    },
    "R5S2": {
-    "dist": 11.17,
-    "person": true,
-    "conf": 0.517,
-    "face_kps": true,
-    "yaw": 0.14,
+    "dist": 11.66,
+    "person": false,
+    "conf": null,
+    "face_kps": false,
+    "yaw": null,
     "phone_coco": null,
     "phone_world": null
    },
    "R5S3": {
-    "dist": 10.84,
+    "dist": 11.29,
     "person": false,
     "conf": null,
     "face_kps": false,
@@ -1056,7 +990,7 @@
     "phone_world": null
    },
    "R5S4": {
-    "dist": 10.84,
+    "dist": 11.29,
     "person": false,
     "conf": null,
     "face_kps": false,
@@ -1065,20 +999,20 @@
     "phone_world": null
    },
    "R5S5": {
-    "dist": 11.17,
-    "person": true,
-    "conf": 0.272,
-    "face_kps": true,
-    "yaw": -0.16,
+    "dist": 11.66,
+    "person": false,
+    "conf": null,
+    "face_kps": false,
+    "yaw": null,
     "phone_coco": null,
     "phone_world": null
    },
    "R5S6": {
-    "dist": 11.4,
-    "person": true,
-    "conf": 0.42,
-    "face_kps": true,
-    "yaw": 0.28,
+    "dist": 12.36,
+    "person": false,
+    "conf": null,
+    "face_kps": false,
+    "yaw": null,
     "phone_coco": null,
     "phone_world": null
    }

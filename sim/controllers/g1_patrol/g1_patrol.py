@@ -24,7 +24,7 @@ A1 = H.INNER_AISLE_Y[0]
 # (waypoints to walk, then shots: name, torso yaw)
 FEASIBILITY_PLAN = [
     ([(H.BACK_AISLE_X, 0.0, 0.0), (H.BACK_AISLE_X, A1, 0.0)], [("A_back_aisle", 0.0)]),
-    ([(1.2, A1, math.pi)], [("B_mid_aisle", 0.0), ("B_mid_aisle_torso_left", -0.6), ("B_mid_aisle_torso_right", 0.6)]),
+    ([(2.0, A1, math.pi)], [("B_mid_aisle", 0.0), ("B_mid_aisle_torso_left", -0.6), ("B_mid_aisle_torso_right", 0.6)]),
     ([(H.FRONT_AISLE_X, A1, math.pi)], [("C_front", 0.0), ("C_front_torso", -0.5)]),
 ]
 

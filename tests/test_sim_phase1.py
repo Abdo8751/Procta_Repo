@@ -21,16 +21,23 @@ def test_thirty_unique_seats_in_five_rows_front_row_first():
     assert all(H.X_MIN < H.desk_xy(s)[0] < H.X_MAX and H.Y_MIN < H.desk_xy(s)[1] < H.Y_MAX for s in seats)
 
 
-def test_neighbours_are_symmetric_pairs():
+def test_single_desks_with_1_25_m_gaps_and_symmetric_neighbours():
     for s in H.seat_ids():
-        n = H.neighbour(s)
-        assert H.neighbour(n) == s and H.parse(n)[0] == H.parse(s)[0]
-        assert abs(H.desk_xy(s)[1] - H.desk_xy(n)[1]) < H.DESK_W + 0.1
+        r, c = H.parse(s)
+        right = H.neighbour(s, "right")
+        if right:
+            assert H.neighbour(right, "left") == s
+            assert abs(H.desk_xy(s)[1] - H.desk_xy(right)[1] - H.DESK_W - 1.25) < 1e-9     # sideways gap
+        if r < H.ROWS:
+            behind = f"R{r + 1}S{c}"
+            assert abs(H.desk_xy(s)[0] - H.desk_xy(behind)[0] - H.DESK_D - 1.25) < 1e-9    # front-back gap
+    assert H.neighbour("R1S1", "left") is None and H.neighbour("R1S6", "right") is None
 
 
-def test_aisles_wide_enough_and_observation_points_keep_distance():
-    gap = H.desk_xy("R1S2")[1] - H.DESK_W / 2 - (H.desk_xy("R1S3")[1] + H.DESK_W / 2)
-    assert gap >= 1.2                                               # robot needs ~1.2 m
+def test_every_gap_is_a_walkable_aisle_and_observation_points_keep_distance():
+    for y in H.GAP_Y:                                               # centre line of each 1.25 m gap
+        for x in (H.desk_xy("R1S1")[0], H.desk_xy("R5S1")[0]):
+            assert H.min_student_distance(x, y) >= H.MIN_STUDENT_DIST
     for pid, (x, y, _) in H.OBSERVATION_POINTS.items():
         assert H.min_student_distance(x, y) >= H.MIN_STUDENT_DIST, pid
     assert H.min_student_distance(*H.ROBOT_START[:2]) >= H.MIN_STUDENT_DIST

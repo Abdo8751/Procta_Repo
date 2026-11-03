@@ -35,6 +35,7 @@ PROTO SeatedStudent [
   field       SFColor    shoesColor     0.28 0.15 0.06
   field       SFColor    skinColor      1.0 0.75 0.7
   field       SFColor    hairColor      0.12 0.08 0.05
+  hiddenField SFFloat    torsoLean          0
   hiddenField SFFloat    headYaw            0
   hiddenField SFFloat    headPitch          0
   hiddenField SFFloat    rightShoulderPitch 0
@@ -55,187 +56,196 @@ Robot {
   controller "<none>"
   recognitionColors [ 0.9 0.2 0.2 ]
   children [
-    Shape {
-      appearance DEF SHIRT_APP PBRAppearance { baseColor IS shirtColor metalness 0 roughness 1 }
-      geometry PedestrianTorso { }
-    }
-    Shape {
-      appearance DEF SKIN_APP PBRAppearance { baseColor IS skinColor metalness 0 roughness 1 }
-      geometry PedestrianNeck { }
-    }
-    # ---- head: yaw then pitch about the neck
+    # ---- upper body: leans sideways about the hips (passing paper across the gap)
     HingeJoint {
-      jointParameters HingeJointParameters { position IS headYaw anchor 0.01 0 0.37 axis 0 0 1 }
+      jointParameters HingeJointParameters { position IS torsoLean anchor -0.04 0 -0.3 axis 1 0 0 }
       endPoint Solid {
-        name "head yaw"
+        name "upper body"
         children [
-          HingeJoint {
-            jointParameters HingeJointParameters { position IS headPitch anchor 0.01 0 0.37 axis 0 1 0 }
-            endPoint Solid {
-              name "head"
-              children [
-                Shape { appearance USE SKIN_APP geometry PedestrianHead { } }
-                # face and hair, so pose estimators find eyes / nose / ears and the head direction is visible
-                Pose { translation 0.134 0.037 0.478 children [ DEF EYE Shape { appearance PBRAppearance { baseColor 0.05 0.04 0.04 roughness 0.4 metalness 0 } geometry Sphere { radius 0.014 subdivision 1 } } ] }
-                Pose { translation 0.134 -0.037 0.478 children [ USE EYE ] }
-                Pose { translation 0.128 0.037 0.499 children [ DEF BROW Shape { appearance DEF HAIR_APP PBRAppearance { baseColor IS hairColor roughness 0.9 metalness 0 } geometry Box { size 0.012 0.034 0.008 } } ] }
-                Pose { translation 0.128 -0.037 0.499 children [ USE BROW ] }
-                Pose { translation 0.146 0 0.452 rotation 0 1 0 0.35 children [ Shape { appearance USE SKIN_APP geometry Box { size 0.026 0.022 0.034 } } ] }
-                Pose { translation 0.132 0 0.415 children [ Shape { appearance PBRAppearance { baseColor 0.55 0.25 0.25 roughness 0.6 metalness 0 } geometry Box { size 0.012 0.04 0.009 } } ] }
-                Pose { translation -0.008 0 0.478 children [ Shape { appearance USE HAIR_APP geometry Sphere { radius 0.101 subdivision 2 } } ] }
-                Pose { translation -0.04 0 0.44 children [ Shape { appearance USE HAIR_APP geometry Sphere { radius 0.092 subdivision 2 } } ] }
-              ]
+            Shape {
+              appearance DEF SHIRT_APP PBRAppearance { baseColor IS shirtColor metalness 0 roughness 1 }
+              geometry PedestrianTorso { }
             }
-          }
-        ]
-      }
-    }
-    # ---- left arm: shoulder pitch, shoulder roll, elbow
-    HingeJoint {
-      jointParameters HingeJointParameters { position IS leftShoulderPitch anchor -0.01 0.28 0.19 axis 0 1 0 }
-      endPoint Solid {
-        name "left shoulder"
-        children [
-          HingeJoint {
-            jointParameters HingeJointParameters { position IS leftShoulderRoll anchor -0.01 0.28 0.19 axis 1 0 0 }
-            endPoint Solid {
-              name "left upper arm"
-              children [
-                Shape { appearance USE SHIRT_APP geometry PedestrianLeftUpperArm { } }
-                HingeJoint {
-                  jointParameters HingeJointParameters { position IS leftElbow anchor -0.04 0.25 -0.09 axis 0 1 0 }
-                  endPoint Solid {
-                    name "left lower arm"
-                    children [
-                      Shape { appearance USE SKIN_APP geometry PedestrianLeftLowerArm { } }
-                      Shape { appearance USE SKIN_APP geometry PedestrianLeftHand { } }
-                    ]
+            Shape {
+              appearance DEF SKIN_APP PBRAppearance { baseColor IS skinColor metalness 0 roughness 1 }
+              geometry PedestrianNeck { }
+            }
+            # ---- head: yaw then pitch about the neck
+            HingeJoint {
+              jointParameters HingeJointParameters { position IS headYaw anchor 0.01 0 0.37 axis 0 0 1 }
+              endPoint Solid {
+                name "head yaw"
+                children [
+                  HingeJoint {
+                    jointParameters HingeJointParameters { position IS headPitch anchor 0.01 0 0.37 axis 0 1 0 }
+                    endPoint Solid {
+                      name "head"
+                      children [
+                        Shape { appearance USE SKIN_APP geometry PedestrianHead { } }
+                        # face and hair, so pose estimators find eyes / nose / ears and the head direction is visible
+                        Pose { translation 0.134 0.037 0.478 children [ DEF EYE Shape { appearance PBRAppearance { baseColor 0.05 0.04 0.04 roughness 0.4 metalness 0 } geometry Sphere { radius 0.014 subdivision 1 } } ] }
+                        Pose { translation 0.134 -0.037 0.478 children [ USE EYE ] }
+                        Pose { translation 0.128 0.037 0.499 children [ DEF BROW Shape { appearance DEF HAIR_APP PBRAppearance { baseColor IS hairColor roughness 0.9 metalness 0 } geometry Box { size 0.012 0.034 0.008 } } ] }
+                        Pose { translation 0.128 -0.037 0.499 children [ USE BROW ] }
+                        Pose { translation 0.146 0 0.452 rotation 0 1 0 0.35 children [ Shape { appearance USE SKIN_APP geometry Box { size 0.026 0.022 0.034 } } ] }
+                        Pose { translation 0.132 0 0.415 children [ Shape { appearance PBRAppearance { baseColor 0.55 0.25 0.25 roughness 0.6 metalness 0 } geometry Box { size 0.012 0.04 0.009 } } ] }
+                        Pose { translation -0.008 0 0.478 children [ Shape { appearance USE HAIR_APP geometry Sphere { radius 0.101 subdivision 2 } } ] }
+                        Pose { translation -0.04 0 0.44 children [ Shape { appearance USE HAIR_APP geometry Sphere { radius 0.092 subdivision 2 } } ] }
+                      ]
+                    }
                   }
-                }
-              ]
+                ]
+              }
             }
-          }
-        ]
-      }
-    }
-    # ---- right arm: shoulder pitch, shoulder roll, elbow; held objects in the hand
-    HingeJoint {
-      jointParameters HingeJointParameters { position IS rightShoulderPitch anchor -0.01 -0.28 0.19 axis 0 1 0 }
-      endPoint Solid {
-        name "right shoulder"
-        children [
-          HingeJoint {
-            jointParameters HingeJointParameters { position IS rightShoulderRoll anchor -0.01 -0.28 0.19 axis 1 0 0 }
-            endPoint Solid {
-              name "right upper arm"
-              children [
-                Shape { appearance USE SHIRT_APP geometry PedestrianRightUpperArm { } }
-                HingeJoint {
-                  jointParameters HingeJointParameters { position IS rightElbow anchor -0.04 -0.25 -0.09 axis 0 1 0 }
-                  endPoint Solid {
-                    name "right lower arm"
-                    children [
-                      Shape { appearance USE SKIN_APP geometry PedestrianRightLowerArm { } }
-                      Shape { appearance USE SKIN_APP geometry PedestrianRightHand { } }
-                      Pose {
-                        translation 0.03 -0.26 -0.47
-                        children [
-                          Pose {
-                            translation 0.01 0 -0.035
-                            rotation 0 1 0 1.65
+            # ---- left arm: shoulder pitch, shoulder roll, elbow
+            HingeJoint {
+              jointParameters HingeJointParameters { position IS leftShoulderPitch anchor -0.01 0.28 0.19 axis 0 1 0 }
+              endPoint Solid {
+                name "left shoulder"
+                children [
+                  HingeJoint {
+                    jointParameters HingeJointParameters { position IS leftShoulderRoll anchor -0.01 0.28 0.19 axis 1 0 0 }
+                    endPoint Solid {
+                      name "left upper arm"
+                      children [
+                        Shape { appearance USE SHIRT_APP geometry PedestrianLeftUpperArm { } }
+                        HingeJoint {
+                          jointParameters HingeJointParameters { position IS leftElbow anchor -0.04 0.25 -0.09 axis 0 1 0 }
+                          endPoint Solid {
+                            name "left lower arm"
                             children [
-                              Solid {
-                                name "phone"
-                                recognitionColors [ 0.05 0.05 0.05 ]
-                                model "phone"
-                                children [ Transform { scale IS phoneScale children [
-                                  Shape {
-                                    appearance PBRAppearance { baseColor 0.75 0.75 0.78 roughness 0.35 metalness 0.6 }
-                                    geometry Box { size 0.009 0.072 0.150 }
-                                  }
-                                  Pose {
-                                    translation 0.0047 0 0
-                                    rotation 0 1 0 1.5708
-                                    children [
-                                      Shape {
-                                        appearance PBRAppearance { baseColorMap ImageTexture { url "textures/phone_back.png" } roughness 0.4 metalness 0.1 }
-                                        geometry Plane { size 0.150 0.072 }
-                                      }
-                                    ]
-                                  }
-                                  Pose {
-                                    translation -0.0047 0 0
-                                    rotation 0 1 0 -1.5708
-                                    children [
-                                      Shape {
-                                        appearance PBRAppearance { baseColor 1 1 1 baseColorMap ImageTexture { url "textures/phone_screen.png" } emissiveColorMap ImageTexture { url "textures/phone_screen.png" } emissiveIntensity 0.8 roughness 0.1 metalness 0 }
-                                        geometry Plane { size 0.150 0.072 }
-                                      }
-                                    ]
-                                  }
-                                ] } ]
-                              }
+                              Shape { appearance USE SKIN_APP geometry PedestrianLeftLowerArm { } }
+                              Shape { appearance USE SKIN_APP geometry PedestrianLeftHand { } }
                             ]
                           }
-                          Pose {
-                            translation 0 0 0
-                            rotation 0 1 0 1.3
-                            children [
-                              Solid {
-                                name "calculator"
-                                recognitionColors [ 0.6 0.6 0.6 ]
-                                model "calculator"
-                                children [ Transform { scale IS calculatorScale children [
-                                  Shape {
-                                    appearance PBRAppearance { baseColor 0.30 0.31 0.33 roughness 0.7 metalness 0 }
-                                    geometry Box { size 0.018 0.085 0.165 }
-                                  }
-                                  Pose {
-                                    translation -0.0095 0 0.045
-                                    children [
-                                      Shape {
-                                        appearance PBRAppearance { baseColor 0.62 0.70 0.58 roughness 0.6 metalness 0 }
-                                        geometry Box { size 0.001 0.065 0.045 }
-                                      }
-                                    ]
-                                  }
-                                  Pose {
-                                    translation -0.0095 0 -0.03
-                                    children [
-                                      Shape {
-                                        appearance PBRAppearance { baseColor 0.85 0.85 0.85 roughness 0.6 metalness 0 }
-                                        geometry Box { size 0.001 0.070 0.085 }
-                                      }
-                                    ]
-                                  }
-                                ] } ]
-                              }
-                            ]
-                          }
-                          Pose {
-                            translation 0 0 0
-                            children [
-                              Solid {
-                                name "paper"
-                                recognitionColors [ 1 1 1 ]
-                                model "paper"
-                                children [ Transform { scale IS paperScale children [
-                                  Shape {
-                                    appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 }
-                                    geometry Box { size 0.002 0.21 0.297 }
-                                  }
-                                ] } ]
-                              }
-                            ]
-                          }
-                        ]
-                      }
-                    ]
+                        }
+                      ]
+                    }
                   }
-                }
-              ]
+                ]
+              }
             }
-          }
+            # ---- right arm: shoulder pitch, shoulder roll, elbow; held objects in the hand
+            HingeJoint {
+              jointParameters HingeJointParameters { position IS rightShoulderPitch anchor -0.01 -0.28 0.19 axis 0 1 0 }
+              endPoint Solid {
+                name "right shoulder"
+                children [
+                  HingeJoint {
+                    jointParameters HingeJointParameters { position IS rightShoulderRoll anchor -0.01 -0.28 0.19 axis 1 0 0 }
+                    endPoint Solid {
+                      name "right upper arm"
+                      children [
+                        Shape { appearance USE SHIRT_APP geometry PedestrianRightUpperArm { } }
+                        HingeJoint {
+                          jointParameters HingeJointParameters { position IS rightElbow anchor -0.04 -0.25 -0.09 axis 0 1 0 }
+                          endPoint Solid {
+                            name "right lower arm"
+                            children [
+                              Shape { appearance USE SKIN_APP geometry PedestrianRightLowerArm { } }
+                              Shape { appearance USE SKIN_APP geometry PedestrianRightHand { } }
+                              Pose {
+                                translation 0.03 -0.26 -0.47
+                                children [
+                                  Pose {
+                                    translation 0.01 0 -0.035
+                                    rotation 0 1 0 1.65
+                                    children [
+                                      Solid {
+                                        name "phone"
+                                        recognitionColors [ 0.05 0.05 0.05 ]
+                                        model "phone"
+                                        children [ Transform { scale IS phoneScale children [
+                                          Shape {
+                                            appearance PBRAppearance { baseColor 0.75 0.75 0.78 roughness 0.35 metalness 0.6 }
+                                            geometry Box { size 0.009 0.072 0.150 }
+                                          }
+                                          Pose {
+                                            translation 0.0047 0 0
+                                            rotation 0 1 0 1.5708
+                                            children [
+                                              Shape {
+                                                appearance PBRAppearance { baseColorMap ImageTexture { url "textures/phone_back.png" } roughness 0.4 metalness 0.1 }
+                                                geometry Plane { size 0.150 0.072 }
+                                              }
+                                            ]
+                                          }
+                                          Pose {
+                                            translation -0.0047 0 0
+                                            rotation 0 1 0 -1.5708
+                                            children [
+                                              Shape {
+                                                appearance PBRAppearance { baseColor 1 1 1 baseColorMap ImageTexture { url "textures/phone_screen.png" } emissiveColorMap ImageTexture { url "textures/phone_screen.png" } emissiveIntensity 0.8 roughness 0.1 metalness 0 }
+                                                geometry Plane { size 0.150 0.072 }
+                                              }
+                                            ]
+                                          }
+                                        ] } ]
+                                      }
+                                    ]
+                                  }
+                                  Pose {
+                                    translation 0 0 0
+                                    rotation 0 1 0 1.3
+                                    children [
+                                      Solid {
+                                        name "calculator"
+                                        recognitionColors [ 0.6 0.6 0.6 ]
+                                        model "calculator"
+                                        children [ Transform { scale IS calculatorScale children [
+                                          Shape {
+                                            appearance PBRAppearance { baseColor 0.30 0.31 0.33 roughness 0.7 metalness 0 }
+                                            geometry Box { size 0.018 0.085 0.165 }
+                                          }
+                                          Pose {
+                                            translation -0.0095 0 0.045
+                                            children [
+                                              Shape {
+                                                appearance PBRAppearance { baseColor 0.62 0.70 0.58 roughness 0.6 metalness 0 }
+                                                geometry Box { size 0.001 0.065 0.045 }
+                                              }
+                                            ]
+                                          }
+                                          Pose {
+                                            translation -0.0095 0 -0.03
+                                            children [
+                                              Shape {
+                                                appearance PBRAppearance { baseColor 0.85 0.85 0.85 roughness 0.6 metalness 0 }
+                                                geometry Box { size 0.001 0.070 0.085 }
+                                              }
+                                            ]
+                                          }
+                                        ] } ]
+                                      }
+                                    ]
+                                  }
+                                  Pose {
+                                    translation 0 0 0
+                                    children [
+                                      Solid {
+                                        name "paper"
+                                        recognitionColors [ 1 1 1 ]
+                                        model "paper"
+                                        children [ Transform { scale IS paperScale children [
+                                          Shape {
+                                            appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 }
+                                            geometry Box { size 0.002 0.21 0.297 }
+                                          }
+                                        ] } ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
         ]
       }
     }

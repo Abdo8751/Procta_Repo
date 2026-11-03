@@ -50,26 +50,29 @@ def v(*a):
 def walls():
     t, h = 0.2, H.HALL_Z
     out = []
-    # front wall (x = +8, board + door) and back wall (x = -8, door)
-    for x, door_y, nm in ((H.X_MAX + t / 2, -5.0, "front"), (H.X_MIN - t / 2, 4.6, "back")):
+    # front wall (board + door) and back wall (door)
+    for x, door_y, nm in ((H.X_MAX + t / 2, H.Y_MIN + 1.2, "front"), (H.X_MIN - t / 2, H.Y_MAX - 1.5, "back")):
         segs = [(H.Y_MIN, door_y - 0.5), (door_y + 0.5, H.Y_MAX)]
         for i, (a, b) in enumerate(segs):
             out.append(f'Wall {{ translation {v(x, (a + b) / 2, 0)} name "{nm} wall {i}" size {v(t, b - a, h)} }}')
         out.append(f'Door {{ translation {v(x, door_y, 0)} name "{nm} door" size {v(t, 1.0, h)} canBeOpen FALSE }}')
-    # left side wall (y = +6): plain, holds the clock
+    # left side wall (+y): plain, holds the clock
     out.append(f'Wall {{ translation {v(0, H.Y_MAX + t / 2, 0)} rotation 0 0 1 1.5708 name "left wall" '
                f'size {v(t, H.HALL_X + 2 * t, h)} }}')
-    # right side wall (y = -6): windows
+    # right side wall (-y): 6 windows evenly spaced
+    n_win, win_w = 6, 2.2
+    length = H.HALL_X + 2 * t
+    pier = (length - n_win * win_w) / (n_win + 1)
     x, i = H.X_MIN - t, 0
-    for kind, w in [("wall", 0.8)] + [("window", 2.2), ("wall", 0.6)] * 5 + [("window", 2.2), ("wall", 0.8)]:
-        w = min(w, H.X_MAX + t - x)
+    for k in range(2 * n_win + 1):
+        kind, w = ("wall", pier) if k % 2 == 0 else ("window", win_w)
         cx = x + w / 2
         if kind == "wall":
             out.append(f'Wall {{ translation {v(cx, H.Y_MIN - t / 2, 0)} rotation 0 0 1 1.5708 name "right wall {i}" '
                        f'size {v(t, w, h)} }}')
         else:
             out.append(f'Window {{ translation {v(cx, H.Y_MIN - t / 2, 0)} rotation 0 0 1 1.5708 name "window {i}" '
-                       f'size {v(t, w, h)} bottomWallHeight 0.9 windowHeight 1.7 }}')
+                       f'size {v(t, w, h)} bottomWallHeight 0.9 windowHeight 1.9 }}')
         x += w
         i += 1
     out.append(f'Ceiling {{ translation {v(0, 0, h)} size {v(H.HALL_X + 0.4, H.HALL_Y + 0.4)} }}')
@@ -79,10 +82,10 @@ def walls():
 def lights():
     out = ['DEF MAIN_LIGHT DirectionalLight { direction 0.25 -0.35 -1 intensity 1.6 castShadows FALSE }']
     i = 0
-    for x in (-5.5, -1.5, 2.5, 6.0):
-        for y in (-3.2, 0.0, 3.2):
+    for x in (-6.0, -2.0, 2.0, 6.0):
+        for y in (-4.8, 0.0, 4.8):
             out.append(f'DEF LAMP_{i} PointLight {{ location {v(x, y, H.HALL_Z - 0.25)} intensity 1.6 '
-                       f'attenuation 0 0 0.12 radius 9 castShadows FALSE }}')
+                       f'attenuation 0 0 0.10 radius 10 castShadows FALSE }}')
             out.append(f'Solid {{ translation {v(x, y, H.HALL_Z - 0.03)} name "lamp {i}" children [ Shape {{ '
                        f'appearance PBRAppearance {{ baseColor 1 1 1 emissiveColor 1 1 0.95 emissiveIntensity 1.5 }} '
                        f'geometry Box {{ size 1.2 0.3 0.04 }} }} ] }}')
@@ -131,7 +134,7 @@ def robots():
                f'name "static camera" controller "static_camera" supervisor TRUE children [ '
                f'Shape {{ appearance PBRAppearance {{ baseColor 0.1 0.1 0.1 }} geometry Box {{ size 0.12 0.1 0.08 }} }} '
                f'Camera {{ name "camera" fieldOfView {c["fov"]} width {c["width"]} height {c["height"]} far 30 }} ] }}')
-    out.append('DEF DIRECTOR Robot { translation -7.6 -5.4 2.9 name "director" controller "hall_director" '
+    out.append('DEF DIRECTOR Robot { translation -8.5 -7.3 3.3 name "director" controller "hall_director" '
                'supervisor TRUE children [ Camera { name "photo" fieldOfView 1.0 width 1280 height 720 far 40 } ] }')
     return out
 
@@ -143,7 +146,7 @@ def main():
     ap.add_argument("--out", default=str(SIM / "worlds/exam_hall.wbt"))
     args = ap.parse_args()
     rng = random.Random(args.seed)
-    eye, tgt = (-7.6, -5.4, 2.9), (2.0, 0.5, 0.4)
+    eye, tgt = (-8.5, -7.3, 3.3), (2.5, 0.5, 0.4)
     lines = ["#VRML_SIM R2025a utf8", ""] + [f'EXTERNPROTO "{p}"' for p in EXTERN] + [""]
     lines += ['WorldInfo { info [ "PROCTA exam hall: 30 students, Unitree G1 patrol robot, static front camera" ] '
               'title "PROCTA exam hall" basicTimeStep 32 FPS 30 }',

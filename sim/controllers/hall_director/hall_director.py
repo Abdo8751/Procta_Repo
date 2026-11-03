@@ -52,11 +52,11 @@ class Students:
 
 
 PHOTOS = {                                        # name: (eye, target)
-    "overview_back": ((-7.6, -5.4, 2.9), (2.0, 0.5, 0.4)),
-    "overview_front": ((7.5, 5.2, 2.8), (-2.0, -0.8, 0.4)),
-    "closeup_R1S2_phone": ((5.0, 2.0, 1.35), (3.5, 2.75, 0.95)),
-    "closeup_R2S5_pass": ((3.6, -1.6, 1.4), (1.9, -3.15, 0.95)),
-    "closeup_R4S1_hand": ((0.6, 4.9, 1.6), (-0.9, 3.55, 1.2)),
+    "overview_back": ((-8.5, -7.3, 3.3), (2.5, 0.5, 0.4)),
+    "overview_front": ((8.5, 7.2, 3.2), (-2.0, -1.0, 0.4)),
+    "closeup_R1S2_phone": ((6.3, 2.3, 1.35), (4.75, 3.075, 0.95)),
+    "closeup_R2S5_pass": ((4.7, -4.1, 1.55), (3.0, -4.1, 1.0)),
+    "closeup_R4S1_hand": ((1.0, 3.4, 1.6), (-0.75, 5.125, 1.3)),
 }
 
 
@@ -91,8 +91,8 @@ def main():
     if cfg["mode"] == "feasibility":
         for seat, (pose, item) in FEASIBILITY_POSES.items():
             students.set_pose(seat, pose, item)
-            if pose == "pass_right":             # the neighbour reaches for the sheet
-                students.set_pose(H.neighbour(seat), "pass_left")
+            if pose == "pass_right":             # the right-hand neighbour reaches for the sheet
+                students.set_pose(H.neighbour(seat, "right"), "pass_left")
         (out / "feasibility_poses.json").write_text(json.dumps(
             {s: {"pose": p, "item": i, "head": H.head_xyz(s)} for s, (p, i) in FEASIBILITY_POSES.items()},
             indent=1), encoding="utf-8")
@@ -100,7 +100,7 @@ def main():
     # simulation speed: sim seconds per wall second over a 20 s window, students idle-animating
     photo = sup.getDevice("photo")
     photo.enable(64)
-    busy = set(FEASIBILITY_POSES) | {H.neighbour(s) for s, (p, _) in FEASIBILITY_POSES.items() if p == "pass_right"}
+    busy = set(FEASIBILITY_POSES) | {H.neighbour(s, "right") for s, (p, _) in FEASIBILITY_POSES.items() if p == "pass_right"}
     idle = [s for s in students.nodes if s not in busy] if cfg["mode"] == "feasibility" else list(students.nodes)
     for _ in range(int(1000 / dt)):                # 1 s for the poses to settle
         sup.step(dt)
@@ -111,8 +111,9 @@ def main():
     while sup.step(dt) != -1:
         t = sup.getTime()
         steps += 1
-        # light idle motion (writing hand) on every student without a scripted pose
-        for k, seat in enumerate(idle):
+        # light idle motion (writing hand) on every student without a scripted pose, at ~8 Hz
+        # (each field write is a Supervisor round trip; per-step updates cost ~30 % speed)
+        for k, seat in enumerate(idle if steps % 4 == 0 else ()):
             students._f(seat, "rightElbow").setSFFloat(-1.05 + 0.08 * math.sin(2.1 * t + k))
         if not perf_written and t - t0_sim >= 20.0:
             wall = time.time() - t0_wall

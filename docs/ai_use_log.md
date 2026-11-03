@@ -103,3 +103,4 @@ looking_down or material_exchange signal. Speed: 0.33 s per processed frame (~22
 | `sim/tools/feasibility.py` | New. YOLOv8n-pose + PROCTA phone detectors on the saved frames with projected seat positions; per row / distance report. |
 | `sim/worlds/pose_test.wbt`, `sim/README.md`, `pytest.ini`, `.gitignore` | New / changed. Pose-test world, run instructions and results, tests limited to `tests/`, simulation outputs and G1 meshes not in git. |
 | `tests/test_sim_phase1.py` | New. Layout, clearances, projection, G1 speed/turn limits and torso limits with a fake Supervisor. |
+| `sim/hall_layout.py`, `sim/tools/build_world.py`, `sim/protos/SeatedStudent.proto`, `sim/controllers/*`, `tests/test_sim_phase1.py`, `sim/README.md` | Bigger hall (18 x 16 m) with single desks and 1.25 m clear gaps (user request); every gap a walkable aisle; torso-lean joint so paper can be passed across the gap; idle animation at 8 Hz; tests for the gaps. |
