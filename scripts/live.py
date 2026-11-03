@@ -42,7 +42,7 @@ from procta.config import Config  # noqa: E402
 from procta.context import DEFAULT_PATH, ExamContext  # noqa: E402
 from procta.detect import Detector  # noqa: E402
 from procta.draw import annotate  # noqa: E402
-from procta.events import EventConsolidator  # noqa: E402
+from procta.events import EventConsolidator, RepeatFlagGate  # noqa: E402
 from procta.signals import SignalExtractor  # noqa: E402
 from procta.temporal import MODES, BaselinePersistence, ConfidenceAwareAlerter, make_policy, signal_mode  # noqa: E402
 
@@ -105,6 +105,9 @@ def main():
     ap.add_argument("--detections", default=None,
                     help="--video only: use detections saved by extract_detections.py instead of running the "
                          "networks (smooth, real-time replay; identical input to the offline evaluation)")
+    ap.add_argument("--min-flags", type=int, default=None,
+                    help="context mode: flags of one student (within the flag window) before an alert is "
+                         "logged; 1 = alert on the first flag (default: Config.min_flags_to_alert)")
     ap.add_argument("--headless", action="store_true", help="no window (tests / batch replay)")
     ap.add_argument("--width", type=int, default=1280)
     ap.add_argument("--height", type=int, default=720)
@@ -150,6 +153,9 @@ def main():
     temporal = args.mode in ("improved", "context")
     cons = EventConsolidator(ctx.consolidation_window_s) if temporal else None
     clips = ClipRecorder(out / "evidence") if temporal else None
+    n_flags = cfg.min_flags_to_alert if args.min_flags is None else args.min_flags
+    gate = RepeatFlagGate(n_flags, cfg.flag_window_s) if args.mode == "context" and n_flags > 1 else None
+    flag_clip, released_keys = {}, set()        # episode key -> clip being recorded; keys alerted
     rel = lambda p: Path(p).relative_to(ROOT / "results").as_posix()  # noqa: E731
 
     writer, times = None, []
@@ -158,7 +164,6 @@ def main():
     wr.writerow(["track_id", "event_type", "t_alert", "t_start", "confidence", "positive_ratio", "evidence",
                  "observation_point", "event_id", "sighting"])
     recent = []                         # (until_t, text) banners
-    current_clip = {}                   # event id -> clip name being recorded
     start, prev = time.time(), time.time()
     alert_log.started_at = datetime.fromtimestamp(start)
     arrived, last_clear, insufficient_flagged = 0.0, 0.0, False
@@ -170,13 +175,25 @@ def main():
         for key, st, last_on, alerted in closed:
             if not (alerted and cons):
                 continue
+            name = flag_clip.pop(key, None)
+            if name:
+                clips.stop(name, last_on)
+            if key not in released_keys:        # held flag (no alert yet): nothing to extend
+                continue
+            released_keys.discard(key)
             ev = cons.on_episode_end(key, last_on, route[pi].id)
             if ev is None:
                 continue
-            if ev.id in current_clip:
-                clips.stop(current_clip.pop(ev.id), last_on)
             if ev.log_id:
                 alert_log.update_event(ev.log_id, ev.sightings, ev.t_last_seen)
+
+    def drop_flag(a, info, t, why):
+        """A flag that never became an alert: keep a note, delete its evidence (data minimisation)."""
+        who = a.track_id if isinstance(a.track_id, str) else f"track{a.track_id}"
+        alert_log.observe(t, info["point"], "single_flag", f"{who}: {a.event_type} at {a.t_alert:.0f}s - {why}")
+        for f in [info["ev_file"]] + ([out / "evidence" / Path(info["clip"]).with_suffix(x)
+                                        for x in (".webp", ".mp4", ".gif")] if info["clip"] else []):
+            Path(f).unlink(missing_ok=True)
 
     def move_to(new_i, t):
         nonlocal pi, arrived, last_clear, insufficient_flagged
@@ -287,20 +304,43 @@ def main():
             alerts = pol.step(t, signals, sig.present)
             img = annotate(frame, dets, signals, show_pose=show_pose) if alerts else None   # evidence still
 
-            for a in alerts:
+            flagged = []
+            for a in alerts:                    # confirmed episodes = flags: evidence + clip start now
                 who = a.track_id if isinstance(a.track_id, str) else f"track{a.track_id}"
                 ev_file = out / "evidence" / f"{a.t_alert:07.1f}s_{point.id}_{who}_{a.event_type}.jpg"
                 cv2.imwrite(str(ev_file), img)
-                region = region_of(dets, a.track_id)
+                info = {"ev_file": ev_file, "region": region_of(dets, a.track_id), "point": point.id, "clip": None}
+                if clips is not None:
+                    clip_name = f"{a.t_alert:07.1f}s_{point.id}_{who}_{a.event_type}"
+                    info["clip"] = clips.start(clip_name, a.t_start)
+                    flag_clip[(a.track_id, a.event_type)] = clip_name
+                flagged.append((a, info))
+            released = flagged
+            if gate is not None:                # context: alert only after a repeat by the same student
+                released = []
+                for a, info in gate.expire(t):
+                    drop_flag(a, info, t, f"no repeat within {cfg.flag_window_s:.0f} s, not alerted")
+                for a, info in flagged:
+                    r, _ = gate.flag(a, point.id, info)
+                    released += r
+                    if not r:
+                        who = a.track_id if isinstance(a.track_id, str) else f"track{a.track_id}"
+                        alert_log.observe(t, point.id, "single_flag",
+                                          f"{who}: {a.event_type} - first flag, held until a repeat")
+                        recent.append((t + 4, f"[{point.id}] {who} flagged once ({a.event_type}) - alert on a repeat"))
+                        print(f"[{t:7.1f}s] [{point.id}] {who}: first flag ({a.event_type}), held until a repeat")
+
+            for a, info in released:
+                ev_file, region = info["ev_file"], info["region"]
+                if (a.track_id, a.event_type) in flag_clip:     # episode still running: extend on its end
+                    released_keys.add((a.track_id, a.event_type))
                 eid, sighting = "", 1
                 if cons is None:
-                    alert_log.add(a, rel(ev_file), point.id, region)
+                    alert_log.add(a, rel(ev_file), info["point"], region)
                 else:
-                    ev, is_new = cons.on_alert(a, point.id)
+                    ev, is_new = cons.on_alert(a, info["point"])
                     eid, sighting = ev.id, ev.sightings
-                    clip_name = f"ev{ev.id:03d}_s{ev.sightings}_{a.event_type}"
-                    clip_file = clips.start(clip_name, a.t_start)
-                    current_clip[ev.id] = clip_name
+                    clip_file = info["clip"]
                     if is_new:
                         note = (f"neighbour side: {point.neighbour_side or '-'}; allowed look: "
                                 f"{', '.join(point.allowed_look_sides) or '-'} ({point.allowed_look_reason})"
@@ -311,7 +351,7 @@ def main():
                         alert_log.update_event(ev.log_id, ev.sightings, ev.t_last_seen,
                                                rel(out / "evidence" / clip_file))
                 wr.writerow([a.track_id, a.event_type, f"{a.t_alert:.2f}", f"{a.t_start:.2f}", a.confidence,
-                             a.positive_ratio, ev_file.name, point.id, eid, sighting])
+                             a.positive_ratio, ev_file.name, info["point"], eid, sighting])
                 log.flush()
                 conf = "" if a.confidence != a.confidence else f" (confidence {a.confidence:.2f})"
                 if sighting > 1:
@@ -393,6 +433,9 @@ def main():
             end_episodes(pol.flush(), t_end)
             clips.stop_all(t_end)
             clips.join()
+            if gate is not None:
+                for a, info, _ in gate.held:
+                    drop_flag(a, info, t_end, "session ended without a repeat, not alerted")
         alert_log.observe(t_end, route[pi].id, "leave", "session end")
         if args.mode == "context" and sig.suppressed:
             print("Context suppressed:", dict(sig.suppressed))

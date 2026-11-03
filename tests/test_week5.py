@@ -324,3 +324,31 @@ def test_hands_in_lap_with_head_raised_is_not_looking_down_and_points_override_t
     assert not any((1, "looking_down") in sig(f) for f in fr)
     pt = ObservationPoint("T1", thresholds={"head_yaw_thr": 0.12})
     assert SignalExtractor(cfg, "improved", point=pt).cfg.head_yaw_thr == 0.12 and cfg.head_yaw_thr == 0.25
+
+
+def test_repeat_flag_gate_alerts_only_after_second_flag():
+    from procta.events import RepeatFlagGate
+    g = RepeatFlagGate(min_flags=2, window_s=300)
+    first = Alert("F1", "head_turned", 10.0, 7.0)
+    assert g.flag(first, "T1")[0] == []                                   # held
+    assert g.flag(Alert("F2", "phone_in_hand", 20.0, 17.0), "T1")[0] == []  # other student: own count
+    rel, _ = g.flag(Alert("F1", "looking_down", 40.0, 37.0), "T1")       # repeat (any event type)
+    assert [a.event_type for a, _ in rel] == ["head_turned", "looking_down"]
+    assert [a.event_type for a, _ in g.flag(Alert("F1", "head_turned", 60.0, 57.0), "T1")[0]] == ["head_turned"]
+    # exchange counts for both students: F2's held flag is released with it
+    rel, _ = g.flag(Alert("F2+F3", "material_exchange", 80.0, 79.0), "T1")
+    assert [a.event_type for a, _ in rel] == ["phone_in_hand", "material_exchange"]
+    # a single flag expires after the window
+    g.flag(Alert("B1", "head_turned", 100.0, 97.0), "T1")
+    assert [a.track_id for a, _ in g.expire(401.0)] == ["B1"]
+    assert g.flag(Alert("B1", "head_turned", 402.0, 399.0), "T1")[0] == []
+
+
+def test_context_mode_needs_two_flags_improved_does_not():
+    cfg = Config()
+    ctx, pt = _ctx(neighbour=None, allowed=())
+    one_turn = [{"t": i / FPS, "wh": [640, 480], "persons": [p], "phones": []}
+                for i, p in enumerate(_head_frames(cfg, 40, 6 * FPS))]
+    assert len(run_policy(one_turn, "improved", cfg, context=ctx, point=pt)) == 1
+    assert run_policy(one_turn, "context", cfg, context=ctx, point=pt) == []
+    assert len(run_policy(one_turn, "context", cfg, context=ctx, point=pt, min_flags=1)) == 1

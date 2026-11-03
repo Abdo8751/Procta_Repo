@@ -65,6 +65,10 @@ class Config:
     gap_tolerance_s: float = 1.0            # detector drop-outs shorter than this don't end an episode
     min_positive_ratio: float = 0.6         # share of the episode the signal must actually be on
     min_alert_confidence: float = 0.0       # optionally suppress low-confidence alerts
+    # context mode: alert about a student only after a repeat - min_flags confirmed episodes
+    # (any event type) within flag_window_s; a single flag is logged as an observation, not alerted
+    min_flags_to_alert: int = 2
+    flag_window_s: float = 60.0
 
     def to_dict(self):
         return asdict(self)

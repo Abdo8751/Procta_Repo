@@ -73,3 +73,48 @@ class EventConsolidator:
                 ev.t_last_seen = max(ev.t_last_seen, last_on)
                 return ev
         return None
+
+
+class RepeatFlagGate:
+    """Alert about a student only once they have been flagged `min_flags` times within `window_s`.
+
+    A flag is one confirmed episode from the temporal alerter (any event type). The first flag
+    of a student is held, not alerted; when the same student is flagged again within the
+    window, the held flag(s) and the new one are released together as alerts. Later flags of
+    a student who is still within the window are released immediately. A held flag that sees
+    no repeat within the window expires (the caller logs it as an observation and deletes its
+    evidence). An exchange between two seats ("B1+B3") is a flag for both students. Flags are
+    counted per observation point, because identities (seats / track ids) are per viewpoint.
+    """
+
+    def __init__(self, min_flags: int = 2, window_s: float = 300.0):
+        self.min_flags, self.window_s = min_flags, window_s
+        self.flags = {}              # (point, person) -> [flag times]
+        self.held = []               # [(alert, info, point)] waiting for a repeat
+
+    @staticmethod
+    def people(ident):
+        if isinstance(ident, str):
+            return [p for p in ident.split("+") if p and p != "INV"]
+        return [ident]
+
+    def expire(self, t):
+        """Held flags older than the window. Returns [(alert, info)]."""
+        old = [h for h in self.held if abs(t - h[0].t_alert) > self.window_s]
+        self.held = [h for h in self.held if not any(h is o for o in old)]
+        return [(a, i) for a, i, _ in old]
+
+    def flag(self, alert, point="A", info=None):
+        """Returns (released, expired): lists of (alert, info). Released alerts keep their own t_alert."""
+        t = alert.t_alert
+        expired = self.expire(t)
+        keys = [(point, p) for p in self.people(alert.track_id)]
+        for k in keys:
+            self.flags[k] = [x for x in self.flags.get(k, []) if abs(t - x) <= self.window_s] + [t]
+        hit = {k for k in keys if len(self.flags[k]) >= self.min_flags}
+        if self.min_flags > 1 and not hit:
+            self.held.append((alert, info, point))
+            return [], expired
+        rel = [h for h in self.held if any((h[2], p) in hit for p in self.people(h[0].track_id))]
+        self.held = [h for h in self.held if not any(h is r for r in rel)]
+        return [(a, i) for a, i, _ in rel] + [(alert, info)], expired

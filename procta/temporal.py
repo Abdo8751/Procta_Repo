@@ -158,21 +158,26 @@ def signal_mode(mode: str) -> str:
     return {"frame": "baseline", "baseline": "baseline", "improved": "improved", "context": "context"}[mode]
 
 
-def run_policy(frames, mode: str, cfg: Config, context=None, point=None, return_events=False):
+def run_policy(frames, mode: str, cfg: Config, context=None, point=None, return_events=False, min_flags=None):
     """Replay cached detections through signals + temporal policy (+ consolidation for the
     temporal modes) -> list[Alert] (one per reviewable record). return_events=True also
-    returns the consolidated events and the signal extractor (for suppression counts)."""
-    from .events import EventConsolidator
+    returns the consolidated events and the signal extractor (for suppression counts).
+    Context mode only: alerts about a student need cfg.min_flags_to_alert flags (min_flags overrides)."""
+    from .events import EventConsolidator, RepeatFlagGate
     from .signals import SignalExtractor
     sig = SignalExtractor(cfg, signal_mode(mode), context=context, point=point)
     pol = make_policy(mode, cfg)
     window = context.consolidation_window_s if context is not None else 30.0
     cons = EventConsolidator(window) if mode in ("improved", "context") else None
     pid = sig.point.id if sig.point is not None else "A"
+    n_flags = cfg.min_flags_to_alert if min_flags is None else min_flags
+    gate = RepeatFlagGate(n_flags, cfg.flag_window_s) if mode == "context" and n_flags > 1 else None
     alerts = []
     for fr in frames:
         s = sig(fr)
         new = pol.step(fr["t"], s, sig.present)
+        if gate is not None:
+            new = [a for f in new for a, _ in gate.flag(f, pid)[0]]
         if cons is None:
             alerts += new
             continue
