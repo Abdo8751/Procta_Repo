@@ -150,8 +150,9 @@ both cameras and Recognition runs at ~0.9x real time.
 
 Run one condition on one scenario (`sim/run_config.json`):
 `{"mode": "scenario", "seed": 1, "condition": "C", "snapshots_s": 2, "out": "results/sim_phase4/C_s1", "quit_when_done": true}`
-then `powershell -ExecutionPolicy Bypass -File simun_webots.ps1 -Batch` (or without `-Batch` to
-watch it), and `python sim	ools\eval_run.py results\sim_phase4\C_s1`.
+then `powershell -ExecutionPolicy Bypass -File sim
+un_webots.ps1 -Batch` (or without `-Batch` to
+watch it), and `python sim\tools\eval_run.py results\sim_phase4\C_s1`.
 
 | condition | camera | decision |
 |---|---|---|
