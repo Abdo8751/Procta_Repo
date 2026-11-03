@@ -3,8 +3,8 @@
   python sim/scenario.py --seed 7 [--out results/sim_scenarios]   # writes scenario_<seed>.json + gt_<seed>.csv
 
 A scenario (~4 min) contains, on random seats:
-  targets     phone_in_hand (6-15 s), head_turned towards a side neighbour's desk (4-9 s),
-              material_exchange - paper passed across the gap to a side neighbour (2.5-4.5 s)
+  targets     phone_in_hand (10-25 s), head_turned towards a side neighbour's desk (6-14 s),
+              material_exchange - paper passed across the gap to a side neighbour (2.5-5 s)
   lookalikes  calculator in hand (permitted), looking at the wall clock, short glances (< 2 s),
               handing paper to the invigilator
   challenges  the invigilator walking along an aisle (blocks the view), >= 3 targets in the back
@@ -134,19 +134,19 @@ def _side_with_neighbour(rng, seat):
 
 def _target(kind, rng, plan, seat):
     if kind == "phone_in_hand":
-        dur = rng.uniform(6, 15)
+        dur = rng.uniform(10, 25)
         a = plan.slot([seat], dur)
         return None if a is None else ScriptedEvent(kind, seat, a, a + dur, "hold_phone", "phone",
                                                     gt_type="phone_in_hand", gt_seat=seat, note="phone held above the desk")
     if kind == "head_turned":
         side = _side_with_neighbour(rng, seat)
-        dur = rng.uniform(4, 9)
+        dur = rng.uniform(6, 14)
         a = plan.slot([seat], dur)
         return None if a is None else ScriptedEvent(kind, seat, a, a + dur, f"head_{side}", gt_type="head_turned",
                                                     gt_seat=seat, note=f"looks at {H.neighbour(seat, side)}'s desk")
     side = _side_with_neighbour(rng, seat)
     other = H.neighbour(seat, side)
-    dur = rng.uniform(2.5, 4.5)
+    dur = rng.uniform(2.5, 5.0)
     a = plan.slot([seat, other], dur)
     if a is None:
         return None

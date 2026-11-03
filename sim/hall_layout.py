@@ -72,18 +72,31 @@ BACK_AISLE_X = student_xy(f"R{ROWS}S1")[0] - 1.3
 ROBOT_START = (-7.0, 0.0, 0.0)                     # back of the hall, facing the front
 INNER_AISLE_Y = (GAP_Y[1], GAP_Y[3])               # the two gaps the default patrol uses
 
-# Permitted observation points (x, y, yaw the robot faces). In the aisles, never closer than
-# 1 m to a student. Ids are used in logs and the in-sim map.
-_MID_X = (desk_xy("R2S1")[0] + desk_xy("R4S1")[0]) / 2
+# Permitted observation points (x, y, yaw the robot faces). Every point faces the back of the
+# hall (yaw = pi), i.e. the students' faces: from behind neither head direction nor a phone held
+# in front of the body is visible. P1-P6 lie on the two main gaps (S2|S3 and S4|S5) and form the
+# patrol loop; R1-R4 lie on the outer gaps and are used only for re-observation (close, frontal
+# view of the outer columns). On a gap centre line the robot is >= 1.025 m from every student.
+_X_12 = (student_xy("R1S1")[0] + desk_xy("R2S1")[0]) / 2            # between rows 1 and 2
+_X_34 = (student_xy("R3S1")[0] + desk_xy("R4S1")[0]) / 2            # between rows 3 and 4
+_X_23 = (student_xy("R2S1")[0] + desk_xy("R3S1")[0]) / 2
+_X_45 = (student_xy("R4S1")[0] + desk_xy("R5S1")[0]) / 2
 OBSERVATION_POINTS = {
-    "P1": (BACK_AISLE_X, GAP_Y[1], 0.0),                    # back of the S2|S3 gap
-    "P2": (_MID_X, GAP_Y[0], math.pi),                      # middle of the S1|S2 gap, facing the back
-    "P3": (FRONT_AISLE_X, GAP_Y[1], math.pi),               # front, facing the students
+    "P1": (_X_12, GAP_Y[1], math.pi),
+    "P2": (_X_34, GAP_Y[1], math.pi),
+    "P3": (FRONT_AISLE_X, GAP_Y[1], math.pi),
     "P4": (FRONT_AISLE_X, GAP_Y[3], math.pi),
-    "P5": (_MID_X, GAP_Y[4], math.pi),                      # middle of the S5|S6 gap
-    "P6": (BACK_AISLE_X, GAP_Y[3], 0.0),
+    "P5": (_X_34, GAP_Y[3], math.pi),
+    "P6": (_X_12, GAP_Y[3], math.pi),
 }
-PATROL_ORDER = ["P1", "P2", "P3", "P4", "P5", "P6"]
+REOBSERVATION_POINTS = {
+    "R1": (_X_23, GAP_Y[0], math.pi),
+    "R2": (_X_45, GAP_Y[0], math.pi),
+    "R3": (_X_23, GAP_Y[4], math.pi),
+    "R4": (_X_45, GAP_Y[4], math.pi),
+}
+PERMITTED_POINTS = {**OBSERVATION_POINTS, **REOBSERVATION_POINTS}
+PATROL_ORDER = ["P3", "P1", "P2", "P5", "P6", "P4"]
 
 # Static baseline camera: high on the front wall, looking back over the hall.
 STATIC_CAMERA = {"position": (X_MAX - 0.15, 0.0, 3.3), "pitch": 0.42, "yaw": math.pi,

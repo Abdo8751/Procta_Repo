@@ -1,0 +1,145 @@
+"""Active re-observation (condition C): what the robot does about an uncertain candidate event.
+
+A candidate is an open temporal episode that has not (yet) become an alert. It is UNCERTAIN when
+  * its mean confidence is low (< low_conf), or
+  * the seat is far from the camera (> far_m), or
+  * the seat went out of sight while the episode is open (occlusion), or
+  * it is still unconfirmed when the robot is about to leave the observation point.
+Actions, cheapest first:
+  1. turn the torso (head camera) to the seat and extend the dwell (up to max_extend_s)
+  2. walk to the permitted observation point with the best view of that seat (view_score in
+     navigation.py: close, in front of the student, few people in between), then watch it for up
+     to reobserve_s: CONFIRMED when the temporal policy raises the alert, REJECTED when the
+     behaviour is not seen for reject_after_s.
+The robot never goes closer than the observation points allow (>= 1 m from every student).
+Pure logic: the controller supplies candidates and executes the returned action.
+"""
+
+import math
+from dataclasses import dataclass
+
+import hall_layout as H
+import navigation as N
+
+
+@dataclass
+class ActiveParams:
+    low_conf: float = 0.55
+    far_m: float = 7.0
+    occluded_s: float = 0.6          # open episode not seen for this long = occluded
+    max_extend_s: float = 6.0
+    reobserve_s: float = 8.0
+    reject_after_s: float = 3.5
+    min_gain: float = 0.8            # a new point must be this much better (view_score) to walk there
+    max_detour_m: float = 14.0       # ~25 s of walking; enough to reach the outer re-observation points
+    min_on_time_s: float = 1.0       # ignore blips: candidates seen for less (most false-positive bursts)
+    max_per_loop: int = 3            # re-observation walks per patrol loop
+
+
+@dataclass
+class Candidate:
+    key: tuple                       # (identity, event_type)
+    conf: float
+    on_time: float
+    needed_s: float
+    last_seen: float
+    alerted: bool = False
+
+    @property
+    def seat(self):
+        return str(self.key[0]).split("+")[0]
+
+
+def candidates_from(episodes, t):
+    """Pipeline.episodes() -> [Candidate] still waiting for confirmation."""
+    out = []
+    for key, on_time, needed, conf, alerted in episodes:
+        if not alerted:
+            out.append(Candidate(key, conf, on_time, needed, t))
+    return out
+
+
+def seat_distance(robot_xy, seat):
+    return math.dist(robot_xy, H.student_xy(seat))
+
+
+def uncertainty(c, robot_xy, t, p, leaving=False):
+    """-> reason string if the candidate is uncertain, else None."""
+    if c.alerted or c.seat not in H.seat_ids() or c.on_time < p.min_on_time_s:
+        return None
+    if t - c.last_seen > p.occluded_s:
+        return "occluded"
+    if c.conf < p.low_conf:
+        return "low confidence"
+    if seat_distance(robot_xy, c.seat) > p.far_m:
+        return "far seat"
+    if leaving:
+        return "not confirmed before leaving"
+    return None
+
+
+def torso_yaw_to(robot_pose, seat):
+    x, y, yaw = robot_pose
+    rel = N.facing((x, y), H.student_xy(seat)) - yaw
+    return (rel + math.pi) % (2 * math.pi) - math.pi
+
+
+class ActiveObserver:
+    def __init__(self, graph, params=None):
+        self.g = graph
+        self.p = params or ActiveParams()
+        self.walks_this_loop = 0
+        self.last_seen = {}          # key -> last time the signal was on
+
+    def new_loop(self):
+        self.walks_this_loop = 0
+
+    def update_seen(self, signals, t):
+        for k in signals:
+            self.last_seen[k] = t
+
+    def pick(self, cands, robot_pose, t, leaving):
+        """Most uncertain candidate -> (candidate, reason) or (None, None)."""
+        best = None
+        for c in cands:
+            c.last_seen = self.last_seen.get(c.key, c.last_seen)
+            r = uncertainty(c, robot_pose[:2], t, self.p, leaving)
+            if r is None:
+                continue
+            score = (c.on_time / max(c.needed_s, 1e-6)) + (0.5 if r == "occluded" else 0)
+            if best is None or score > best[0]:
+                best = (score, c, r)
+        return (best[1], best[2]) if best else (None, None)
+
+    def decide(self, cands, robot_pose, t, here, extended_s, leaving):
+        """-> ("none",) | ("extend", seat, torso_yaw, reason) | ("goto", seat, point, reason) | ("leave",)."""
+        c, reason = self.pick(cands, robot_pose, t, leaving)
+        if c is None:
+            return ("leave",) if leaving else ("none",)
+        seat = c.seat
+        if extended_s < self.p.max_extend_s and reason != "occluded" and seat_distance(robot_pose[:2], seat) <= self.p.far_m:
+            return ("extend", seat, torso_yaw_to(robot_pose, seat), reason)
+        if self.walks_this_loop >= self.p.max_per_loop:
+            return ("leave",) if leaving else ("none",)
+        cur = N.view_score(robot_pose[:2], seat)
+        point = N.best_point_for(seat)
+        gain = N.view_score(H.PERMITTED_POINTS[point][:2], seat) - cur
+        if point == here or gain < self.p.min_gain:
+            if extended_s < self.p.max_extend_s:
+                return ("extend", seat, torso_yaw_to(robot_pose, seat), reason)
+            return ("leave",) if leaving else ("none",)
+        start = self.g.nearest(*robot_pose[:2])
+        path = self.g.shortest_path(start, point)
+        if path is None or self.g.length(path) > self.p.max_detour_m:
+            return ("leave",) if leaving else ("none",)
+        self.walks_this_loop += 1
+        return ("goto", seat, point, reason, c.key)
+
+    def outcome(self, key, t, t_arrived, alerted_keys):
+        """While re-observing: "confirmed" | "rejected" | "watching"."""
+        if key in alerted_keys or any(k[1] == key[1] and str(key[0]).split("+")[0] in str(k[0]) for k in alerted_keys):
+            return "confirmed"
+        seen = self.last_seen.get(key, -1e9)
+        if t - max(seen, t_arrived) > self.p.reject_after_s or t - t_arrived > self.p.reobserve_s:
+            return "rejected"
+        return "watching"

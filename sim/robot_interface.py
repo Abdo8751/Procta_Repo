@@ -15,6 +15,7 @@ from abc import ABC, abstractmethod
 
 MAX_SPEED = 0.6          # m/s, walking speed limit (the real G1 walks up to ~2 m/s)
 MAX_TURN = 0.9           # rad/s, heading change limit
+MAX_BACK_SPEED = 0.4     # m/s, walking backwards
 WAIST_YAW_LIMIT = 2.618  # rad, G1 waist_yaw_joint range (+-150 deg)
 WAIST_YAW_SPEED = 1.2    # rad/s, torso turn speed used here
 STAND_Z = 0.793          # pelvis height when standing (legs straight)
@@ -28,9 +29,10 @@ class RobotInterface(ABC):
     """Non-blocking commands; the controller calls step() once per control tick."""
 
     @abstractmethod
-    def move_to(self, x, y, yaw):
+    def move_to(self, x, y, yaw, backward=False):
         """Walk to (x, y) and face yaw. Replaces the current goal. Straight line: path planning
-        through the aisles is the caller's job (it sends one waypoint at a time)."""
+        through the aisles is the caller's job (it sends one waypoint at a time). backward=True
+        walks there backwards (slower), keeping the body facing away from the goal."""
 
     @abstractmethod
     def turn_torso(self, yaw):
@@ -91,14 +93,16 @@ class WebotsG1(RobotInterface):
         ax, ay, az, ang = self.rot.getSFRotation()
         self._x, self._y, self._yaw = x, y, wrap(ang * (1 if az >= 0 else -1))
         self._goal = None
+        self._backward = False
         self._torso_goal = self._torso = 0.0
         self._phase = 0.0
         self.distance_walked = 0.0
         self._apply()
 
     # ---- RobotInterface
-    def move_to(self, x, y, yaw):
+    def move_to(self, x, y, yaw, backward=False):
         self._goal = (float(x), float(y), wrap(float(yaw)))
+        self._backward = bool(backward)
 
     def turn_torso(self, yaw):
         self._torso_goal = max(-WAIST_YAW_LIMIT, min(WAIST_YAW_LIMIT, wrap(float(yaw))))
@@ -148,10 +152,12 @@ class WebotsG1(RobotInterface):
         dist = math.hypot(dx, dy)
         if dist > 0.02:
             heading = math.atan2(dy, dx)
-            err = wrap(heading - self._yaw)
+            face = wrap(heading + math.pi) if self._backward else heading
+            err = wrap(face - self._yaw)
             self._yaw = wrap(self._yaw + max(-MAX_TURN * self.dt, min(MAX_TURN * self.dt, err)))
-            if abs(err) < 0.35:                          # walk once roughly facing the goal
-                step = min(dist, MAX_SPEED * self.dt * (1 - abs(err) / 0.35 * 0.6))
+            if abs(err) < 0.35:                          # walk once roughly facing the goal (or away from it)
+                vmax = MAX_BACK_SPEED if self._backward else MAX_SPEED
+                step = min(dist, vmax * self.dt * (1 - abs(err) / 0.35 * 0.6))
                 self._x += step * math.cos(heading)
                 self._y += step * math.sin(heading)
                 self.distance_walked += step
@@ -195,7 +201,7 @@ class UnitreeG1Real(RobotInterface):
     """Not implemented - documents the mapping for a later physical integration.
 
     Locomotion (unitree_sdk2, high-level sport/loco client; or unitree_ros2 topics):
-      move_to(x, y, yaw)  -> a pose controller on the robot's odometry (or a SLAM pose in the hall
+      move_to(x, y, yaw, backward) -> a pose controller on the robot's odometry (or a SLAM pose in the hall
                              map) sends LocoClient.Move(vx, vy, vyaw) at ~20 Hz with |v| <= 0.6 m/s,
                              |vyaw| <= 0.9 rad/s, stopping at the goal; obstacles via the MID-360
                              LiDAR / D435 depth (not needed in the kinematic simulation).

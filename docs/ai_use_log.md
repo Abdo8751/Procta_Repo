@@ -124,3 +124,17 @@ looking_down or material_exchange signal. Speed: 0.33 s per processed frame (~22
 | `sim/scenario.py` | New. Seeded scenario generator (targets, lookalikes, invigilator walks and hand-overs, dimmed lights, blocked aisle), ground truth in the procta format, invigilator pose along its path, tuning / test seed ranges. |
 | `sim/controllers/hall_director/hall_director.py` | Rewritten. Scenario playback: student poses blended at 3.5 rad/s with held objects, invigilator walking with a gait, light dimming, the bag imported into an aisle, event photos; writes scenario + ground truth. |
 | `tests/test_sim_scenario.py` | New. Determinism, disjoint seed sets, counts / durations / back rows, one action per seat, side-neighbour exchanges, GT read by procta evaluation (perfect alerts = 1.0, lookalike alert = false alarm), invigilator paths in the aisles, challenges. |
+
+## Webots simulation, Phase 4 (2026-11-03)
+
+| file | AI-written change |
+|---|---|
+| `sim/navigation.py` | New. Aisle graph (shortest path, blocked edges, temporary node), occluders on the line of sight, view score, best permitted point for a seat. |
+| `sim/pipeline.py` | New. Conditions S/A/B/C on the unchanged PROCTA alerters + consolidation; alerts.db records with robot pose, evidence image, clip; alerts.csv; robot metrics. |
+| `sim/active.py` | New. Active re-observation policy: uncertainty reasons, extend / walk to the best point / leave, confirm or reject, budget per loop. |
+| `sim/brain.py` | New. G1 patrol state machine (PATROL / OBSERVE / RE-OBSERVE / CONFIRMED / REJECTED / BLOCKED), pause-and-look, blocked-aisle re-routing, waiting for the invigilator, backward walking, trace + per-frame signal log, display snapshots. |
+| `sim/hud.py` | New. In-sim display (camera + boxes + progress bars + alerts + state) and map, pasted into Webots Displays. |
+| `sim/hall_layout.py`, `sim/robot_interface.py`, `sim/perception.py`, `sim/scenario.py` | Points face the students, re-observation points R1-R4, patrol order; `move_to(..., backward)`; bursty misses + retuned noise (seed 1); longer target events. |
+| `sim/controllers/*`, `sim/tools/build_world.py` | Scenario mode runs the brain (A/B/C) or the static pipeline (S); static camera display; recognisable bag. |
+| `sim/tools/eval_run.py`, `sim/tools/signal_coverage.py` | New. Score a run with procta/evaluation.py; per-event signal coverage. |
+| `tests/test_sim_decision.py` | New. Edge clearance, routing around a blocked aisle, best view, uncertainty reasons, extend-then-walk with budget, confirm / reject, pipeline B (one alert after 3 s, consolidation, robot pose in alerts.db) and A (every onset). |

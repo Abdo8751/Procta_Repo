@@ -138,7 +138,8 @@ def robots():
                f'name "static camera" controller "static_camera" supervisor TRUE children [ '
                f'Shape {{ appearance PBRAppearance {{ baseColor 0.1 0.1 0.1 }} geometry Box {{ size 0.12 0.1 0.08 }} }} '
                f'Camera {{ name "camera" fieldOfView {c["fov"]} width {c["width"]} height {c["height"]} far 30 '
-               f'recognition Recognition {{ maxRange 20 maxObjects 200 occlusion 2 frameThickness 0 }} }} ] }}')
+               f'recognition Recognition {{ maxRange 20 maxObjects 200 occlusion 2 frameThickness 0 }} }} '
+               f'Display {{ name "hud" width {c["width"]} height {c["height"]} }} ] }}')
     out.append('DEF DIRECTOR Robot { translation -8.5 -7.3 3.3 name "director" controller "hall_director" '
                'supervisor TRUE children [ Camera { name "photo" fieldOfView 1.0 width 1280 height 720 far 40 } ] }')
     return out

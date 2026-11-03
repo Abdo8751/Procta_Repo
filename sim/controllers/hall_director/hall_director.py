@@ -158,7 +158,7 @@ class Scene:
         if on and i not in self.blocks:
             root = self.sup.getRoot().getField("children")
             root.importMFNodeFromString(-1, f'DEF BLOCK_{i} Solid {{ translation {b["x"]} {b["y"]} 0 name "bag {i}" '
-                                            f'model "obstacle" children [ Pose {{ translation 0 0 0.22 children [ Shape {{ '
+                                            f'model "obstacle" recognitionColors [ 0.5 0.3 0.1 ] children [ Pose {{ translation 0 0 0.22 children [ Shape {{ '
                                             f'appearance PBRAppearance {{ baseColor 0.25 0.15 0.08 roughness 0.8 metalness 0 }} '
                                             f'geometry Box {{ size 0.45 0.55 0.44 }} }} ] }} ] }}')
             self.blocks[i] = self.sup.getFromDef(f"BLOCK_{i}")

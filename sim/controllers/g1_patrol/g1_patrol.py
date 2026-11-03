@@ -125,6 +125,35 @@ def perception_check(g1, out):
     (out / "perception_check.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
 
 
+def run_scenario(g1, cfg, out):
+    """Phase 4: patrol with the decision pipeline of condition A / B / C (S: the robot stands still)."""
+    import scenario as S
+    from brain import Brain
+    cond = cfg.get("condition", "C")
+    if cond == "S":                       # baseline: only the static camera observes
+        g1.cam.disable()
+        while g1.step():
+            pass
+        return
+    robot = g1.robot
+    brain = Brain(g1, cond, out, int(cfg.get("seed", 1)), simcfg.ROOT / "results",
+                  hud=robot.getDevice("hud"), minimap=robot.getDevice("map"),
+                  perception=cfg.get("perception", "sim_sensor"),
+                  evidence=cfg.get("evidence", True), clips=cfg.get("clips", True),
+                  snapshots_s=float(cfg.get("snapshots_s", 0)))
+    duration = S.DURATION_S
+    try:
+        while brain.step() and brain.t() < duration - 0.2:
+            pass
+    finally:
+        brain.close()
+        print(f"[g1] condition {cond}: {brain.metrics()['alerts']} alerts, walked {g1.distance_walked:.1f} m, "
+              f"{len(brain.reobservations)} re-observations, {len(brain.blocks)} blocked aisles")
+    (out / "robot_done.flag").write_text("done", encoding="utf-8")
+    while g1.step():
+        pass
+
+
 def main():
     cfg = simcfg.load()
     out = cfg["out_dir"]
@@ -134,6 +163,9 @@ def main():
         (out / "robot_done.flag").write_text("done", encoding="utf-8")
         while g1.step():
             pass
+        return
+    if cfg["mode"] == "scenario":
+        run_scenario(g1, cfg, out)
         return
     if cfg["mode"] != "feasibility":
         while g1.step():

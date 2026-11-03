@@ -1,0 +1,5 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R3S4,head_turned,62.88,59.36,0.42,0.6,8.850,0.000,3.142,front wall,STATIC
+R1S1,head_turned,63.52,60.51,0.701,0.957,8.850,0.000,3.142,front wall,STATIC
+R1S1+R1S2,material_exchange,217.18,216.16,0.598,0.812,8.850,0.000,3.142,front wall,STATIC
+R1S1,head_turned,217.76,214.75,0.489,0.745,8.850,0.000,3.142,front wall,STATIC

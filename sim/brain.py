@@ -1,0 +1,382 @@
+"""Patrol behaviour of the G1 for the conditions A / B / C (sim/pipeline.py), on RobotInterface.
+
+States (shown in the in-sim display):
+  PATROL       walking the aisles to the next permitted observation point
+  OBSERVE      dwelling at a point (~6 s, torso sweeps left and right)
+  RE-OBSERVE   condition C: walking to / watching the best point for an uncertain seat
+  CONFIRMED / REJECTED   outcome of a re-observation (shown for 1.5 s)
+  BLOCKED      an obstacle in the aisle ahead: the edge is marked blocked, the route re-planned
+               (or the point skipped when it cannot be reached)
+  WAIT         the invigilator is right in front of the robot
+Perception runs on every camera frame, also while walking.
+"""
+
+import math
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import hall_layout as H
+import navigation as N
+from active import ActiveObserver, candidates_from
+from hud import draw_hud, draw_map, to_display
+from perception import SimSensor, seen_from_webots
+from pipeline import Pipeline
+
+DWELL_S = 8.0
+PAUSE_S = 3.5                   # condition C: stop and look at an uncertain seat while walking
+PAUSE_EVERY_S = 10.0
+SWEEP = 0.45                    # torso sweep (rad) while dwelling
+SHOW_S = 1.5                    # how long CONFIRMED / REJECTED / BLOCKED stay on the display
+
+
+class Brain:
+    def __init__(self, g1, cond, out, seed, results_dir, hud=None, minimap=None, perception="sim_sensor",
+                 evidence=True, clips=True, snapshots_s=0.0):
+        self.g1, self.cond = g1, cond
+        self.cam = g1.cam
+        self.period = self.cam.getSamplingPeriod() / 1000
+        self.cam.recognitionEnable(self.cam.getSamplingPeriod())
+        self.graph = N.AisleGraph()
+        self.active = ActiveObserver(self.graph) if cond == "C" else None
+        if perception == "yolo":
+            from perception import YoloPerception
+            from procta.config import Config
+            from procta.context import ExamContext
+            import simcfg
+            ctx = ExamContext.load(simcfg.SIM / "configs/exam_context_sim.json")
+            ycfg = Config(imgsz=960, det_imgsz=960, async_objects=False, det_frame_skip=2,
+                          pose_model=str(simcfg.ROOT / "models/yolov8n-pose.pt"),
+                          det_model=str(simcfg.ROOT / "models/yolov8n.pt"))
+            self.yolo = YoloPerception(ycfg, "context", ctx, ctx.observation_points[0])
+            self.sensor = None
+        else:
+            self.yolo = None
+            self.sensor = SimSensor(mode="context", seed=seed, dt=self.period)
+        self.pipe = Pipeline(cond, out, seed, results_dir, evidence=evidence, clips=clips)
+        self.hud, self.minimap = hud, minimap
+        self.out, self.snapshots_s, self.last_snap = Path(out), snapshots_s, -1e9
+        # navigation / state
+        self.state, self.detail = "PATROL", ""
+        # start the loop at the patrol point nearest to the start position (no long first walk)
+        g0 = N.AisleGraph()
+        self.order_i = min(range(len(H.PATROL_ORDER)),
+                           key=lambda i: g0.length(g0.shortest_path("START", H.PATROL_ORDER[i])))
+        self.goal = H.PATROL_ORDER[self.order_i]
+        self.pause_kind = "point"        # dwell at a patrol point, or a pause while walking (C)
+        self.last_pause = -1e9
+        self.waypoints, self.final_yaw, self.prev_node, self.next_node = [], 0.0, "START", None
+        self.path_nodes = []
+        self.until = 0.0
+        self.extended = 0.0
+        self.torso_goal = 0.0
+        self.reobs = None               # dict(seat, key, point, reason, t_start, t_arrived)
+        self.last_frame_t = -1.0
+        self.blocked_xy = []
+        self.wait_since = None
+        # metrics
+        self.row_seat_s = defaultdict(float)
+        self.state_s = Counter()
+        self.reobservations, self.blocks, self.extends = [], [], 0
+        self.loops = 0
+        self.trace = open(Path(out) / "trace.tsv", "w", encoding="utf-8")
+        self.trace.write("t\tstate\tdetail\tx\ty\tyaw\ttorso\tgoal\tn_seen\tmodels\tsignals\n")
+        self.last_trace = -1.0
+        self.sigfile = open(Path(out) / "signals.tsv", "w", encoding="utf-8")   # every frame's signals
+        self._plan(self.goal)
+
+    # ------------------------------------------------------------ helpers
+    def t(self):
+        return self.g1.time()
+
+    def pose(self):
+        return self.g1.pose()
+
+    def _plan(self, goal, start=None):
+        start = start or self.graph.nearest(*self.pose()[:2])
+        path = self.graph.shortest_path(start, goal)
+        if path is None:
+            return False
+        self.path_nodes = path
+        self.waypoints = [self.graph.pos[n] for n in path[1:]] or [self.graph.pos[goal]]
+        self.final_yaw = H.PERMITTED_POINTS[goal][2] if goal in H.PERMITTED_POINTS else math.pi
+        self.prev_node, self.next_node = path[0], (path[1] if len(path) > 1 else goal)
+        self.goal = goal
+        self._next_waypoint()
+        return True
+
+    def _next_waypoint(self):
+        if not self.waypoints:
+            return
+        x, y = self.waypoints[0]
+        px, py, _ = self.pose()
+        last = len(self.waypoints) == 1
+        heading = math.atan2(y - py, x - px)
+        # towards the front (+x) the robot walks backwards, so the camera keeps facing the students
+        backward = math.dist((x, y), (px, py)) > 0.3 and math.cos(heading) > 0.5 and self.cond != "S"
+        self.g1.move_to(x, y, self.final_yaw if last else (heading + math.pi if backward else heading), backward=backward)
+
+    def _advance(self):
+        """Walking: next waypoint when the current one is reached. -> True when the route is done."""
+        if self.g1.is_moving():
+            return False
+        if self.waypoints:
+            self.waypoints.pop(0)
+            i = len(self.path_nodes) - len(self.waypoints) - 1
+            if 0 <= i < len(self.path_nodes):
+                self.prev_node = self.path_nodes[i]
+                self.next_node = self.path_nodes[i + 1] if i + 1 < len(self.path_nodes) else None
+        if self.waypoints:
+            self._next_waypoint()
+            return False
+        return True
+
+    def _set(self, state, detail="", hold=None):
+        self.state, self.detail = state, detail
+        if hold is not None:
+            self.until = self.t() + hold
+
+    def _next_patrol(self):
+        for _ in range(len(H.PATROL_ORDER)):
+            self.order_i = (self.order_i + 1) % len(H.PATROL_ORDER)
+            if self.order_i == 0:
+                self.loops += 1
+                if self.active:
+                    self.active.new_loop()
+            goal = H.PATROL_ORDER[self.order_i]
+            if self._plan(goal):
+                self._set("PATROL", f"-> {goal}")
+                return
+            self.pipe.observe(self.t(), goal, "skipped_point", f"{goal} not reachable (blocked aisle)")
+        self._set("BLOCKED", "no reachable point", hold=5.0)
+
+    # ------------------------------------------------------------ perception
+    def _perceive(self, t):
+        pos, ori = self.g1.camera_pose()
+        seen = seen_from_webots(self.cam.getRecognitionObjects(), pos, ori)
+        frame = self.g1.camera_frame()
+        if self.yolo is not None:
+            perc = self.yolo(frame, pos, ori, self.cam.getFov(), t)
+        else:
+            perc = self.sensor(seen, pos, t)
+        for seat in perc.present:
+            self.row_seat_s[H.parse(seat)[0]] += self.period
+        if self.active:
+            self.active.update_seen(perc.signals, t)
+        alerted = {r[1] for r in self.pipe.records}
+        annotated = draw_hud(frame, perc.dets, self.pipe.episodes(), self.pipe.records, self.state, self.detail,
+                             self.cond, t, self.pose(), alerted)
+        point = self.goal if self.state in ("OBSERVE", "RE-OBSERVE") else "walking"
+        new = self.pipe.step(t, perc, annotated, self.pose(), point, f"{self.state} {self.detail}".strip())
+        if self.hud is not None:
+            to_display(self.hud, annotated)
+        if self.snapshots_s and t - self.last_snap >= self.snapshots_s:      # display snapshots (demo / debug)
+            import cv2
+            import numpy as np
+            self.last_snap = t
+            m = draw_map(self.pose(), [self.pose()[:2]] + list(self.waypoints), alerted,
+                         [k[0] for k, _, _, _, a in self.pipe.episodes() if not a], self.blocked_xy,
+                         torso=self.g1.torso_yaw(), size=(304, 540))
+            (self.out / "snapshots").mkdir(exist_ok=True)
+            cv2.imwrite(str(self.out / "snapshots" / f"{t:06.1f}s.jpg"), np.hstack([annotated, m]),
+                        [cv2.IMWRITE_JPEG_QUALITY, 80])
+        if perc.signals:
+            keys = " ".join(f"{k[0]}|{k[1]}|{v:.2f}" for k, v in perc.signals.items())
+            self.sigfile.write(f"{t:.3f}\t{keys}\n")
+        if t - self.last_trace >= 1.0:
+            self.last_trace = t
+            x, y, yaw = self.pose()
+            models = Counter(s.model for s in seen)
+            self.trace.write(f"{t:.1f}\t{self.state}\t{self.detail}\t{x:.2f}\t{y:.2f}\t{yaw:.2f}\t"
+                             f"{self.g1.torso_yaw():.2f}\t{self.goal}\t{len(seen)}\t{dict(models)}\t"
+                             f"{sorted(perc.signals)}\n")
+            self.trace.flush()
+        if self.minimap is not None:
+            cands = [k[0] for k, _, _, _, a in self.pipe.episodes() if not a]
+            path = [self.pose()[:2]] + list(self.waypoints)
+            tgt = H.student_xy(self.reobs["seat"]) if self.reobs else None
+            to_display(self.minimap, draw_map(self.pose(), path, alerted, cands, self.blocked_xy, target=tgt,
+                                              torso=self.g1.torso_yaw()))
+        return seen, new
+
+    def _obstacle_ahead(self, seen):
+        x, y, yaw = self.pose()
+        for s in seen:
+            if s.model not in ("obstacle", "invigilator"):
+                continue
+            d = math.dist((x, y), s.pos[:2])
+            ang = abs((math.atan2(s.pos[1] - y, s.pos[0] - x) - yaw + math.pi) % (2 * math.pi) - math.pi)
+            if s.model == "obstacle" and d < 2.6 and ang < 0.6:
+                return "obstacle", s.pos[:2]
+            if s.model == "invigilator" and d < 1.4 and ang < 0.7:
+                return "invigilator", s.pos[:2]
+        return None, None
+
+    # ------------------------------------------------------------ main loop
+    def step(self):
+        if not self.g1.step():
+            return False
+        t = self.t()
+        self.state_s[self.state] += self.g1.dt
+        seen = []
+        if t - self.last_frame_t >= self.period - 1e-6:
+            self.last_frame_t = t
+            seen, _ = self._perceive(t)
+        walking = self.state in ("PATROL",) or (self.state == "RE-OBSERVE" and self.reobs and self.reobs["t_arrived"] is None)
+        if walking and seen:
+            what, where = self._obstacle_ahead(seen)
+            if what == "obstacle":
+                self._blocked(where)
+                return True
+            if what == "invigilator":
+                if self.wait_since is None:
+                    self.wait_since = t
+                    self.g1.stop()
+                    self.pipe.observe(t, "walking", "wait", "invigilator in the aisle ahead")
+                if t - self.wait_since < 6.0:
+                    self.detail = "invigilator ahead"
+                    return True
+            elif self.wait_since is not None:
+                self.wait_since = None
+                self._next_waypoint()
+        getattr(self, f"_do_{self.state.lower().replace('-', '_')}")(t)
+        return True
+
+    def _blocked(self, where):
+        t = self.t()
+        self.g1.stop()
+        a, b = self.prev_node, self.next_node
+        edge = self.graph.edge_at(*where, tol=0.4) or ((a, b) if a and b else None)
+        if edge:
+            self.graph.block(*edge)
+        self.blocked_xy.append(tuple(where))
+        self.graph.add_temp("HERE", self.pose()[:2], [a] if a else [])
+        ok = self.graph.shortest_path("HERE", self.goal) is not None
+        self.blocks.append({"t": round(t, 1), "at": [round(c, 2) for c in where], "edge": list(edge or []),
+                            "goal": self.goal, "rerouted": ok})
+        self.pipe.observe(t, "walking", "blocked_aisle",
+                          f"obstacle at ({where[0]:.1f}, {where[1]:.1f}); {'re-routing to' if ok else 'skipping'} {self.goal}")
+        self._set("BLOCKED", "aisle - re-routing" if ok else f"aisle - skipping {self.goal}", hold=SHOW_S)
+        self._after_block = ok
+        if ok:
+            self._plan(self.goal, start="HERE")
+        self.graph.remove("HERE")
+
+    def _do_blocked(self, t):
+        if t < self.until:
+            return
+        if getattr(self, "_after_block", False) and self.waypoints:
+            self._set("RE-OBSERVE" if self.reobs else "PATROL", f"-> {self.goal}")
+            self._next_waypoint()
+        elif self.reobs:
+            self._finish_reobs("rejected (unreachable)")
+        else:
+            self._next_patrol()
+
+    def _do_wait(self, t):
+        self._set("PATROL", f"-> {self.goal}")
+
+    def _do_patrol(self, t):
+        if self.active is not None and t - self.last_pause >= PAUSE_EVERY_S and self.g1.is_moving():
+            c, reason = self.active.pick(candidates_from(self.pipe.episodes(), t), self.pose(), t, leaving=False)
+            if c is not None and reason in ("far seat", "low confidence") and c.on_time >= 0.5:
+                from active import torso_yaw_to
+                self.g1.stop()
+                self.last_pause, self.pause_kind = t, "pause"
+                self.t_arrived, self.extended = t, 0.0
+                self.g1.turn_torso(torso_yaw_to(self.pose(), c.seat))
+                self._set("OBSERVE", f"pause: {c.seat} ({reason})", hold=PAUSE_S)
+                self.pipe.observe(t, "walking", "pause", f"{c.seat} {c.key[1]}: {reason}")
+                return
+        if self._advance():
+            self.pause_kind = "point"
+            self._set("OBSERVE", f"at {self.goal}", hold=DWELL_S)
+            self.t_arrived, self.extended, self.torso_goal = t, 0.0, -SWEEP
+            self.pipe.observe(t, self.goal, "arrive", f"dwell at {self.goal}")
+
+    def _resume_route(self):
+        self.pause_kind = "point"
+        self.g1.turn_torso(0.0)
+        if self._plan(self.goal):
+            self._set("PATROL", f"-> {self.goal}")
+        else:
+            self._next_patrol()
+
+    def _do_observe(self, t):
+        if self.extended == 0.0 and self.pause_kind == "point":
+            self.g1.turn_torso(-SWEEP if t - self.t_arrived < DWELL_S / 2 else SWEEP)
+        if t < self.until:
+            return
+        if self.active is None:
+            self.g1.turn_torso(0.0)
+            self._next_patrol()
+            return
+        cands = candidates_from(self.pipe.episodes(), t)
+        here = self.goal if self.pause_kind == "point" else None
+        act = self.active.decide(cands, self.pose(), t, here, self.extended, leaving=True)
+        if act[0] == "extend":
+            _, seat, yaw, reason = act
+            self.extended += 2.0
+            self.extends += 1
+            self.g1.turn_torso(yaw)
+            self._set("OBSERVE", f"extend: {seat} ({reason})", hold=2.0)
+            return
+        if act[0] == "goto":
+            _, seat, point, reason, key = act
+            self.reobs = {"seat": seat, "key": key, "point": point, "reason": reason, "t_start": t,
+                          "t_arrived": None, "from": self.goal}
+            self.pipe.observe(t, self.goal, "reobserve", f"{seat} {key[1]}: {reason}; going to {point}")
+            self.g1.turn_torso(0.0)
+            self._plan(point)
+            self._set("RE-OBSERVE", f"{seat} -> {point}")
+            return
+        if self.pause_kind == "pause":
+            self._resume_route()
+            return
+        self.g1.turn_torso(0.0)
+        self._next_patrol()
+
+    def _do_re_observe(self, t):
+        r = self.reobs
+        if r["t_arrived"] is None:
+            if self._advance():
+                r["t_arrived"] = t
+                self.g1.turn_torso(N.facing(self.pose()[:2], H.student_xy(r["seat"])) - self.pose()[2])
+                self._set("RE-OBSERVE", f"watching {r['seat']}")
+            return
+        self.g1.turn_torso(((N.facing(self.pose()[:2], H.student_xy(r["seat"])) - self.pose()[2] + math.pi)
+                            % (2 * math.pi)) - math.pi)
+        alerted = {(rec[1], rec[2]) for rec in self.pipe.records}
+        out = self.active.outcome(r["key"], t, r["t_arrived"], alerted)
+        if out != "watching":
+            self._finish_reobs(out)
+
+    def _finish_reobs(self, outcome):
+        t, r = self.t(), self.reobs
+        r.update(outcome=outcome, t_end=round(t, 1), duration=round(t - r["t_start"], 1))
+        self.reobservations.append({k: (list(v) if isinstance(v, tuple) else v) for k, v in r.items()})
+        kind = "reobserve_confirmed" if outcome == "confirmed" else "reobserve_rejected"
+        self.pipe.observe(t, r["point"], kind, f"{r['seat']} {r['key'][1]}: {outcome}")
+        self.reobs = None
+        self.g1.turn_torso(0.0)
+        self._set("CONFIRMED" if outcome == "confirmed" else "REJECTED", f"{r['seat']} {r['key'][1]}", hold=SHOW_S)
+
+    def _do_confirmed(self, t):
+        if t >= self.until:
+            self._next_patrol()
+
+    _do_rejected = _do_confirmed
+
+    def metrics(self):
+        return {"condition": self.cond, "distance_walked_m": round(self.g1.distance_walked, 2),
+                "patrol_loops": self.loops,
+                "observation_seat_seconds_per_row": {r: round(v, 1) for r, v in sorted(self.row_seat_s.items())},
+                "time_in_state_s": {k: round(v, 1) for k, v in self.state_s.items()},
+                "dwell_extensions": self.extends, "reobservations": self.reobservations,
+                "reobservations_confirmed": sum(r["outcome"] == "confirmed" for r in self.reobservations),
+                "blocked_aisles": self.blocks,
+                "blocked_recoveries": sum(b["rerouted"] for b in self.blocks), "alerts": self.pipe.n_alerts}
+
+    def close(self):
+        self.trace.close()
+        self.sigfile.close()
+        self.pipe.close(self.t(), self.metrics())

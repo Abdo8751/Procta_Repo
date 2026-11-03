@@ -14,12 +14,56 @@ import numpy as np  # noqa: E402
 from controller import Supervisor  # noqa: E402
 
 
+def run_static(sup, cam, cfg, out):
+    """Condition S: the static front camera with temporal confirmation (no robot)."""
+    import scenario as S
+    from hud import draw_hud, to_display
+    from perception import SimSensor, seen_from_webots
+    from pipeline import Pipeline
+    dt = int(sup.getBasicTimeStep())
+    period = cam.getSamplingPeriod() / 1000
+    cam.recognitionEnable(cam.getSamplingPeriod())
+    node = sup.getFromDevice(cam._tag)
+    sensor = SimSensor(mode="context", seed=int(cfg.get("seed", 1)), dt=period)
+    pipe = Pipeline("S", out, int(cfg.get("seed", 1)), simcfg.ROOT / "results", evidence=cfg.get("evidence", True),
+                    clips=cfg.get("clips", True), camera="static front camera",
+                    resolution=f"{cam.getWidth()}x{cam.getHeight()}")
+    hud = sup.getDevice("hud")
+    pos = tuple(node.getPosition())
+    last = -1.0
+    try:
+        while sup.step(dt) != -1 and sup.getTime() < S.DURATION_S - 0.2:
+            t = sup.getTime()
+            if t - last < period - 1e-6:
+                continue
+            last = t
+            ori = node.getOrientation()
+            perc = sensor(seen_from_webots(cam.getRecognitionObjects(), pos, ori), pos, t)
+            frame = np.frombuffer(cam.getImage(), np.uint8).reshape(cam.getHeight(), cam.getWidth(), 4)[:, :, :3]
+            alerted = {r[1] for r in pipe.records}
+            img = draw_hud(frame, perc.dets, pipe.episodes(), pipe.records, "STATIC", "front camera", "S", t,
+                           None, alerted)
+            pipe.step(t, perc, img, (pos[0], pos[1], 3.1416), "front wall", "STATIC")
+            if hud is not None:
+                to_display(hud, img)
+    finally:
+        pipe.close(sup.getTime(), {"condition": "S", "alerts": pipe.n_alerts})
+    (out / "robot_done.flag").write_text("done", encoding="utf-8")
+
+
 def main():
     cfg = simcfg.load()
     out = cfg["out_dir"]
     sup = Supervisor()
     dt = int(sup.getBasicTimeStep())
     cam = sup.getDevice("camera")
+    if cfg["mode"] == "scenario":
+        if cfg.get("condition", "C") == "S":
+            cam.enable(64)
+            run_static(sup, cam, cfg, out)
+        while sup.step(dt) != -1:              # other conditions: camera off (saves rendering)
+            pass
+        return
     cam.enable(max(dt, 64))
     saved = False
     while sup.step(dt) != -1:

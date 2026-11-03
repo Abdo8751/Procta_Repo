@@ -10,7 +10,7 @@ Identity is the seat id ("R4S2"), or a sorted pair ("R2S5+R2S6") for material_ex
               detectors do not find simulated phones, so this mode is a demonstrator.
   sim_sensor  Webots Recognition (students, heads, phones, calculators, paper sheets, the
               invigilator; occlusion = line of sight) converted to the same signals through a
-              noise model (NoiseModel): misses that grow with distance, a minimum size on the
+              noise model (NoiseModel): bursty misses that grow with distance, a minimum size on the
               image, false-positive bursts, confidence jitter, calculator-to-phone confusion and
               unreliable head direction when the face points away from the camera.
 
@@ -75,21 +75,23 @@ def pair_id(a, b):
 # ---------------------------------------------------------------- sim_sensor
 @dataclass
 class NoiseModel:
-    """Detector behaviour for sim_sensor. Defaults loosely follow the Phase-1 YOLO measurements on
-    rendered frames (person recall ~80 % at 2-6 m falling to ~20 % at 10-12 m)."""
-    person_miss_near: float = 0.10      # miss probability up to near_m
-    person_miss_far: float = 0.80       # miss probability at far_m (linear in between)
+    """Detector behaviour for sim_sensor. Defaults loosely follow the Phase-1 YOLO person measurements
+    on rendered frames (~80-95 % at 2-6 m, falling towards ~35 % at 12 m); tuned on seeds 1-5 only."""
+    person_miss_near: float = 0.05      # miss probability up to near_m
+    person_miss_far: float = 0.65       # miss probability at far_m (linear in between)
     near_m: float = 3.0
     far_m: float = 12.0
-    object_miss_near: float = 0.15      # phone / calculator / paper, extra on top of the person
-    object_miss_far: float = 0.95
-    object_far_m: float = 9.0
+    object_miss_near: float = 0.10      # phone / calculator / paper, extra on top of the person
+    object_miss_far: float = 0.90
+    object_far_m: float = 10.0
     min_object_px: float = 6.0          # smaller on the image = never detected
+    miss_burst_s: float = 0.4           # misses come in bursts (2-state Markov chain), mean length; like the
+                                        # PROCTA detector-noise simulation - real detectors miss in runs, not iid
     head_sigma: float = 0.07            # rad, head-yaw measurement noise at near_m (grows with distance)
     head_turn_thr: float = 0.45         # rad, |head yaw| counted as turned (~26 deg)
     face_visible_cos: float = -0.15     # face must point at most ~100 deg away from the camera
     calc_as_phone: float = 0.12         # per-frame chance a visible calculator is reported as a phone
-    fp_rate_per_min: float = 0.25       # false-positive bursts per visible student and event type per minute
+    fp_rate_per_min: float = 0.12       # false-positive bursts per visible student and event type per minute
     fp_mean_s: float = 0.8              # mean burst length (short: the temporal policy should reject most)
     conf_jitter: float = 0.08
     exchange_reach_m: float = 0.55      # paper this far sideways from the passer's centre = between two seats
@@ -105,6 +107,7 @@ class SimSensor:
         self.rng = random.Random(seed)
         self.dt = dt
         self.fp_until = {}                       # (seat, event) -> end time of a running FP burst
+        self.missing = {}                        # detection key -> currently in a miss burst
 
     # -- probabilities
     def _lerp(self, d, lo, hi, d0, d1):
@@ -117,6 +120,18 @@ class SimSensor:
         if max(size_px) < self.n.min_object_px:
             return 1.0
         return self._lerp(d, self.n.object_miss_near, self.n.object_miss_far, self.n.near_m, self.n.object_far_m)
+
+    def _missed(self, key, p):
+        """Bursty misses: a 2-state chain per detection key whose long-run miss share is p."""
+        if p >= 1.0:
+            self.missing[key] = True
+            return True
+        r = min(1.0, self.dt / self.n.miss_burst_s)          # leave a burst
+        q = min(1.0, r * p / max(1e-6, 1.0 - p))             # enter a burst
+        m = self.missing.get(key, self.rng.random() < p)
+        m = (self.rng.random() >= r) if m else (self.rng.random() < q)
+        self.missing[key] = m
+        return m
 
     def _conf(self, d, base=0.85):
         c = base - 0.035 * max(0.0, d - self.n.near_m) + self.rng.gauss(0, self.n.conf_jitter)
@@ -133,7 +148,7 @@ class SimSensor:
                 if seat is None:
                     continue
                 d = math.dist(cam_pos, H.head_xyz(seat))
-                if rng.random() >= self.p_person_miss(d):
+                if not self._missed(("person", seat), self.p_person_miss(d)):
                     students[seat] = d
                     res.present.add(seat)
                     res.dets.append({"seat": seat, "label": "student", "uv": s.uv, "size_px": s.size_px,
@@ -184,7 +199,7 @@ class SimSensor:
     def _object(self, s, students, invig, cam_pos, res):
         owner = nearest_seat(s.pos[:2], 1.2)
         d = math.dist(cam_pos, s.pos)
-        if owner is None or owner not in students or self.rng.random() < self.p_object_miss(d, s.size_px):
+        if owner is None or owner not in students or self._missed((owner, s.model), self.p_object_miss(d, s.size_px)):
             return
         conf = self._conf(d)
         if s.model == "phone":

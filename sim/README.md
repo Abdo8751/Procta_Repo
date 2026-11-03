@@ -3,7 +3,7 @@
 A Unitree G1 humanoid patrols an exam hall with 30 students, detects observable behaviour,
 reacts to uncertainty and logs evidence for a human invigilator. The decision code reuses
 the PROCTA pipeline (`procta/temporal.py`, `events.py`, `evaluation.py`, `alert_log.py`,
-`scripts/dashboard.py`). Status: **Phase 1 done** (hall, robot, students, perception feasibility), **Phase 2 done** (two perception modes), **Phase 3 done** (scripted scenarios + ground truth).
+`scripts/dashboard.py`). Status: **Phase 1 done** (hall, robot, students, perception feasibility), **Phase 2 done** (two perception modes), **Phase 3 done** (scripted scenarios + ground truth), **Phase 4 done** (patrol, conditions S/A/B/C, active re-observation, in-sim display).
 
 ## Setup (once, Windows / PowerShell)
 
@@ -44,6 +44,12 @@ in `sim/simcfg.py`) and log to `results/sim_phase1/logs/`.
 | `perception.py` | Phase 2: `yolo` and `sim_sensor` perception, both -> PROCTA signals `{(seat, event): conf}` |
 | `configs/exam_context_sim.json` | exam rules for the simulated exam (calculator permitted) and observation points P1-P6 |
 | `scenario.py` | Phase 3: scenario generator from a seed + exact ground truth (`gt_<seed>.csv`, procta format) |
+| `navigation.py` | Phase 4: aisle graph (shortest paths, blocked edges), view score of a standpoint for a seat |
+| `pipeline.py` | Phase 4: conditions S/A/B/C on the unchanged PROCTA temporal policies + consolidation; alerts -> `results/alerts.db` + `alerts.csv` |
+| `active.py` | Phase 4: active re-observation policy (condition C) |
+| `brain.py` | Phase 4: the G1's patrol state machine on RobotInterface |
+| `hud.py` | Phase 4: in-sim display (camera + boxes + progress bars + alerts + state) and top-down map |
+| `tools/eval_run.py`, `tools/signal_coverage.py` | score a run with procta/evaluation.py; signal coverage per ground-truth event |
 | `tools/perception_report.py` | Phase 2: both modes vs the scripted behaviour -> `results/sim_phase2/perception_check.md` |
 
 ## Hall frame and conventions
@@ -140,6 +146,54 @@ format `procta/evaluation.py` reads (`event_type,start_s,end_s,seat,note`; excha
 for the reported results. Students move into poses at 3.5 rad/s (no teleporting); playback with
 both cameras and Recognition runs at ~0.9x real time.
 
+## Phase 4: decision-making
+
+Run one condition on one scenario (`sim/run_config.json`):
+`{"mode": "scenario", "seed": 1, "condition": "C", "snapshots_s": 2, "out": "results/sim_phase4/C_s1", "quit_when_done": true}`
+then `powershell -ExecutionPolicy Bypass -File simun_webots.ps1 -Batch` (or without `-Batch` to
+watch it), and `python sim	ools\eval_run.py results\sim_phase4\C_s1`.
+
+| condition | camera | decision |
+|---|---|---|
+| S static | static front camera only | PROCTA temporal confirmation + consolidation |
+| A frame | robot patrols | alert on every detection (PROCTA FrameLevelAlerter) |
+| B temporal | robot patrols | PROCTA ConfidenceAwareAlerter + EventConsolidator |
+| C active | robot patrols | B + active re-observation |
+
+* Patrol: loop P3 -> P1 -> P2 -> P5 -> P6 -> P4 (28 m) on the two main gaps; every permitted
+  point faces the students (from behind neither head direction nor a held phone is visible);
+  8 s dwell with a torso sweep (+-0.45 rad). Towards the front the robot walks **backwards**
+  (0.4 m/s) so the camera keeps facing the students. Perception runs on every camera frame.
+* Active re-observation (C, `active.py`): a candidate is an open episode not yet alerted and seen
+  for >= 1 s (shorter blips are mostly false-positive bursts). It is uncertain when the mean
+  confidence is < 0.55, the seat is > 7 m away, the seat dropped out of sight (occlusion), or it
+  is unconfirmed when the robot wants to leave. While walking the robot stops and turns its torso
+  to such a seat for 3.5 s; at a point it extends the dwell (torso to the seat, up to 6 s) or
+  walks (<= 14 m, <= 3 times per loop) to the permitted point with the best view of the seat
+  (`navigation.view_score`: close, in front, few people in between; 4 extra re-observation
+  points R1-R4 on the outer gaps), then CONFIRMED (the temporal policy alerts) or REJECTED (not
+  seen for 3.5 s / 8 s timeout). Never closer than 1 m to a student.
+* Failures: an obstacle (the scenario's bag, recognised by the camera) within 2.6 m ahead marks
+  that aisle edge blocked; the robot re-plans (turning back if needed) or skips the point, and
+  logs it. The invigilator right in front (< 1.4 m) makes it wait (<= 6 s).
+* Evidence: every new alert record goes to `results/alerts.db` (sim time, seat, event,
+  confidence, robot pose + state in the context note, annotated evidence image, clip) and is shown
+  by `scripts/dashboard.py`; robot observations (arrive, pause, re-observe, confirmed / rejected,
+  blocked aisle, skipped point) go to the observation log.
+* In-sim display (`hud.py`, Display devices `hud` 960x540 and `map` on the G1, `hud` on the
+  static camera): camera view with seat ids and detection boxes, the 3 s temporal-confirmation
+  progress bar of every open episode, state banner (PATROL / OBSERVE / RE-OBSERVE R4S2 /
+  CONFIRMED / REJECTED / BLOCKED), the last alerts, and a top-down map with the robot, its view
+  cone and route, candidate (yellow) and alerted (red) seats and blocked aisles.
+
+Tuning on seed 1 (tuning set) showed two things that changed the design: (1) with misses
+independent per frame, the PROCTA confirmation (on-time counted between consecutive positive
+frames, >= 60 % of the episode) never fires at 50 % detection; real detectors miss in runs, so
+`sim_sensor` misses are bursty (Markov chain, mean 0.4 s) as in the PROCTA noise simulation;
+(2) a robot that sees each seat ~20 % of the time cannot confirm 4-8 s events, so targets last
+10-25 s (phone) / 6-14 s (head turn). Seed 1 then: S 3/10 targets (precision 0.75), B 2/10 (1.0),
+C 1/10 (1.0) - one seed, no conclusion; Phase 5 runs the test seeds.
+
 ## Component status
 
 | component | status |
@@ -150,4 +204,5 @@ both cameras and Recognition runs at ~0.9x real time.
 | scenario generator, ground truth, scenario playback (students, invigilator, lights, blocked aisle) | simulation only; unit-tested |
 | perception `sim_sensor` (Recognition + noise model) | simulation only; unit-tested |
 | perception `yolo` (seat by camera-pose projection) | implemented & tested; works on real camera frames, fails on simulated phones |
+| patrol, conditions S/A/B/C, active re-observation, blocked-aisle recovery, in-sim display, alert log | simulation only; policy / navigation / pipeline unit-tested |
 | `UnitreeG1Real` | stub: needs the physical robot (unitree_sdk2 loco + arm_sdk, D435, localisation) |

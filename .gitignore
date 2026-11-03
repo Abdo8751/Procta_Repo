@@ -31,3 +31,11 @@ results/sim_*/*.png
 results/sim_*/*.jpg
 results/sim_*/logs/
 results/sim_*/*.flag
+results/sim_*/**/evidence/
+results/sim_*/**/snapshots/
+results/sim_*/**/*.tsv
+results/sim_*/**/*.flag
+results/sim_*/**/logs/
+results/sim_*/**/*.png
+results/sim_*/**/*.jpg
+results/sim_scenarios/

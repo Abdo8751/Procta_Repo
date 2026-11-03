@@ -1,0 +1,3 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R4S3,head_turned,118.24,115.23,0.607,0.766,4.887,2.050,-3.142,walking,PATROL -> P1
+R5S6,head_turned,168.22,164.19,0.433,0.603,-3.550,2.050,-1.945,walking,PATROL invigilator ahead
