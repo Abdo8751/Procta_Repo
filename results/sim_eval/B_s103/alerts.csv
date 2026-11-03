@@ -1,0 +1,2 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R5S6,head_turned,199.20,196.19,0.522,0.617,-3.550,-1.478,-1.571,walking,PATROL -> P5

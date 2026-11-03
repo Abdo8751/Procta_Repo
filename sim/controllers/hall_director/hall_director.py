@@ -197,7 +197,8 @@ def main():
         photo.disable()
     elif cfg["mode"] == "scenario":
         import scenario as S
-        scn = S.generate(int(cfg.get("seed", S.TUNING_SEEDS[0])))
+        seed = cfg.get("seed", S.TUNING_SEEDS[0])
+        scn = S.demo() if seed == "demo" else S.generate(int(seed))
         scn.write(out)
         print(f"[director] scenario seed {scn.seed}: {len(scn.events)} events, {scn.duration:.0f} s")
         if cfg.get("photos"):
@@ -206,6 +207,14 @@ def main():
             pending_photos.sort(key=lambda p: p[0])
             photo.enable(64)
 
+    movie = cfg.get("movie")                      # demo video: follow-cam on the robot, displays as overlays
+    if movie:
+        g1 = sup.getFromDef("G1")
+        view = sup.getFromDef("VIEW")
+        vpos, vori = view.getField("position"), view.getField("orientation")
+        Path(movie).parent.mkdir(parents=True, exist_ok=True)
+        sup.movieStartRecording(str(movie), 1280, 720, 0, 90, 1, False)
+        cam_xy = None
     t0_wall, t0_sim, steps, perf_written = time.time(), sup.getTime(), 0, False
     while sup.step(dt_ms) != -1:
         t = sup.getTime()
@@ -231,6 +240,15 @@ def main():
                 students.step(10.0, t, idle)              # finish the pose before the photo
                 eye, tgt = event_photo(e)
                 take_photos(sup, photo, out, {f"scen{scn.seed}_{t:05.1f}s_{e.kind}_{e.seat}": (eye, tgt)})
+        if movie:
+            gx, gy, _ = g1.getPosition()
+            o = g1.getOrientation()
+            yaw = math.atan2(o[3], o[0])
+            want_xy = (gx - 3.2 * math.cos(yaw) + 1.2 * math.sin(yaw), gy - 3.2 * math.sin(yaw) - 1.2 * math.cos(yaw))
+            cam_xy = want_xy if cam_xy is None else tuple(c + 0.04 * (w - c) for c, w in zip(cam_xy, want_xy))
+            eye = (cam_xy[0], cam_xy[1], 2.9)
+            vpos.setSFVec3f(list(eye))
+            vori.setSFRotation(list(look_at(eye, (gx + 2.5 * math.cos(yaw), gy + 2.5 * math.sin(yaw), 0.9))))
         if steps % 4 == 0:                       # field writes are Supervisor round trips: ~8 Hz animation
             students.step(4 * dt, t, idle)
         if not perf_written and t - t0_sim >= 20.0:
@@ -250,6 +268,11 @@ def main():
         if scn is not None and t >= scn.duration:
             (out / "scenario_done.flag").write_text(str(scn.seed), encoding="utf-8")
             print(f"[director] scenario {scn.seed} finished at {t:.1f} s")
+            if movie:
+                sup.movieStopRecording()
+                while not sup.movieIsReady() and sup.step(dt_ms) != -1:
+                    pass
+                print(f"[director] movie {'FAILED' if sup.movieFailed() else 'saved'}: {movie}")
             if cfg["quit_when_done"]:
                 sup.simulationQuit(0)
             break

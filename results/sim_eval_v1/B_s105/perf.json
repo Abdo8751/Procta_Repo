@@ -1,0 +1,9 @@
+{
+ "sim_s": 20.0,
+ "wall_s": 7.85,
+ "realtime_factor": 2.547,
+ "world_steps_per_s": 79.6,
+ "basic_time_step_ms": 32,
+ "students": 30,
+ "mode": "scenario"
+}

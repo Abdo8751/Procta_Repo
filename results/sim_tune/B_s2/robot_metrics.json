@@ -1,0 +1,115 @@
+{
+ "condition": "B",
+ "distance_walked_m": 66.95,
+ "patrol_loops": 1,
+ "observation_seat_seconds_per_row": {
+  "1": 260.7,
+  "2": 242.2,
+  "3": 291.5,
+  "4": 292.5,
+  "5": 303.5
+ },
+ "time_in_state_s": {
+  "PATROL": 181.3,
+  "OBSERVE": 48.0,
+  "BLOCKED": 10.5
+ },
+ "dwell_extensions": 0,
+ "reobservations": [],
+ "reobservations_confirmed": 0,
+ "blocked_aisles": [
+  {
+   "t": 120.7,
+   "at": [
+    2.6,
+    2.05
+   ],
+   "edge": [
+    "P1",
+    "P2"
+   ],
+   "goal": "P1",
+   "rerouted": true
+  },
+  {
+   "t": 131.6,
+   "at": [
+    2.6,
+    2.05
+   ],
+   "edge": [
+    "P1",
+    "P2"
+   ],
+   "goal": "P1",
+   "rerouted": true
+  },
+  {
+   "t": 142.4,
+   "at": [
+    2.6,
+    2.05
+   ],
+   "edge": [
+    "P1",
+    "P2"
+   ],
+   "goal": "P1",
+   "rerouted": true
+  },
+  {
+   "t": 153.2,
+   "at": [
+    2.6,
+    2.05
+   ],
+   "edge": [
+    "P1",
+    "P2"
+   ],
+   "goal": "P1",
+   "rerouted": true
+  },
+  {
+   "t": 164.0,
+   "at": [
+    2.6,
+    2.05
+   ],
+   "edge": [
+    "P1",
+    "P2"
+   ],
+   "goal": "P1",
+   "rerouted": true
+  },
+  {
+   "t": 174.8,
+   "at": [
+    2.6,
+    2.05
+   ],
+   "edge": [
+    "P1",
+    "P2"
+   ],
+   "goal": "P1",
+   "rerouted": true
+  },
+  {
+   "t": 185.6,
+   "at": [
+    2.6,
+    2.05
+   ],
+   "edge": [
+    "P1",
+    "P2"
+   ],
+   "goal": "P1",
+   "rerouted": true
+  }
+ ],
+ "blocked_recoveries": 7,
+ "alerts": 1
+}

@@ -19,7 +19,6 @@ from geometry import look_at, yaw_pitch_axis_angle  # noqa: E402
 
 R25 = "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects"
 EXTERN = [f"{R25}/objects/floors/protos/Floor.proto",
-          f"{R25}/appearances/protos/Parquetry.proto",
           f"{R25}/appearances/protos/Roughcast.proto",
           f"{R25}/objects/apartment_structure/protos/Wall.proto",
           f"{R25}/objects/apartment_structure/protos/Window.proto",
@@ -159,7 +158,7 @@ def main():
               f'DEF VIEW Viewpoint {{ orientation {v(*look_at(eye, tgt))} position {v(*eye)} near 0.1 }}',
               'Background { skyColor [ 0.78 0.82 0.86 ] luminosity 0.6 }',
               f'Floor {{ size {v(H.HALL_X + 0.4, H.HALL_Y + 0.4)} tileSize 1 1 '
-              'appearance Parquetry { type "light strip" colorOverride 0.85 0.8 0.75 } }']
+              'appearance PBRAppearance { baseColor 0.55 0.56 0.58 roughness 0.85 metalness 0 } }']
     lines += walls() + lights() + furniture(rng, args.rigid_students) + robots()
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

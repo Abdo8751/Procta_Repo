@@ -278,6 +278,23 @@ def invigilator_pose(scn, t):
     return hx, hy, math.pi, False
 
 
+def demo():
+    """Fixed 100 s scenario for the demo video (robot starts at P3, see sim/README.md):
+    success - a phone in the back row (R5S2, ~9 m from P3) that the robot must walk closer to;
+    challenge - a head turn (R4S4) while the invigilator walks down the middle aisle in between."""
+    ev = [ScriptedEvent("phone_in_hand", "R5S2", 8.0, 80.0, "hold_phone", "phone", gt_type="phone_in_hand",
+                        gt_seat="R5S2", note="phone in the back row"),
+          ScriptedEvent("calculator", "R4S3", 15.0, 45.0, "hold_calculator", "calculator",
+                        gt_type="lookalike_calculator", gt_seat="R4S3", note="permitted calculator"),
+          ScriptedEvent("head_turned", "R4S4", 64.0, 84.0, "head_right", gt_type="head_turned", gt_seat="R4S4",
+                        note="looks at R4S5's desk while the invigilator passes")]
+    route = _aisle_route(H.GAP_Y[2], H.desk_xy(f"R{H.ROWS}S1")[0] - 0.4)
+    walk = sum(math.dist(p, q) for p, q in zip(route, route[1:])) / INVIG_SPEED
+    a = 58.0
+    inv = [InvigilatorMove(a, a + 2 * walk + 4, "walk", _invig_path(route, a) + _invig_path(route[::-1], a + walk + 4))]
+    return Scenario("demo", 100.0, ev, inv, [], [])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, nargs="+", default=[TUNING_SEEDS[0]])

@@ -6,7 +6,8 @@ A candidate is an open temporal episode that has not (yet) become an alert. It i
   * the seat went out of sight while the episode is open (occlusion), or
   * it is still unconfirmed when the robot is about to leave the observation point.
 Actions, cheapest first:
-  1. turn the torso (head camera) to the seat and extend the dwell (up to max_extend_s)
+  1. one cheap look per candidate: turn the torso (head camera) to the seat and pause / extend the
+     dwell (up to max_extend_s); if that does not confirm it, the next decision walks closer
   2. walk to the permitted observation point with the best view of that seat (view_score in
      navigation.py: close, in front of the student, few people in between), then watch it for up
      to reobserve_s: CONFIRMED when the temporal policy raises the alert, REJECTED when the
@@ -90,6 +91,8 @@ class ActiveObserver:
         self.p = params or ActiveParams()
         self.walks_this_loop = 0
         self.last_seen = {}          # key -> last time the signal was on
+        self.tries = {}              # key -> cheap looks (pause / dwell extension) already spent on it
+        self.ignore_until = {}       # key -> time until which it is not pursued again (nothing better to do)
 
     def new_loop(self):
         self.walks_this_loop = 0
@@ -102,6 +105,8 @@ class ActiveObserver:
         """Most uncertain candidate -> (candidate, reason) or (None, None)."""
         best = None
         for c in cands:
+            if self.ignore_until.get(c.key, -1e9) > t:
+                continue
             c.last_seen = self.last_seen.get(c.key, c.last_seen)
             r = uncertainty(c, robot_pose[:2], t, self.p, leaving)
             if r is None:
@@ -117,20 +122,23 @@ class ActiveObserver:
         if c is None:
             return ("leave",) if leaving else ("none",)
         seat = c.seat
-        if extended_s < self.p.max_extend_s and reason != "occluded" and seat_distance(robot_pose[:2], seat) <= self.p.far_m:
+        # one cheap look (pause or dwell extension) per candidate; if that did not confirm it, go closer
+        if self.tries.get(c.key, 0) < 1 and extended_s < self.p.max_extend_s and reason != "occluded" and                 seat_distance(robot_pose[:2], seat) <= self.p.far_m:
+            self.tries[c.key] = self.tries.get(c.key, 0) + 1
             return ("extend", seat, torso_yaw_to(robot_pose, seat), reason)
         if self.walks_this_loop >= self.p.max_per_loop:
+            self.ignore_until[c.key] = t + 30.0
             return ("leave",) if leaving else ("none",)
         cur = N.view_score(robot_pose[:2], seat)
         point = N.best_point_for(seat)
         gain = N.view_score(H.PERMITTED_POINTS[point][:2], seat) - cur
         if point == here or gain < self.p.min_gain:
-            if extended_s < self.p.max_extend_s:
-                return ("extend", seat, torso_yaw_to(robot_pose, seat), reason)
+            self.ignore_until[c.key] = t + 30.0          # already at the best view: nothing more to do
             return ("leave",) if leaving else ("none",)
         start = self.g.nearest(*robot_pose[:2])
         path = self.g.shortest_path(start, point)
         if path is None or self.g.length(path) > self.p.max_detour_m:
+            self.ignore_until[c.key] = t + 30.0
             return ("leave",) if leaving else ("none",)
         self.walks_this_loop += 1
         return ("goto", seat, point, reason, c.key)

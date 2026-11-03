@@ -1,0 +1,4 @@
+event_type,start_s,end_s,seat,note
+phone_in_hand,8.0,80.0,R5S2,phone in the back row
+lookalike_calculator,15.0,45.0,R4S3,permitted calculator
+head_turned,64.0,84.0,R4S4,looks at R4S5's desk while the invigilator passes

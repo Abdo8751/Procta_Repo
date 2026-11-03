@@ -1,0 +1,442 @@
+{
+ "seeds": [
+  101,
+  102,
+  103,
+  104,
+  105
+ ],
+ "duration_s": 240.0,
+ "conditions": {
+  "S": {
+   "name": "static camera",
+   "metrics": {
+    "head_turned": {
+     "alerts": 17,
+     "true_alerts": 6,
+     "false_alerts": 11,
+     "target_episodes": 17,
+     "detected": 6,
+     "precision": 0.35294117647058826,
+     "recall": 0.35294117647058826,
+     "missed_event_rate": 0.6470588235294117,
+     "false_alarms_per_min": 0.55,
+     "false_alerts_per_hour": 33.0,
+     "duplicate_alerts": 0,
+     "mean_latency_s": 4.163333333333334,
+     "alerts_per_episode": 1.0
+    },
+    "material_exchange": {
+     "alerts": 0,
+     "true_alerts": 0,
+     "false_alerts": 0,
+     "target_episodes": 14,
+     "detected": 0,
+     "precision": null,
+     "recall": 0.0,
+     "missed_event_rate": 1.0,
+     "false_alarms_per_min": 0.0,
+     "false_alerts_per_hour": 0.0,
+     "duplicate_alerts": 0,
+     "mean_latency_s": null,
+     "alerts_per_episode": null
+    },
+    "phone_in_hand": {
+     "alerts": 2,
+     "true_alerts": 2,
+     "false_alerts": 0,
+     "target_episodes": 19,
+     "detected": 2,
+     "precision": 1.0,
+     "recall": 0.10526315789473684,
+     "missed_event_rate": 0.8947368421052632,
+     "false_alarms_per_min": 0.0,
+     "false_alerts_per_hour": 0.0,
+     "duplicate_alerts": 0,
+     "mean_latency_s": 6.050000000000001,
+     "alerts_per_episode": 1.0
+    },
+    "ALL": {
+     "alerts": 19,
+     "true_alerts": 8,
+     "false_alerts": 11,
+     "target_episodes": 50,
+     "detected": 8,
+     "precision": 0.42105263157894735,
+     "recall": 0.16,
+     "missed_event_rate": 0.84,
+     "false_alarms_per_min": 0.55,
+     "false_alerts_per_hour": 33.0,
+     "duplicate_alerts": 0,
+     "mean_latency_s": 4.635000000000001,
+     "alerts_per_episode": 1.0
+    }
+   },
+   "lookalike_false_alarms": {
+    "clock": 4
+   },
+   "robot": {},
+   "per_seed": {
+    "101": {
+     "precision": null,
+     "recall": 0.0,
+     "alerts": 0
+    },
+    "102": {
+     "precision": 0.375,
+     "recall": 0.3,
+     "alerts": 8
+    },
+    "103": {
+     "precision": 0.3333333333333333,
+     "recall": 0.1,
+     "alerts": 3
+    },
+    "104": {
+     "precision": 0.3333333333333333,
+     "recall": 0.2,
+     "alerts": 6
+    },
+    "105": {
+     "precision": 1.0,
+     "recall": 0.2,
+     "alerts": 2
+    }
+   }
+  },
+  "A": {
+   "name": "frame-level",
+   "metrics": {
+    "head_turned": {
+     "alerts": 394,
+     "true_alerts": 41,
+     "false_alerts": 353,
+     "target_episodes": 17,
+     "detected": 13,
+     "precision": 0.10406091370558376,
+     "recall": 0.7647058823529411,
+     "missed_event_rate": 0.23529411764705888,
+     "false_alarms_per_min": 17.65,
+     "false_alerts_per_hour": 1059.0,
+     "duplicate_alerts": 28,
+     "mean_latency_s": 2.515384615384618,
+     "alerts_per_episode": 3.1538461538461537
+    },
+    "material_exchange": {
+     "alerts": 10,
+     "true_alerts": 10,
+     "false_alerts": 0,
+     "target_episodes": 14,
+     "detected": 3,
+     "precision": 1.0,
+     "recall": 0.21428571428571427,
+     "missed_event_rate": 0.7857142857142857,
+     "false_alarms_per_min": 0.0,
+     "false_alerts_per_hour": 0.0,
+     "duplicate_alerts": 7,
+     "mean_latency_s": 0.7733333333333358,
+     "alerts_per_episode": 3.3333333333333335
+    },
+    "phone_in_hand": {
+     "alerts": 139,
+     "true_alerts": 115,
+     "false_alerts": 24,
+     "target_episodes": 19,
+     "detected": 16,
+     "precision": 0.8273381294964028,
+     "recall": 0.8421052631578947,
+     "missed_event_rate": 0.1578947368421053,
+     "false_alarms_per_min": 1.2,
+     "false_alerts_per_hour": 72.0,
+     "duplicate_alerts": 99,
+     "mean_latency_s": 3.071874999999997,
+     "alerts_per_episode": 7.1875
+    },
+    "ALL": {
+     "alerts": 543,
+     "true_alerts": 166,
+     "false_alerts": 377,
+     "target_episodes": 50,
+     "detected": 32,
+     "precision": 0.30570902394106814,
+     "recall": 0.64,
+     "missed_event_rate": 0.36,
+     "false_alarms_per_min": 18.85,
+     "false_alerts_per_hour": 1131.0,
+     "duplicate_alerts": 134,
+     "mean_latency_s": 2.6303124999999996,
+     "alerts_per_episode": 5.1875
+    }
+   },
+   "lookalike_false_alarms": {
+    "clock": 12,
+    "calculator": 13,
+    "glance": 3
+   },
+   "robot": {
+    "distance_walked_m": 64.2,
+    "patrol_loops": 1.8,
+    "reobservations": 0,
+    "reobservations_confirmed": 0,
+    "dwell_extensions": 0,
+    "pauses": 0,
+    "blocked_aisles": 1,
+    "blocked_recoveries": 1,
+    "observation_s_per_seat_by_row": {
+     "1": 32.8,
+     "2": 38.3,
+     "3": 48.7,
+     "4": 55.0,
+     "5": 61.4
+    }
+   },
+   "per_seed": {
+    "101": {
+     "precision": 0.24,
+     "recall": 0.7,
+     "alerts": 125
+    },
+    "102": {
+     "precision": 0.24175824175824176,
+     "recall": 0.6,
+     "alerts": 91
+    },
+    "103": {
+     "precision": 0.36283185840707965,
+     "recall": 0.8,
+     "alerts": 113
+    },
+    "104": {
+     "precision": 0.4215686274509804,
+     "recall": 0.7,
+     "alerts": 102
+    },
+    "105": {
+     "precision": 0.26785714285714285,
+     "recall": 0.4,
+     "alerts": 112
+    }
+   }
+  },
+  "B": {
+   "name": "temporal",
+   "metrics": {
+    "head_turned": {
+     "alerts": 6,
+     "true_alerts": 5,
+     "false_alerts": 1,
+     "target_episodes": 17,
+     "detected": 5,
+     "precision": 0.8333333333333334,
+     "recall": 0.29411764705882354,
+     "missed_event_rate": 0.7058823529411764,
+     "false_alarms_per_min": 0.05,
+     "false_alerts_per_hour": 3.0,
+     "duplicate_alerts": 0,
+     "mean_latency_s": 4.0379999999999985,
+     "alerts_per_episode": 1.0
+    },
+    "material_exchange": {
+     "alerts": 1,
+     "true_alerts": 1,
+     "false_alerts": 0,
+     "target_episodes": 14,
+     "detected": 1,
+     "precision": 1.0,
+     "recall": 0.07142857142857142,
+     "missed_event_rate": 0.9285714285714286,
+     "false_alarms_per_min": 0.0,
+     "false_alerts_per_hour": 0.0,
+     "duplicate_alerts": 0,
+     "mean_latency_s": 1.9899999999999807,
+     "alerts_per_episode": 1.0
+    },
+    "phone_in_hand": {
+     "alerts": 2,
+     "true_alerts": 2,
+     "false_alerts": 0,
+     "target_episodes": 19,
+     "detected": 2,
+     "precision": 1.0,
+     "recall": 0.10526315789473684,
+     "missed_event_rate": 0.8947368421052632,
+     "false_alarms_per_min": 0.0,
+     "false_alerts_per_hour": 0.0,
+     "duplicate_alerts": 0,
+     "mean_latency_s": 11.440000000000005,
+     "alerts_per_episode": 1.0
+    },
+    "ALL": {
+     "alerts": 9,
+     "true_alerts": 8,
+     "false_alerts": 1,
+     "target_episodes": 50,
+     "detected": 8,
+     "precision": 0.8888888888888888,
+     "recall": 0.16,
+     "missed_event_rate": 0.84,
+     "false_alarms_per_min": 0.05,
+     "false_alerts_per_hour": 3.0,
+     "duplicate_alerts": 0,
+     "mean_latency_s": 5.6324999999999985,
+     "alerts_per_episode": 1.0
+    }
+   },
+   "lookalike_false_alarms": {},
+   "robot": {
+    "distance_walked_m": 64.2,
+    "patrol_loops": 1.8,
+    "reobservations": 0,
+    "reobservations_confirmed": 0,
+    "dwell_extensions": 0,
+    "pauses": 0,
+    "blocked_aisles": 1,
+    "blocked_recoveries": 1,
+    "observation_s_per_seat_by_row": {
+     "1": 32.8,
+     "2": 38.3,
+     "3": 48.7,
+     "4": 55.0,
+     "5": 61.4
+    }
+   },
+   "per_seed": {
+    "101": {
+     "precision": 1.0,
+     "recall": 0.5,
+     "alerts": 5
+    },
+    "102": {
+     "precision": 0.6666666666666666,
+     "recall": 0.2,
+     "alerts": 3
+    },
+    "103": {
+     "precision": 1.0,
+     "recall": 0.1,
+     "alerts": 1
+    },
+    "104": {
+     "precision": null,
+     "recall": 0.0,
+     "alerts": 0
+    },
+    "105": {
+     "precision": null,
+     "recall": 0.0,
+     "alerts": 0
+    }
+   }
+  },
+  "C": {
+   "name": "active re-observation",
+   "metrics": {
+    "head_turned": {
+     "alerts": 9,
+     "true_alerts": 8,
+     "false_alerts": 1,
+     "target_episodes": 17,
+     "detected": 8,
+     "precision": 0.8888888888888888,
+     "recall": 0.47058823529411764,
+     "missed_event_rate": 0.5294117647058824,
+     "false_alarms_per_min": 0.05,
+     "false_alerts_per_hour": 3.0,
+     "duplicate_alerts": 0,
+     "mean_latency_s": 5.861250000000002,
+     "alerts_per_episode": 1.0
+    },
+    "material_exchange": {
+     "alerts": 1,
+     "true_alerts": 1,
+     "false_alerts": 0,
+     "target_episodes": 14,
+     "detected": 1,
+     "precision": 1.0,
+     "recall": 0.07142857142857142,
+     "missed_event_rate": 0.9285714285714286,
+     "false_alarms_per_min": 0.0,
+     "false_alerts_per_hour": 0.0,
+     "duplicate_alerts": 0,
+     "mean_latency_s": 3.4299999999999926,
+     "alerts_per_episode": 1.0
+    },
+    "phone_in_hand": {
+     "alerts": 5,
+     "true_alerts": 5,
+     "false_alerts": 0,
+     "target_episodes": 19,
+     "detected": 5,
+     "precision": 1.0,
+     "recall": 0.2631578947368421,
+     "missed_event_rate": 0.736842105263158,
+     "false_alarms_per_min": 0.0,
+     "false_alerts_per_hour": 0.0,
+     "duplicate_alerts": 0,
+     "mean_latency_s": 8.357999999999993,
+     "alerts_per_episode": 1.0
+    },
+    "ALL": {
+     "alerts": 15,
+     "true_alerts": 14,
+     "false_alerts": 1,
+     "target_episodes": 50,
+     "detected": 14,
+     "precision": 0.9333333333333333,
+     "recall": 0.28,
+     "missed_event_rate": 0.72,
+     "false_alarms_per_min": 0.05,
+     "false_alerts_per_hour": 3.0,
+     "duplicate_alerts": 0,
+     "mean_latency_s": 6.579285714285713,
+     "alerts_per_episode": 1.0
+    }
+   },
+   "lookalike_false_alarms": {},
+   "robot": {
+    "distance_walked_m": 62.5,
+    "patrol_loops": 1.2,
+    "reobservations": 3,
+    "reobservations_confirmed": 1,
+    "dwell_extensions": 5,
+    "pauses": 27,
+    "blocked_aisles": 1,
+    "blocked_recoveries": 1,
+    "observation_s_per_seat_by_row": {
+     "1": 36.0,
+     "2": 40.0,
+     "3": 46.1,
+     "4": 53.1,
+     "5": 58.2
+    }
+   },
+   "per_seed": {
+    "101": {
+     "precision": 1.0,
+     "recall": 0.2,
+     "alerts": 2
+    },
+    "102": {
+     "precision": 0.8333333333333334,
+     "recall": 0.5,
+     "alerts": 6
+    },
+    "103": {
+     "precision": 1.0,
+     "recall": 0.3,
+     "alerts": 3
+    },
+    "104": {
+     "precision": 1.0,
+     "recall": 0.3,
+     "alerts": 3
+    },
+    "105": {
+     "precision": 1.0,
+     "recall": 0.1,
+     "alerts": 1
+    }
+   }
+  }
+ }
+}

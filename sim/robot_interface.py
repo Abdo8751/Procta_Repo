@@ -124,6 +124,11 @@ class WebotsG1(RobotInterface):
     def time(self):
         return self.robot.getTime()
 
+    def teleport(self, x, y, yaw):
+        """Simulation only: place the robot (start position of a scripted demo)."""
+        self._x, self._y, self._yaw, self._goal = float(x), float(y), wrap(float(yaw)), None
+        self._apply()
+
     def is_moving(self):
         return self._goal is not None
 

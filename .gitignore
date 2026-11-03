@@ -39,3 +39,7 @@ results/sim_*/**/logs/
 results/sim_*/**/*.png
 results/sim_*/**/*.jpg
 results/sim_scenarios/
+results/sim_*/**/*.mp4
+results/sim_*/**/*.webp
+results/sim_*/**/*.avi
+results/sim_*/*.mp4

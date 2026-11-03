@@ -28,7 +28,7 @@ def run_static(sup, cam, cfg, out):
     pipe = Pipeline("S", out, int(cfg.get("seed", 1)), simcfg.ROOT / "results", evidence=cfg.get("evidence", True),
                     clips=cfg.get("clips", True), camera="static front camera",
                     resolution=f"{cam.getWidth()}x{cam.getHeight()}")
-    hud = sup.getDevice("hud")
+    hud = sup.getDevice("hud") if cfg.get("display", True) else None
     pos = tuple(node.getPosition())
     last = -1.0
     try:

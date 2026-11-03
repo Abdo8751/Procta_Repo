@@ -1,0 +1,72 @@
+"""Phase 5 batch runner: N scenario seeds x conditions S / A / B / C, each in its own Webots run.
+
+  python sim/tools/run_batch.py                         # test seeds 101-105, all conditions
+  python sim/tools/run_batch.py --seeds 101 102 --conditions B C
+  python sim/tools/run_batch.py --tuning                # tuning seeds 1-5 instead
+
+Every run plays the identical scenario (same seed) and writes results/sim_eval/<cond>_s<seed>/
+(alerts.csv, robot_metrics.json, gt_<seed>.csv, scenario_<seed>.json). Finished runs are skipped,
+so an interrupted batch can be restarted. Afterwards: python sim/tools/summarize_sim.py
+In-sim displays, evidence images and clips are off in batch runs (speed); decisions are identical.
+"""
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+SIM = Path(__file__).resolve().parents[1]
+ROOT = SIM.parent
+sys.path.insert(0, str(SIM))
+import scenario as S  # noqa: E402
+
+WEBOTS = Path(os.environ.get("WEBOTS_HOME", r"C:\Program Files\Webots")) / "msys64/mingw64/bin/webots.exe"
+
+
+def run_one(seed, cond, out_rel, timeout_s):
+    out = ROOT / out_rel
+    if (out / "robot_metrics.json").exists() and (out / "alerts.csv").exists():
+        print(f"  {cond} seed {seed}: done already")
+        return True
+    cfg = {"mode": "scenario", "seed": seed, "condition": cond, "out": out_rel, "quit_when_done": True,
+           "display": False, "evidence": False, "clips": False}
+    (SIM / "run_config.json").write_text(json.dumps(cfg), encoding="utf-8")
+    env = dict(os.environ)
+    env["PATH"] = str(ROOT / ".venv" / "Scripts") + os.pathsep + env["PATH"]
+    t0 = time.time()
+    p = subprocess.Popen([str(WEBOTS), "--batch", "--mode=fast", "--minimize", str(SIM / "worlds/exam_hall.wbt")], env=env)
+    try:
+        p.wait(timeout=timeout_s)
+    except subprocess.TimeoutExpired:
+        subprocess.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], capture_output=True)
+        print(f"  {cond} seed {seed}: TIMEOUT after {timeout_s} s")
+        return False
+    ok = (out / "robot_metrics.json").exists()
+    print(f"  {cond} seed {seed}: {'ok' if ok else 'FAILED'} in {time.time() - t0:.0f} s", flush=True)
+    return ok
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--seeds", type=int, nargs="+", default=None)
+    ap.add_argument("--tuning", action="store_true", help="use the tuning seeds 1-5")
+    ap.add_argument("--n", type=int, default=5, help="number of seeds from the chosen set")
+    ap.add_argument("--conditions", nargs="+", default=["S", "A", "B", "C"])
+    ap.add_argument("--out", default="results/sim_eval")
+    ap.add_argument("--timeout", type=int, default=900)
+    args = ap.parse_args()
+    seeds = args.seeds or list((S.TUNING_SEEDS if args.tuning else S.TEST_SEEDS)[:args.n])
+    print(f"seeds {seeds} x conditions {args.conditions} -> {args.out}")
+    failed = []
+    for seed in seeds:
+        for cond in args.conditions:
+            if not run_one(seed, cond, f"{args.out}/{cond}_s{seed}", args.timeout):
+                failed.append((cond, seed))
+    print(f"finished; failed: {failed or 'none'}")
+
+
+if __name__ == "__main__":
+    main()

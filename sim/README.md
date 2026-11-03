@@ -3,7 +3,7 @@
 A Unitree G1 humanoid patrols an exam hall with 30 students, detects observable behaviour,
 reacts to uncertainty and logs evidence for a human invigilator. The decision code reuses
 the PROCTA pipeline (`procta/temporal.py`, `events.py`, `evaluation.py`, `alert_log.py`,
-`scripts/dashboard.py`). Status: **Phase 1 done** (hall, robot, students, perception feasibility), **Phase 2 done** (two perception modes), **Phase 3 done** (scripted scenarios + ground truth), **Phase 4 done** (patrol, conditions S/A/B/C, active re-observation, in-sim display).
+`scripts/dashboard.py`). Status: **Phase 1 done** (hall, robot, students, perception feasibility), **Phase 2 done** (two perception modes), **Phase 3 done** (scripted scenarios + ground truth), **Phase 4 done** (patrol, conditions S/A/B/C, active re-observation, in-sim display), **Phase 5 done** (batch experiment, summary, dashboard, demo video).
 
 ## Setup (once, Windows / PowerShell)
 
@@ -50,6 +50,10 @@ in `sim/simcfg.py`) and log to `results/sim_phase1/logs/`.
 | `brain.py` | Phase 4: the G1's patrol state machine on RobotInterface |
 | `hud.py` | Phase 4: in-sim display (camera + boxes + progress bars + alerts + state) and top-down map |
 | `tools/eval_run.py`, `tools/signal_coverage.py` | score a run with procta/evaluation.py; signal coverage per ground-truth event |
+| `tools/run_batch.py` | Phase 5: N seeds x S/A/B/C, one Webots batch run each -> `results/sim_eval/<cond>_s<seed>/` |
+| `tools/summarize_sim.py` | Phase 5: procta/evaluation.py over all runs -> `results/sim_eval/summary.md` + `summary.json` |
+| `tools/sim_dashboard.py` | Phase 5: one-page results dashboard -> `results/sim_eval/dashboard.html` |
+| `tools/compose_demo.py` | Phase 5: demo video = Webots follow camera + the robot's in-sim display |
 | `tools/perception_report.py` | Phase 2: both modes vs the scripted behaviour -> `results/sim_phase2/perception_check.md` |
 
 ## Hall frame and conventions
@@ -194,6 +198,50 @@ frames, >= 60 % of the episode) never fires at 50 % detection; real detectors mi
 (2) a robot that sees each seat ~20 % of the time cannot confirm 4-8 s events, so targets last
 10-25 s (phone) / 6-14 s (head turn). Seed 1 then: S 3/10 targets (precision 0.75), B 2/10 (1.0),
 C 1/10 (1.0) - one seed, no conclusion; Phase 5 runs the test seeds.
+
+## Phase 5: experiment
+
+```powershell
+python sim\tools\run_batch.py                 # test seeds 101-105 x S A B C (~45 min), resumable
+python sim\tools\summarize_sim.py             # -> results\sim_eval\summary.md / summary.json
+python sim\tools\sim_dashboard.py             # -> results\sim_eval\dashboard.html
+```
+Where the numbers live: every run writes `results/sim_eval/<cond>_s<seed>/` (`alerts.csv` with
+robot pose per alert, `robot_metrics.json`, `gt_<seed>.csv`, `scenario_<seed>.json`); alerts also go
+to `results/alerts.db` (`scripts/dashboard.py`). Batch runs switch the in-sim display, evidence
+images and clips off (speed); the decisions are the same.
+
+Results on the test seeds 101-105 (5 exams x 10 target events per condition, 240 s each):
+
+| condition | events caught | precision | false alerts / h | lookalike false alarms |
+|---|---|---|---|---|
+| S static camera | 8 / 50 (16 %) | 0.42 | 33 | 4 (clock) |
+| A frame-level | 32 / 50 (64 %) | 0.31 | 1131 | 28 (+134 duplicates) |
+| B temporal | 8 / 50 (16 %) | 0.89 | 3 | 0 |
+| C active re-observation | 14 / 50 (28 %) | 0.93 | 3 | 0 |
+
+* Temporal confirmation (A -> B) removes almost all false alerts (1131 -> 3 per hour) and every
+  lookalike false alarm, but with a patrolling robot it only confirms events it watches for 3 s.
+* Active re-observation (B -> C) catches 75 % more events (8 -> 14) at the same false-alarm rate:
+  27 pauses, 4 dwell extensions, 4 walks to a better point. Per seed C >= B in 3 of 5 exams;
+  5 exams is a small sample.
+* The static camera sees the whole hall but from 5-11 m: it catches as much as B and raises
+  false head-turn alerts at the clock (gaze direction is harder to judge from far away).
+* History (kept in `results/sim_eval_v1`, `results/sim_eval_v2`): the first version of C paused
+  only for far / low-confidence candidates (5 / 50 on the test seeds); the walking-pause rule
+  ("leaving an unconfirmed candidate") was tuned on seeds 1-3, and A / B / C were re-run after a
+  fix for re-detecting an already-known bag. A last change (one cheap look per candidate, then
+  walk closer; found in the demo) left the test result unchanged (14 / 50).
+
+Demo video (`results/sim_demo/procta_demo_final.mp4`, 100 s, scripted `scenario.demo()`, robot
+starts at P3): top = Webots follow camera, bottom = the robot's in-sim display and map (Webots'
+movie recorder does not capture Display overlays, so they are composed from display snapshots).
+Success: a phone in the back row (R5S2, ~9 m) - the G1 pauses, turns its torso, walks towards
+re-observation point R2 and the alert is confirmed at 38 s. Challenge: a head turn (R4S4) while
+the invigilator walks down the aisle in between - not confirmed (missed).
+Record: run_config `{"mode": "scenario", "seed": "demo", "condition": "C", "start_point": "P3",
+"snapshots_s": 0.25, "movie": "<abs path>/procta_demo.mp4", "out": "results/sim_demo",
+"quit_when_done": true}`, start Webots **without** `--minimize`, then `python sim\tools\compose_demo.py`.
 
 ## Component status
 

@@ -82,7 +82,9 @@ def test_decision_extends_first_then_walks_to_the_best_point_within_budget():
     act = obs.decide([far], pose_p1, 10.0, "P1", extended_s=6.0, leaving=True)
     assert act == ("leave",)                                    # budget of 1 walk per loop used
     obs.new_loop()
-    assert obs.decide([far], pose_p1, 10.0, "P1", 6.0, True)[0] == "goto"
+    assert obs.decide([far], pose_p1, 20.0, "P1", 6.0, True) == ("leave",)   # dropped for 30 s
+    obs.last_seen[far.key] = 41.0
+    assert obs.decide([far], pose_p1, 41.0, "P1", 6.0, True)[0] == "goto"
 
 
 def test_reobservation_outcome_confirm_or_reject():
@@ -130,3 +132,14 @@ def test_pipeline_frame_condition_alerts_on_every_onset(tmp_path):
         n += len(pipe.step(k * 0.064, Perception(signals=sig, present={"R4S2"}), None, (0, 0, 0)))
     pipe.close(1.0)
     assert n == 5
+
+
+def test_one_cheap_look_per_candidate_then_walk_or_drop_it():
+    obs = ActiveObserver(N.AisleGraph())
+    pose = H.OBSERVATION_POINTS["P1"]
+    c = cand("R2S3", conf=0.45, seen=10.0)
+    assert obs.decide([c], pose, 10.0, "P1", 0.0, True)[0] == "extend"
+    second = obs.decide([c], pose, 12.0, "P1", 2.0, True)      # the look did not confirm it
+    assert second[0] in ("goto", "leave")
+    if second[0] == "leave":                                   # nothing better reachable: dropped for 30 s
+        assert obs.pick([c], pose, 13.0, True) == (None, None)

@@ -1,0 +1,2 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R5S2,phone_in_hand,38.18,34.98,0.49,0.6,0.013,4.100,-3.142,R2,RE-OBSERVE R5S2 -> R2

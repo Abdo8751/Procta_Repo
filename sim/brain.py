@@ -1,7 +1,8 @@
 """Patrol behaviour of the G1 for the conditions A / B / C (sim/pipeline.py), on RobotInterface.
 
 States (shown in the in-sim display):
-  PATROL       walking the aisles to the next permitted observation point
+  PATROL       walking the aisles to the next permitted observation point (walking towards the
+               front, the torso turns sideways so the camera sees faces in the neighbouring columns)
   OBSERVE      dwelling at a point (~6 s, torso sweeps left and right)
   RE-OBSERVE   condition C: walking to / watching the best point for an uncertain seat
   CONFIRMED / REJECTED   outcome of a re-observation (shown for 1.5 s)
@@ -23,15 +24,17 @@ from perception import SimSensor, seen_from_webots
 from pipeline import Pipeline
 
 DWELL_S = 8.0
-PAUSE_S = 3.5                   # condition C: stop and look at an uncertain seat while walking
-PAUSE_EVERY_S = 10.0
+WALK_LOOK = 1.3                 # torso yaw (rad) used to look sideways while walking to the front
+PAUSE_S = 3.5                   # condition C: stop and look at an unconfirmed candidate while walking (v2:
+                                # any candidate seen >= 1 s, not only far / low-confidence ones)
+PAUSE_EVERY_S = 6.0
 SWEEP = 0.45                    # torso sweep (rad) while dwelling
 SHOW_S = 1.5                    # how long CONFIRMED / REJECTED / BLOCKED stay on the display
 
 
 class Brain:
     def __init__(self, g1, cond, out, seed, results_dir, hud=None, minimap=None, perception="sim_sensor",
-                 evidence=True, clips=True, snapshots_s=0.0):
+                 evidence=True, clips=True, snapshots_s=0.0, start_point=None):
         self.g1, self.cond = g1, cond
         self.cam = g1.cam
         self.period = self.cam.getSamplingPeriod() / 1000
@@ -61,6 +64,10 @@ class Brain:
         g0 = N.AisleGraph()
         self.order_i = min(range(len(H.PATROL_ORDER)),
                            key=lambda i: g0.length(g0.shortest_path("START", H.PATROL_ORDER[i])))
+        if start_point in H.PATROL_ORDER:            # scripted demo: start standing at a patrol point
+            px, py, pyaw = H.OBSERVATION_POINTS[start_point]
+            g1.teleport(px, py, pyaw)
+            self.order_i = H.PATROL_ORDER.index(start_point)
         self.goal = H.PATROL_ORDER[self.order_i]
         self.pause_kind = "point"        # dwell at a patrol point, or a pause while walking (C)
         self.last_pause = -1e9
@@ -78,6 +85,7 @@ class Brain:
         self.state_s = Counter()
         self.reobservations, self.blocks, self.extends = [], [], 0
         self.loops = 0
+        self.pauses = 0
         self.trace = open(Path(out) / "trace.tsv", "w", encoding="utf-8")
         self.trace.write("t\tstate\tdetail\tx\ty\tyaw\ttorso\tgoal\tn_seen\tmodels\tsignals\n")
         self.last_trace = -1.0
@@ -111,9 +119,7 @@ class Brain:
         px, py, _ = self.pose()
         last = len(self.waypoints) == 1
         heading = math.atan2(y - py, x - px)
-        # towards the front (+x) the robot walks backwards, so the camera keeps facing the students
-        backward = math.dist((x, y), (px, py)) > 0.3 and math.cos(heading) > 0.5 and self.cond != "S"
-        self.g1.move_to(x, y, self.final_yaw if last else (heading + math.pi if backward else heading), backward=backward)
+        self.g1.move_to(x, y, self.final_yaw if last else heading)
 
     def _advance(self):
         """Walking: next waypoint when the current one is reached. -> True when the route is done."""
@@ -206,6 +212,8 @@ class Brain:
             d = math.dist((x, y), s.pos[:2])
             ang = abs((math.atan2(s.pos[1] - y, s.pos[0] - x) - yaw + math.pi) % (2 * math.pi) - math.pi)
             if s.model == "obstacle" and d < 2.6 and ang < 0.6:
+                if any(math.dist(s.pos[:2], b) < 0.6 for b in self.blocked_xy):
+                    continue                       # already known and routed around
                 return "obstacle", s.pos[:2]
             if s.model == "invigilator" and d < 1.4 and ang < 0.7:
                 return "invigilator", s.pos[:2]
@@ -275,10 +283,20 @@ class Brain:
     def _do_wait(self, t):
         self._set("PATROL", f"-> {self.goal}")
 
+    def _walk_torso(self, t):
+        """Walking towards the front the camera would only see the backs of heads: look sideways at the
+        neighbouring columns instead (torso +-1.3 rad, switching sides every 4 s)."""
+        if self.g1.is_moving() and math.cos(self.pose()[2]) > 0.5:
+            self.g1.turn_torso(WALK_LOOK if int(t / 4.0) % 2 == 0 else -WALK_LOOK)
+        else:
+            self.g1.turn_torso(0.0)
+
     def _do_patrol(self, t):
+        self._walk_torso(t)
         if self.active is not None and t - self.last_pause >= PAUSE_EVERY_S and self.g1.is_moving():
-            c, reason = self.active.pick(candidates_from(self.pipe.episodes(), t), self.pose(), t, leaving=False)
-            if c is not None and reason in ("far seat", "low confidence") and c.on_time >= 0.5:
+            # walking away from an unconfirmed candidate = leaving it unconfirmed: stop and look (v2)
+            c, reason = self.active.pick(candidates_from(self.pipe.episodes(), t), self.pose(), t, leaving=True)
+            if c is not None and reason != "occluded":
                 from active import torso_yaw_to
                 self.g1.stop()
                 self.last_pause, self.pause_kind = t, "pause"
@@ -286,6 +304,8 @@ class Brain:
                 self.g1.turn_torso(torso_yaw_to(self.pose(), c.seat))
                 self._set("OBSERVE", f"pause: {c.seat} ({reason})", hold=PAUSE_S)
                 self.pipe.observe(t, "walking", "pause", f"{c.seat} {c.key[1]}: {reason}")
+                self.active.tries[c.key] = self.active.tries.get(c.key, 0) + 1     # the pause is its cheap look
+                self.pauses += 1
                 return
         if self._advance():
             self.pause_kind = "point"
@@ -338,6 +358,7 @@ class Brain:
     def _do_re_observe(self, t):
         r = self.reobs
         if r["t_arrived"] is None:
+            self._walk_torso(t)
             if self._advance():
                 r["t_arrived"] = t
                 self.g1.turn_torso(N.facing(self.pose()[:2], H.student_xy(r["seat"])) - self.pose()[2])
@@ -371,7 +392,7 @@ class Brain:
                 "patrol_loops": self.loops,
                 "observation_seat_seconds_per_row": {r: round(v, 1) for r, v in sorted(self.row_seat_s.items())},
                 "time_in_state_s": {k: round(v, 1) for k, v in self.state_s.items()},
-                "dwell_extensions": self.extends, "reobservations": self.reobservations,
+                "dwell_extensions": self.extends, "pauses": self.pauses, "reobservations": self.reobservations,
                 "reobservations_confirmed": sum(r["outcome"] == "confirmed" for r in self.reobservations),
                 "blocked_aisles": self.blocks,
                 "blocked_recoveries": sum(b["rerouted"] for b in self.blocks), "alerts": self.pipe.n_alerts}

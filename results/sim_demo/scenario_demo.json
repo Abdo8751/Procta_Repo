@@ -1,0 +1,97 @@
+{
+ "seed": "demo",
+ "duration": 100.0,
+ "events": [
+  {
+   "kind": "phone_in_hand",
+   "seat": "R5S2",
+   "start": 8.0,
+   "end": 80.0,
+   "pose": "hold_phone",
+   "item": "phone",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "phone_in_hand",
+   "gt_seat": "R5S2",
+   "note": "phone in the back row"
+  },
+  {
+   "kind": "calculator",
+   "seat": "R4S3",
+   "start": 15.0,
+   "end": 45.0,
+   "pose": "hold_calculator",
+   "item": "calculator",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_calculator",
+   "gt_seat": "R4S3",
+   "note": "permitted calculator"
+  },
+  {
+   "kind": "head_turned",
+   "seat": "R4S4",
+   "start": 64.0,
+   "end": 84.0,
+   "pose": "head_right",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "head_turned",
+   "gt_seat": "R4S4",
+   "note": "looks at R4S5's desk while the invigilator passes"
+  }
+ ],
+ "invigilator": [
+  {
+   "start": 58.0,
+   "end": 87.44444444444444,
+   "kind": "walk",
+   "path": [
+    [
+     8.3,
+     -1.0,
+     58.0
+    ],
+    [
+     6.6,
+     -1.0,
+     59.89
+    ],
+    [
+     6.6,
+     0.0,
+     61.0
+    ],
+    [
+     -2.15,
+     0.0,
+     70.72
+    ],
+    [
+     -2.15,
+     0.0,
+     74.72222222222223
+    ],
+    [
+     6.6,
+     0.0,
+     84.44
+    ],
+    [
+     6.6,
+     -1.0,
+     85.56
+    ],
+    [
+     8.3,
+     -1.0,
+     87.44
+    ]
+   ],
+   "seat": null
+  }
+ ],
+ "lights": [],
+ "blockages": []
+}

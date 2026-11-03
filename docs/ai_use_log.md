@@ -138,3 +138,13 @@ looking_down or material_exchange signal. Speed: 0.33 s per processed frame (~22
 | `sim/controllers/*`, `sim/tools/build_world.py` | Scenario mode runs the brain (A/B/C) or the static pipeline (S); static camera display; recognisable bag. |
 | `sim/tools/eval_run.py`, `sim/tools/signal_coverage.py` | New. Score a run with procta/evaluation.py; per-event signal coverage. |
 | `tests/test_sim_decision.py` | New. Edge clearance, routing around a blocked aisle, best view, uncertainty reasons, extend-then-walk with budget, confirm / reject, pipeline B (one alert after 3 s, consolidation, robot pose in alerts.db) and A (every onset). |
+
+## Webots simulation, Phase 5 (2026-11-03)
+
+| file | AI-written change |
+|---|---|
+| `sim/tools/run_batch.py`, `sim/tools/summarize_sim.py`, `sim/tools/sim_dashboard.py`, `sim/tools/compose_demo.py` | New. Resumable batch runner, summary with procta/evaluation.py (per condition / event / lookalike / robot / seed), one-page dashboard, demo video composition. |
+| `sim/brain.py`, `sim/active.py` | Forward walking with sideways torso look (user request), pause when leaving an unconfirmed candidate (tuned on seeds 1-3), one cheap look per candidate then walk closer, already-known bag not re-detected, pause count. |
+| `sim/scenario.py`, `sim/controllers/*`, `sim/robot_interface.py` | Demo scenario, follow-cam movie recording, start point / teleport for the demo, display switch for batch runs. |
+| `sim/tools/build_world.py` | Grey floor (user request). |
+| `tests/test_sim_decision.py` | One cheap look per candidate, drop for 30 s when nothing better is reachable. |

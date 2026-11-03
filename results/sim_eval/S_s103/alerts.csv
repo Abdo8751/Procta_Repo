@@ -1,0 +1,4 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R1S2,phone_in_hand,46.94,43.94,0.485,0.617,8.850,0.000,3.142,front wall,STATIC
+R2S3,head_turned,119.14,113.50,0.467,0.602,8.850,0.000,3.142,front wall,STATIC
+R2S2,head_turned,164.51,161.50,0.483,0.702,8.850,0.000,3.142,front wall,STATIC
