@@ -116,3 +116,11 @@ looking_down or material_exchange signal. Speed: 0.33 s per processed frame (~22
 | `sim/tools/perception_report.py` | New. Both modes vs the scripted behaviour. |
 | `sim/run_webots.ps1` | Batch mode prints the controller logs while running and warns when no controller starts (world failed to load). |
 | `tests/test_sim_perception.py` | New. Distance-dependent misses, tiny/hidden objects, head from behind, clock look with/without context, calculator confusion, exchanges (neighbour, invigilator), false-positive rate, seat by projection. |
+
+## Webots simulation, Phase 3 (2026-11-03)
+
+| file | AI-written change |
+|---|---|
+| `sim/scenario.py` | New. Seeded scenario generator (targets, lookalikes, invigilator walks and hand-overs, dimmed lights, blocked aisle), ground truth in the procta format, invigilator pose along its path, tuning / test seed ranges. |
+| `sim/controllers/hall_director/hall_director.py` | Rewritten. Scenario playback: student poses blended at 3.5 rad/s with held objects, invigilator walking with a gait, light dimming, the bag imported into an aisle, event photos; writes scenario + ground truth. |
+| `tests/test_sim_scenario.py` | New. Determinism, disjoint seed sets, counts / durations / back rows, one action per seat, side-neighbour exchanges, GT read by procta evaluation (perfect alerts = 1.0, lookalike alert = false alarm), invigilator paths in the aisles, challenges. |

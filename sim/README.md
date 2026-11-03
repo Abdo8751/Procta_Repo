@@ -3,7 +3,7 @@
 A Unitree G1 humanoid patrols an exam hall with 30 students, detects observable behaviour,
 reacts to uncertainty and logs evidence for a human invigilator. The decision code reuses
 the PROCTA pipeline (`procta/temporal.py`, `events.py`, `evaluation.py`, `alert_log.py`,
-`scripts/dashboard.py`). Status: **Phase 1 done** (hall, robot, students, perception feasibility), **Phase 2 done** (two perception modes).
+`scripts/dashboard.py`). Status: **Phase 1 done** (hall, robot, students, perception feasibility), **Phase 2 done** (two perception modes), **Phase 3 done** (scripted scenarios + ground truth).
 
 ## Setup (once, Windows / PowerShell)
 
@@ -43,6 +43,7 @@ in `sim/simcfg.py`) and log to `results/sim_phase1/logs/`.
 | `tools/feasibility.py` | runs YOLOv8n-pose and the PROCTA phone detectors on the saved frames, per row / distance |
 | `perception.py` | Phase 2: `yolo` and `sim_sensor` perception, both -> PROCTA signals `{(seat, event): conf}` |
 | `configs/exam_context_sim.json` | exam rules for the simulated exam (calculator permitted) and observation points P1-P6 |
+| `scenario.py` | Phase 3: scenario generator from a seed + exact ground truth (`gt_<seed>.csv`, procta format) |
 | `tools/perception_report.py` | Phase 2: both modes vs the scripted behaviour -> `results/sim_phase2/perception_check.md` |
 
 ## Hall frame and conventions
@@ -118,6 +119,27 @@ turn without context and only noted it with context. yolo produced no signals (n
 detections on rendered frames, and head yaw needs 30 calibration frames per position - the
 check gave it 6). Recognition + both cameras: 0.9x real time.
 
+## Phase 3: scripted scenarios (`sim/scenario.py`)
+
+`python sim/scenario.py --seed 1 2 3` writes `scenario_<seed>.json` and `gt_<seed>.csv`;
+the director plays the same scenario in Webots with run_config
+`{"mode": "scenario", "seed": 1, "out": "results/sim_phase3", "quit_when_done": true}`
+(`"photos": true` photographs events while they happen). A scenario is 240 s:
+
+* 10 targets on random seats (>= 3 in rows 4-5): phone held above the desk (6-15 s), head turned
+  towards a side neighbour's desk (4-9 s), paper passed across the gap to a side neighbour
+  (2.5-4.5 s, both students lean and stretch)
+* ~10 lookalikes: calculator in hand (permitted), looking at the wall clock, short glances
+  (0.8-1.8 s, below the 3 s persistence), handing paper to the invigilator (who walks to the seat)
+* challenges: the invigilator walks twice down an aisle and back (blocks the view), one 40 s
+  period with the lights at 35 %, a bag dropped in one aisle (stays until the end)
+
+One action per seat at a time (3 s apart). Ground truth = the scripted intervals exactly, in the
+format `procta/evaluation.py` reads (`event_type,start_s,end_s,seat,note`; exchanges as seat pairs
+`R1S3+R1S4`; lookalikes as `lookalike_*` rows, never targets). Seeds 1-5 are for tuning, 101-110
+for the reported results. Students move into poses at 3.5 rad/s (no teleporting); playback with
+both cameras and Recognition runs at ~0.9x real time.
+
 ## Component status
 
 | component | status |
@@ -125,6 +147,7 @@ check gave it 6). Recognition + both cameras: 0.9x real time.
 | exam hall (single desks, 1.25 m gaps), 30 students with 9 poses, invigilator, static camera | implemented & tested in simulation |
 | G1 model, kinematic walking, torso turn, head camera | simulation only (kinematic; no balance / contact) |
 | `RobotInterface` / `WebotsG1` | implemented & unit-tested (fake Supervisor) |
+| scenario generator, ground truth, scenario playback (students, invigilator, lights, blocked aisle) | simulation only; unit-tested |
 | perception `sim_sensor` (Recognition + noise model) | simulation only; unit-tested |
 | perception `yolo` (seat by camera-pose projection) | implemented & tested; works on real camera frames, fails on simulated phones |
 | `UnitreeG1Real` | stub: needs the physical robot (unitree_sdk2 loco + arm_sdk, D435, localisation) |
