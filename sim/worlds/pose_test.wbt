@@ -1,0 +1,17 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/tables/protos/Table.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/chairs/protos/WoodenChair.proto"
+EXTERNPROTO "../protos/SeatedStudent.proto"
+
+WorldInfo { title "SeatedStudent pose test" basicTimeStep 32 }
+Viewpoint { orientation 0 0 1 3.14159 position 2.5 0 1.2 }
+Background { skyColor [ 0.8 0.82 0.85 ] luminosity 0.8 }
+DirectionalLight { direction -0.5 -0.3 -1 intensity 2 castShadows FALSE }
+PointLight { location 1.5 0.5 2.5 intensity 2 castShadows FALSE }
+Floor { size 6 6 }
+Table { translation 0.5 0 0 size 0.5 0.75 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
+WoodenChair { translation -0.05 0 0 }
+DEF S SeatedStudent { translation 0 0 0.76 }
+Robot { name "photographer" controller "pose_test" supervisor TRUE children [ Camera { name "photo" fieldOfView 1.204 width 960 height 540 } ] }

@@ -1,0 +1,273 @@
+#VRML_SIM R2025a utf8
+# license: Apache-2.0 (this file); geometry: Webots Pedestrian model (Cyberbotics, Webots assets licence)
+# A seated exam student built from the Webots Pedestrian meshes, with the joints the PROCTA
+# scenarios need: head yaw + pitch, shoulder pitch + roll and elbow for both arms. Legs are fixed
+# in a seated pose. Every joint angle is a hidden field, so a Supervisor can animate 30 students
+# from one controller without regenerating the node. All angles default to 0 = the
+# Pedestrian mesh rest pose (arms down, head straight): Webots treats the default as the pose
+# the meshes are drawn in, so a non-zero default would offset every commanded angle. Objects in the right hand (phone,
+# calculator, paper sheet) are always in the hand; they are shown by scaling their shapes
+# (hidden fields *Scale): 1 1 1 = visible, the default 0.001 = hidden inside the hand (works
+# in every arm pose; Recognition then sees only a tiny occluded object).
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/humans/pedestrian/protos/PedestrianTorso.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/humans/pedestrian/protos/PedestrianNeck.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/humans/pedestrian/protos/PedestrianHead.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/humans/pedestrian/protos/PedestrianLeftUpperArm.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/humans/pedestrian/protos/PedestrianLeftLowerArm.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/humans/pedestrian/protos/PedestrianLeftHand.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/humans/pedestrian/protos/PedestrianRightUpperArm.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/humans/pedestrian/protos/PedestrianRightLowerArm.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/humans/pedestrian/protos/PedestrianRightHand.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/humans/pedestrian/protos/PedestrianLeftUpperLeg.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/humans/pedestrian/protos/PedestrianLeftLowerLeg.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/humans/pedestrian/protos/PedestrianLeftFoot.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/humans/pedestrian/protos/PedestrianRightUpperLeg.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/humans/pedestrian/protos/PedestrianRightLowerLeg.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/humans/pedestrian/protos/PedestrianRightFoot.proto"
+
+PROTO SeatedStudent [
+  field       SFVec3f    translation    0 0 0.76
+  field       SFRotation rotation       0 0 1 0
+  field       SFString   name           "student"
+  field       SFColor    shirtColor     0.25 0.55 0.20
+  field       SFColor    pantsColor     0.24 0.25 0.5
+  field       SFColor    shoesColor     0.28 0.15 0.06
+  field       SFColor    skinColor      1.0 0.75 0.7
+  field       SFColor    hairColor      0.12 0.08 0.05
+  hiddenField SFFloat    headYaw            0
+  hiddenField SFFloat    headPitch          0
+  hiddenField SFFloat    rightShoulderPitch 0
+  hiddenField SFFloat    rightShoulderRoll  0
+  hiddenField SFFloat    rightElbow         0
+  hiddenField SFFloat    leftShoulderPitch  0
+  hiddenField SFFloat    leftShoulderRoll   0
+  hiddenField SFFloat    leftElbow          0
+  hiddenField SFVec3f    phoneScale  0.001 0.001 0.001
+  hiddenField SFVec3f    calculatorScale  0.001 0.001 0.001
+  hiddenField SFVec3f    paperScale  0.001 0.001 0.001
+]
+{
+Robot {
+  translation IS translation
+  rotation IS rotation
+  name IS name
+  controller "<none>"
+  recognitionColors [ 0.9 0.2 0.2 ]
+  children [
+    Shape {
+      appearance DEF SHIRT_APP PBRAppearance { baseColor IS shirtColor metalness 0 roughness 1 }
+      geometry PedestrianTorso { }
+    }
+    Shape {
+      appearance DEF SKIN_APP PBRAppearance { baseColor IS skinColor metalness 0 roughness 1 }
+      geometry PedestrianNeck { }
+    }
+    # ---- head: yaw then pitch about the neck
+    HingeJoint {
+      jointParameters HingeJointParameters { position IS headYaw anchor 0.01 0 0.37 axis 0 0 1 }
+      endPoint Solid {
+        name "head yaw"
+        children [
+          HingeJoint {
+            jointParameters HingeJointParameters { position IS headPitch anchor 0.01 0 0.37 axis 0 1 0 }
+            endPoint Solid {
+              name "head"
+              children [
+                Shape { appearance USE SKIN_APP geometry PedestrianHead { } }
+                # face and hair, so pose estimators find eyes / nose / ears and the head direction is visible
+                Pose { translation 0.134 0.037 0.478 children [ DEF EYE Shape { appearance PBRAppearance { baseColor 0.05 0.04 0.04 roughness 0.4 metalness 0 } geometry Sphere { radius 0.014 subdivision 1 } } ] }
+                Pose { translation 0.134 -0.037 0.478 children [ USE EYE ] }
+                Pose { translation 0.128 0.037 0.499 children [ DEF BROW Shape { appearance DEF HAIR_APP PBRAppearance { baseColor IS hairColor roughness 0.9 metalness 0 } geometry Box { size 0.012 0.034 0.008 } } ] }
+                Pose { translation 0.128 -0.037 0.499 children [ USE BROW ] }
+                Pose { translation 0.146 0 0.452 rotation 0 1 0 0.35 children [ Shape { appearance USE SKIN_APP geometry Box { size 0.026 0.022 0.034 } } ] }
+                Pose { translation 0.132 0 0.415 children [ Shape { appearance PBRAppearance { baseColor 0.55 0.25 0.25 roughness 0.6 metalness 0 } geometry Box { size 0.012 0.04 0.009 } } ] }
+                Pose { translation -0.008 0 0.478 children [ Shape { appearance USE HAIR_APP geometry Sphere { radius 0.101 subdivision 2 } } ] }
+                Pose { translation -0.04 0 0.44 children [ Shape { appearance USE HAIR_APP geometry Sphere { radius 0.092 subdivision 2 } } ] }
+              ]
+            }
+          }
+        ]
+      }
+    }
+    # ---- left arm: shoulder pitch, shoulder roll, elbow
+    HingeJoint {
+      jointParameters HingeJointParameters { position IS leftShoulderPitch anchor -0.01 0.28 0.19 axis 0 1 0 }
+      endPoint Solid {
+        name "left shoulder"
+        children [
+          HingeJoint {
+            jointParameters HingeJointParameters { position IS leftShoulderRoll anchor -0.01 0.28 0.19 axis 1 0 0 }
+            endPoint Solid {
+              name "left upper arm"
+              children [
+                Shape { appearance USE SHIRT_APP geometry PedestrianLeftUpperArm { } }
+                HingeJoint {
+                  jointParameters HingeJointParameters { position IS leftElbow anchor -0.04 0.25 -0.09 axis 0 1 0 }
+                  endPoint Solid {
+                    name "left lower arm"
+                    children [
+                      Shape { appearance USE SKIN_APP geometry PedestrianLeftLowerArm { } }
+                      Shape { appearance USE SKIN_APP geometry PedestrianLeftHand { } }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+    # ---- right arm: shoulder pitch, shoulder roll, elbow; held objects in the hand
+    HingeJoint {
+      jointParameters HingeJointParameters { position IS rightShoulderPitch anchor -0.01 -0.28 0.19 axis 0 1 0 }
+      endPoint Solid {
+        name "right shoulder"
+        children [
+          HingeJoint {
+            jointParameters HingeJointParameters { position IS rightShoulderRoll anchor -0.01 -0.28 0.19 axis 1 0 0 }
+            endPoint Solid {
+              name "right upper arm"
+              children [
+                Shape { appearance USE SHIRT_APP geometry PedestrianRightUpperArm { } }
+                HingeJoint {
+                  jointParameters HingeJointParameters { position IS rightElbow anchor -0.04 -0.25 -0.09 axis 0 1 0 }
+                  endPoint Solid {
+                    name "right lower arm"
+                    children [
+                      Shape { appearance USE SKIN_APP geometry PedestrianRightLowerArm { } }
+                      Shape { appearance USE SKIN_APP geometry PedestrianRightHand { } }
+                      Pose {
+                        translation 0.03 -0.26 -0.47
+                        children [
+                          Pose {
+                            translation 0.01 0 -0.035
+                            rotation 0 1 0 1.65
+                            children [
+                              Solid {
+                                name "phone"
+                                recognitionColors [ 0.05 0.05 0.05 ]
+                                model "phone"
+                                children [ Transform { scale IS phoneScale children [
+                                  Shape {
+                                    appearance PBRAppearance { baseColor 0.75 0.75 0.78 roughness 0.35 metalness 0.6 }
+                                    geometry Box { size 0.009 0.072 0.150 }
+                                  }
+                                  Pose {
+                                    translation 0.0047 0 0
+                                    rotation 0 1 0 1.5708
+                                    children [
+                                      Shape {
+                                        appearance PBRAppearance { baseColorMap ImageTexture { url "textures/phone_back.png" } roughness 0.4 metalness 0.1 }
+                                        geometry Plane { size 0.150 0.072 }
+                                      }
+                                    ]
+                                  }
+                                  Pose {
+                                    translation -0.0047 0 0
+                                    rotation 0 1 0 -1.5708
+                                    children [
+                                      Shape {
+                                        appearance PBRAppearance { baseColor 1 1 1 baseColorMap ImageTexture { url "textures/phone_screen.png" } emissiveColorMap ImageTexture { url "textures/phone_screen.png" } emissiveIntensity 0.8 roughness 0.1 metalness 0 }
+                                        geometry Plane { size 0.150 0.072 }
+                                      }
+                                    ]
+                                  }
+                                ] } ]
+                              }
+                            ]
+                          }
+                          Pose {
+                            translation 0 0 0
+                            rotation 0 1 0 1.3
+                            children [
+                              Solid {
+                                name "calculator"
+                                recognitionColors [ 0.6 0.6 0.6 ]
+                                model "calculator"
+                                children [ Transform { scale IS calculatorScale children [
+                                  Shape {
+                                    appearance PBRAppearance { baseColor 0.30 0.31 0.33 roughness 0.7 metalness 0 }
+                                    geometry Box { size 0.018 0.085 0.165 }
+                                  }
+                                  Pose {
+                                    translation -0.0095 0 0.045
+                                    children [
+                                      Shape {
+                                        appearance PBRAppearance { baseColor 0.62 0.70 0.58 roughness 0.6 metalness 0 }
+                                        geometry Box { size 0.001 0.065 0.045 }
+                                      }
+                                    ]
+                                  }
+                                  Pose {
+                                    translation -0.0095 0 -0.03
+                                    children [
+                                      Shape {
+                                        appearance PBRAppearance { baseColor 0.85 0.85 0.85 roughness 0.6 metalness 0 }
+                                        geometry Box { size 0.001 0.070 0.085 }
+                                      }
+                                    ]
+                                  }
+                                ] } ]
+                              }
+                            ]
+                          }
+                          Pose {
+                            translation 0 0 0
+                            children [
+                              Solid {
+                                name "paper"
+                                recognitionColors [ 1 1 1 ]
+                                model "paper"
+                                children [ Transform { scale IS paperScale children [
+                                  Shape {
+                                    appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 }
+                                    geometry Box { size 0.002 0.21 0.297 }
+                                  }
+                                ] } ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+    # ---- legs: fixed seated pose (thighs forward, knees bent)
+    Pose {
+      translation -0.04 0 -0.3
+      rotation 0 1 0 -1.5708
+      children [
+        Pose {
+          translation 0.04 0 0.3
+          children [
+            Shape { appearance DEF LEG_APP PBRAppearance { baseColor IS pantsColor metalness 0 roughness 1 } geometry PedestrianLeftUpperLeg { } }
+            Shape { appearance USE LEG_APP geometry PedestrianRightUpperLeg { } }
+            Pose {
+              translation -0.03 0 -0.76
+              rotation 0 1 0 1.5708
+              children [
+                Pose {
+                  translation 0.03 0 0.76
+                  children [
+                    Shape { appearance USE LEG_APP geometry PedestrianLeftLowerLeg { } }
+                    Shape { appearance USE LEG_APP geometry PedestrianRightLowerLeg { } }
+                    Shape { appearance DEF SHOE_APP PBRAppearance { baseColor IS shoesColor metalness 0 roughness 1 } geometry PedestrianLeftFoot { } }
+                    Shape { appearance USE SHOE_APP geometry PedestrianRightFoot { } }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+}

@@ -82,3 +82,24 @@ looking_down or material_exchange signal. Speed: 0.33 s per processed frame (~22
 | `scripts/summarize_session.py` | New. All four methods x both object detectors on one session -> `results/<name>/summary.md` (+ json); with `--gt` adds per-event and per-seat metrics. |
 | `docs/week6_report.html` | New. Week-6 progress report for the supervisor meeting (published as a private claude.ai artifact); numbers from `results/test_1/summary.md` and eye checks of the cited frames. |
 | `scripts/dashboard.py` | Priority for repeat activity: per student (seat/track) and session, activity = alerts + repeated sightings (dismissed excluded, exchanges count for both students); 2 = Elevated, 3+ = High; priority pill and row stripe on each alert, 'Students needing attention' table, 'Sort by priority' option. |
+| `scripts/metrics_report.py` | New. One HTML metrics sheet (`results/<name>/metrics_report.html`): definitions (TP/FP/FN/precision/recall/F1/FP per hour/delay; why no accuracy), all methods x both detectors, per event and seat, head-yaw threshold before/after, spot checks, simulation, dashboard reviews; with `--gt` fills precision/recall/TP/FP/FN. |
+| `results/test_1/manual_checks.json` | Spot checks of Test_1 alerts and moments (outcomes from the eye checks done during Phase 2-4). |
+| `docs/meeting_demo.md` | Command sheet for the meeting demo (recorded replay, other methods, live webcam). |
+| `procta/events.py` (`RepeatFlagGate`), `procta/config.py`, `procta/temporal.py`, `scripts/live.py`, `scripts/dashboard.py` | Context mode: alert about a student only after 2 confirmed flags (any event type, exchanges count for both seats) within 60 s; a single flag is logged as a `single_flag` observation and its evidence is deleted when it expires. `--min-flags` in live.py, `min_flags` in `run_policy`; clips now follow the episode instead of the event. |
+| `tests/test_week5.py` | Tests for the repeat-flag gate (hold, release, pair exchange, expiry) and context vs improved with one head turn. |
+
+## Webots simulation, Phase 1 (2026-11-03)
+
+| file | AI-written change |
+|---|---|
+| `sim/hall_layout.py` | New. Hall geometry (seats R1S1..R5S6, pairs, aisles, observation points, static camera, clock), student pose table measured with the pose test. |
+| `sim/geometry.py` | New. Look-at / axis-angle helpers and pinhole projection in the Webots camera convention. |
+| `sim/tools/build_world.py` | New. Generates `sim/worlds/exam_hall.wbt` (walls, windows, doors, ceiling, lights, 30 desks + chairs + students, invigilator, board, clock, G1, static camera, director). |
+| `sim/protos/SeatedStudent.proto`, `sim/protos/textures/*` | New. Seated student from the Webots Pedestrian meshes with head/arm joints, face, hair, phone (procedural textures) / calculator / paper in the hand. |
+| `sim/tools/build_g1_proto.py`, `sim/tools/fetch_g1.py`, `sim/protos/G1.proto` | New. Official Unitree G1 URDF (pinned commit) -> urdf2webots -> kinematic proto with head camera at the D435 mount. |
+| `sim/robot_interface.py` | New. `RobotInterface`, kinematic `WebotsG1`, documented stub `UnitreeG1Real`. |
+| `sim/simcfg.py`, `sim/run_webots.ps1` | New. Run configuration, per-controller log files, launcher using the repo venv. |
+| `sim/controllers/{g1_patrol,hall_director,static_camera,pose_test}` | New. Phase-1 feasibility route, student poses + speed measurement + screenshots, static camera, pose tuning. |
+| `sim/tools/feasibility.py` | New. YOLOv8n-pose + PROCTA phone detectors on the saved frames with projected seat positions; per row / distance report. |
+| `sim/worlds/pose_test.wbt`, `sim/README.md`, `pytest.ini`, `.gitignore` | New / changed. Pose-test world, run instructions and results, tests limited to `tests/`, simulation outputs and G1 meshes not in git. |
+| `tests/test_sim_phase1.py` | New. Layout, clearances, projection, G1 speed/turn limits and torso limits with a fake Supervisor. |

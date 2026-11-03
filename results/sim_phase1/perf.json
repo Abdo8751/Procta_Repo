@@ -1,0 +1,8 @@
+{
+ "sim_s": 20.0,
+ "wall_s": 13.83,
+ "realtime_factor": 1.446,
+ "world_steps_per_s": 45.2,
+ "basic_time_step_ms": 32,
+ "students": 30
+}

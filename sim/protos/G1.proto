@@ -1,0 +1,993 @@
+#VRML_SIM R2025a utf8
+# license: BSD-3-Clause (Unitree Robotics, unitree_ros); conversion by sim/tools/build_g1_proto.py
+# Unitree G1 humanoid (29 DoF, rev 1.0), kinematic: no physics, moved by a Supervisor.
+# Generated - do not edit by hand.
+
+PROTO G1 [
+  field SFVec3f    translation        0 0 0.793
+  field SFRotation rotation           0 0 1 0
+  field SFString   name               "G1"
+  field SFString   controller         "<extern>"
+  field MFString   controllerArgs     []
+  field SFBool     supervisor         TRUE
+  field SFRotation cameraRotation     0 1 0 0.12     # pitch down (rad) of the head camera
+  field SFFloat    cameraFieldOfView  1.204          # D435 RGB: 69 deg horizontal
+  field SFInt32    cameraWidth        960
+  field SFInt32    cameraHeight       540
+  field SFNode     cameraRecognition  NULL
+  field MFNode     headSlot           []             # extra devices on the torso
+  field MFNode     bodySlot           []             # extra devices on the pelvis (e.g. Display)
+]
+{
+Robot {
+  translation IS translation
+  rotation IS rotation
+  children [
+    Group {
+      children IS bodySlot
+    }
+    Shape {
+      appearance DEF dark PBRAppearance {
+        baseColor 0.16 0.17 0.19
+        roughness 1.000000
+        metalness 0
+      }
+      geometry DEF pelvis Mesh {
+        url "../robots/g1/meshes/pelvis.STL"
+      }
+    }
+    Solid {
+      children [
+        Shape {
+          appearance DEF white PBRAppearance {
+            baseColor 0.82 0.83 0.85
+            roughness 1.000000
+            metalness 0
+          }
+          geometry DEF pelvis_contour_link Mesh {
+            url "../robots/g1/meshes/pelvis_contour_link.STL"
+          }
+        }
+      ]
+      name "solid0"
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0.000000 1.000000 0.000000
+        anchor 0.000000 0.064452 -0.102700
+      }
+      device [
+        RotationalMotor {
+          name "left_hip_pitch_joint"
+          maxVelocity 32.0
+          minPosition -2.5307
+          maxPosition 2.8798
+          maxTorque 88.0
+        }
+        PositionSensor {
+          name "left_hip_pitch_joint_sensor"
+        }
+      ]
+      endPoint Solid {
+        translation 0.000000 0.064452 -0.102700
+        children [
+          Shape {
+            appearance USE dark
+            geometry DEF left_hip_pitch_link Mesh {
+              url "../robots/g1/meshes/left_hip_pitch_link.STL"
+            }
+          }
+          HingeJoint {
+            jointParameters HingeJointParameters {
+              axis 0.984744 0.000000 0.174010
+              anchor 0.000000 0.052000 -0.030465
+            }
+            device [
+              RotationalMotor {
+                name "left_hip_roll_joint"
+                maxVelocity 20.0
+                minPosition -0.5236
+                maxPosition 2.9671
+                maxTorque 139.0
+              }
+              PositionSensor {
+                name "left_hip_roll_joint_sensor"
+              }
+            ]
+            endPoint Solid {
+              translation 0.000000 0.052000 -0.030465
+              rotation 0.000000 -1.000000 0.000000 0.174900
+              children [
+                Shape {
+                  appearance USE white
+                  geometry DEF left_hip_roll_link Mesh {
+                    url "../robots/g1/meshes/left_hip_roll_link.STL"
+                  }
+                }
+                HingeJoint {
+                  jointParameters HingeJointParameters {
+                    axis 0.000000 0.000000 1.000000
+                    anchor 0.025001 0.000000 -0.124120
+                  }
+                  device [
+                    RotationalMotor {
+                      name "left_hip_yaw_joint"
+                      maxVelocity 32.0
+                      minPosition -2.7576
+                      maxPosition 2.7576
+                      maxTorque 88.0
+                    }
+                    PositionSensor {
+                      name "left_hip_yaw_joint_sensor"
+                    }
+                  ]
+                  endPoint Solid {
+                    translation 0.025001 0.000000 -0.124120
+                    children [
+                      Shape {
+                        appearance USE white
+                        geometry DEF left_hip_yaw_link Mesh {
+                          url "../robots/g1/meshes/left_hip_yaw_link.STL"
+                        }
+                      }
+                      HingeJoint {
+                        jointParameters HingeJointParameters {
+                          axis 0.000000 1.000000 0.000000
+                          anchor -0.078273 0.002149 -0.177340
+                        }
+                        device [
+                          RotationalMotor {
+                            name "left_knee_joint"
+                            maxVelocity 20.0
+                            minPosition -0.087267
+                            maxPosition 2.8798
+                            maxTorque 139.0
+                          }
+                          PositionSensor {
+                            name "left_knee_joint_sensor"
+                          }
+                        ]
+                        endPoint Solid {
+                          translation -0.078273 0.002149 -0.177340
+                          rotation 0.000000 1.000000 0.000000 0.174900
+                          children [
+                            Shape {
+                              appearance USE white
+                              geometry DEF left_knee_link Mesh {
+                                url "../robots/g1/meshes/left_knee_link.STL"
+                              }
+                            }
+                            HingeJoint {
+                              jointParameters HingeJointParameters {
+                                axis 0.000000 1.000000 0.000000
+                                anchor 0.000000 -0.000094 -0.300010
+                              }
+                              device [
+                                RotationalMotor {
+                                  name "left_ankle_pitch_joint"
+                                  maxVelocity 30.0
+                                  minPosition -0.87267
+                                  maxPosition 0.5236
+                                  maxTorque 35.0
+                                }
+                                PositionSensor {
+                                  name "left_ankle_pitch_joint_sensor"
+                                }
+                              ]
+                              endPoint Solid {
+                                translation 0.000000 -0.000094 -0.300010
+                                children [
+                                  Shape {
+                                    appearance USE white
+                                    geometry DEF left_ankle_pitch_link Mesh {
+                                      url "../robots/g1/meshes/left_ankle_pitch_link.STL"
+                                    }
+                                  }
+                                  HingeJoint {
+                                    jointParameters HingeJointParameters {
+                                      anchor 0.000000 0.000000 -0.017558
+                                    }
+                                    device [
+                                      RotationalMotor {
+                                        name "left_ankle_roll_joint"
+                                        maxVelocity 30.0
+                                        minPosition -0.2618
+                                        maxPosition 0.2618
+                                        maxTorque 35.0
+                                      }
+                                      PositionSensor {
+                                        name "left_ankle_roll_joint_sensor"
+                                      }
+                                    ]
+                                    endPoint Solid {
+                                      translation 0.000000 0.000000 -0.017558
+                                      children [
+                                        Shape {
+                                          appearance USE dark
+                                          geometry DEF left_ankle_roll_link Mesh {
+                                            url "../robots/g1/meshes/left_ankle_roll_link.STL"
+                                          }
+                                        }
+                                      ]
+                                      name "solid6"
+                                    }
+                                  }
+                                ]
+                                name "solid5"
+                              }
+                            }
+                          ]
+                          name "solid4"
+                        }
+                      }
+                    ]
+                    name "solid3"
+                  }
+                }
+              ]
+              name "solid2"
+            }
+          }
+        ]
+        name "solid1"
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0.000000 1.000000 0.000000
+        anchor 0.000000 -0.064452 -0.102700
+      }
+      device [
+        RotationalMotor {
+          name "right_hip_pitch_joint"
+          maxVelocity 32.0
+          minPosition -2.5307
+          maxPosition 2.8798
+          maxTorque 88.0
+        }
+        PositionSensor {
+          name "right_hip_pitch_joint_sensor"
+        }
+      ]
+      endPoint Solid {
+        translation 0.000000 -0.064452 -0.102700
+        children [
+          Shape {
+            appearance USE dark
+            geometry DEF right_hip_pitch_link Mesh {
+              url "../robots/g1/meshes/right_hip_pitch_link.STL"
+            }
+          }
+          HingeJoint {
+            jointParameters HingeJointParameters {
+              axis 0.984744 0.000000 0.174010
+              anchor 0.000000 -0.052000 -0.030465
+            }
+            device [
+              RotationalMotor {
+                name "right_hip_roll_joint"
+                maxVelocity 20.0
+                minPosition -2.9671
+                maxPosition 0.5236
+                maxTorque 139.0
+              }
+              PositionSensor {
+                name "right_hip_roll_joint_sensor"
+              }
+            ]
+            endPoint Solid {
+              translation 0.000000 -0.052000 -0.030465
+              rotation 0.000000 -1.000000 0.000000 0.174900
+              children [
+                Shape {
+                  appearance USE white
+                  geometry DEF right_hip_roll_link Mesh {
+                    url "../robots/g1/meshes/right_hip_roll_link.STL"
+                  }
+                }
+                HingeJoint {
+                  jointParameters HingeJointParameters {
+                    axis 0.000000 0.000000 1.000000
+                    anchor 0.025001 0.000000 -0.124120
+                  }
+                  device [
+                    RotationalMotor {
+                      name "right_hip_yaw_joint"
+                      maxVelocity 32.0
+                      minPosition -2.7576
+                      maxPosition 2.7576
+                      maxTorque 88.0
+                    }
+                    PositionSensor {
+                      name "right_hip_yaw_joint_sensor"
+                    }
+                  ]
+                  endPoint Solid {
+                    translation 0.025001 0.000000 -0.124120
+                    children [
+                      Shape {
+                        appearance USE white
+                        geometry DEF right_hip_yaw_link Mesh {
+                          url "../robots/g1/meshes/right_hip_yaw_link.STL"
+                        }
+                      }
+                      HingeJoint {
+                        jointParameters HingeJointParameters {
+                          axis 0.000000 1.000000 0.000000
+                          anchor -0.078273 -0.002149 -0.177340
+                        }
+                        device [
+                          RotationalMotor {
+                            name "right_knee_joint"
+                            maxVelocity 20.0
+                            minPosition -0.087267
+                            maxPosition 2.8798
+                            maxTorque 139.0
+                          }
+                          PositionSensor {
+                            name "right_knee_joint_sensor"
+                          }
+                        ]
+                        endPoint Solid {
+                          translation -0.078273 -0.002149 -0.177340
+                          rotation 0.000000 1.000000 0.000000 0.174900
+                          children [
+                            Shape {
+                              appearance USE white
+                              geometry DEF right_knee_link Mesh {
+                                url "../robots/g1/meshes/right_knee_link.STL"
+                              }
+                            }
+                            HingeJoint {
+                              jointParameters HingeJointParameters {
+                                axis 0.000000 1.000000 0.000000
+                                anchor 0.000000 0.000094 -0.300010
+                              }
+                              device [
+                                RotationalMotor {
+                                  name "right_ankle_pitch_joint"
+                                  maxVelocity 30.0
+                                  minPosition -0.87267
+                                  maxPosition 0.5236
+                                  maxTorque 35.0
+                                }
+                                PositionSensor {
+                                  name "right_ankle_pitch_joint_sensor"
+                                }
+                              ]
+                              endPoint Solid {
+                                translation 0.000000 0.000094 -0.300010
+                                children [
+                                  Shape {
+                                    appearance USE white
+                                    geometry DEF right_ankle_pitch_link Mesh {
+                                      url "../robots/g1/meshes/right_ankle_pitch_link.STL"
+                                    }
+                                  }
+                                  HingeJoint {
+                                    jointParameters HingeJointParameters {
+                                      anchor 0.000000 0.000000 -0.017558
+                                    }
+                                    device [
+                                      RotationalMotor {
+                                        name "right_ankle_roll_joint"
+                                        maxVelocity 30.0
+                                        minPosition -0.2618
+                                        maxPosition 0.2618
+                                        maxTorque 35.0
+                                      }
+                                      PositionSensor {
+                                        name "right_ankle_roll_joint_sensor"
+                                      }
+                                    ]
+                                    endPoint Solid {
+                                      translation 0.000000 0.000000 -0.017558
+                                      children [
+                                        Shape {
+                                          appearance USE dark
+                                          geometry DEF right_ankle_roll_link Mesh {
+                                            url "../robots/g1/meshes/right_ankle_roll_link.STL"
+                                          }
+                                        }
+                                      ]
+                                      name "solid12"
+                                    }
+                                  }
+                                ]
+                                name "solid11"
+                              }
+                            }
+                          ]
+                          name "solid10"
+                        }
+                      }
+                    ]
+                    name "solid9"
+                  }
+                }
+              ]
+              name "solid8"
+            }
+          }
+        ]
+        name "solid7"
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0.000000 0.000000 1.000000
+      }
+      device [
+        RotationalMotor {
+          name "waist_yaw_joint"
+          maxVelocity 32.0
+          minPosition -2.618
+          maxPosition 2.618
+          maxTorque 88.0
+        }
+        PositionSensor {
+          name "waist_yaw_joint_sensor"
+        }
+      ]
+      endPoint Solid {
+        children [
+          Shape {
+            appearance USE white
+            geometry DEF waist_yaw_link_rev_1_0 Mesh {
+              url "../robots/g1/meshes/waist_yaw_link_rev_1_0.STL"
+            }
+          }
+          HingeJoint {
+            jointParameters HingeJointParameters {
+              anchor -0.003964 0.000000 0.044000
+            }
+            device [
+              RotationalMotor {
+                name "waist_roll_joint"
+                maxVelocity 30.0
+                minPosition -0.52
+                maxPosition 0.52
+                maxTorque 35.0
+              }
+              PositionSensor {
+                name "waist_roll_joint_sensor"
+              }
+            ]
+            endPoint Solid {
+              translation -0.003964 0.000000 0.044000
+              children [
+                Shape {
+                  appearance USE white
+                  geometry DEF waist_roll_link_rev_1_0 Mesh {
+                    url "../robots/g1/meshes/waist_roll_link_rev_1_0.STL"
+                  }
+                }
+                HingeJoint {
+                  jointParameters HingeJointParameters {
+                    axis 0.000000 1.000000 0.000000
+                  }
+                  device [
+                    RotationalMotor {
+                      name "waist_pitch_joint"
+                      maxVelocity 30.0
+                      minPosition -0.52
+                      maxPosition 0.52
+                      maxTorque 35.0
+                    }
+                    PositionSensor {
+                      name "waist_pitch_joint_sensor"
+                    }
+                  ]
+                  endPoint Solid {
+                    children [
+                      Shape {
+                        appearance USE white
+                        geometry DEF torso_link_rev_1_0 Mesh {
+                          url "../robots/g1/meshes/torso_link_rev_1_0.STL"
+                        }
+                      }
+                        Pose {
+                          translation 0.0576235 0.01753 0.42987
+                          rotation IS cameraRotation
+                          children [
+                            Camera {
+                              name "head_camera"
+                              fieldOfView IS cameraFieldOfView
+                              width IS cameraWidth
+                              height IS cameraHeight
+                              near 0.05
+                              far 30
+                              recognition IS cameraRecognition
+                            }
+                          ]
+                        }
+                        Group {
+                          children IS headSlot
+                        }
+                      Solid {
+                        translation 0.003964 0.000000 -0.044000
+                        children [
+                          Shape {
+                            appearance USE dark
+                            geometry DEF logo_link Mesh {
+                              url "../robots/g1/meshes/logo_link.STL"
+                            }
+                          }
+                        ]
+                        name "solid16"
+                      }
+                      Solid {
+                        translation 0.003964 0.000000 -0.044000
+                        children [
+                          Shape {
+                            appearance USE dark
+                            geometry DEF head_link Mesh {
+                              url "../robots/g1/meshes/head_link.STL"
+                            }
+                          }
+                        ]
+                        name "solid17"
+                      }
+                      HingeJoint {
+                        jointParameters HingeJointParameters {
+                          axis 0.000199 0.961246 0.275692
+                          anchor 0.003956 0.100220 0.247780
+                        }
+                        device [
+                          RotationalMotor {
+                            name "left_shoulder_pitch_joint"
+                            maxVelocity 37.0
+                            minPosition -3.0892
+                            maxPosition 2.6704
+                            maxTorque 25.0
+                          }
+                          PositionSensor {
+                            name "left_shoulder_pitch_joint_sensor"
+                          }
+                        ]
+                        endPoint Solid {
+                          translation 0.003956 0.100220 0.247780
+                          rotation 1.000000 0.000100 -0.000709 0.279310
+                          children [
+                            Shape {
+                              appearance USE white
+                              geometry DEF left_shoulder_pitch_link Mesh {
+                                url "../robots/g1/meshes/left_shoulder_pitch_link.STL"
+                              }
+                            }
+                            HingeJoint {
+                              jointParameters HingeJointParameters {
+                                anchor 0.000000 0.038000 -0.013831
+                              }
+                              device [
+                                RotationalMotor {
+                                  name "left_shoulder_roll_joint"
+                                  maxVelocity 37.0
+                                  minPosition -1.5882
+                                  maxPosition 2.2515
+                                  maxTorque 25.0
+                                }
+                                PositionSensor {
+                                  name "left_shoulder_roll_joint_sensor"
+                                }
+                              ]
+                              endPoint Solid {
+                                translation 0.000000 0.038000 -0.013831
+                                rotation -1.000000 0.000000 0.000000 0.279250
+                                children [
+                                  Shape {
+                                    appearance USE white
+                                    geometry DEF left_shoulder_roll_link Mesh {
+                                      url "../robots/g1/meshes/left_shoulder_roll_link.STL"
+                                    }
+                                  }
+                                  HingeJoint {
+                                    jointParameters HingeJointParameters {
+                                      axis 0.000000 0.000000 1.000000
+                                      anchor 0.000000 0.006240 -0.103200
+                                    }
+                                    device [
+                                      RotationalMotor {
+                                        name "left_shoulder_yaw_joint"
+                                        maxVelocity 37.0
+                                        minPosition -2.618
+                                        maxPosition 2.618
+                                        maxTorque 25.0
+                                      }
+                                      PositionSensor {
+                                        name "left_shoulder_yaw_joint_sensor"
+                                      }
+                                    ]
+                                    endPoint Solid {
+                                      translation 0.000000 0.006240 -0.103200
+                                      children [
+                                        Shape {
+                                          appearance USE white
+                                          geometry DEF left_shoulder_yaw_link Mesh {
+                                            url "../robots/g1/meshes/left_shoulder_yaw_link.STL"
+                                          }
+                                        }
+                                        HingeJoint {
+                                          jointParameters HingeJointParameters {
+                                            axis 0.000000 1.000000 0.000000
+                                            anchor 0.015783 0.000000 -0.080518
+                                          }
+                                          device [
+                                            RotationalMotor {
+                                              name "left_elbow_joint"
+                                              maxVelocity 37.0
+                                              minPosition -1.0472
+                                              maxPosition 2.0944
+                                              maxTorque 25.0
+                                            }
+                                            PositionSensor {
+                                              name "left_elbow_joint_sensor"
+                                            }
+                                          ]
+                                          endPoint Solid {
+                                            translation 0.015783 0.000000 -0.080518
+                                            children [
+                                              Shape {
+                                                appearance USE white
+                                                geometry DEF left_elbow_link Mesh {
+                                                  url "../robots/g1/meshes/left_elbow_link.STL"
+                                                }
+                                              }
+                                              HingeJoint {
+                                                jointParameters HingeJointParameters {
+                                                  anchor 0.100000 0.001888 -0.010000
+                                                }
+                                                device [
+                                                  RotationalMotor {
+                                                    name "left_wrist_roll_joint"
+                                                    maxVelocity 37.0
+                                                    minPosition -1.972222054
+                                                    maxPosition 1.972222054
+                                                    maxTorque 25.0
+                                                  }
+                                                  PositionSensor {
+                                                    name "left_wrist_roll_joint_sensor"
+                                                  }
+                                                ]
+                                                endPoint Solid {
+                                                  translation 0.100000 0.001888 -0.010000
+                                                  children [
+                                                    Shape {
+                                                      appearance USE white
+                                                      geometry DEF left_wrist_roll_link Mesh {
+                                                        url "../robots/g1/meshes/left_wrist_roll_link.STL"
+                                                      }
+                                                    }
+                                                    HingeJoint {
+                                                      jointParameters HingeJointParameters {
+                                                        axis 0.000000 1.000000 0.000000
+                                                        anchor 0.038000 0.000000 0.000000
+                                                      }
+                                                      device [
+                                                        RotationalMotor {
+                                                          name "left_wrist_pitch_joint"
+                                                          maxVelocity 22.0
+                                                          minPosition -1.614429558
+                                                          maxPosition 1.614429558
+                                                          maxTorque 5.0
+                                                        }
+                                                        PositionSensor {
+                                                          name "left_wrist_pitch_joint_sensor"
+                                                        }
+                                                      ]
+                                                      endPoint Solid {
+                                                        translation 0.038000 0.000000 0.000000
+                                                        children [
+                                                          Shape {
+                                                            appearance USE white
+                                                            geometry DEF left_wrist_pitch_link Mesh {
+                                                              url "../robots/g1/meshes/left_wrist_pitch_link.STL"
+                                                            }
+                                                          }
+                                                          HingeJoint {
+                                                            jointParameters HingeJointParameters {
+                                                              axis 0.000000 0.000000 1.000000
+                                                              anchor 0.046000 0.000000 0.000000
+                                                            }
+                                                            device [
+                                                              RotationalMotor {
+                                                                name "left_wrist_yaw_joint"
+                                                                maxVelocity 22.0
+                                                                minPosition -1.614429558
+                                                                maxPosition 1.614429558
+                                                                maxTorque 5.0
+                                                              }
+                                                              PositionSensor {
+                                                                name "left_wrist_yaw_joint_sensor"
+                                                              }
+                                                            ]
+                                                            endPoint Solid {
+                                                              translation 0.046000 0.000000 0.000000
+                                                              children [
+                                                                Shape {
+                                                                  appearance USE white
+                                                                  geometry DEF left_wrist_yaw_link Mesh {
+                                                                    url "../robots/g1/meshes/left_wrist_yaw_link.STL"
+                                                                  }
+                                                                }
+                                                                Solid {
+                                                                  translation 0.041500 0.003000 0.000000
+                                                                  children [
+                                                                    Shape {
+                                                                      appearance USE white
+                                                                      geometry DEF left_rubber_hand Mesh {
+                                                                        url "../robots/g1/meshes/left_rubber_hand.STL"
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                  name "solid25"
+                                                                }
+                                                              ]
+                                                              name "solid24"
+                                                            }
+                                                          }
+                                                        ]
+                                                        name "solid23"
+                                                      }
+                                                    }
+                                                  ]
+                                                  name "solid22"
+                                                }
+                                              }
+                                            ]
+                                            name "solid21"
+                                          }
+                                        }
+                                      ]
+                                      name "solid20"
+                                    }
+                                  }
+                                ]
+                                name "solid19"
+                              }
+                            }
+                          ]
+                          name "solid18"
+                        }
+                      }
+                      HingeJoint {
+                        jointParameters HingeJointParameters {
+                          axis -0.000199 0.961246 -0.275692
+                          anchor 0.003956 -0.100210 0.247780
+                        }
+                        device [
+                          RotationalMotor {
+                            name "right_shoulder_pitch_joint"
+                            maxVelocity 37.0
+                            minPosition -3.0892
+                            maxPosition 2.6704
+                            maxTorque 25.0
+                          }
+                          PositionSensor {
+                            name "right_shoulder_pitch_joint_sensor"
+                          }
+                        ]
+                        endPoint Solid {
+                          translation 0.003956 -0.100210 0.247780
+                          rotation -1.000000 0.000100 0.000709 0.279310
+                          children [
+                            Shape {
+                              appearance USE white
+                              geometry DEF right_shoulder_pitch_link Mesh {
+                                url "../robots/g1/meshes/right_shoulder_pitch_link.STL"
+                              }
+                            }
+                            HingeJoint {
+                              jointParameters HingeJointParameters {
+                                anchor 0.000000 -0.038000 -0.013831
+                              }
+                              device [
+                                RotationalMotor {
+                                  name "right_shoulder_roll_joint"
+                                  maxVelocity 37.0
+                                  minPosition -2.2515
+                                  maxPosition 1.5882
+                                  maxTorque 25.0
+                                }
+                                PositionSensor {
+                                  name "right_shoulder_roll_joint_sensor"
+                                }
+                              ]
+                              endPoint Solid {
+                                translation 0.000000 -0.038000 -0.013831
+                                rotation 1.000000 0.000000 0.000000 0.279250
+                                children [
+                                  Shape {
+                                    appearance USE white
+                                    geometry DEF right_shoulder_roll_link Mesh {
+                                      url "../robots/g1/meshes/right_shoulder_roll_link.STL"
+                                    }
+                                  }
+                                  HingeJoint {
+                                    jointParameters HingeJointParameters {
+                                      axis 0.000000 0.000000 1.000000
+                                      anchor 0.000000 -0.006240 -0.103200
+                                    }
+                                    device [
+                                      RotationalMotor {
+                                        name "right_shoulder_yaw_joint"
+                                        maxVelocity 37.0
+                                        minPosition -2.618
+                                        maxPosition 2.618
+                                        maxTorque 25.0
+                                      }
+                                      PositionSensor {
+                                        name "right_shoulder_yaw_joint_sensor"
+                                      }
+                                    ]
+                                    endPoint Solid {
+                                      translation 0.000000 -0.006240 -0.103200
+                                      children [
+                                        Shape {
+                                          appearance USE white
+                                          geometry DEF right_shoulder_yaw_link Mesh {
+                                            url "../robots/g1/meshes/right_shoulder_yaw_link.STL"
+                                          }
+                                        }
+                                        HingeJoint {
+                                          jointParameters HingeJointParameters {
+                                            axis 0.000000 1.000000 0.000000
+                                            anchor 0.015783 0.000000 -0.080518
+                                          }
+                                          device [
+                                            RotationalMotor {
+                                              name "right_elbow_joint"
+                                              maxVelocity 37.0
+                                              minPosition -1.0472
+                                              maxPosition 2.0944
+                                              maxTorque 25.0
+                                            }
+                                            PositionSensor {
+                                              name "right_elbow_joint_sensor"
+                                            }
+                                          ]
+                                          endPoint Solid {
+                                            translation 0.015783 0.000000 -0.080518
+                                            children [
+                                              Shape {
+                                                appearance USE white
+                                                geometry DEF right_elbow_link Mesh {
+                                                  url "../robots/g1/meshes/right_elbow_link.STL"
+                                                }
+                                              }
+                                              HingeJoint {
+                                                jointParameters HingeJointParameters {
+                                                  anchor 0.100000 -0.001888 -0.010000
+                                                }
+                                                device [
+                                                  RotationalMotor {
+                                                    name "right_wrist_roll_joint"
+                                                    maxVelocity 37.0
+                                                    minPosition -1.972222054
+                                                    maxPosition 1.972222054
+                                                    maxTorque 25.0
+                                                  }
+                                                  PositionSensor {
+                                                    name "right_wrist_roll_joint_sensor"
+                                                  }
+                                                ]
+                                                endPoint Solid {
+                                                  translation 0.100000 -0.001888 -0.010000
+                                                  children [
+                                                    Shape {
+                                                      appearance USE white
+                                                      geometry DEF right_wrist_roll_link Mesh {
+                                                        url "../robots/g1/meshes/right_wrist_roll_link.STL"
+                                                      }
+                                                    }
+                                                    HingeJoint {
+                                                      jointParameters HingeJointParameters {
+                                                        axis 0.000000 1.000000 0.000000
+                                                        anchor 0.038000 0.000000 0.000000
+                                                      }
+                                                      device [
+                                                        RotationalMotor {
+                                                          name "right_wrist_pitch_joint"
+                                                          maxVelocity 22.0
+                                                          minPosition -1.614429558
+                                                          maxPosition 1.614429558
+                                                          maxTorque 5.0
+                                                        }
+                                                        PositionSensor {
+                                                          name "right_wrist_pitch_joint_sensor"
+                                                        }
+                                                      ]
+                                                      endPoint Solid {
+                                                        translation 0.038000 0.000000 0.000000
+                                                        children [
+                                                          Shape {
+                                                            appearance USE white
+                                                            geometry DEF right_wrist_pitch_link Mesh {
+                                                              url "../robots/g1/meshes/right_wrist_pitch_link.STL"
+                                                            }
+                                                          }
+                                                          HingeJoint {
+                                                            jointParameters HingeJointParameters {
+                                                              axis 0.000000 0.000000 1.000000
+                                                              anchor 0.046000 0.000000 0.000000
+                                                            }
+                                                            device [
+                                                              RotationalMotor {
+                                                                name "right_wrist_yaw_joint"
+                                                                maxVelocity 22.0
+                                                                minPosition -1.614429558
+                                                                maxPosition 1.614429558
+                                                                maxTorque 5.0
+                                                              }
+                                                              PositionSensor {
+                                                                name "right_wrist_yaw_joint_sensor"
+                                                              }
+                                                            ]
+                                                            endPoint Solid {
+                                                              translation 0.046000 0.000000 0.000000
+                                                              children [
+                                                                Shape {
+                                                                  appearance USE white
+                                                                  geometry DEF right_wrist_yaw_link Mesh {
+                                                                    url "../robots/g1/meshes/right_wrist_yaw_link.STL"
+                                                                  }
+                                                                }
+                                                                Solid {
+                                                                  translation 0.041500 -0.003000 0.000000
+                                                                  children [
+                                                                    Shape {
+                                                                      appearance USE white
+                                                                      geometry DEF right_rubber_hand Mesh {
+                                                                        url "../robots/g1/meshes/right_rubber_hand.STL"
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                  name "solid33"
+                                                                }
+                                                              ]
+                                                              name "solid32"
+                                                            }
+                                                          }
+                                                        ]
+                                                        name "solid31"
+                                                      }
+                                                    }
+                                                  ]
+                                                  name "solid30"
+                                                }
+                                              }
+                                            ]
+                                            name "solid29"
+                                          }
+                                        }
+                                      ]
+                                      name "solid28"
+                                    }
+                                  }
+                                ]
+                                name "solid27"
+                              }
+                            }
+                          ]
+                          name "solid26"
+                        }
+                      }
+                    ]
+                    name "solid15"
+                  }
+                }
+              ]
+              name "solid14"
+            }
+          }
+        ]
+        name "solid13"
+      }
+    }
+  ]
+  name IS name
+  controller IS controller
+  controllerArgs IS controllerArgs
+  supervisor IS supervisor
+}
+}

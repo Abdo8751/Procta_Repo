@@ -18,3 +18,16 @@ __pycache__/
 venv/
 .DS_Store
 results/dashboard.log
+
+# Webots simulation (sim/): official G1 model is downloaded by sim/tools/fetch_g1.py;
+# rendered frames, logs and run configs are reproducible outputs
+sim/robots/g1/meshes/
+sim/robots/g1/*.urdf
+sim/robots/g1/meshlist.txt
+sim/run_config.json
+sim/worlds/.*.wbproj
+sim/worlds/*_no_students.wbt
+results/sim_*/*.png
+results/sim_*/*.jpg
+results/sim_*/logs/
+results/sim_*/*.flag
