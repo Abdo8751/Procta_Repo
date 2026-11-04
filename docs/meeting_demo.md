@@ -59,6 +59,27 @@ If the laptop camera is not index 0, use `--camera 1`. Webcam uses the fast COCO
 
 ## 5. Robot simulation - Unitree G1 in Webots (live)
 
+**Easiest: the scenario editor.** Double-click `sim_editor.bat` in the repo folder (or
+`python sim\editor.py`). It opens with the showcase exam loaded.
+1. Click a student in the hall plan (top = front of the hall; students face the front, so
+   "look left" is towards the student on the left in the plan).
+2. Pick what they do: phone / calculator / look left / look right / pass paper / look at the clock /
+   short glance / hand sheet to invigilator. Set start + duration, **Add**. Delete or Clear in the list.
+3. Optional situations: invigilator walk, dimmed lights, bag blocking an aisle.
+4. **Run live in Webots** - saves `sim\scenarios\<name>.json`, validates it (problems are listed in red),
+   closes the previous Webots window it opened, starts a new one in real time.
+5. The right panel shows the score live: each event CAUGHT / MISSED (and why) / correctly ignored /
+   FALSE ALERT, plus the robot's decisions. Change something, **Run live** again; **Stop simulation** closes it.
+6. Pick condition **B** in the Run box to show the same exam without the robot going to look.
+
+Open the video / dashboard from PowerShell (a file path alone is not a command - use `start`):
+```powershell
+start results\sim_demo_v2\procta_demo_final.mp4
+start results\sim_eval\dashboard.html
+```
+
+Command-line alternative:
+
 Terminal 1 keeps the dashboard running (alerts from the robot appear there too, mode `sim_C`).
 
 **Success + challenge in one run** (180 s, the exam from the demo video):

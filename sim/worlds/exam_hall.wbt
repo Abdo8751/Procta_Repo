@@ -1,7 +1,6 @@
 #VRML_SIM R2025a utf8
 
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
-EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/Roughcast.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/apartment_structure/protos/Wall.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/apartment_structure/protos/Window.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/apartment_structure/protos/Door.proto"
@@ -17,182 +16,2121 @@ EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/project
 EXTERNPROTO "../protos/SeatedStudent.proto"
 EXTERNPROTO "../protos/G1.proto"
 
-WorldInfo { info [ "PROCTA exam hall: 30 students, Unitree G1 patrol robot, static front camera" ] title "PROCTA exam hall" basicTimeStep 32 FPS 30 }
-DEF VIEW Viewpoint { orientation -0.1003 0.315 0.9438 0.6511 position -8.5 -7.3 3.3 near 0.1 }
-Background { skyColor [ 0.78 0.82 0.86 ] luminosity 0.6 }
-Floor { size 18.4 16.4 tileSize 1 1 appearance PBRAppearance { baseColor 0.55 0.56 0.58 roughness 0.85 metalness 0 } }
-Wall { translation 9.1 -7.65 0 name "front wall 0" size 0.2 0.7 3.6 }
-Wall { translation 9.1 0.85 0 name "front wall 1" size 0.2 14.3 3.6 }
-Door { translation 9.1 -6.8 0 name "front door" size 0.2 1 3.6 canBeOpen FALSE }
-Wall { translation -9.1 -1 0 name "back wall 0" size 0.2 14 3.6 }
-Wall { translation -9.1 7.5 0 name "back wall 1" size 0.2 1 3.6 }
-Door { translation -9.1 6.5 0 name "back door" size 0.2 1 3.6 canBeOpen FALSE }
-Wall { translation 0 8.1 0 rotation 0 0 1 1.5708 name "left wall" size 0.2 18.4 3.6 }
-Wall { translation -8.829 -8.1 0 rotation 0 0 1 1.5708 name "right wall 0" size 0.2 0.7429 3.6 }
-Window { translation -7.357 -8.1 0 rotation 0 0 1 1.5708 name "window 1" size 0.2 2.2 3.6 bottomWallHeight 0.9 windowHeight 1.9 }
-Wall { translation -5.886 -8.1 0 rotation 0 0 1 1.5708 name "right wall 2" size 0.2 0.7429 3.6 }
-Window { translation -4.414 -8.1 0 rotation 0 0 1 1.5708 name "window 3" size 0.2 2.2 3.6 bottomWallHeight 0.9 windowHeight 1.9 }
-Wall { translation -2.943 -8.1 0 rotation 0 0 1 1.5708 name "right wall 4" size 0.2 0.7429 3.6 }
-Window { translation -1.471 -8.1 0 rotation 0 0 1 1.5708 name "window 5" size 0.2 2.2 3.6 bottomWallHeight 0.9 windowHeight 1.9 }
-Wall { translation -1.665e-16 -8.1 0 rotation 0 0 1 1.5708 name "right wall 6" size 0.2 0.7429 3.6 }
-Window { translation 1.471 -8.1 0 rotation 0 0 1 1.5708 name "window 7" size 0.2 2.2 3.6 bottomWallHeight 0.9 windowHeight 1.9 }
-Wall { translation 2.943 -8.1 0 rotation 0 0 1 1.5708 name "right wall 8" size 0.2 0.7429 3.6 }
-Window { translation 4.414 -8.1 0 rotation 0 0 1 1.5708 name "window 9" size 0.2 2.2 3.6 bottomWallHeight 0.9 windowHeight 1.9 }
-Wall { translation 5.886 -8.1 0 rotation 0 0 1 1.5708 name "right wall 10" size 0.2 0.7429 3.6 }
-Window { translation 7.357 -8.1 0 rotation 0 0 1 1.5708 name "window 11" size 0.2 2.2 3.6 bottomWallHeight 0.9 windowHeight 1.9 }
-Wall { translation 8.829 -8.1 0 rotation 0 0 1 1.5708 name "right wall 12" size 0.2 0.7429 3.6 }
-Ceiling { translation 0 0 3.6 size 18.4 16.4 }
-DEF MAIN_LIGHT DirectionalLight { direction 0.25 -0.35 -1 intensity 1.6 castShadows FALSE }
-DEF LAMP_0 PointLight { location -6 -4.8 3.35 intensity 1.6 attenuation 0 0 0.10 radius 10 castShadows FALSE }
-Solid { translation -6 -4.8 3.57 name "lamp 0" children [ Shape { appearance PBRAppearance { baseColor 1 1 1 emissiveColor 1 1 0.95 emissiveIntensity 1.5 } geometry Box { size 1.2 0.3 0.04 } } ] }
-DEF LAMP_1 PointLight { location -6 0 3.35 intensity 1.6 attenuation 0 0 0.10 radius 10 castShadows FALSE }
-Solid { translation -6 0 3.57 name "lamp 1" children [ Shape { appearance PBRAppearance { baseColor 1 1 1 emissiveColor 1 1 0.95 emissiveIntensity 1.5 } geometry Box { size 1.2 0.3 0.04 } } ] }
-DEF LAMP_2 PointLight { location -6 4.8 3.35 intensity 1.6 attenuation 0 0 0.10 radius 10 castShadows FALSE }
-Solid { translation -6 4.8 3.57 name "lamp 2" children [ Shape { appearance PBRAppearance { baseColor 1 1 1 emissiveColor 1 1 0.95 emissiveIntensity 1.5 } geometry Box { size 1.2 0.3 0.04 } } ] }
-DEF LAMP_3 PointLight { location -2 -4.8 3.35 intensity 1.6 attenuation 0 0 0.10 radius 10 castShadows FALSE }
-Solid { translation -2 -4.8 3.57 name "lamp 3" children [ Shape { appearance PBRAppearance { baseColor 1 1 1 emissiveColor 1 1 0.95 emissiveIntensity 1.5 } geometry Box { size 1.2 0.3 0.04 } } ] }
-DEF LAMP_4 PointLight { location -2 0 3.35 intensity 1.6 attenuation 0 0 0.10 radius 10 castShadows FALSE }
-Solid { translation -2 0 3.57 name "lamp 4" children [ Shape { appearance PBRAppearance { baseColor 1 1 1 emissiveColor 1 1 0.95 emissiveIntensity 1.5 } geometry Box { size 1.2 0.3 0.04 } } ] }
-DEF LAMP_5 PointLight { location -2 4.8 3.35 intensity 1.6 attenuation 0 0 0.10 radius 10 castShadows FALSE }
-Solid { translation -2 4.8 3.57 name "lamp 5" children [ Shape { appearance PBRAppearance { baseColor 1 1 1 emissiveColor 1 1 0.95 emissiveIntensity 1.5 } geometry Box { size 1.2 0.3 0.04 } } ] }
-DEF LAMP_6 PointLight { location 2 -4.8 3.35 intensity 1.6 attenuation 0 0 0.10 radius 10 castShadows FALSE }
-Solid { translation 2 -4.8 3.57 name "lamp 6" children [ Shape { appearance PBRAppearance { baseColor 1 1 1 emissiveColor 1 1 0.95 emissiveIntensity 1.5 } geometry Box { size 1.2 0.3 0.04 } } ] }
-DEF LAMP_7 PointLight { location 2 0 3.35 intensity 1.6 attenuation 0 0 0.10 radius 10 castShadows FALSE }
-Solid { translation 2 0 3.57 name "lamp 7" children [ Shape { appearance PBRAppearance { baseColor 1 1 1 emissiveColor 1 1 0.95 emissiveIntensity 1.5 } geometry Box { size 1.2 0.3 0.04 } } ] }
-DEF LAMP_8 PointLight { location 2 4.8 3.35 intensity 1.6 attenuation 0 0 0.10 radius 10 castShadows FALSE }
-Solid { translation 2 4.8 3.57 name "lamp 8" children [ Shape { appearance PBRAppearance { baseColor 1 1 1 emissiveColor 1 1 0.95 emissiveIntensity 1.5 } geometry Box { size 1.2 0.3 0.04 } } ] }
-DEF LAMP_9 PointLight { location 6 -4.8 3.35 intensity 1.6 attenuation 0 0 0.10 radius 10 castShadows FALSE }
-Solid { translation 6 -4.8 3.57 name "lamp 9" children [ Shape { appearance PBRAppearance { baseColor 1 1 1 emissiveColor 1 1 0.95 emissiveIntensity 1.5 } geometry Box { size 1.2 0.3 0.04 } } ] }
-DEF LAMP_10 PointLight { location 6 0 3.35 intensity 1.6 attenuation 0 0 0.10 radius 10 castShadows FALSE }
-Solid { translation 6 0 3.57 name "lamp 10" children [ Shape { appearance PBRAppearance { baseColor 1 1 1 emissiveColor 1 1 0.95 emissiveIntensity 1.5 } geometry Box { size 1.2 0.3 0.04 } } ] }
-DEF LAMP_11 PointLight { location 6 4.8 3.35 intensity 1.6 attenuation 0 0 0.10 radius 10 castShadows FALSE }
-Solid { translation 6 4.8 3.57 name "lamp 11" children [ Shape { appearance PBRAppearance { baseColor 1 1 1 emissiveColor 1 1 0.95 emissiveIntensity 1.5 } geometry Box { size 1.2 0.3 0.04 } } ] }
-Table { translation 5.25 5.125 0 name "desk R1S1" size 0.5 0.8 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
-Solid { translation 5.23 5.107 0.741 rotation 0 0 1 -0.084 name "exam sheet R1S1" children [ Shape { appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 } geometry Box { size 0.297 0.21 0.001 } } ] }
-WoodenChair { translation 4.7 5.125 0 rotation 0 0 1 0 name "chair R1S1" }
-DEF S_R1S1 SeatedStudent { translation 4.75 5.125 0.76 name "student_R1S1" shirtColor 0.15 0.25 0.55 pantsColor 0.12 0.14 0.25 skinColor 0.4 0.27 0.18 hairColor 0.08 0.06 0.04 }
-Table { translation 5.25 3.075 0 name "desk R1S2" size 0.5 0.8 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
-Solid { translation 5.23 3.062 0.741 rotation 0 0 1 -0.106 name "exam sheet R1S2" children [ Shape { appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 } geometry Box { size 0.297 0.21 0.001 } } ] }
-WoodenChair { translation 4.7 3.075 0 rotation 0 0 1 0 name "chair R1S2" }
-DEF S_R1S2 SeatedStudent { translation 4.75 3.075 0.76 name "student_R1S2" shirtColor 0.75 0.4 0.45 pantsColor 0.1 0.1 0.1 skinColor 1 0.8 0.7 hairColor 0.08 0.06 0.04 }
-Table { translation 5.25 1.025 0 name "desk R1S3" size 0.5 0.8 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
-Solid { translation 5.23 1.018 0.741 rotation 0 0 1 -0.103 name "exam sheet R1S3" children [ Shape { appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 } geometry Box { size 0.297 0.21 0.001 } } ] }
-WoodenChair { translation 4.7 1.025 0 rotation 0 0 1 0 name "chair R1S3" }
-DEF S_R1S3 SeatedStudent { translation 4.75 1.025 0.76 name "student_R1S3" shirtColor 0.55 0.12 0.12 pantsColor 0.35 0.3 0.2 skinColor 0.55 0.37 0.25 hairColor 0.08 0.06 0.04 }
-Table { translation 5.25 -1.025 0 name "desk R1S4" size 0.5 0.8 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
-Solid { translation 5.23 -0.9923 0.741 rotation 0 0 1 -0.090 name "exam sheet R1S4" children [ Shape { appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 } geometry Box { size 0.297 0.21 0.001 } } ] }
-WoodenChair { translation 4.7 -1.025 0 rotation 0 0 1 0 name "chair R1S4" }
-DEF S_R1S4 SeatedStudent { translation 4.75 -1.025 0.76 name "student_R1S4" shirtColor 0.85 0.85 0.82 pantsColor 0.35 0.3 0.2 skinColor 1 0.8 0.7 hairColor 0.6 0.45 0.25 }
-Table { translation 5.25 -3.075 0 name "desk R1S5" size 0.5 0.8 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
-Solid { translation 5.23 -3.066 0.741 rotation 0 0 1 -0.108 name "exam sheet R1S5" children [ Shape { appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 } geometry Box { size 0.297 0.21 0.001 } } ] }
-WoodenChair { translation 4.7 -3.075 0 rotation 0 0 1 0 name "chair R1S5" }
-DEF S_R1S5 SeatedStudent { translation 4.75 -3.075 0.76 name "student_R1S5" shirtColor 0.85 0.85 0.82 pantsColor 0.12 0.14 0.25 skinColor 0.4 0.27 0.18 hairColor 0.2 0.12 0.06 }
-Table { translation 5.25 -5.125 0 name "desk R1S6" size 0.5 0.8 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
-Solid { translation 5.23 -5.146 0.741 rotation 0 0 1 -0.085 name "exam sheet R1S6" children [ Shape { appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 } geometry Box { size 0.297 0.21 0.001 } } ] }
-WoodenChair { translation 4.7 -5.125 0 rotation 0 0 1 0 name "chair R1S6" }
-DEF S_R1S6 SeatedStudent { translation 4.75 -5.125 0.76 name "student_R1S6" shirtColor 0.55 0.12 0.12 pantsColor 0.35 0.3 0.2 skinColor 0.75 0.52 0.38 hairColor 0.6 0.45 0.25 }
-Table { translation 3.5 5.125 0 name "desk R2S1" size 0.5 0.8 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
-Solid { translation 3.48 5.157 0.741 rotation 0 0 1 -0.077 name "exam sheet R2S1" children [ Shape { appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 } geometry Box { size 0.297 0.21 0.001 } } ] }
-WoodenChair { translation 2.95 5.125 0 rotation 0 0 1 0 name "chair R2S1" }
-DEF S_R2S1 SeatedStudent { translation 3 5.125 0.76 name "student_R2S1" shirtColor 0.45 0.45 0.48 pantsColor 0.35 0.3 0.2 skinColor 0.92 0.7 0.55 hairColor 0.45 0.3 0.15 }
-Table { translation 3.5 3.075 0 name "desk R2S2" size 0.5 0.8 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
-Solid { translation 3.48 3.035 0.741 rotation 0 0 1 0.051 name "exam sheet R2S2" children [ Shape { appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 } geometry Box { size 0.297 0.21 0.001 } } ] }
-WoodenChair { translation 2.95 3.075 0 rotation 0 0 1 0 name "chair R2S2" }
-DEF S_R2S2 SeatedStudent { translation 3 3.075 0.76 name "student_R2S2" shirtColor 0.45 0.45 0.48 pantsColor 0.12 0.14 0.25 skinColor 0.4 0.27 0.18 hairColor 0.2 0.12 0.06 }
-Table { translation 3.5 1.025 0 name "desk R2S3" size 0.5 0.8 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
-Solid { translation 3.48 1.025 0.741 rotation 0 0 1 0.008 name "exam sheet R2S3" children [ Shape { appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 } geometry Box { size 0.297 0.21 0.001 } } ] }
-WoodenChair { translation 2.95 1.025 0 rotation 0 0 1 0 name "chair R2S3" }
-DEF S_R2S3 SeatedStudent { translation 3 1.025 0.76 name "student_R2S3" shirtColor 0.65 0.5 0.25 pantsColor 0.2 0.25 0.4 skinColor 0.4 0.27 0.18 hairColor 0.05 0.05 0.05 }
-Table { translation 3.5 -1.025 0 name "desk R2S4" size 0.5 0.8 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
-Solid { translation 3.48 -1.039 0.741 rotation 0 0 1 -0.060 name "exam sheet R2S4" children [ Shape { appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 } geometry Box { size 0.297 0.21 0.001 } } ] }
-WoodenChair { translation 2.95 -1.025 0 rotation 0 0 1 0 name "chair R2S4" }
-DEF S_R2S4 SeatedStudent { translation 3 -1.025 0.76 name "student_R2S4" shirtColor 0.2 0.45 0.25 pantsColor 0.1 0.1 0.1 skinColor 1 0.8 0.7 hairColor 0.6 0.45 0.25 }
-Table { translation 3.5 -3.075 0 name "desk R2S5" size 0.5 0.8 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
-Solid { translation 3.48 -3.095 0.741 rotation 0 0 1 -0.001 name "exam sheet R2S5" children [ Shape { appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 } geometry Box { size 0.297 0.21 0.001 } } ] }
-WoodenChair { translation 2.95 -3.075 0 rotation 0 0 1 0 name "chair R2S5" }
-DEF S_R2S5 SeatedStudent { translation 3 -3.075 0.76 name "student_R2S5" shirtColor 0.65 0.5 0.25 pantsColor 0.2 0.25 0.4 skinColor 0.75 0.52 0.38 hairColor 0.6 0.45 0.25 }
-Table { translation 3.5 -5.125 0 name "desk R2S6" size 0.5 0.8 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
-Solid { translation 3.48 -5.077 0.741 rotation 0 0 1 -0.092 name "exam sheet R2S6" children [ Shape { appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 } geometry Box { size 0.297 0.21 0.001 } } ] }
-WoodenChair { translation 2.95 -5.125 0 rotation 0 0 1 0 name "chair R2S6" }
-DEF S_R2S6 SeatedStudent { translation 3 -5.125 0.76 name "student_R2S6" shirtColor 0.35 0.2 0.45 pantsColor 0.1 0.1 0.1 skinColor 0.75 0.52 0.38 hairColor 0.2 0.12 0.06 }
-Table { translation 1.75 5.125 0 name "desk R3S1" size 0.5 0.8 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
-Solid { translation 1.73 5.168 0.741 rotation 0 0 1 -0.019 name "exam sheet R3S1" children [ Shape { appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 } geometry Box { size 0.297 0.21 0.001 } } ] }
-WoodenChair { translation 1.2 5.125 0 rotation 0 0 1 0 name "chair R3S1" }
-DEF S_R3S1 SeatedStudent { translation 1.25 5.125 0.76 name "student_R3S1" shirtColor 0.55 0.12 0.12 pantsColor 0.35 0.3 0.2 skinColor 0.4 0.27 0.18 hairColor 0.45 0.3 0.15 }
-Table { translation 1.75 3.075 0 name "desk R3S2" size 0.5 0.8 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
-Solid { translation 1.73 3.059 0.741 rotation 0 0 1 -0.036 name "exam sheet R3S2" children [ Shape { appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 } geometry Box { size 0.297 0.21 0.001 } } ] }
-WoodenChair { translation 1.2 3.075 0 rotation 0 0 1 0 name "chair R3S2" }
-DEF S_R3S2 SeatedStudent { translation 1.25 3.075 0.76 name "student_R3S2" shirtColor 0.25 0.55 0.6 pantsColor 0.35 0.3 0.2 skinColor 0.55 0.37 0.25 hairColor 0.08 0.06 0.04 }
-Table { translation 1.75 1.025 0 name "desk R3S3" size 0.5 0.8 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
-Solid { translation 1.73 1.059 0.741 rotation 0 0 1 0.107 name "exam sheet R3S3" children [ Shape { appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 } geometry Box { size 0.297 0.21 0.001 } } ] }
-WoodenChair { translation 1.2 1.025 0 rotation 0 0 1 0 name "chair R3S3" }
-DEF S_R3S3 SeatedStudent { translation 1.25 1.025 0.76 name "student_R3S3" shirtColor 0.25 0.55 0.6 pantsColor 0.12 0.14 0.25 skinColor 1 0.8 0.7 hairColor 0.45 0.3 0.15 }
-Table { translation 1.75 -1.025 0 name "desk R3S4" size 0.5 0.8 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
-Solid { translation 1.73 -1.01 0.741 rotation 0 0 1 0.118 name "exam sheet R3S4" children [ Shape { appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 } geometry Box { size 0.297 0.21 0.001 } } ] }
-WoodenChair { translation 1.2 -1.025 0 rotation 0 0 1 0 name "chair R3S4" }
-DEF S_R3S4 SeatedStudent { translation 1.25 -1.025 0.76 name "student_R3S4" shirtColor 0.25 0.55 0.6 pantsColor 0.3 0.28 0.25 skinColor 0.55 0.37 0.25 hairColor 0.45 0.3 0.15 }
-Table { translation 1.75 -3.075 0 name "desk R3S5" size 0.5 0.8 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
-Solid { translation 1.73 -3.123 0.741 rotation 0 0 1 -0.009 name "exam sheet R3S5" children [ Shape { appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 } geometry Box { size 0.297 0.21 0.001 } } ] }
-WoodenChair { translation 1.2 -3.075 0 rotation 0 0 1 0 name "chair R3S5" }
-DEF S_R3S5 SeatedStudent { translation 1.25 -3.075 0.76 name "student_R3S5" shirtColor 0.2 0.45 0.25 pantsColor 0.35 0.3 0.2 skinColor 1 0.8 0.7 hairColor 0.05 0.05 0.05 }
-Table { translation 1.75 -5.125 0 name "desk R3S6" size 0.5 0.8 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
-Solid { translation 1.73 -5.169 0.741 rotation 0 0 1 0.064 name "exam sheet R3S6" children [ Shape { appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 } geometry Box { size 0.297 0.21 0.001 } } ] }
-WoodenChair { translation 1.2 -5.125 0 rotation 0 0 1 0 name "chair R3S6" }
-DEF S_R3S6 SeatedStudent { translation 1.25 -5.125 0.76 name "student_R3S6" shirtColor 0.2 0.45 0.25 pantsColor 0.1 0.1 0.1 skinColor 0.55 0.37 0.25 hairColor 0.05 0.05 0.05 }
-Table { translation 0 5.125 0 name "desk R4S1" size 0.5 0.8 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
-Solid { translation -0.02 5.167 0.741 rotation 0 0 1 -0.001 name "exam sheet R4S1" children [ Shape { appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 } geometry Box { size 0.297 0.21 0.001 } } ] }
-WoodenChair { translation -0.55 5.125 0 rotation 0 0 1 0 name "chair R4S1" }
-DEF S_R4S1 SeatedStudent { translation -0.5 5.125 0.76 name "student_R4S1" shirtColor 0.2 0.45 0.25 pantsColor 0.2 0.25 0.4 skinColor 0.55 0.37 0.25 hairColor 0.6 0.45 0.25 }
-Table { translation 0 3.075 0 name "desk R4S2" size 0.5 0.8 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
-Solid { translation -0.02 3.053 0.741 rotation 0 0 1 -0.087 name "exam sheet R4S2" children [ Shape { appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 } geometry Box { size 0.297 0.21 0.001 } } ] }
-WoodenChair { translation -0.55 3.075 0 rotation 0 0 1 0 name "chair R4S2" }
-DEF S_R4S2 SeatedStudent { translation -0.5 3.075 0.76 name "student_R4S2" shirtColor 0.35 0.2 0.45 pantsColor 0.35 0.3 0.2 skinColor 0.75 0.52 0.38 hairColor 0.05 0.05 0.05 }
-Table { translation 0 1.025 0 name "desk R4S3" size 0.5 0.8 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
-Solid { translation -0.02 1.074 0.741 rotation 0 0 1 0.044 name "exam sheet R4S3" children [ Shape { appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 } geometry Box { size 0.297 0.21 0.001 } } ] }
-WoodenChair { translation -0.55 1.025 0 rotation 0 0 1 0 name "chair R4S3" }
-DEF S_R4S3 SeatedStudent { translation -0.5 1.025 0.76 name "student_R4S3" shirtColor 0.35 0.2 0.45 pantsColor 0.1 0.1 0.1 skinColor 0.92 0.7 0.55 hairColor 0.08 0.06 0.04 }
-Table { translation 0 -1.025 0 name "desk R4S4" size 0.5 0.8 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
-Solid { translation -0.02 -1.057 0.741 rotation 0 0 1 -0.064 name "exam sheet R4S4" children [ Shape { appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 } geometry Box { size 0.297 0.21 0.001 } } ] }
-WoodenChair { translation -0.55 -1.025 0 rotation 0 0 1 0 name "chair R4S4" }
-DEF S_R4S4 SeatedStudent { translation -0.5 -1.025 0.76 name "student_R4S4" shirtColor 0.85 0.85 0.82 pantsColor 0.12 0.14 0.25 skinColor 0.55 0.37 0.25 hairColor 0.6 0.45 0.25 }
-Table { translation 0 -3.075 0 name "desk R4S5" size 0.5 0.8 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
-Solid { translation -0.02 -3.107 0.741 rotation 0 0 1 -0.052 name "exam sheet R4S5" children [ Shape { appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 } geometry Box { size 0.297 0.21 0.001 } } ] }
-WoodenChair { translation -0.55 -3.075 0 rotation 0 0 1 0 name "chair R4S5" }
-DEF S_R4S5 SeatedStudent { translation -0.5 -3.075 0.76 name "student_R4S5" shirtColor 0.2 0.45 0.25 pantsColor 0.2 0.25 0.4 skinColor 0.4 0.27 0.18 hairColor 0.45 0.3 0.15 }
-Table { translation 0 -5.125 0 name "desk R4S6" size 0.5 0.8 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
-Solid { translation -0.02 -5.114 0.741 rotation 0 0 1 -0.044 name "exam sheet R4S6" children [ Shape { appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 } geometry Box { size 0.297 0.21 0.001 } } ] }
-WoodenChair { translation -0.55 -5.125 0 rotation 0 0 1 0 name "chair R4S6" }
-DEF S_R4S6 SeatedStudent { translation -0.5 -5.125 0.76 name "student_R4S6" shirtColor 0.2 0.45 0.25 pantsColor 0.35 0.3 0.2 skinColor 0.4 0.27 0.18 hairColor 0.08 0.06 0.04 }
-Table { translation -1.75 5.125 0 name "desk R5S1" size 0.5 0.8 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
-Solid { translation -1.77 5.121 0.741 rotation 0 0 1 0.089 name "exam sheet R5S1" children [ Shape { appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 } geometry Box { size 0.297 0.21 0.001 } } ] }
-WoodenChair { translation -2.3 5.125 0 rotation 0 0 1 0 name "chair R5S1" }
-DEF S_R5S1 SeatedStudent { translation -2.25 5.125 0.76 name "student_R5S1" shirtColor 0.75 0.4 0.45 pantsColor 0.2 0.25 0.4 skinColor 0.55 0.37 0.25 hairColor 0.05 0.05 0.05 }
-Table { translation -1.75 3.075 0 name "desk R5S2" size 0.5 0.8 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
-Solid { translation -1.77 3.064 0.741 rotation 0 0 1 -0.004 name "exam sheet R5S2" children [ Shape { appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 } geometry Box { size 0.297 0.21 0.001 } } ] }
-WoodenChair { translation -2.3 3.075 0 rotation 0 0 1 0 name "chair R5S2" }
-DEF S_R5S2 SeatedStudent { translation -2.25 3.075 0.76 name "student_R5S2" shirtColor 0.35 0.2 0.45 pantsColor 0.12 0.14 0.25 skinColor 0.92 0.7 0.55 hairColor 0.08 0.06 0.04 }
-Table { translation -1.75 1.025 0 name "desk R5S3" size 0.5 0.8 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
-Solid { translation -1.77 1.073 0.741 rotation 0 0 1 -0.014 name "exam sheet R5S3" children [ Shape { appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 } geometry Box { size 0.297 0.21 0.001 } } ] }
-WoodenChair { translation -2.3 1.025 0 rotation 0 0 1 0 name "chair R5S3" }
-DEF S_R5S3 SeatedStudent { translation -2.25 1.025 0.76 name "student_R5S3" shirtColor 0.55 0.12 0.12 pantsColor 0.3 0.28 0.25 skinColor 0.4 0.27 0.18 hairColor 0.08 0.06 0.04 }
-Table { translation -1.75 -1.025 0 name "desk R5S4" size 0.5 0.8 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
-Solid { translation -1.77 -1.065 0.741 rotation 0 0 1 0.016 name "exam sheet R5S4" children [ Shape { appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 } geometry Box { size 0.297 0.21 0.001 } } ] }
-WoodenChair { translation -2.3 -1.025 0 rotation 0 0 1 0 name "chair R5S4" }
-DEF S_R5S4 SeatedStudent { translation -2.25 -1.025 0.76 name "student_R5S4" shirtColor 0.75 0.4 0.45 pantsColor 0.12 0.14 0.25 skinColor 0.75 0.52 0.38 hairColor 0.6 0.45 0.25 }
-Table { translation -1.75 -3.075 0 name "desk R5S5" size 0.5 0.8 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
-Solid { translation -1.77 -3.122 0.741 rotation 0 0 1 0.090 name "exam sheet R5S5" children [ Shape { appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 } geometry Box { size 0.297 0.21 0.001 } } ] }
-WoodenChair { translation -2.3 -3.075 0 rotation 0 0 1 0 name "chair R5S5" }
-DEF S_R5S5 SeatedStudent { translation -2.25 -3.075 0.76 name "student_R5S5" shirtColor 0.45 0.45 0.48 pantsColor 0.2 0.25 0.4 skinColor 0.92 0.7 0.55 hairColor 0.45 0.3 0.15 }
-Table { translation -1.75 -5.125 0 name "desk R5S6" size 0.5 0.8 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
-Solid { translation -1.77 -5.079 0.741 rotation 0 0 1 0.025 name "exam sheet R5S6" children [ Shape { appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 } geometry Box { size 0.297 0.21 0.001 } } ] }
-WoodenChair { translation -2.3 -5.125 0 rotation 0 0 1 0 name "chair R5S6" }
-DEF S_R5S6 SeatedStudent { translation -2.25 -5.125 0.76 name "student_R5S6" shirtColor 0.25 0.55 0.6 pantsColor 0.12 0.14 0.25 skinColor 1 0.8 0.7 hairColor 0.05 0.05 0.05 }
-Desk { translation 7.7 0 0 rotation 0 0 1 1.5708 name "invigilator desk" }
-OfficeChair { translation 8.3 0 0 rotation 0 0 1 3.1416 name "invigilator chair" }
-DEF INVIGILATOR Pedestrian { translation 8.3 -1 1.27 rotation 0 0 1 3.1416 name "invigilator" controller "<none>" controllerArgs ["animated"] shirtColor 0.85 0.85 0.85 pantsColor 0.15 0.15 0.18 bodySlot [ Solid { translation 0.13 -0.1 0.12 name "staff badge" model "invigilator" recognitionColors [ 0 0.4 1 ] children [ Shape { appearance PBRAppearance { baseColor 0.1 0.35 0.9 roughness 0.5 metalness 0 } geometry Box { size 0.01 0.07 0.1 } } ] } ] }
-Blackboard { translation 8.98 1 1 rotation 0 0 1 3.1416 name "board" }
-Clock { translation 1 7.94 2.5 rotation 0 0 1 -1.5708 name "wall clock" }
-Cabinet { translation -8.75 -3.5 0 name "cabinet" }
-DEF G1 G1 { translation -7 0 0.793 rotation 0 0 1 0.0000 controller "g1_patrol" cameraRotation 0 1 0 0.12 cameraFieldOfView 1.204 cameraWidth 960 cameraHeight 540 cameraRecognition Recognition { maxRange 14 maxObjects 200 occlusion 2 frameThickness 0 } bodySlot [ Display { name "hud" width 960 height 540 } Display { name "map" width 320 height 240 } ] }
-DEF STATIC_CAM Robot { translation 8.85 0 3.3 rotation 0.2085 0 -0.978 3.142 name "static camera" controller "static_camera" supervisor TRUE children [ Shape { appearance PBRAppearance { baseColor 0.1 0.1 0.1 } geometry Box { size 0.12 0.1 0.08 } } Camera { name "camera" fieldOfView 1.75 width 1280 height 720 far 30 recognition Recognition { maxRange 20 maxObjects 200 occlusion 2 frameThickness 0 } } Display { name "hud" width 1280 height 720 } ] }
-DEF DIRECTOR Robot { translation -8.5 -7.3 3.3 name "director" controller "hall_director" supervisor TRUE children [ Camera { name "photo" fieldOfView 1.0 width 1280 height 720 far 40 } ] }
+WorldInfo {
+  info [
+    "PROCTA exam hall: 30 students, Unitree G1 patrol robot, static front camera"
+  ]
+  title "PROCTA exam hall"
+  FPS 30
+}
+DEF VIEW Viewpoint {
+  orientation 0.016613161390945617 0.9981518006660592 -0.05845498862973016 0.5528220731181516
+  position -2.812342170638546 0.716278454754443 5.052191549742199
+  near 0.1
+}
+Background {
+  skyColor [
+    0.78 0.82 0.86
+  ]
+  luminosity 0.6
+}
+Floor {
+  size 18.4 16.4
+  tileSize 1 1
+  appearance PBRAppearance {
+    baseColor 0.55 0.56 0.58
+    roughness 0.85
+    metalness 0
+  }
+}
+Wall {
+  translation 9.1 -7.65 0
+  name "front wall 0"
+  size 0.2 0.7 3.6
+}
+Wall {
+  translation 9.1 0.85 0
+  name "front wall 1"
+  size 0.2 14.3 3.6
+}
+Door {
+  hidden linearVelocity_6 0 0 -1.1774708192595945e-15
+  translation 9.1 -6.8 0
+  name "front door"
+  size 0.2 1 3.6
+  canBeOpen FALSE
+  doorHandle DoorLever {
+    translation 0 0 -2.1974399999624694e-05
+  }
+}
+Wall {
+  translation -9.1 -1 0
+  name "back wall 0"
+  size 0.2 14 3.6
+}
+Wall {
+  translation -9.1 7.5 0
+  name "back wall 1"
+  size 0.2 1 3.6
+}
+Door {
+  hidden linearVelocity_6 0 0 -1.1774708192595945e-15
+  translation -9.1 6.5 0
+  name "back door"
+  size 0.2 1 3.6
+  canBeOpen FALSE
+  doorHandle DoorLever {
+    translation 0 0 -2.1974399999624694e-05
+  }
+}
+Wall {
+  translation 0 8.1 0
+  rotation 0 0 1 1.5708
+  name "left wall"
+  size 0.2 18.4 3.6
+}
+Wall {
+  translation -8.829 -8.1 0
+  rotation 0 0 1 1.5708
+  name "right wall 0"
+  size 0.2 0.7429 3.6
+}
+Window {
+  translation -7.357 -8.1 0
+  rotation 0 0 1 1.5708
+  name "window 1"
+  size 0.2 2.2 3.6
+  bottomWallHeight 0.9
+  windowHeight 1.9
+}
+Wall {
+  translation -5.886 -8.1 0
+  rotation 0 0 1 1.5708
+  name "right wall 2"
+  size 0.2 0.7429 3.6
+}
+Window {
+  translation -4.414 -8.1 0
+  rotation 0 0 1 1.5708
+  name "window 3"
+  size 0.2 2.2 3.6
+  bottomWallHeight 0.9
+  windowHeight 1.9
+}
+Wall {
+  translation -2.943 -8.1 0
+  rotation 0 0 1 1.5708
+  name "right wall 4"
+  size 0.2 0.7429 3.6
+}
+Window {
+  translation -1.471 -8.1 0
+  rotation 0 0 1 1.5708
+  name "window 5"
+  size 0.2 2.2 3.6
+  bottomWallHeight 0.9
+  windowHeight 1.9
+}
+Wall {
+  translation -1.665e-16 -8.1 0
+  rotation 0 0 1 1.5708
+  name "right wall 6"
+  size 0.2 0.7429 3.6
+}
+Window {
+  translation 1.471 -8.1 0
+  rotation 0 0 1 1.5708
+  name "window 7"
+  size 0.2 2.2 3.6
+  bottomWallHeight 0.9
+  windowHeight 1.9
+}
+Wall {
+  translation 2.943 -8.1 0
+  rotation 0 0 1 1.5708
+  name "right wall 8"
+  size 0.2 0.7429 3.6
+}
+Window {
+  translation 4.414 -8.1 0
+  rotation 0 0 1 1.5708
+  name "window 9"
+  size 0.2 2.2 3.6
+  bottomWallHeight 0.9
+  windowHeight 1.9
+}
+Wall {
+  translation 5.886 -8.1 0
+  rotation 0 0 1 1.5708
+  name "right wall 10"
+  size 0.2 0.7429 3.6
+}
+Window {
+  translation 7.357 -8.1 0
+  rotation 0 0 1 1.5708
+  name "window 11"
+  size 0.2 2.2 3.6
+  bottomWallHeight 0.9
+  windowHeight 1.9
+}
+Wall {
+  translation 8.829 -8.1 0
+  rotation 0 0 1 1.5708
+  name "right wall 12"
+  size 0.2 0.7429 3.6
+}
+Ceiling {
+  translation 0 0 3.6
+  size 18.4 16.4
+}
+DEF MAIN_LIGHT DirectionalLight {
+  direction 0.25 -0.35 -1
+  intensity 1.6
+}
+DEF LAMP_0 PointLight {
+  attenuation 0 0 0.1
+  intensity 1.6
+  location -6 -4.8 3.35
+  radius 10
+}
+Solid {
+  translation -6 -4.8 3.57
+  children [
+    Shape {
+      appearance PBRAppearance {
+        emissiveColor 1 1 0.95
+        emissiveIntensity 1.5
+      }
+      geometry Box {
+        size 1.2 0.3 0.04
+      }
+    }
+  ]
+  name "lamp 0"
+}
+DEF LAMP_1 PointLight {
+  attenuation 0 0 0.1
+  intensity 1.6
+  location -6 0 3.35
+  radius 10
+}
+Solid {
+  translation -6 0 3.57
+  children [
+    Shape {
+      appearance PBRAppearance {
+        emissiveColor 1 1 0.95
+        emissiveIntensity 1.5
+      }
+      geometry Box {
+        size 1.2 0.3 0.04
+      }
+    }
+  ]
+  name "lamp 1"
+}
+DEF LAMP_2 PointLight {
+  attenuation 0 0 0.1
+  intensity 1.6
+  location -6 4.8 3.35
+  radius 10
+}
+Solid {
+  translation -6 4.8 3.57
+  children [
+    Shape {
+      appearance PBRAppearance {
+        emissiveColor 1 1 0.95
+        emissiveIntensity 1.5
+      }
+      geometry Box {
+        size 1.2 0.3 0.04
+      }
+    }
+  ]
+  name "lamp 2"
+}
+DEF LAMP_3 PointLight {
+  attenuation 0 0 0.1
+  intensity 1.6
+  location -2 -4.8 3.35
+  radius 10
+}
+Solid {
+  translation -2 -4.8 3.57
+  children [
+    Shape {
+      appearance PBRAppearance {
+        emissiveColor 1 1 0.95
+        emissiveIntensity 1.5
+      }
+      geometry Box {
+        size 1.2 0.3 0.04
+      }
+    }
+  ]
+  name "lamp 3"
+}
+DEF LAMP_4 PointLight {
+  attenuation 0 0 0.1
+  intensity 1.6
+  location -2 0 3.35
+  radius 10
+}
+Solid {
+  translation -2 0 3.57
+  children [
+    Shape {
+      appearance PBRAppearance {
+        emissiveColor 1 1 0.95
+        emissiveIntensity 1.5
+      }
+      geometry Box {
+        size 1.2 0.3 0.04
+      }
+    }
+  ]
+  name "lamp 4"
+}
+DEF LAMP_5 PointLight {
+  attenuation 0 0 0.1
+  intensity 1.6
+  location -2 4.8 3.35
+  radius 10
+}
+Solid {
+  translation -2 4.8 3.57
+  children [
+    Shape {
+      appearance PBRAppearance {
+        emissiveColor 1 1 0.95
+        emissiveIntensity 1.5
+      }
+      geometry Box {
+        size 1.2 0.3 0.04
+      }
+    }
+  ]
+  name "lamp 5"
+}
+DEF LAMP_6 PointLight {
+  attenuation 0 0 0.1
+  intensity 1.6
+  location 2 -4.8 3.35
+  radius 10
+}
+Solid {
+  translation 2 -4.8 3.57
+  children [
+    Shape {
+      appearance PBRAppearance {
+        emissiveColor 1 1 0.95
+        emissiveIntensity 1.5
+      }
+      geometry Box {
+        size 1.2 0.3 0.04
+      }
+    }
+  ]
+  name "lamp 6"
+}
+DEF LAMP_7 PointLight {
+  attenuation 0 0 0.1
+  intensity 1.6
+  location 2 0 3.35
+  radius 10
+}
+Solid {
+  translation 2 0 3.57
+  children [
+    Shape {
+      appearance PBRAppearance {
+        emissiveColor 1 1 0.95
+        emissiveIntensity 1.5
+      }
+      geometry Box {
+        size 1.2 0.3 0.04
+      }
+    }
+  ]
+  name "lamp 7"
+}
+DEF LAMP_8 PointLight {
+  attenuation 0 0 0.1
+  intensity 1.6
+  location 2 4.8 3.35
+  radius 10
+}
+Solid {
+  translation 2 4.8 3.57
+  children [
+    Shape {
+      appearance PBRAppearance {
+        emissiveColor 1 1 0.95
+        emissiveIntensity 1.5
+      }
+      geometry Box {
+        size 1.2 0.3 0.04
+      }
+    }
+  ]
+  name "lamp 8"
+}
+DEF LAMP_9 PointLight {
+  attenuation 0 0 0.1
+  intensity 1.6
+  location 6 -4.8 3.35
+  radius 10
+}
+Solid {
+  translation 6 -4.8 3.57
+  children [
+    Shape {
+      appearance PBRAppearance {
+        emissiveColor 1 1 0.95
+        emissiveIntensity 1.5
+      }
+      geometry Box {
+        size 1.2 0.3 0.04
+      }
+    }
+  ]
+  name "lamp 9"
+}
+DEF LAMP_10 PointLight {
+  attenuation 0 0 0.1
+  intensity 1.6
+  location 6 0 3.35
+  radius 10
+}
+Solid {
+  translation 6 0 3.57
+  children [
+    Shape {
+      appearance PBRAppearance {
+        emissiveColor 1 1 0.95
+        emissiveIntensity 1.5
+      }
+      geometry Box {
+        size 1.2 0.3 0.04
+      }
+    }
+  ]
+  name "lamp 10"
+}
+DEF LAMP_11 PointLight {
+  attenuation 0 0 0.1
+  intensity 1.6
+  location 6 4.8 3.35
+  radius 10
+}
+Solid {
+  translation 6 4.8 3.57
+  children [
+    Shape {
+      appearance PBRAppearance {
+        emissiveColor 1 1 0.95
+        emissiveIntensity 1.5
+      }
+      geometry Box {
+        size 1.2 0.3 0.04
+      }
+    }
+  ]
+  name "lamp 11"
+}
+Table {
+  translation 5.25 5.125 0
+  name "desk R1S1"
+  size 0.5 0.8 0.74
+  feetSize 0.04 0.04
+  frameThickness 0.03
+}
+Solid {
+  translation 5.23 5.107 0.741
+  rotation 0 0 1 -0.084
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.97 0.97 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.297 0.21 0.001
+      }
+    }
+  ]
+  name "exam sheet R1S1"
+}
+WoodenChair {
+  translation 4.7 5.125 0
+  name "chair R1S1"
+}
+DEF S_R1S1 SeatedStudent {
+  hidden translation_3 -0.15000225703516407 0 0.03623469661504147
+  hidden rotation_3 0 1 0 0.41999999999999976
+  hidden translation_4 0.06976153554423181 0 0.017262923934592916
+  hidden rotation_4 0 -1 0 0.3800000000000001
+  hidden translation_6 -0.11602028354256386 -1.6653345369377348e-16 -0.027382778007099387
+  hidden rotation_6 0 -1 0 1.2999999999999998
+  hidden translation_7 0.07660537548444145 0 0.020590705871257053
+  hidden rotation_7 0 -1 0 0.41999999999999976
+  hidden translation_9 -0.10835545095520566 0 -0.019094906214641563
+  hidden rotation_9 0 -1 0 1.1853161017940708
+  translation 4.75 5.125 0.76
+  name "student_R1S1"
+  shirtColor 0.15 0.25 0.55
+  pantsColor 0.12 0.14 0.25
+  skinColor 0.4 0.27 0.18
+  hairColor 0.08 0.06 0.04
+  headPitch 0.42
+  rightShoulderPitch -0.42
+  rightElbow -1.185316101794071
+  leftShoulderPitch -0.38
+  leftElbow -1.3
+}
+Table {
+  translation 5.25 3.075 0
+  name "desk R1S2"
+  size 0.5 0.8 0.74
+  feetSize 0.04 0.04
+  frameThickness 0.03
+}
+Solid {
+  translation 5.23 3.062 0.741
+  rotation 0 0 1 -0.106
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.97 0.97 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.297 0.21 0.001
+      }
+    }
+  ]
+  name "exam sheet R1S2"
+}
+WoodenChair {
+  translation 4.7 3.075 0
+  name "chair R1S2"
+}
+DEF S_R1S2 SeatedStudent {
+  hidden translation_3 -0.15000225703516407 0 0.03623469661504147
+  hidden rotation_3 0 1 0 0.41999999999999976
+  hidden translation_4 0.06976153554423181 0 0.017262923934592916
+  hidden rotation_4 0 -1 0 0.3800000000000001
+  hidden translation_6 -0.11602028354256386 -1.6653345369377348e-16 -0.027382778007099387
+  hidden rotation_6 0 -1 0 1.2999999999999998
+  hidden translation_7 0.07660537548444145 0 0.020590705871257053
+  hidden rotation_7 0 -1 0 0.41999999999999976
+  hidden translation_9 -0.10765182353740171 0 -0.01842325257414766
+  hidden rotation_9 0 -1 0 1.175439450958955
+  translation 4.75 3.075 0.76
+  name "student_R1S2"
+  shirtColor 0.75 0.4 0.45
+  pantsColor 0.1 0.1 0.1
+  skinColor 1 0.8 0.7
+  hairColor 0.08 0.06 0.04
+  headPitch 0.42
+  rightShoulderPitch -0.42
+  rightElbow -1.175439450958955
+  leftShoulderPitch -0.38
+  leftElbow -1.3
+}
+Table {
+  translation 5.25 1.025 0
+  name "desk R1S3"
+  size 0.5 0.8 0.74
+  feetSize 0.04 0.04
+  frameThickness 0.03
+}
+Solid {
+  translation 5.23 1.018 0.741
+  rotation 0 0 1 -0.103
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.97 0.97 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.297 0.21 0.001
+      }
+    }
+  ]
+  name "exam sheet R1S3"
+}
+WoodenChair {
+  translation 4.7 1.025 0
+  name "chair R1S3"
+}
+DEF S_R1S3 SeatedStudent {
+  hidden translation_3 -0.15000225703516407 0 0.03623469661504147
+  hidden rotation_3 0 1 0 0.41999999999999976
+  hidden translation_4 0.06976153554423181 0 0.017262923934592916
+  hidden rotation_4 0 -1 0 0.3800000000000001
+  hidden translation_6 -0.11602028354256386 -1.6653345369377348e-16 -0.027382778007099387
+  hidden rotation_6 0 -1 0 1.2999999999999998
+  hidden translation_7 0.07660537548444145 0 0.020590705871257053
+  hidden rotation_7 0 -1 0 0.41999999999999976
+  hidden translation_9 -0.1117326896370611 0 -0.02251354774895134
+  hidden rotation_9 0 -1 0 1.2341134250585868
+  translation 4.75 1.055 0.76
+  rotation -0.006773892770793 -0.003910931599727404 -0.9999694090274724 2.45177e-06
+  name "student_R1S3"
+  shirtColor 0.55 0.12 0.12
+  pantsColor 0.35 0.3 0.2
+  skinColor 0.55 0.37 0.25
+  hairColor 0.08 0.06 0.04
+  headPitch 0.42
+  rightShoulderPitch -0.42
+  rightElbow -1.2341134250585868
+  leftShoulderPitch -0.38
+  leftElbow -1.3
+}
+Table {
+  translation 5.25 -1.025 0
+  name "desk R1S4"
+  size 0.5 0.8 0.74
+  feetSize 0.04 0.04
+  frameThickness 0.03
+}
+Solid {
+  translation 5.23 -0.9923 0.741
+  rotation 0 0 1 -0.09
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.97 0.97 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.297 0.21 0.001
+      }
+    }
+  ]
+  name "exam sheet R1S4"
+}
+WoodenChair {
+  translation 4.7 -1.025 0
+  name "chair R1S4"
+}
+DEF S_R1S4 SeatedStudent {
+  hidden translation_3 -0.15000225703516407 0 0.03623469661504147
+  hidden rotation_3 0 1 0 0.41999999999999976
+  hidden translation_4 0.06976153554423181 0 0.017262923934592916
+  hidden rotation_4 0 -1 0 0.3800000000000001
+  hidden translation_6 -0.11602028354256386 -1.6653345369377348e-16 -0.027382778007099387
+  hidden rotation_6 0 -1 0 1.2999999999999998
+  hidden translation_7 0.07660537548444145 0 0.020590705871257053
+  hidden rotation_7 0 -1 0 0.41999999999999976
+  hidden translation_9 -0.11648115844100113 0 -0.02794653592648929
+  hidden rotation_9 0 -1 0 1.3073934428946596
+  translation 4.75 -1.025 0.76
+  name "student_R1S4"
+  shirtColor 0.85 0.85 0.82
+  pantsColor 0.35 0.3 0.2
+  skinColor 1 0.8 0.7
+  hairColor 0.6 0.45 0.25
+  headPitch 0.42
+  rightShoulderPitch -0.42
+  rightElbow -1.3073934428946599
+  leftShoulderPitch -0.38
+  leftElbow -1.3
+}
+Table {
+  translation 5.25 -3.075 0
+  name "desk R1S5"
+  size 0.5 0.8 0.74
+  feetSize 0.04 0.04
+  frameThickness 0.03
+}
+Solid {
+  translation 5.23 -3.066 0.741
+  rotation 0 0 1 -0.108
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.97 0.97 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.297 0.21 0.001
+      }
+    }
+  ]
+  name "exam sheet R1S5"
+}
+WoodenChair {
+  translation 4.7 -3.075 0
+  name "chair R1S5"
+}
+DEF S_R1S5 SeatedStudent {
+  hidden translation_3 -0.15000225703516407 0 0.03623469661504147
+  hidden rotation_3 0 1 0 0.41999999999999976
+  hidden translation_4 0.06976153554423181 0 0.017262923934592916
+  hidden rotation_4 0 -1 0 0.3800000000000001
+  hidden translation_6 -0.11602028354256386 -1.6653345369377348e-16 -0.027382778007099387
+  hidden rotation_6 0 -1 0 1.2999999999999998
+  hidden translation_7 0.07660537548444145 0 0.020590705871257053
+  hidden rotation_7 0 -1 0 0.41999999999999976
+  hidden translation_9 -0.11773786640413844 0 -0.029528319628669794
+  hidden rotation_9 0 -1 0 1.3279061940168055
+  translation 4.75 -3.075 0.76
+  name "student_R1S5"
+  shirtColor 0.85 0.85 0.82
+  pantsColor 0.12 0.14 0.25
+  skinColor 0.4 0.27 0.18
+  hairColor 0.2 0.12 0.06
+  headPitch 0.42
+  rightShoulderPitch -0.42
+  rightElbow -1.3279061940168055
+  leftShoulderPitch -0.38
+  leftElbow -1.3
+}
+Table {
+  translation 5.25 -5.125 0
+  name "desk R1S6"
+  size 0.5 0.8 0.74
+  feetSize 0.04 0.04
+  frameThickness 0.03
+}
+Solid {
+  translation 5.23 -5.146 0.741
+  rotation 0 0 1 -0.085
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.97 0.97 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.297 0.21 0.001
+      }
+    }
+  ]
+  name "exam sheet R1S6"
+}
+WoodenChair {
+  translation 4.7 -5.125 0
+  name "chair R1S6"
+}
+DEF S_R1S6 SeatedStudent {
+  hidden translation_3 -0.15000225703516407 0 0.03623469661504147
+  hidden rotation_3 0 1 0 0.41999999999999976
+  hidden translation_4 0.06976153554423181 0 0.017262923934592916
+  hidden rotation_4 0 -1 0 0.3800000000000001
+  hidden translation_6 -0.11602028354256386 -1.6653345369377348e-16 -0.027382778007099387
+  hidden rotation_6 0 -1 0 1.2999999999999998
+  hidden translation_7 0.07660537548444145 0 0.020590705871257053
+  hidden rotation_7 0 -1 0 0.41999999999999976
+  hidden translation_9 -0.11454674423747524 -2.498001805406602e-16 -0.025635546117500213
+  hidden rotation_9 0 -1 0 1.276792349642721
+  translation 4.75 -5.125 0.76
+  name "student_R1S6"
+  shirtColor 0.55 0.12 0.12
+  pantsColor 0.35 0.3 0.2
+  skinColor 0.75 0.52 0.38
+  hairColor 0.6 0.45 0.25
+  headPitch 0.42
+  rightShoulderPitch -0.42
+  rightElbow -1.2767923496427216
+  leftShoulderPitch -0.38
+  leftElbow -1.3
+}
+Table {
+  translation 3.5 5.125 0
+  name "desk R2S1"
+  size 0.5 0.8 0.74
+  feetSize 0.04 0.04
+  frameThickness 0.03
+}
+Solid {
+  translation 3.48 5.157 0.741
+  rotation 0 0 1 -0.077
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.97 0.97 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.297 0.21 0.001
+      }
+    }
+  ]
+  name "exam sheet R2S1"
+}
+WoodenChair {
+  translation 2.95 5.125 0
+  name "chair R2S1"
+}
+DEF S_R2S1 SeatedStudent {
+  hidden translation_3 -0.15000225703516407 0 0.03623469661504147
+  hidden rotation_3 0 1 0 0.41999999999999976
+  hidden translation_4 0.06976153554423181 0 0.017262923934592916
+  hidden rotation_4 0 -1 0 0.3800000000000001
+  hidden translation_6 -0.11602028354256386 -1.6653345369377348e-16 -0.027382778007099387
+  hidden rotation_6 0 -1 0 1.2999999999999998
+  hidden translation_7 0.07660537548444145 0 0.020590705871257053
+  hidden rotation_7 0 -1 0 0.41999999999999976
+  hidden translation_9 -0.10946226048478516 -8.326672684688674e-17 -0.02017884011029425
+  hidden rotation_9 0 -1 0 1.20104574256637
+  translation 3 5.125 0.76
+  name "student_R2S1"
+  shirtColor 0.45 0.45 0.48
+  pantsColor 0.35 0.3 0.2
+  skinColor 0.92 0.7 0.55
+  hairColor 0.45 0.3 0.15
+  headPitch 0.42
+  rightShoulderPitch -0.42
+  rightElbow -1.20104574256637
+  leftShoulderPitch -0.38
+  leftElbow -1.3
+}
+Table {
+  translation 3.5 3.075 0
+  name "desk R2S2"
+  size 0.5 0.8 0.74
+  feetSize 0.04 0.04
+  frameThickness 0.03
+}
+Solid {
+  translation 3.48 3.035 0.741
+  rotation 0 0 1 0.051
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.97 0.97 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.297 0.21 0.001
+      }
+    }
+  ]
+  name "exam sheet R2S2"
+}
+WoodenChair {
+  translation 2.95 3.075 0
+  name "chair R2S2"
+}
+DEF S_R2S2 SeatedStudent {
+  hidden translation_3 -0.15000225703516407 0 0.03623469661504147
+  hidden rotation_3 0 1 0 0.41999999999999976
+  hidden translation_4 0.06976153554423181 0 0.017262923934592916
+  hidden rotation_4 0 -1 0 0.3800000000000001
+  hidden translation_6 -0.11602028354256386 -1.6653345369377348e-16 -0.027382778007099387
+  hidden rotation_6 0 -1 0 1.2999999999999998
+  hidden translation_7 0.07660537548444145 0 0.020590705871257053
+  hidden rotation_7 0 -1 0 0.41999999999999976
+  hidden translation_9 -0.10728360261608133 1.6653345369377348e-16 -0.018077007716577415
+  hidden rotation_9 0 -1 0 1.1703074540103728
+  translation 3 3.075 0.76
+  name "student_R2S2"
+  shirtColor 0.45 0.45 0.48
+  pantsColor 0.12 0.14 0.25
+  skinColor 0.4 0.27 0.18
+  hairColor 0.2 0.12 0.06
+  headPitch 0.42
+  rightShoulderPitch -0.42
+  rightElbow -1.170307454010373
+  leftShoulderPitch -0.38
+  leftElbow -1.3
+}
+Table {
+  translation 3.5 1.025 0
+  name "desk R2S3"
+  size 0.5 0.8 0.74
+  feetSize 0.04 0.04
+  frameThickness 0.03
+}
+Solid {
+  translation 3.48 1.025 0.741
+  rotation 0 0 1 0.008
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.97 0.97 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.297 0.21 0.001
+      }
+    }
+  ]
+  name "exam sheet R2S3"
+}
+WoodenChair {
+  translation 2.95 1.025 0
+  name "chair R2S3"
+}
+DEF S_R2S3 SeatedStudent {
+  hidden translation_3 -0.15000225703516407 0 0.03623469661504147
+  hidden rotation_3 0 1 0 0.41999999999999976
+  hidden translation_4 0.06976153554423181 0 0.017262923934592916
+  hidden rotation_4 0 -1 0 0.3800000000000001
+  hidden translation_6 -0.11602028354256386 -1.6653345369377348e-16 -0.027382778007099387
+  hidden rotation_6 0 -1 0 1.2999999999999998
+  hidden translation_7 0.07660537548444145 0 0.020590705871257053
+  hidden rotation_7 0 -1 0 0.41999999999999976
+  hidden translation_9 -0.11028076953714097 0 -0.02100280126507109
+  hidden rotation_9 0 -1 0 1.2128381247162334
+  translation 3 1.025 0.76
+  rotation 0 0 1 1.62771e-06
+  name "student_R2S3"
+  shirtColor 0.65 0.5 0.25
+  pantsColor 0.2 0.25 0.4
+  skinColor 0.4 0.27 0.18
+  hairColor 0.05 0.05 0.05
+  headPitch 0.42
+  rightShoulderPitch -0.42
+  rightElbow -1.2128381247162334
+  leftShoulderPitch -0.38
+  leftElbow -1.3
+}
+Table {
+  translation 3.5 -1.025 0
+  name "desk R2S4"
+  size 0.5 0.8 0.74
+  feetSize 0.04 0.04
+  frameThickness 0.03
+}
+Solid {
+  translation 3.48 -1.039 0.741
+  rotation 0 0 1 -0.06
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.97 0.97 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.297 0.21 0.001
+      }
+    }
+  ]
+  name "exam sheet R2S4"
+}
+WoodenChair {
+  translation 2.95 -1.025 0
+  name "chair R2S4"
+}
+DEF S_R2S4 SeatedStudent {
+  hidden translation_3 -0.15000225703516407 0 0.03623469661504147
+  hidden rotation_3 0 1 0 0.41999999999999976
+  hidden translation_4 0.06976153554423181 0 0.017262923934592916
+  hidden rotation_4 0 -1 0 0.3800000000000001
+  hidden translation_6 -0.11602028354256386 -1.6653345369377348e-16 -0.027382778007099387
+  hidden rotation_6 0 -1 0 1.2999999999999998
+  hidden translation_7 0.07660537548444145 0 0.020590705871257053
+  hidden rotation_7 0 -1 0 0.41999999999999976
+  hidden translation_9 -0.1153608595762814 0 -0.026590688034611204
+  hidden rotation_9 0 -1 0 1.28953525217722
+  translation 2.92825 -1.01675 0.87
+  rotation -0.2717589601392139 0.6560919037664149 -0.704052896731641 0.369712
+  name "student_R2S4"
+  shirtColor 0.2 0.45 0.25
+  pantsColor 0.1 0.1 0.1
+  skinColor 1 0.8 0.7
+  hairColor 0.6 0.45 0.25
+  headPitch 0.42
+  rightShoulderPitch -0.42
+  rightElbow -1.2895352521772203
+  leftShoulderPitch -0.38
+  leftElbow -1.3
+}
+Table {
+  translation 3.5 -3.075 0
+  name "desk R2S5"
+  size 0.5 0.8 0.74
+  feetSize 0.04 0.04
+  frameThickness 0.03
+}
+Solid {
+  translation 3.48 -3.095 0.741
+  rotation 0 0 1 -0.001
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.97 0.97 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.297 0.21 0.001
+      }
+    }
+  ]
+  name "exam sheet R2S5"
+}
+WoodenChair {
+  translation 2.95 -3.075 0
+  name "chair R2S5"
+}
+DEF S_R2S5 SeatedStudent {
+  hidden translation_3 -0.15000225703516407 0 0.03623469661504147
+  hidden rotation_3 0 1 0 0.41999999999999976
+  hidden translation_4 0.06976153554423181 0 0.017262923934592916
+  hidden rotation_4 0 -1 0 0.3800000000000001
+  hidden translation_6 -0.11602028354256386 -1.6653345369377348e-16 -0.027382778007099387
+  hidden rotation_6 0 -1 0 1.2999999999999998
+  hidden translation_7 0.07660537548444145 0 0.020590705871257053
+  hidden rotation_7 0 -1 0 0.41999999999999976
+  hidden translation_9 -0.11785730655265692 0 -0.029682176627752806
+  hidden rotation_9 0 -1 0 1.3298838511126276
+  translation 3 -3.075 0.76
+  name "student_R2S5"
+  shirtColor 0.65 0.5 0.25
+  pantsColor 0.2 0.25 0.4
+  skinColor 0.75 0.52 0.38
+  hairColor 0.6 0.45 0.25
+  headPitch 0.42
+  rightShoulderPitch -0.42
+  rightElbow -1.3298838511126276
+  leftShoulderPitch -0.38
+  leftElbow -1.3
+}
+Table {
+  translation 3.5 -5.125 0
+  name "desk R2S6"
+  size 0.5 0.8 0.74
+  feetSize 0.04 0.04
+  frameThickness 0.03
+}
+Solid {
+  translation 3.48 -5.077 0.741
+  rotation 0 0 1 -0.092
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.97 0.97 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.297 0.21 0.001
+      }
+    }
+  ]
+  name "exam sheet R2S6"
+}
+WoodenChair {
+  translation 2.95 -5.125 0
+  name "chair R2S6"
+}
+DEF S_R2S6 SeatedStudent {
+  hidden translation_3 -0.15000225703516407 0 0.03623469661504147
+  hidden rotation_3 0 1 0 0.41999999999999976
+  hidden translation_4 0.06976153554423181 0 0.017262923934592916
+  hidden rotation_4 0 -1 0 0.3800000000000001
+  hidden translation_6 -0.11602028354256386 -1.6653345369377348e-16 -0.027382778007099387
+  hidden rotation_6 0 -1 0 1.2999999999999998
+  hidden translation_7 0.07660537548444145 0 0.020590705871257053
+  hidden rotation_7 0 -1 0 0.41999999999999976
+  hidden translation_9 -0.11581874043947277 3.3306690738754696e-16 -0.027138894392702034
+  hidden rotation_9 0 -1 0 1.2967876057383392
+  translation 3 -5.125 0.76
+  name "student_R2S6"
+  shirtColor 0.35 0.2 0.45
+  pantsColor 0.1 0.1 0.1
+  skinColor 0.75 0.52 0.38
+  hairColor 0.2 0.12 0.06
+  headPitch 0.42
+  rightShoulderPitch -0.42
+  rightElbow -1.2967876057383394
+  leftShoulderPitch -0.38
+  leftElbow -1.3
+}
+Table {
+  translation 1.75 5.125 0
+  name "desk R3S1"
+  size 0.5 0.8 0.74
+  feetSize 0.04 0.04
+  frameThickness 0.03
+}
+Solid {
+  translation 1.73 5.168 0.741
+  rotation 0 0 1 -0.019
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.97 0.97 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.297 0.21 0.001
+      }
+    }
+  ]
+  name "exam sheet R3S1"
+}
+WoodenChair {
+  translation 1.2 5.125 0
+  name "chair R3S1"
+}
+DEF S_R3S1 SeatedStudent {
+  hidden translation_3 -0.15000225703516407 0 0.03623469661504147
+  hidden rotation_3 0 1 0 0.41999999999999976
+  hidden translation_4 0.06976153554423181 0 0.017262923934592916
+  hidden rotation_4 0 -1 0 0.3800000000000001
+  hidden translation_6 -0.11602028354256386 -1.6653345369377348e-16 -0.027382778007099387
+  hidden rotation_6 0 -1 0 1.2999999999999998
+  hidden translation_7 0.07660537548444145 0 0.020590705871257053
+  hidden rotation_7 0 -1 0 0.41999999999999976
+  hidden translation_9 -0.11081933177070172 0 -0.021555699670817885
+  hidden rotation_9 0 -1 0 1.2206750514203208
+  translation 1.25 5.125 0.76
+  name "student_R3S1"
+  shirtColor 0.55 0.12 0.12
+  pantsColor 0.35 0.3 0.2
+  skinColor 0.4 0.27 0.18
+  hairColor 0.45 0.3 0.15
+  headPitch 0.42
+  rightShoulderPitch -0.42
+  rightElbow -1.2206750514203208
+  leftShoulderPitch -0.38
+  leftElbow -1.3
+}
+Table {
+  translation 1.75 3.075 0
+  name "desk R3S2"
+  size 0.5 0.8 0.74
+  feetSize 0.04 0.04
+  frameThickness 0.03
+}
+Solid {
+  translation 1.73 3.059 0.741
+  rotation 0 0 1 -0.036
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.97 0.97 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.297 0.21 0.001
+      }
+    }
+  ]
+  name "exam sheet R3S2"
+}
+WoodenChair {
+  translation 1.2 3.075 0
+  name "chair R3S2"
+}
+DEF S_R3S2 SeatedStudent {
+  hidden translation_3 -0.15000225703516407 0 0.03623469661504147
+  hidden rotation_3 0 1 0 0.41999999999999976
+  hidden translation_4 0.06976153554423181 0 0.017262923934592916
+  hidden rotation_4 0 -1 0 0.3800000000000001
+  hidden translation_6 -0.11602028354256386 -1.6653345369377348e-16 -0.027382778007099387
+  hidden rotation_6 0 -1 0 1.2999999999999998
+  hidden translation_7 0.07660537548444145 0 0.020590705871257053
+  hidden rotation_7 0 -1 0 0.41999999999999976
+  hidden translation_9 -0.10737103028785783 -1.6653345369377348e-16 -0.01815889562407512
+  hidden rotation_9 0 -1 0 1.17152371958753
+  translation 1.25 3.075 0.76
+  name "student_R3S2"
+  shirtColor 0.25 0.55 0.6
+  pantsColor 0.35 0.3 0.2
+  skinColor 0.55 0.37 0.25
+  hairColor 0.08 0.06 0.04
+  headPitch 0.42
+  rightShoulderPitch -0.42
+  rightElbow -1.1715237195875299
+  leftShoulderPitch -0.38
+  leftElbow -1.3
+}
+Table {
+  translation 1.75 1.025 0
+  name "desk R3S3"
+  size 0.5 0.8 0.74
+  feetSize 0.04 0.04
+  frameThickness 0.03
+}
+Solid {
+  translation 1.73 1.059 0.741
+  rotation 0 0 1 0.107
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.97 0.97 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.297 0.21 0.001
+      }
+    }
+  ]
+  name "exam sheet R3S3"
+}
+WoodenChair {
+  translation 1.2 1.025 0
+  name "chair R3S3"
+}
+DEF S_R3S3 SeatedStudent {
+  hidden translation_3 -0.15000225703516407 0 0.03623469661504147
+  hidden rotation_3 0 1 0 0.41999999999999976
+  hidden translation_4 0.06976153554423181 0 0.017262923934592916
+  hidden rotation_4 0 -1 0 0.3800000000000001
+  hidden translation_6 -0.11602028354256386 -1.6653345369377348e-16 -0.027382778007099387
+  hidden rotation_6 0 -1 0 1.2999999999999998
+  hidden translation_7 0.07660537548444145 0 0.020590705871257053
+  hidden rotation_7 0 -1 0 0.41999999999999976
+  hidden translation_9 -0.10900536888719758 -8.326672684688674e-17 -0.019727252332488232
+  hidden rotation_9 0 -1 0 1.1945231180540545
+  translation 1.25 1.025 0.76
+  name "student_R3S3"
+  shirtColor 0.25 0.55 0.6
+  pantsColor 0.12 0.14 0.25
+  skinColor 1 0.8 0.7
+  hairColor 0.45 0.3 0.15
+  headPitch 0.42
+  rightShoulderPitch -0.42
+  rightElbow -1.1945231180540545
+  leftShoulderPitch -0.38
+  leftElbow -1.3
+}
+Table {
+  translation 1.75 -1.025 0
+  name "desk R3S4"
+  size 0.5 0.8 0.74
+  feetSize 0.04 0.04
+  frameThickness 0.03
+}
+Solid {
+  translation 1.73 -1.01 0.741
+  rotation 0 0 1 0.118
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.97 0.97 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.297 0.21 0.001
+      }
+    }
+  ]
+  name "exam sheet R3S4"
+}
+WoodenChair {
+  translation 1.2 -1.025 0
+  name "chair R3S4"
+}
+DEF S_R3S4 SeatedStudent {
+  hidden translation_3 -0.15000225703516407 0 0.03623469661504147
+  hidden rotation_3 0 1 0 0.41999999999999976
+  hidden translation_4 0.06976153554423181 0 0.017262923934592916
+  hidden rotation_4 0 -1 0 0.3800000000000001
+  hidden translation_6 -0.11602028354256386 -1.6653345369377348e-16 -0.027382778007099387
+  hidden rotation_6 0 -1 0 1.2999999999999998
+  hidden translation_7 0.07660537548444145 0 0.020590705871257053
+  hidden rotation_7 0 -1 0 0.41999999999999976
+  hidden translation_9 -0.11401225509611235 0 -0.025021649023786383
+  hidden rotation_9 0 -1 0 1.2685277059369322
+  translation 1.25 -1.025 0.76
+  name "student_R3S4"
+  shirtColor 0.25 0.55 0.6
+  pantsColor 0.3 0.28 0.25
+  skinColor 0.55 0.37 0.25
+  hairColor 0.45 0.3 0.15
+  headPitch 0.42
+  rightShoulderPitch -0.42
+  rightElbow -1.2685277059369324
+  leftShoulderPitch -0.38
+  leftElbow -1.3
+}
+Table {
+  translation 1.75 -3.075 0
+  name "desk R3S5"
+  size 0.5 0.8 0.74
+  feetSize 0.04 0.04
+  frameThickness 0.03
+}
+Solid {
+  translation 1.73 -3.123 0.741
+  rotation 0 0 1 -0.009
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.97 0.97 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.297 0.21 0.001
+      }
+    }
+  ]
+  name "exam sheet R3S5"
+}
+WoodenChair {
+  translation 1.2 -3.075 0
+  name "chair R3S5"
+}
+DEF S_R3S5 SeatedStudent {
+  hidden translation_3 -0.15000225703516407 0 0.03623469661504147
+  hidden rotation_3 0 1 0 0.41999999999999976
+  hidden translation_4 0.06976153554423181 0 0.017262923934592916
+  hidden rotation_4 0 -1 0 0.3800000000000001
+  hidden translation_6 -0.11602028354256386 -1.6653345369377348e-16 -0.027382778007099387
+  hidden rotation_6 0 -1 0 1.2999999999999998
+  hidden translation_7 0.07660537548444145 0 0.020590705871257053
+  hidden rotation_7 0 -1 0 0.41999999999999976
+  hidden translation_9 -0.11759201397953006 -8.326672684688674e-17 -0.029341287793092696
+  hidden rotation_9 0 -1 0 1.3254980064262882
+  translation 1.25 -3.075 0.76
+  name "student_R3S5"
+  shirtColor 0.2 0.45 0.25
+  pantsColor 0.35 0.3 0.2
+  skinColor 1 0.8 0.7
+  hairColor 0.05 0.05 0.05
+  headPitch 0.42
+  rightShoulderPitch -0.42
+  rightElbow -1.3254980064262882
+  leftShoulderPitch -0.38
+  leftElbow -1.3
+}
+Table {
+  translation 1.75 -5.125 0
+  name "desk R3S6"
+  size 0.5 0.8 0.74
+  feetSize 0.04 0.04
+  frameThickness 0.03
+}
+Solid {
+  translation 1.73 -5.169 0.741
+  rotation 0 0 1 0.064
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.97 0.97 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.297 0.21 0.001
+      }
+    }
+  ]
+  name "exam sheet R3S6"
+}
+WoodenChair {
+  translation 1.2 -5.125 0
+  name "chair R3S6"
+}
+DEF S_R3S6 SeatedStudent {
+  hidden translation_3 -0.15000225703516407 0 0.03623469661504147
+  hidden rotation_3 0 1 0 0.41999999999999976
+  hidden translation_4 0.06976153554423181 0 0.017262923934592916
+  hidden rotation_4 0 -1 0 0.3800000000000001
+  hidden translation_6 -0.11602028354256386 -1.6653345369377348e-16 -0.027382778007099387
+  hidden rotation_6 0 -1 0 1.2999999999999998
+  hidden translation_7 0.07660537548444145 0 0.020590705871257053
+  hidden rotation_7 0 -1 0 0.41999999999999976
+  hidden translation_9 -0.11683129861900296 0 -0.02838059110541879
+  hidden rotation_9 0 -1 0 1.31305578798421
+  translation 1.25 -5.125 0.76
+  name "student_R3S6"
+  shirtColor 0.2 0.45 0.25
+  pantsColor 0.1 0.1 0.1
+  skinColor 0.55 0.37 0.25
+  hairColor 0.05 0.05 0.05
+  headPitch 0.42
+  rightShoulderPitch -0.42
+  rightElbow -1.31305578798421
+  leftShoulderPitch -0.38
+  leftElbow -1.3
+}
+Table {
+  translation 0 5.125 0
+  name "desk R4S1"
+  size 0.5 0.8 0.74
+  feetSize 0.04 0.04
+  frameThickness 0.03
+}
+Solid {
+  translation -0.02 5.167 0.741
+  rotation 0 0 1 -0.001
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.97 0.97 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.297 0.21 0.001
+      }
+    }
+  ]
+  name "exam sheet R4S1"
+}
+WoodenChair {
+  translation -0.55 5.125 0
+  name "chair R4S1"
+}
+DEF S_R4S1 SeatedStudent {
+  hidden translation_3 -0.15000225703516407 0 0.03623469661504147
+  hidden rotation_3 0 1 0 0.41999999999999976
+  hidden translation_4 0.06976153554423181 0 0.017262923934592916
+  hidden rotation_4 0 -1 0 0.3800000000000001
+  hidden translation_6 -0.11602028354256386 -1.6653345369377348e-16 -0.027382778007099387
+  hidden rotation_6 0 -1 0 1.2999999999999998
+  hidden translation_7 0.07660537548444145 0 0.020590705871257053
+  hidden rotation_7 0 -1 0 0.41999999999999976
+  hidden translation_9 -0.11230552806774452 0 -0.023127654364119885
+  hidden rotation_9 0 -1 0 1.2426403688661138
+  translation -0.5 5.125 0.76
+  name "student_R4S1"
+  shirtColor 0.2 0.45 0.25
+  pantsColor 0.2 0.25 0.4
+  skinColor 0.55 0.37 0.25
+  hairColor 0.6 0.45 0.25
+  headPitch 0.42
+  rightShoulderPitch -0.42
+  rightElbow -1.242640368866114
+  leftShoulderPitch -0.38
+  leftElbow -1.3
+}
+Table {
+  translation 0 3.075 0
+  name "desk R4S2"
+  size 0.5 0.8 0.74
+  feetSize 0.04 0.04
+  frameThickness 0.03
+}
+Solid {
+  translation -0.02 3.053 0.741
+  rotation 0 0 1 -0.087
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.97 0.97 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.297 0.21 0.001
+      }
+    }
+  ]
+  name "exam sheet R4S2"
+}
+WoodenChair {
+  translation -0.55 3.075 0
+  name "chair R4S2"
+}
+DEF S_R4S2 SeatedStudent {
+  hidden translation_3 -0.15000225703516407 0 0.03623469661504147
+  hidden rotation_3 0 1 0 0.41999999999999976
+  hidden translation_4 0.06976153554423181 0 0.017262923934592916
+  hidden rotation_4 0 -1 0 0.3800000000000001
+  hidden translation_6 -0.11602028354256386 -1.6653345369377348e-16 -0.027382778007099387
+  hidden rotation_6 0 -1 0 1.2999999999999998
+  hidden translation_7 0.07660537548444145 0 0.020590705871257053
+  hidden rotation_7 0 -1 0 0.41999999999999976
+  hidden translation_9 -0.10790563039785597 0 -0.018663996745894307
+  hidden rotation_9 0 -1 0 1.178991360671835
+  translation -0.5 3.075 0.76
+  name "student_R4S2"
+  shirtColor 0.35 0.2 0.45
+  pantsColor 0.35 0.3 0.2
+  skinColor 0.75 0.52 0.38
+  hairColor 0.05 0.05 0.05
+  headPitch 0.42
+  rightShoulderPitch -0.42
+  rightElbow -1.1789913606718352
+  leftShoulderPitch -0.38
+  leftElbow -1.3
+}
+Table {
+  translation 0 1.025 0
+  name "desk R4S3"
+  size 0.5 0.8 0.74
+  feetSize 0.04 0.04
+  frameThickness 0.03
+}
+Solid {
+  translation -0.02 1.074 0.741
+  rotation 0 0 1 0.044
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.97 0.97 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.297 0.21 0.001
+      }
+    }
+  ]
+  name "exam sheet R4S3"
+}
+WoodenChair {
+  translation -0.55 1.025 0
+  name "chair R4S3"
+}
+DEF S_R4S3 SeatedStudent {
+  hidden translation_3 -0.15000225703516407 0 0.03623469661504147
+  hidden rotation_3 0 1 0 0.41999999999999976
+  hidden translation_4 0.06976153554423181 0 0.017262923934592916
+  hidden rotation_4 0 -1 0 0.3800000000000001
+  hidden translation_6 -0.11602028354256386 -1.6653345369377348e-16 -0.027382778007099387
+  hidden rotation_6 0 -1 0 1.2999999999999998
+  hidden translation_7 0.07660537548444145 0 0.020590705871257053
+  hidden rotation_7 0 -1 0 0.41999999999999976
+  hidden translation_9 -0.10802224569470872 0 -0.01877518627157615
+  hidden rotation_9 0 -1 0 1.1806273680027528
+  translation -0.5 1.025 0.76
+  name "student_R4S3"
+  shirtColor 0.35 0.2 0.45
+  pantsColor 0.1 0.1 0.1
+  skinColor 0.92 0.7 0.55
+  hairColor 0.08 0.06 0.04
+  headPitch 0.42
+  rightShoulderPitch -0.42
+  rightElbow -1.1806273680027528
+  leftShoulderPitch -0.38
+  leftElbow -1.3
+}
+Table {
+  translation 0 -1.025 0
+  name "desk R4S4"
+  size 0.5 0.8 0.74
+  feetSize 0.04 0.04
+  frameThickness 0.03
+}
+Solid {
+  translation -0.02 -1.057 0.741
+  rotation 0 0 1 -0.064
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.97 0.97 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.297 0.21 0.001
+      }
+    }
+  ]
+  name "exam sheet R4S4"
+}
+WoodenChair {
+  translation -0.55 -1.025 0
+  name "chair R4S4"
+}
+DEF S_R4S4 SeatedStudent {
+  hidden translation_3 -0.15000225703516407 0 0.03623469661504147
+  hidden rotation_3 0 1 0 0.41999999999999976
+  hidden translation_4 0.06976153554423181 0 0.017262923934592916
+  hidden rotation_4 0 -1 0 0.3800000000000001
+  hidden translation_6 -0.11602028354256386 -1.6653345369377348e-16 -0.027382778007099387
+  hidden rotation_6 0 -1 0 1.2999999999999998
+  hidden translation_7 0.07660537548444145 0 0.020590705871257053
+  hidden rotation_7 0 -1 0 0.41999999999999976
+  hidden translation_9 -0.1125327344810913 0 -0.023374160953159404
+  hidden rotation_9 0 -1 0 1.2460442532636558
+  translation -0.5 -1.025 0.76
+  name "student_R4S4"
+  shirtColor 0.85 0.85 0.82
+  pantsColor 0.12 0.14 0.25
+  skinColor 0.55 0.37 0.25
+  hairColor 0.6 0.45 0.25
+  headPitch 0.42
+  rightShoulderPitch -0.42
+  rightElbow -1.2460442532636558
+  leftShoulderPitch -0.38
+  leftElbow -1.3
+}
+Table {
+  translation 0 -3.075 0
+  name "desk R4S5"
+  size 0.5 0.8 0.74
+  feetSize 0.04 0.04
+  frameThickness 0.03
+}
+Solid {
+  translation -0.02 -3.107 0.741
+  rotation 0 0 1 -0.052
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.97 0.97 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.297 0.21 0.001
+      }
+    }
+  ]
+  name "exam sheet R4S5"
+}
+WoodenChair {
+  translation -0.55 -3.075 0
+  name "chair R4S5"
+}
+DEF S_R4S5 SeatedStudent {
+  hidden translation_3 -0.15000225703516407 0 0.03623469661504147
+  hidden rotation_3 0 1 0 0.41999999999999976
+  hidden translation_4 0.06976153554423181 0 0.017262923934592916
+  hidden rotation_4 0 -1 0 0.3800000000000001
+  hidden translation_6 -0.11602028354256386 -1.6653345369377348e-16 -0.027382778007099387
+  hidden rotation_6 0 -1 0 1.2999999999999998
+  hidden translation_7 0.07660537548444145 0 0.020590705871257053
+  hidden rotation_7 0 -1 0 0.41999999999999976
+  hidden translation_9 -0.11695698029072008 0 -0.02853762789695044
+  hidden rotation_9 0 -1 0 1.315098033831093
+  translation -0.5 -3.075 0.76
+  name "student_R4S5"
+  shirtColor 0.2 0.45 0.25
+  pantsColor 0.2 0.25 0.4
+  skinColor 0.4 0.27 0.18
+  hairColor 0.45 0.3 0.15
+  headPitch 0.42
+  rightShoulderPitch -0.42
+  rightElbow -1.315098033831093
+  leftShoulderPitch -0.38
+  leftElbow -1.3
+}
+Table {
+  translation 0 -5.125 0
+  name "desk R4S6"
+  size 0.5 0.8 0.74
+  feetSize 0.04 0.04
+  frameThickness 0.03
+}
+Solid {
+  translation -0.02 -5.114 0.741
+  rotation 0 0 1 -0.044
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.97 0.97 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.297 0.21 0.001
+      }
+    }
+  ]
+  name "exam sheet R4S6"
+}
+WoodenChair {
+  translation -0.55 -5.125 0
+  name "chair R4S6"
+}
+DEF S_R4S6 SeatedStudent {
+  hidden translation_3 -0.15000225703516407 0 0.03623469661504147
+  hidden rotation_3 0 1 0 0.41999999999999976
+  hidden translation_4 0.06976153554423181 0 0.017262923934592916
+  hidden rotation_4 0 -1 0 0.3800000000000001
+  hidden translation_6 -0.11602028354256386 -1.6653345369377348e-16 -0.027382778007099387
+  hidden rotation_6 0 -1 0 1.2999999999999998
+  hidden translation_7 0.07660537548444145 0 0.020590705871257053
+  hidden rotation_7 0 -1 0 0.41999999999999976
+  hidden translation_9 -0.11751934846594494 1.6653345369377348e-16 -0.029248451761165722
+  hidden rotation_9 0 -1 0 1.3243009823091876
+  translation -0.5 -5.125 0.76
+  name "student_R4S6"
+  shirtColor 0.2 0.45 0.25
+  pantsColor 0.35 0.3 0.2
+  skinColor 0.4 0.27 0.18
+  hairColor 0.08 0.06 0.04
+  headPitch 0.42
+  rightShoulderPitch -0.42
+  rightElbow -1.3243009823091876
+  leftShoulderPitch -0.38
+  leftElbow -1.3
+}
+Table {
+  translation -1.75 5.125 0
+  name "desk R5S1"
+  size 0.5 0.8 0.74
+  feetSize 0.04 0.04
+  frameThickness 0.03
+}
+Solid {
+  translation -1.77 5.121 0.741
+  rotation 0 0 1 0.089
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.97 0.97 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.297 0.21 0.001
+      }
+    }
+  ]
+  name "exam sheet R5S1"
+}
+WoodenChair {
+  translation -2.3 5.125 0
+  name "chair R5S1"
+}
+DEF S_R5S1 SeatedStudent {
+  hidden translation_3 -0.15000225703516407 0 0.03623469661504147
+  hidden rotation_3 0 1 0 0.41999999999999976
+  hidden translation_4 0.06976153554423181 0 0.017262923934592916
+  hidden rotation_4 0 -1 0 0.3800000000000001
+  hidden translation_6 -0.11602028354256386 -1.6653345369377348e-16 -0.027382778007099387
+  hidden rotation_6 0 -1 0 1.2999999999999998
+  hidden translation_7 0.07660537548444145 0 0.020590705871257053
+  hidden rotation_7 0 -1 0 0.41999999999999976
+  hidden translation_9 -0.11379509182148065 3.3306690738754696e-16 -0.024775124200507273
+  hidden rotation_9 0 -1 0 1.2651919503087508
+  translation -2.25 5.125 0.76
+  name "student_R5S1"
+  shirtColor 0.75 0.4 0.45
+  pantsColor 0.2 0.25 0.4
+  skinColor 0.55 0.37 0.25
+  hairColor 0.05 0.05 0.05
+  headPitch 0.42
+  rightShoulderPitch -0.42
+  rightElbow -1.265191950308751
+  leftShoulderPitch -0.38
+  leftElbow -1.3
+}
+Table {
+  translation -1.75 3.075 0
+  name "desk R5S2"
+  size 0.5 0.8 0.74
+  feetSize 0.04 0.04
+  frameThickness 0.03
+}
+Solid {
+  translation -1.77 3.064 0.741
+  rotation 0 0 1 -0.004
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.97 0.97 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.297 0.21 0.001
+      }
+    }
+  ]
+  name "exam sheet R5S2"
+}
+WoodenChair {
+  translation -2.3 3.075 0
+  name "chair R5S2"
+}
+DEF S_R5S2 SeatedStudent {
+  hidden translation_3 -0.15000225703516407 0 0.03623469661504147
+  hidden rotation_3 0 1 0 0.41999999999999976
+  hidden translation_4 0.06976153554423181 0 0.017262923934592916
+  hidden rotation_4 0 -1 0 0.3800000000000001
+  hidden translation_6 -0.11602028354256386 -1.6653345369377348e-16 -0.027382778007099387
+  hidden rotation_6 0 -1 0 1.2999999999999998
+  hidden translation_7 0.07660537548444145 0 0.020590705871257053
+  hidden rotation_7 0 -1 0 0.41999999999999976
+  hidden translation_9 -0.10883597976760473 -1.6653345369377348e-16 -0.019561318230436053
+  hidden rotation_9 0 -1 0 1.1921155092557172
+  translation -2.25 3.075 0.76
+  name "student_R5S2"
+  shirtColor 0.35 0.2 0.45
+  pantsColor 0.12 0.14 0.25
+  skinColor 0.92 0.7 0.55
+  hairColor 0.08 0.06 0.04
+  headPitch 0.42
+  rightShoulderPitch -0.42
+  rightElbow -1.192115509255717
+  leftShoulderPitch -0.38
+  leftElbow -1.3
+}
+Table {
+  translation -1.75 1.025 0
+  name "desk R5S3"
+  size 0.5 0.8 0.74
+  feetSize 0.04 0.04
+  frameThickness 0.03
+}
+Solid {
+  translation -1.77 1.073 0.741
+  rotation 0 0 1 -0.014
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.97 0.97 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.297 0.21 0.001
+      }
+    }
+  ]
+  name "exam sheet R5S3"
+}
+WoodenChair {
+  translation -2.3 1.025 0
+  name "chair R5S3"
+}
+DEF S_R5S3 SeatedStudent {
+  hidden translation_3 -0.15000225703516407 0 0.03623469661504147
+  hidden rotation_3 0 1 0 0.41999999999999976
+  hidden translation_4 0.06976153554423181 0 0.017262923934592916
+  hidden rotation_4 0 -1 0 0.3800000000000001
+  hidden translation_6 -0.11602028354256386 -1.6653345369377348e-16 -0.027382778007099387
+  hidden rotation_6 0 -1 0 1.2999999999999998
+  hidden translation_7 0.07660537548444145 0 0.020590705871257053
+  hidden rotation_7 0 -1 0 0.41999999999999976
+  hidden translation_9 -0.10742374942521654 -8.326672684688674e-17 -0.018208370867867862
+  hidden rotation_9 0 -1 0 1.1722578020449712
+  translation -2.25 1.025 0.76
+  name "student_R5S3"
+  shirtColor 0.55 0.12 0.12
+  pantsColor 0.3 0.28 0.25
+  skinColor 0.4 0.27 0.18
+  hairColor 0.08 0.06 0.04
+  headPitch 0.42
+  rightShoulderPitch -0.42
+  rightElbow -1.172257802044971
+  leftShoulderPitch -0.38
+  leftElbow -1.3
+}
+Table {
+  translation -1.75 -1.025 0
+  name "desk R5S4"
+  size 0.5 0.8 0.74
+  feetSize 0.04 0.04
+  frameThickness 0.03
+}
+Solid {
+  translation -1.77 -1.065 0.741
+  rotation 0 0 1 0.016
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.97 0.97 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.297 0.21 0.001
+      }
+    }
+  ]
+  name "exam sheet R5S4"
+}
+WoodenChair {
+  translation -2.3 -1.025 0
+  name "chair R5S4"
+}
+DEF S_R5S4 SeatedStudent {
+  hidden translation_3 -0.15000225703516407 0 0.03623469661504147
+  hidden rotation_3 0 1 0 0.41999999999999976
+  hidden translation_4 0.06976153554423181 0 0.017262923934592916
+  hidden rotation_4 0 -1 0 0.3800000000000001
+  hidden translation_6 -0.11602028354256386 -1.6653345369377348e-16 -0.027382778007099387
+  hidden rotation_6 0 -1 0 1.2999999999999998
+  hidden translation_7 0.07660537548444145 0 0.020590705871257053
+  hidden rotation_7 0 -1 0 0.41999999999999976
+  hidden translation_9 -0.11103804934526418 1.6653345369377348e-16 -0.02178273279279054
+  hidden rotation_9 0 -1 0 1.2238759131075638
+  translation -2.25 -1.025 0.76
+  name "student_R5S4"
+  shirtColor 0.75 0.4 0.45
+  pantsColor 0.12 0.14 0.25
+  skinColor 0.75 0.52 0.38
+  hairColor 0.6 0.45 0.25
+  headPitch 0.42
+  rightShoulderPitch -0.42
+  rightElbow -1.2238759131075638
+  leftShoulderPitch -0.38
+  leftElbow -1.3
+}
+Table {
+  translation -1.75 -3.075 0
+  name "desk R5S5"
+  size 0.5 0.8 0.74
+  feetSize 0.04 0.04
+  frameThickness 0.03
+}
+Solid {
+  translation -1.77 -3.122 0.741
+  rotation 0 0 1 0.09
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.97 0.97 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.297 0.21 0.001
+      }
+    }
+  ]
+  name "exam sheet R5S5"
+}
+WoodenChair {
+  translation -2.3 -3.075 0
+  name "chair R5S5"
+}
+DEF S_R5S5 SeatedStudent {
+  hidden translation_3 -0.15000225703516407 0 0.03623469661504147
+  hidden rotation_3 0 1 0 0.41999999999999976
+  hidden translation_4 0.06976153554423181 0 0.017262923934592916
+  hidden rotation_4 0 -1 0 0.3800000000000001
+  hidden translation_6 -0.11602028354256386 -1.6653345369377348e-16 -0.027382778007099387
+  hidden rotation_6 0 -1 0 1.2999999999999998
+  hidden translation_7 0.07660537548444145 0 0.020590705871257053
+  hidden rotation_7 0 -1 0 0.41999999999999976
+  hidden translation_9 -0.1159897416714609 0 -0.027345717139970083
+  hidden rotation_9 0 -1 0 1.2995123891816631
+  translation -2.25 -3.075 0.76
+  name "student_R5S5"
+  shirtColor 0.45 0.45 0.48
+  pantsColor 0.2 0.25 0.4
+  skinColor 0.92 0.7 0.55
+  hairColor 0.45 0.3 0.15
+  headPitch 0.42
+  rightShoulderPitch -0.42
+  rightElbow -1.2995123891816631
+  leftShoulderPitch -0.38
+  leftElbow -1.3
+}
+Table {
+  translation -1.75 -5.125 0
+  name "desk R5S6"
+  size 0.5 0.8 0.74
+  feetSize 0.04 0.04
+  frameThickness 0.03
+}
+Solid {
+  translation -1.77 -5.079 0.741
+  rotation 0 0 1 0.025
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.97 0.97 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.297 0.21 0.001
+      }
+    }
+  ]
+  name "exam sheet R5S6"
+}
+WoodenChair {
+  translation -2.3 -5.125 0
+  name "chair R5S6"
+}
+DEF S_R5S6 SeatedStudent {
+  hidden translation_3 -0.15000225703516407 0 0.03623469661504147
+  hidden rotation_3 0 1 0 0.41999999999999976
+  hidden translation_4 0.06976153554423181 0 0.017262923934592916
+  hidden rotation_4 0 -1 0 0.3800000000000001
+  hidden translation_6 -0.11602028354256386 -1.6653345369377348e-16 -0.027382778007099387
+  hidden rotation_6 0 -1 0 1.2999999999999998
+  hidden translation_7 0.07660537548444145 0 0.020590705871257053
+  hidden rotation_7 0 -1 0 0.41999999999999976
+  hidden translation_9 -0.11779286063619182 -8.326672684688674e-17 -0.02959908250665362
+  hidden rotation_9 0 -1 0 1.3288161476246576
+  translation -2.25 -5.125 0.76
+  name "student_R5S6"
+  shirtColor 0.25 0.55 0.6
+  pantsColor 0.12 0.14 0.25
+  skinColor 1 0.8 0.7
+  hairColor 0.05 0.05 0.05
+  headPitch 0.42
+  rightShoulderPitch -0.42
+  rightElbow -1.3288161476246576
+  leftShoulderPitch -0.38
+  leftElbow -1.3
+}
+Desk {
+  translation 7.7 0 0
+  rotation 0 0 1 1.5708
+  name "invigilator desk"
+}
+OfficeChair {
+  hidden position_0_0 0.0006112451679014159
+  hidden linearVelocity_0 4.342141998686581e-05 -8.743151143731609e-05 -0.0003701950669963786
+  hidden angularVelocity_0 0.00033915161573688844 -1.855324041786963e-05 -2.4825261202203516e-06
+  hidden rotation_1 0 0 1 0.0006112451681171198
+  hidden linearVelocity_1 2.2030188606834155e-05 -0.0006096208730317963 5.498278669070563e-05
+  hidden angularVelocity_1 0.00013521895806287065 -1.422590388444122e-05 0.00024749654881601644
+  translation 8.323550121318274 -0.00024138321920100388 -0.01218694749640356
+  rotation 0.001609849553171886 -3.1809197498360276e-05 0.9999987036854554 3.141216741932996
+  name "invigilator chair"
+}
+DEF INVIGILATOR Pedestrian {
+  translation 8.3 -1 1.27
+  rotation 0 0 1 3.141592653589793
+  name "invigilator"
+  controller "<none>"
+  controllerArgs [
+    "animated"
+  ]
+  shirtColor 0.85 0.85 0.85
+  pantsColor 0.15 0.15 0.18
+  bodySlot [
+    Solid {
+      translation 0.13 -0.1 0.12
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.1 0.35 0.9
+            roughness 0.5
+            metalness 0
+          }
+          geometry Box {
+            size 0.01 0.07 0.1
+          }
+        }
+      ]
+      name "staff badge"
+      model "invigilator"
+      recognitionColors [
+        0 0.4 1
+      ]
+    }
+  ]
+}
+Blackboard {
+  translation 8.98 1 1
+  rotation 0 0 1 3.1416
+  name "board"
+}
+Clock {
+  translation 1 7.94 2.5
+  rotation 0 0 1 -1.5708
+  name "wall clock"
+}
+Cabinet {
+  hidden position_6_0 1.2812273303632094e-05
+  hidden translation_7 -2.549642387353032e-06 -1.6333268071377915e-11 0
+  hidden rotation_7 0 0 1 1.2812260679051072e-05
+  hidden linearVelocity_7 2.79930817821422e-19 -5.551106825712705e-15 -2.26117467291612e-15
+  hidden angularVelocity_7 2.5222299846310932e-20 3.510200283577211e-18 -1.2416042198750994e-18
+  hidden position_10_0 -1.0892360122620408e-05
+  hidden translation_11 -1.8424427147048098e-06 1.0034278963289012e-11 0
+  hidden rotation_11 0 0 -1 1.0892371710617283e-05
+  hidden linearVelocity_11 4.941805482332486e-22 2.7755573586961614e-15 -2.3239850804971234e-15
+  hidden angularVelocity_11 -1.7375185237583978e-20 2.649036038368731e-18 2.0350701316980802e-21
+  hidden linearVelocity_15 0 0 -1.720665652002837e-15
+  hidden linearVelocity_23 0 0 -6.759757918582574e-16
+  hidden linearVelocity_31 0 0 -6.759757918582574e-16
+  hidden linearVelocity_39 0 0 -3.5434858510633582e-16
+  translation -8.75 -3.5 0
+}
+DEF G1 G1 {
+  hidden position_0_2 0.3378932512978494
+  hidden position_6_0 0.05
+  hidden rotation_7 0 1 0 0.2249000000000002
+  hidden position_12_0 0.05
+  hidden rotation_13 0 1 0 0.2249000000000002
+  hidden rotation_16 0 0 1 0.3378932512978491
+  hidden position_18_0 0.1
+  hidden position_18_1 0.1
+  hidden rotation_22 0.941043374812203 0.3350855463355816 0.04642244456127064 0.2965713000634951
+  hidden position_24_0 0.6
+  hidden rotation_25 0 1 0 0.6000000000000003
+  hidden rotation_30 -0.941043374812203 0.3350855463355816 -0.04642244456127064 0.2965713000634951
+  hidden position_32_0 0.6
+  hidden rotation_33 0 1 0 0.6000000000000003
+  translation 6.5 0 0.789
+  rotation 0 0 1 -3.141592653589793
+  controller "g1_patrol"
+  cameraRecognition Recognition {
+    maxRange 14
+    maxObjects 200
+    occlusion 2
+    frameThickness 0
+  }
+  bodySlot [
+    Display {
+      name "hud"
+      width 960
+      height 540
+    }
+    Display {
+      name "map"
+      width 320
+      height 240
+    }
+  ]
+}
+DEF STATIC_CAM Robot {
+  translation 8.85 0 3.3
+  rotation 0.20850456108716123 0 -0.9780213944520081 3.142
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.1 0.1 0.1
+      }
+      geometry Box {
+        size 0.12 0.1 0.08
+      }
+    }
+    Camera {
+      fieldOfView 1.75
+      width 1280
+      height 720
+      far 30
+      recognition Recognition {
+        maxRange 20
+        maxObjects 200
+        occlusion 2
+        frameThickness 0
+      }
+    }
+    Display {
+      name "hud"
+      width 1280
+      height 720
+    }
+  ]
+  name "static camera"
+  controller "static_camera"
+  supervisor TRUE
+}
+DEF DIRECTOR Robot {
+  translation -8.5 -7.3 3.3
+  children [
+    Camera {
+      name "photo"
+      fieldOfView 1
+      width 1280
+      height 720
+      far 40
+    }
+  ]
+  name "director"
+  controller "hall_director"
+  supervisor TRUE
+}

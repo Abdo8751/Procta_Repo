@@ -180,3 +180,11 @@ looking_down or material_exchange signal. Speed: 0.33 s per processed frame (~22
 | `sim/brain.py` | Writes `decisions.tsv` (every decision) and, in snapshot runs, `view.tsv` (seats in view per frame). |
 | `sim/controllers/hall_director/hall_director.py` | Follow camera kept inside the hall. |
 | `sim/README.md` | Demo section: what it picked up well / struggled with, how to record. |
+
+## Webots simulation, scenario editor (2026-11-04)
+
+| file | AI-written change |
+|---|---|
+| `sim/editor.py`, `sim_editor.bat` | New. Tkinter editor: hall plan, per-student actions, situations, save + validate, start / stop Webots, live per-event result and decision log. |
+| `tests/test_sim_editor.py` | New. Every editor action is a valid scenario kind. |
+| `docs/meeting_demo.md`, `sim/README.md` | Editor and file-opening instructions. |

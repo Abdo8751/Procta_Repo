@@ -7,6 +7,11 @@ the PROCTA pipeline (`procta/temporal.py`, `events.py`, `evaluation.py`, `alert_
 
 ## Edit and run your own scenarios
 
+Point and click: `sim_editor.bat` (repo root) or `python sim\editor.py` - click a student, choose an action
+(phone, calculator, look left / right, pass paper, clock, ...), add situations, **Run live in Webots**;
+the editor shows the live score (caught / missed and why / false alerts) and the robot's decisions.
+
+
 ```powershell
 python sim\run.py --scenario sim\scenarios\example.json --condition C --watch   # watch it in Webots
 python sim\run.py --scenario sim\scenarios\example.json --condition S A B C     # fast, then a score table
