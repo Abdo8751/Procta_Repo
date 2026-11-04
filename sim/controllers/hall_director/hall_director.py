@@ -244,6 +244,8 @@ def main():
             o = g1.getOrientation()
             yaw = math.atan2(o[3], o[0])
             want_xy = (gx - 3.2 * math.cos(yaw) + 1.2 * math.sin(yaw), gy - 3.2 * math.sin(yaw) - 1.2 * math.cos(yaw))
+            want_xy = (min(max(want_xy[0], H.X_MIN + 0.4), H.X_MAX - 0.4),      # stay inside the hall
+                       min(max(want_xy[1], H.Y_MIN + 0.4), H.Y_MAX - 0.4))      # (P0 is 2.5 m from the front wall)
             cam_xy = want_xy if cam_xy is None else tuple(c + 0.04 * (w - c) for c, w in zip(cam_xy, want_xy))
             eye = (cam_xy[0], cam_xy[1], 2.9)
             vpos.setSFVec3f(list(eye))

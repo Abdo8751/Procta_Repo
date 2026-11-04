@@ -170,3 +170,13 @@ looking_down or material_exchange signal. Speed: 0.33 s per processed frame (~22
 | `sim/hud.py`, `sim/controllers/g1_patrol/g1_patrol.py`, `sim/controllers/static_camera/static_camera.py` | Decision panel on the in-sim display; display always drawn when Webots is not in fast mode (black HUD fix). |
 | `sim/tools/run_batch.py`, `sim/tools/sim_dashboard.py`, `sim/README.md` | `--strategy` option, archive path, re-run results for both strategies. |
 | `tests/test_sim_decision.py`, `tests/test_sim_perception.py` | Walks only for convincing candidates; tracked head direction flickers less. |
+
+## Webots simulation, annotated demo video (2026-11-04)
+
+| file | AI-written change |
+|---|---|
+| `sim/scenarios/showcase.json` | New. Demo exam with easy and hard cases (near / far, short exchange, occlusion by the invigilator, dim light, simultaneous events, lookalikes). |
+| `sim/tools/compose_demo.py` | Rewritten: 1920x1080 video with camera HUD, 3D view, outcome captions, map, per-event timeline and status with miss reasons, score, decision log, intro and closing card with a B comparison. |
+| `sim/brain.py` | Writes `decisions.tsv` (every decision) and, in snapshot runs, `view.tsv` (seats in view per frame). |
+| `sim/controllers/hall_director/hall_director.py` | Follow camera kept inside the hall. |
+| `sim/README.md` | Demo section: what it picked up well / struggled with, how to record. |

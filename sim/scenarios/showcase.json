@@ -1,0 +1,21 @@
+{
+ "_comment": "Demo video scenario: easy and hard cases for the overview + active (C) robot. Near = rows 1-2 (looked at from the front), far = rows 4-5 (walked to). Hard: a 4 s paper pass in the back, a head turn behind the walking invigilator, a phone in dim light, two events at once.",
+ "name": "showcase",
+ "duration": 180,
+ "events": [
+  {"kind": "phone", "seat": "R1S4", "start": 6, "duration": 20},
+  {"kind": "calculator", "seat": "R2S2", "start": 10, "duration": 45},
+  {"kind": "look_clock", "seat": "R3S5", "start": 18, "duration": 5},
+  {"kind": "phone", "seat": "R5S5", "start": 30, "duration": 40},
+  {"kind": "head_turn", "seat": "R3S2", "start": 42, "duration": 12, "towards": "right"},
+  {"kind": "glance", "seat": "R2S6", "start": 60, "duration": 1.5, "towards": "left"},
+  {"kind": "pass_paper", "seat": "R4S1", "start": 78, "duration": 4, "to": "right"},
+  {"kind": "hand_to_invigilator", "seat": "R2S4", "start": 88, "duration": 4},
+  {"kind": "head_turn", "seat": "R4S4", "start": 104, "duration": 18, "towards": "left"},
+  {"kind": "head_turn", "seat": "R1S2", "start": 128, "duration": 16, "towards": "right"},
+  {"kind": "phone", "seat": "R5S1", "start": 150, "duration": 20}
+ ],
+ "invigilator_walks": [{"start": 102, "aisle": 2}],
+ "dim_lights": [{"start": 146, "duration": 30, "level": 0.35}],
+ "blocked_aisles": []
+}

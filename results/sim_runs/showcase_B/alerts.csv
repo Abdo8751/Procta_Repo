@@ -1,0 +1,6 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R1S4,phone_in_hand,17.38,14.37,0.843,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S5,head_turned,21.28,18.27,0.74,0.915,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S2,head_turned,51.94,48.93,0.81,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,head_turned,91.36,88.35,0.684,0.957,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S2,head_turned,137.12,134.11,0.886,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall

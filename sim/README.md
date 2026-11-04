@@ -268,15 +268,29 @@ condition, 240 s each; the current results are in the next section):
   fix for re-detecting an already-known bag. A last change (one cheap look per candidate, then
   walk closer; found in the demo) left the test result unchanged (14 / 50).
 
-Demo video (`results/sim_demo/procta_demo_final.mp4`, 100 s, scripted `scenario.demo()`, robot
-starts at P3): top = Webots follow camera, bottom = the robot's in-sim display and map (Webots'
-movie recorder does not capture Display overlays, so they are composed from display snapshots).
-Success: a phone in the back row (R5S2, ~9 m) - the G1 pauses, turns its torso, walks towards
-re-observation point R2 and the alert is confirmed at 38 s. Challenge: a head turn (R4S4) while
-the invigilator walks down the aisle in between - not confirmed (missed).
-Record: run_config `{"mode": "scenario", "seed": "demo", "condition": "C", "start_point": "P3",
-"snapshots_s": 0.25, "movie": "<abs path>/procta_demo.mp4", "out": "results/sim_demo",
-"quit_when_done": true}`, start Webots **without** `--minimize`, then `python sim\tools\compose_demo.py`.
+Demo video (`results/sim_demo_v2/procta_demo_final.mp4`, 1920x1080, 3.5 min, not in git): the
+scripted exam `sim/scenarios/showcase.json` (180 s, 7 cheating events, 4 allowed lookalikes, an
+invigilator walk, dim light), condition C, overview strategy. Each frame: the robot's head camera
+with PROCTA's boxes, 3 s confirmation bars and decision panel | the Webots 3D view; a caption for
+every outcome; the map | every scripted event with a timeline (in view / detected / alert) and its
+status - CAUGHT (how, delay), MISSED (why), correctly ignored, FALSE ALERT | score and decision log.
+Intro and closing cards; the closing card compares the same exam in condition B.
+
+| picked up well | struggled with |
+|---|---|
+| R1S4 phone, front row: looked, alert after 3 s | R3S2 head turn: robot was walking to R5S5 (in view 2 %) - B caught it |
+| R5S5 phone, back row: walked 12 m to R4, alert after 32 s | R4S1 / R4S2 paper pass: 4 s, 10 m away, never in view |
+| R4S4 head turn behind the walking invigilator: walked to P5, 8 s | R5S1 phone in dim light, 10 m away (in view 27 %) |
+| R1S2 head turn: looked, 8 s | R3S5 looking at the clock: false alert after walking to R3 |
+| calculator, short glance, sheet to the invigilator: not alerted | |
+
+B on the same exam: 3 / 7 caught, 2 false alerts (C: 4 / 7, 1 false).
+Record (Webots in its window, real time; `run_config.json`):
+`{"mode": "scenario", "scenario": "sim/scenarios/showcase.json", "condition": "C", "snapshots_s": 0.25,
+"movie": "<abs path>/results/sim_demo_v2/procta_demo.mp4", "out": "results/sim_demo_v2", "quit_when_done": true}`,
+then `python sim\tools\compose_demo.py --dir results\sim_demo_v2 --compare results\sim_runs\showcase_B`
+(B from `python sim\run.py --scenario sim\scenarios\showcase.json --condition B`). The older 100 s
+demo (`results/sim_demo/`, patrol strategy) is kept.
 
 ## Strategy: overview first, then investigate (test seeds 101-105)
 

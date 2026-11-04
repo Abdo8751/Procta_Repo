@@ -103,6 +103,9 @@ class Brain:
         self.trace.write("t\tstate\tdetail\tx\ty\tyaw\ttorso\tgoal\tn_seen\tmodels\tsignals\n")
         self.last_trace = -1.0
         self.sigfile = open(Path(out) / "signals.tsv", "w", encoding="utf-8")   # every frame's signals
+        self.decfile = open(Path(out) / "decisions.tsv", "w", encoding="utf-8")  # every decision (look / walk / outcome)
+        # seats in view per frame (demo / debug runs only): explains what the robot could not see
+        self.viewfile = open(Path(out) / "view.tsv", "w", encoding="utf-8") if snapshots_s else None
         self._plan(self.goal)
 
     # ------------------------------------------------------------ helpers
@@ -213,6 +216,8 @@ class Brain:
             (self.out / "snapshots").mkdir(exist_ok=True)
             cv2.imwrite(str(self.out / "snapshots" / f"{t:06.1f}s.jpg"), np.hstack([annotated, m]),
                         [cv2.IMWRITE_JPEG_QUALITY, 80])
+        if self.viewfile is not None:
+            self.viewfile.write(f"{t:.3f}\t{' '.join(sorted(perc.present))}\n")
         if perc.signals:
             keys = " ".join(f"{k[0]}|{k[1]}|{v:.2f}" for k, v in perc.signals.items())
             self.sigfile.write(f"{t:.3f}\t{keys}\n")
@@ -387,6 +392,8 @@ class Brain:
         """Decision log shown on the in-sim display."""
         self.decisions.append(f"{t:5.1f}s  {text}")
         self.decisions = self.decisions[-5:]
+        self.decfile.write(f"{t:.2f}\t{text}\n")
+        self.decfile.flush()
 
     def _resume_route(self):
         self.pause_kind = "point"
@@ -484,4 +491,7 @@ class Brain:
     def close(self):
         self.trace.close()
         self.sigfile.close()
+        self.decfile.close()
+        if self.viewfile is not None:
+            self.viewfile.close()
         self.pipe.close(self.t(), self.metrics())
