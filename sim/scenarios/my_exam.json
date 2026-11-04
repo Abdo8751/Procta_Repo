@@ -1,0 +1,97 @@
+{
+ "name": "my_exam",
+ "duration": 180.0,
+ "events": [
+  {
+   "kind": "phone",
+   "seat": "R1S4",
+   "start": 6,
+   "duration": 20
+  },
+  {
+   "kind": "calculator",
+   "seat": "R2S2",
+   "start": 10,
+   "duration": 45
+  },
+  {
+   "kind": "phone",
+   "seat": "R1S1",
+   "start": 10.0,
+   "duration": 15.0
+  },
+  {
+   "kind": "look_clock",
+   "seat": "R3S5",
+   "start": 18,
+   "duration": 5
+  },
+  {
+   "kind": "phone",
+   "seat": "R5S5",
+   "start": 30,
+   "duration": 40
+  },
+  {
+   "kind": "head_turn",
+   "seat": "R3S2",
+   "start": 42,
+   "duration": 12,
+   "towards": "right"
+  },
+  {
+   "kind": "glance",
+   "seat": "R2S6",
+   "start": 60,
+   "duration": 1.5,
+   "towards": "left"
+  },
+  {
+   "kind": "pass_paper",
+   "seat": "R4S1",
+   "start": 78,
+   "duration": 4,
+   "to": "right"
+  },
+  {
+   "kind": "hand_to_invigilator",
+   "seat": "R2S4",
+   "start": 88,
+   "duration": 4
+  },
+  {
+   "kind": "head_turn",
+   "seat": "R4S4",
+   "start": 104,
+   "duration": 18,
+   "towards": "left"
+  },
+  {
+   "kind": "head_turn",
+   "seat": "R1S2",
+   "start": 128,
+   "duration": 16,
+   "towards": "right"
+  },
+  {
+   "kind": "phone",
+   "seat": "R5S1",
+   "start": 150,
+   "duration": 20
+  }
+ ],
+ "invigilator_walks": [
+  {
+   "start": 102.0,
+   "aisle": 2
+  }
+ ],
+ "dim_lights": [
+  {
+   "start": 146.0,
+   "duration": 30.0,
+   "level": 0.35
+  }
+ ],
+ "blocked_aisles": []
+}
