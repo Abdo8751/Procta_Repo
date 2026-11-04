@@ -318,8 +318,8 @@ class Editor(tk.Tk):
         if p is None:
             return
         self.stop()
-        try:
-            R.rebuild_world_if_needed()
+        try:   # always regenerate (0.3 s): undoes a world accidentally saved in Webots mid-run
+            subprocess.run([sys.executable, str(SIM / "tools/build_world.py")], check=True, capture_output=True)
         except subprocess.CalledProcessError as e:
             self.status.configure(text=f"world rebuild failed: {e}")
             return

@@ -43,3 +43,4 @@ results/sim_*/**/*.mp4
 results/sim_*/**/*.webp
 results/sim_*/**/*.avi
 results/sim_*/*.mp4
+sim/worlds/.*.jpg

@@ -70,6 +70,7 @@ If the laptop camera is not index 0, use `--camera 1`. Webcam uses the fast COCO
    closes the previous Webots window it opened, starts a new one in real time.
 5. The right panel shows the score live: each event CAUGHT / MISSED (and why) / correctly ignored /
    FALSE ALERT, plus the robot's decisions. Change something, **Run live** again; **Stop simulation** closes it.
+If Webots asks to save the world when you close it: **Don't save** (the editor regenerates it anyway).
 6. Pick condition **B** in the Run box to show the same exam without the robot going to look.
 
 Open the video / dashboard from PowerShell (a file path alone is not a command - use `start`):
