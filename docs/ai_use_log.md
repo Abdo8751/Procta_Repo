@@ -188,3 +188,9 @@ looking_down or material_exchange signal. Speed: 0.33 s per processed frame (~22
 | `sim/editor.py`, `sim_editor.bat` | New. Tkinter editor: hall plan, per-student actions, situations, save + validate, start / stop Webots, live per-event result and decision log. |
 | `tests/test_sim_editor.py` | New. Every editor action is a valid scenario kind. |
 | `docs/meeting_demo.md`, `sim/README.md` | Editor and file-opening instructions. |
+
+## Project overview (4 Nov 2026)
+
+| file | AI-written change |
+|---|---|
+| `docs/project_overview.md` | New. All runs and tests so far (webcam, noise simulation, Test_1, Webots), what each tested, the results copied from the results files, and how they answer the research question; open gaps. |
