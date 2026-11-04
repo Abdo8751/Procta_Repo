@@ -4,7 +4,7 @@
 ```powershell
 cd "C:\Users\Ar\Downloads\procta_repo (1)\procta"
 .\.venv\Scripts\Activate.ps1
-python -m pytest -q                 # expect 35 passed
+python -m pytest -q                 # expect 77 passed
 ```
 Optional clean slate: open http://localhost:8765 and use "Delete session" on old test sessions.
 
@@ -55,3 +55,51 @@ If the laptop camera is not index 0, use `--camera 1`. Webcam uses the fast COCO
 ## 4. Backup if something fails
 - Numbers: `results/test_1/summary.md`
 - Report: `docs/week6_report.html` (also the private claude.ai report page)
+
+
+## 5. Robot simulation - Unitree G1 in Webots (live)
+
+Terminal 1 keeps the dashboard running (alerts from the robot appear there too, mode `sim_C`).
+
+**Success + challenge in one run** (180 s, the exam from the demo video):
+```powershell
+python sim\run.py --scenario sim\scenarios\showcase.json --condition C --watch
+```
+Webots opens in real time. Arrange the windows: the 3D view, **"G1: hud"** (robot camera, boxes,
+3 s confirmation bars, decision panel top left, alert list bottom left) and **"G1: map"**
+(top-down: robot, route, yellow = candidate seat, red = alerted seat). Times = sim time in the HUD.
+
+| sim time | what to point out | outcome |
+|---|---|---|
+| 0-6 s | robot at the front, torso sweeps the whole hall (OVERVIEW) | strategy: overview first |
+| 6-9 s | R1S4 phone, front row: "look (3.5 s)" in the decision panel, bar fills | **CAUGHT** after 3 s |
+| 10-55 s | R2S2 calculator | not alerted (permitted) |
+| 18-21 s | R3S5 looks at the clock: robot walks to R3 and confirms | **false alert** (failure case) |
+| 43-62 s | R5S5 phone, back row: "far seat -> walk to R4 (12 m)", camera stays on the seat while walking | **CAUGHT** at 62 s |
+| 42-54 s | R3S2 head turn while the robot is walking to R5S5 | **MISSED** (out of view) - B catches it |
+| 78-82 s | R4S1 -> R4S2 paper pass, 4 s, back row | **MISSED** (too short, far) |
+| 88-92 s | R2S4 hands the sheet to the invigilator | not alerted (context) |
+| 102-122 s | invigilator walks down aisle 2 in front of R4S4 (head turn): robot walks to P5 | **CAUGHT** at 112 s despite occlusion |
+| 128-136 s | R1S2 head turn, front row: look | **CAUGHT** |
+| 146-176 s | lights dimmed; R5S1 phone, 10 m away | **MISSED** (dim + far) |
+
+Close the Webots window when done. Result: 4 / 7 caught, 1 false alert, 3 / 4 lookalikes ignored.
+
+Shorter alternative (150 s, also has a blocked aisle the robot must route around):
+```powershell
+python sim\run.py --scenario sim\scenarios\example.json --condition C --watch
+```
+
+Same exam without the robot's active re-observation (baseline B, stays at the front):
+```powershell
+python sim\run.py --scenario sim\scenarios\showcase.json --condition B --watch
+```
+
+Make your own situation live (edit, check, run):
+```powershell
+notepad sim\scenarios\showcase.json          # change a seat / time / kind, add "dim_lights", "blocked_aisles"
+python sim\run.py --check sim\scenarios\showcase.json
+```
+
+**Backup** (no live run possible): video `results\sim_demo_v2\procta_demo_final.mp4`,
+results `results\sim_eval\summary.md`, dashboard `results\sim_eval\dashboard.html`.
