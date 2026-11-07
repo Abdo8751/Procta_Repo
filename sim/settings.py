@@ -54,6 +54,7 @@ ROBOT = {
         "look_max_m": 6.0,     # nearer seats: look first (torso); farther: walk there straight away
         "walk_min_on_time_s": 1.2, "walk_min_conf": 0.4,
         "max_per_loop": 3,
+        "look_again_s": 1e9,   # experiment: 12 (a repeated head turn gets a 2nd look)
     },
 }
 
@@ -63,6 +64,12 @@ SENSOR = {                     # sim/perception.py NoiseModel
     "miss_burst_s": 0.4, "head_sigma": 0.07, "head_turn_thr": 0.45, "face_visible_cos": -0.15,
     "calc_as_phone": 0.12, "fp_rate_per_min": 0.12, "fp_mean_s": 0.8, "conf_jitter": 0.08,
     "exchange_reach_m": 0.55, "clock_cone_rad": 0.35, "head_smoothing": 0.5,
+    # experiment: objects on the desks the detector sometimes reports as a phone (per frame, when visible);
+    # calculator = calc_as_phone. Assumed values; the pencil case is the real confusion seen in Test_1.
+    "as_phone": {"pencil_case": 0.06, "eraser": 0.02, "ruler": 0.01, "bottle": 0.01},
+    "object_memory_s": 5.0,    # context: a "phone" where a known object was recognised in the last 5 s ...
+    "object_memory_m": 0.12,   # ... within 12 cm is that object, not a phone
+    "hand_conf": 0.75,         # confidence of the "hands below the desk" cue (pose: wrists under the desk edge)
 }
 
 

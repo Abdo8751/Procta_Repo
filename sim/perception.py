@@ -42,10 +42,13 @@ class Seen:
 
 @dataclass
 class Perception:
-    signals: dict = field(default_factory=dict)      # (identity, event) -> confidence, this frame
+    signals: dict = field(default_factory=dict)      # (identity, event) -> confidence, this frame (sensor mode)
     present: set = field(default_factory=set)        # seats seen in this frame
     dets: list = field(default_factory=list)         # for the in-sim display: {seat, label, uv, size_px, conf}
     notes: list = field(default_factory=list)        # (identity, kind, text) logged, not alerted (context)
+    raw: dict = field(default_factory=dict)          # every detection, no exam knowledge (frame / temporal rules)
+    ctx: dict = field(default_factory=dict)          # raw minus what the exam context explains (PROCTA rule)
+    cues: dict = field(default_factory=dict)         # (seat, "hands_below_desk") -> conf: robot suspicion only
 
 
 def seen_from_webots(objects, cam_pos, cam_rot_flat):
@@ -97,6 +100,11 @@ class NoiseModel:
     exchange_reach_m: float = 0.55      # paper this far sideways from the passer's centre = between two seats
     clock_cone_rad: float = 0.35        # gaze within this angle of the clock = looking at the clock
     head_smoothing: float = 0.5         # head yaw tracked over frames: new = a * measured + (1 - a) * previous
+    as_phone: dict = field(default_factory=lambda: {"pencil_case": 0.06, "eraser": 0.02, "ruler": 0.01,
+                                                    "bottle": 0.01})   # desk objects reported as a phone
+    object_memory_s: float = 5.0        # context: remembered desk objects (see SimSensor._object)
+    object_memory_m: float = 0.12
+    hand_conf: float = 0.75
 
 
 def default_noise():
@@ -116,6 +124,29 @@ class SimSensor:
         self.fp_until = {}                       # (seat, event) -> end time of a running FP burst
         self.missing = {}                        # detection key -> currently in a miss burst
         self.head_track = {}                     # seat -> (smoothed yaw, time last measured)
+        self.known = []                          # context memory: (t, (x, y, z), model) of recognised non-phones
+
+    @staticmethod
+    def _put(d, key, conf):
+        d[key] = max(d.get(key, 0), conf)
+
+    def _sig(self, res, key, conf, explained=None):
+        """A detection: always in raw; in ctx only if the exam context does not explain it (explained = note)."""
+        self._put(res.raw, key, conf)
+        if explained is None:
+            self._put(res.ctx, key, conf)
+        else:
+            res.notes.append((key[0], *explained))
+
+    def _remember(self, t, pos, model):
+        self.known = [k for k in self.known if t - k[0] <= self.n.object_memory_s] + [(t, tuple(pos), model)]
+
+    def _known_at(self, t, pos):
+        """Context: the non-phone object recently recognised at this position, or None."""
+        for t0, p, model in reversed(self.known):
+            if t - t0 <= self.n.object_memory_s and math.dist(p, pos) <= self.n.object_memory_m:
+                return model
+        return None
 
     # -- probabilities
     def _lerp(self, d, lo, hi, d0, d1):
@@ -164,22 +195,36 @@ class SimSensor:
                                      "conf": self._conf(d, 0.8)})
         invig = [s for s in seen if s.model == "invigilator"]
 
+        hands = {}
         for s in seen:
             if s.model == "head":
                 self._head(s, students, cam_pos, res)
-            elif s.model in ("phone", "calculator", "paper") and max(s.size) > 0.02:
+            elif s.model == "hand":
+                seat = nearest_seat(s.pos[:2], 0.8)
+                if seat in students:
+                    hands.setdefault(seat, []).append(s)
+            elif (s.model in ("phone", "calculator", "paper") or s.model in self.n.as_phone) and max(s.size) > 0.02:
+                if not H.lap_visible(cam_pos, s.pos):          # in the lap: only visible from beside the student
+                    continue
                 self._object(s, students, invig, cam_pos, res)
+        # pose: wrists below the desk edge (in the lap) = a suspicion for the robot, never an alert
+        for seat, hs in hands.items():
+            low = [h for h in hs if h.pos[2] < H.DESK_H - 0.03]
+            if low and len(low) == len(hs) and not self._missed(("hands", seat), self.p_person_miss(students[seat])):
+                res.cues[(seat, "hands_below_desk")] = self._conf(students[seat], n.hand_conf)
 
         # false-positive bursts on students that are in view
         p_start = n.fp_rate_per_min / 60.0 * self.dt
         for seat in students:
             for ev in self.FP_EVENTS:
                 key = (seat, ev)
-                if t < self.fp_until.get(key, -1):
-                    res.signals.setdefault(key, round(rng.uniform(0.25, 0.5), 3))
-                elif rng.random() < p_start:
-                    self.fp_until[key] = t + rng.expovariate(1.0 / n.fp_mean_s)
-                    res.signals.setdefault(key, round(rng.uniform(0.25, 0.5), 3))
+                if t < self.fp_until.get(key, -1) or rng.random() < p_start:
+                    if key not in self.fp_until or t >= self.fp_until[key]:
+                        self.fp_until[key] = t + rng.expovariate(1.0 / n.fp_mean_s)
+                    c = round(rng.uniform(0.25, 0.5), 3)
+                    res.raw.setdefault(key, c)
+                    res.ctx.setdefault(key, c)
+        res.signals = dict(res.ctx if self.mode == "context" else res.raw)
         return res
 
     def _head(self, s, students, cam_pos, res):
@@ -203,48 +248,51 @@ class SimSensor:
             return
         gaze_to_clock = self._angle(s.fwd, [c - p for c, p in zip(CLOCK_XYZ, s.pos)])
         conf = self._conf(d, 0.55 + min(0.35, abs(yaw) - self.n.head_turn_thr))
-        if self.mode == "context" and gaze_to_clock < self.n.clock_cone_rad:
-            res.notes.append((seat, "allowed_look", "looking at the wall clock"))
-            return
-        res.signals[(seat, "head_turned")] = max(res.signals.get((seat, "head_turned"), 0), conf)
-        res.dets.append({"seat": seat, "label": f"head {'left' if yaw > 0 else 'right'}", "uv": s.uv,
-                         "size_px": s.size_px, "conf": conf})
+        clock = gaze_to_clock < self.n.clock_cone_rad
+        self._sig(res, (seat, "head_turned"), conf, ("allowed_look", "looking at the wall clock") if clock else None)
+        res.dets.append({"seat": seat, "label": "clock look" if clock else f"head {'left' if yaw > 0 else 'right'}",
+                         "uv": s.uv, "size_px": s.size_px, "conf": conf})
 
     def _object(self, s, students, invig, cam_pos, res):
         owner = nearest_seat(s.pos[:2], 1.2)
         d = math.dist(cam_pos, s.pos)
-        if owner is None or owner not in students or self._missed((owner, s.model), self.p_object_miss(d, s.size_px)):
+        if owner is None or owner not in students or self._missed((owner, s.model, round(s.pos[0], 1)),
+                                                                  self.p_object_miss(d, s.size_px)):
             return
         conf = self._conf(d)
+        key = (owner, "phone_in_hand")
+        det = {"seat": owner, "uv": s.uv, "size_px": s.size_px}
         if s.model == "phone":
-            res.signals[(owner, "phone_in_hand")] = max(res.signals.get((owner, "phone_in_hand"), 0), conf)
-            res.dets.append({"seat": owner, "label": "phone", "uv": s.uv, "size_px": s.size_px, "conf": conf})
-        elif s.model == "calculator":
-            if self.rng.random() < self.n.calc_as_phone:      # lookalike confusion (detector error)
+            self._sig(res, key, conf)
+            res.dets.append({**det, "label": "phone", "conf": conf})
+        elif s.model == "calculator" or s.model in self.n.as_phone:
+            p_conf = self.n.calc_as_phone if s.model == "calculator" else self.n.as_phone[s.model]
+            name = s.model.replace("_", " ")
+            if self.rng.random() < p_conf:                     # lookalike confusion (detector error)
                 c = round(conf * 0.7, 3)
-                res.signals[(owner, "phone_in_hand")] = max(res.signals.get((owner, "phone_in_hand"), 0), c)
-                res.dets.append({"seat": owner, "label": "phone?", "uv": s.uv, "size_px": s.size_px, "conf": c})
+                known = self._known_at(self._t, s.pos)       # context: this spot holds a known object
+                self._sig(res, key, c, ("known_object", f"{known.replace('_', ' ')} mistaken for a phone")
+                          if known else None)
+                res.dets.append({**det, "label": "phone?", "conf": c})
             else:
-                res.dets.append({"seat": owner, "label": "calculator", "uv": s.uv, "size_px": s.size_px, "conf": conf})
-                if self.mode == "context":
+                self._remember(self._t, s.pos, s.model)
+                res.dets.append({**det, "label": name, "conf": conf})
+                if s.model == "calculator" and s.pos[2] > H.DESK_H + 0.05:
                     res.notes.append((owner, "permitted_device", "calculator in hand (permitted)"))
         elif s.model == "paper":
             dy = s.pos[1] - H.student_xy(owner)[1]
             if any(math.dist(s.pos[:2], v.pos[:2]) < 0.9 for v in invig):
-                if self.mode == "context":
-                    res.notes.append((owner, "authorised_exchange", "paper handed to the invigilator"))
-                else:
-                    key = (pair_id(owner, INVIGILATOR), "material_exchange")
-                    res.signals[key] = max(res.signals.get(key, 0), conf)
+                self._sig(res, (pair_id(owner, INVIGILATOR), "material_exchange"), conf,
+                          ("authorised_exchange", "paper handed to the invigilator"))
                 return
             if abs(dy) < self.n.exchange_reach_m:
                 return                                  # sheet at the student's own desk
             other = H.neighbour(owner, "left" if dy > 0 else "right")
             if other is None:
                 return
-            key = (pair_id(owner, other), "material_exchange")
-            res.signals[key] = max(res.signals.get(key, 0), conf)
-            res.dets.append({"seat": key[0], "label": "paper exchange", "uv": s.uv, "size_px": s.size_px, "conf": conf})
+            k = (pair_id(owner, other), "material_exchange")
+            self._sig(res, k, conf)
+            res.dets.append({**det, "seat": k[0], "label": "paper exchange", "conf": conf})
 
     @staticmethod
     def _angle(a, b):

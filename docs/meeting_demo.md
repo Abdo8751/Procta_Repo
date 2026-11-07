@@ -57,71 +57,67 @@ If the laptop camera is not index 0, use `--camera 1`. Webcam uses the fast COCO
 - Report: `docs/week6_report.html` (also the private claude.ai report page)
 
 
-## 5. Robot simulation - Unitree G1 in Webots (live)
+## 5. Robot simulation - the experiment (Unitree G1 in Webots)
 
-**Easiest: the scenario editor.** Double-click `sim_editor.bat` in the repo folder (or
-`python sim\editor.py`). It opens with the showcase exam loaded.
-1. Click a student in the hall plan (top = front of the hall; students face the front, so
-   "look left" is towards the student on the left in the plan).
-2. Pick what they do: phone / calculator / look left / look right / pass paper / look at the clock /
-   short glance / hand sheet to invigilator. Set start + duration, **Add**. Delete or Clear in the list.
-3. Optional situations: invigilator walk, dimmed lights, bag blocking an aisle.
-4. **Run live in Webots** - saves `sim\scenarios\<name>.json`, validates it (problems are listed in red),
-   closes the previous Webots window it opened, starts a new one in real time.
-5. The right panel shows the score live: each event CAUGHT / MISSED (and why) / correctly ignored /
-   FALSE ALERT, plus the robot's decisions. Change something, **Run live** again; **Stop simulation** closes it.
-If Webots asks to save the world when you close it: **Don't save** (the editor regenerates it anyway).
-6. Pick condition **B** in the Run box to show the same exam without the robot going to look.
+**What to say first (30 s).** The research question compares *decision rules*, not cameras. The robot
+watches an exam once; every camera frame goes to three rules side by side: **frame-level** (baseline: alert
+as soon as one frame shows it), **temporal only**, and **PROCTA** (temporal + exam context). Full design and
+results: `docs\experiment.md`.
 
-Open the video / dashboard from PowerShell (a file path alone is not a command - use `start`):
+Open the material (a file path alone is not a command - use `start`):
 ```powershell
-start results\sim_demo_v2\procta_demo_final.mp4
-start results\sim_eval\dashboard.html
+start results\sim_exp\report.html                      # results page: tiles, charts, tables, one exam in detail
+start results\sim_demo_exp\procta_demo_final.mp4       # 3 min annotated video of the demo exam
+code docs\experiment.md                                # design, robot behaviour, results, analysis
 ```
 
-Command-line alternative:
+**Headline (20 test exams, never used for tuning, 80 cheaters, 150 innocent students):**
 
-Terminal 1 keeps the dashboard running (alerts from the robot appear there too, mode `sim_C`).
+| | caught | false alerts / exam | innocents flagged | alerts per caught cheater |
+|---|---|---|---|---|
+| frame-level | 61/80 | 806 | 149/150 | 7.4 |
+| temporal only | 21/80 | 0.8 | 9/150 | 1.0 |
+| PROCTA | 21/80 | **0.0** | **0/150** | **1.0** |
 
-**Success + challenge in one run** (180 s, the exam from the demo video):
+Frame-level's 61 is mostly luck: it gives an honest, writing student a phone alert in 70 % of all 20 s
+windows. PROCTA's misses are mostly *observation*: 47 of 59 were never or only briefly in the robot's view
+(one robot, 30 students, phones hidden in laps); 10 are head turns it saw once, not twice.
+
+**Live demo: the scenario editor.** Double-click `sim_editor.bat` (or `python sim\editor.py`). It opens
+with the demo exam `showcase_exp` and condition **P** (the experiment).
+1. Click a student; pick an action (phone hidden in the lap, look left / right, one look, pass paper,
+   calculator, hands in the lap, clock, glance, hand-in); start + duration, **Add**.
+2. **Run live in Webots**. Watch the windows **"G1: hud"** (robot camera, decisions top left, alerts
+   bottom left) and **"G1: map"**. The editor's right panel shows the score live and the alert count of all
+   three rules on the same frames.
+3. Change something, **Run live** again; **Stop simulation** closes it. If Webots asks to save: **Don't save**.
+
+Command-line alternative (Terminal 1 keeps the dashboard running):
 ```powershell
-python sim\run.py --scenario sim\scenarios\showcase.json --condition C --watch
+python sim\run.py --scenario sim\scenarios\showcase_exp.json --condition P --watch
 ```
-Webots opens in real time. Arrange the windows: the 3D view, **"G1: hud"** (robot camera, boxes,
-3 s confirmation bars, decision panel top left, alert list bottom left) and **"G1: map"**
-(top-down: robot, route, yellow = candidate seat, red = alerted seat). Times = sim time in the HUD.
+
+What happens in the demo exam (150 s; times = sim time in the HUD):
 
 | sim time | what to point out | outcome |
 |---|---|---|
-| 0-6 s | robot at the front, torso sweeps the whole hall (OVERVIEW) | strategy: overview first |
-| 6-9 s | R1S4 phone, front row: "look (3.5 s)" in the decision panel, bar fills | **CAUGHT** after 3 s |
-| 10-55 s | R2S2 calculator | not alerted (permitted) |
-| 18-21 s | R3S5 looks at the clock: robot walks to R3 and confirms | **false alert** (failure case) |
-| 43-62 s | R5S5 phone, back row: "far seat -> walk to R4 (12 m)", camera stays on the seat while walking | **CAUGHT** at 62 s |
-| 42-54 s | R3S2 head turn while the robot is walking to R5S5 | **MISSED** (out of view) - B catches it |
-| 78-82 s | R4S1 -> R4S2 paper pass, 4 s, back row | **MISSED** (too short, far) |
-| 88-92 s | R2S4 hands the sheet to the invigilator | not alerted (context) |
-| 102-122 s | invigilator walks down aisle 2 in front of R4S4 (head turn): robot walks to P5 | **CAUGHT** at 112 s despite occlusion |
-| 128-136 s | R1S2 head turn, front row: look | **CAUGHT** |
-| 146-176 s | lights dimmed; R5S1 phone, 10 m away | **MISSED** (dim + far) |
+| 0-18 s | robot at the front sweeps the hall; R2S5 has a phone **hidden in the lap** | from the front only "hands below desk" |
+| 18-30 s | "R2S5 hands_below_desk -> walk to W2_5": walks to the aisle beside R2S5, tilts the camera down | **CAUGHT** at 30 s |
+| 12-42 s | R1S2 calculator (and pencil cases, rulers on every desk) | ignored (frame-level: hundreds of alerts) |
+| 50-54 s | R2S3 hands the sheet to the invigilator | ignored (context) - temporal-only alerts it |
+| 56-68 s | R3S4 hands in the lap, no phone | ignored |
+| 86-94 s | R1S3 looks at the neighbour's desk: "head turned once -> keep watching" | held, not yet an alert |
+| 88-93 s | R1S5 looks sideways once | ignored (a single look is allowed) |
+| 104-112 s | R1S3 looks again | **CAUGHT** at 107 s (the repeat) |
+| 118-144 s | lights dimmed; R5S1 phone in the back row: walks 13 m | **CAUGHT** at 143 s |
+| 130-134 s | R3S2 -> R3S3 paper pass, 4 s, while the robot is walking | **MISSED** (failure case) |
 
-Close the Webots window when done. Result: 4 / 7 caught, 1 false alert, 3 / 4 lookalikes ignored.
+Result: 3 of 4 cheaters, 0 false alerts, 5 of 5 lookalikes ignored. Frame-level on the same frames: 1026 alerts.
 
-Shorter alternative (150 s, also has a blocked aisle the robot must route around):
+Rerun the whole experiment (about 30 min, fast mode):
 ```powershell
-python sim\run.py --scenario sim\scenarios\example.json --condition C --watch
+python sim\tools\run_batch.py --experiment; python sim\tools\summarize_exp.py; python sim\tools\exp_report.py
 ```
 
-Same exam without the robot's active re-observation (baseline B, stays at the front):
-```powershell
-python sim\run.py --scenario sim\scenarios\showcase.json --condition B --watch
-```
-
-Make your own situation live (edit, check, run):
-```powershell
-notepad sim\scenarios\showcase.json          # change a seat / time / kind, add "dim_lights", "blocked_aisles"
-python sim\run.py --check sim\scenarios\showcase.json
-```
-
-**Backup** (no live run possible): video `results\sim_demo_v2\procta_demo_final.mp4`,
-results `results\sim_eval\summary.md`, dashboard `results\sim_eval\dashboard.html`.
+**Backup** (no live run possible): video `results\sim_demo_exp\procta_demo_final.mp4`, results
+`results\sim_exp\summary.md` and `report.html`. Earlier phase (conditions S/A/B/C): `results\sim_eval\`.

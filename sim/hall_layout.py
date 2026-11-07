@@ -128,6 +128,91 @@ def min_student_distance(x, y):
     return min(math.hypot(x - sx, y - sy) for sx, sy in map(student_xy, seat_ids()))
 
 
+def right_line_y(seat):
+    """y of the walkable line on the student's right (the gap to S+1, or the side aisle for the last seat).
+    A phone hidden in the lap is held in the right hand: from there the camera looks under the desk edge."""
+    s = parse(seat)[1]
+    return GAP_Y[s - 1] if s < SEATS else SIDE_AISLE_Y[1]
+
+
+# Side points (experiment, sim/experiment.py): beside every student, level with the chair, on the line to
+# the student's right - the only standpoints from which a phone in the lap is visible (desk_blocks_view).
+SIDE_POINTS = {}
+for _r in range(1, ROWS + 1):
+    for _s in range(1, SEATS + 1):
+        _x, _ = student_xy(f"R{_r}S{_s}")
+        SIDE_POINTS.setdefault(f"W{_r}_{_s}", (_x, right_line_y(f"R{_r}S{_s}"), math.pi))
+
+
+def side_point_for(seat):
+    r, s = parse(seat)
+    return f"W{r}_{s}"
+
+
+PANEL_LOW = 0.30                                   # exam desks have a front panel from 0.30 m up to the top
+
+
+def desk_blocks_view(cam, obj, margin=0.0):
+    """True if the straight line from the camera to an object below the desk tops passes through a desk top or
+    a desk's front panel (an object in the lap is hidden from the front; from beside the desk the line passes
+    the desk's side edge)."""
+    top = DESK_H
+    if obj[2] >= top:
+        return False
+    if cam[2] > top:                                   # through a desk top
+        f = (cam[2] - top) / (cam[2] - obj[2])
+        x, y = cam[0] + f * (obj[0] - cam[0]), cam[1] + f * (obj[1] - cam[1])
+        for seat in seat_ids():
+            dx, dy = desk_xy(seat)
+            if abs(x - dx) <= DESK_D / 2 + margin and abs(y - dy) <= DESK_W / 2 + margin:
+                return True
+    for seat in seat_ids():                            # through a front panel (plane x = desk front edge)
+        dx, dy = desk_xy(seat)
+        px = dx + DESK_D / 2
+        if (cam[0] - px) * (obj[0] - px) >= 0:
+            continue
+        f = (px - cam[0]) / (obj[0] - cam[0])
+        y, z = cam[1] + f * (obj[1] - cam[1]), cam[2] + f * (obj[2] - cam[2])
+        if abs(y - dy) <= DESK_W / 2 + margin and PANEL_LOW <= z <= top:
+            return True
+    return False
+
+
+LAP_FRONT_M = 1.2                                  # lap visible from at most this far in front of the chair
+LAP_SIDE_M = 0.45                                  # ... and only from the student's right side
+LAP_REACH_M = 0.55                                 # objects farther from the student's centre are not in the lap
+
+
+def lap_visible(cam, obj):
+    """An object in the lap (below the desk top) is hidden by the desk and the student's own body: it is visible
+    only from the student's right (the phone is held in the right hand), level with the chair (at most
+    LAP_FRONT_M in front of it), and not through a desk top or front panel."""
+    if obj[2] >= DESK_H:
+        return True
+    sx, sy = min((student_xy(s) for s in seat_ids()), key=lambda p: math.dist(p, obj[:2]))
+    if math.dist((sx, sy), obj[:2]) > LAP_REACH_M:      # held out between the desks (e.g. a sheet being passed)
+        return not desk_blocks_view(cam, obj)
+    return cam[0] - sx <= LAP_FRONT_M and cam[1] < sy - LAP_SIDE_M and not desk_blocks_view(cam, obj)
+
+
+# objects lying on the desks (build_world.py places them, seeded); the sensor may mistake them for a phone
+DESK_OBJECTS = {"pencil_case": (0.20, 0.07, 0.05), "ruler": (0.30, 0.03, 0.005), "eraser": (0.05, 0.025, 0.012),
+                "bottle": (0.07, 0.07, 0.22), "calculator": (0.16, 0.08, 0.015)}
+
+
+def desk_items(seed=None):
+    """seat -> [(model, dx, dy, yaw)] offsets from the desk centre: 1-3 objects per desk."""
+    import random
+    rng = random.Random(_C["seed_for_clothes"] if seed is None else seed)
+    out = {}
+    for seat in seat_ids():
+        k = rng.choice((1, 2, 2, 3))
+        models = rng.sample(["pencil_case", "ruler", "eraser", "bottle", "calculator", "pencil_case"], k)
+        spots = rng.sample([(-0.12, 0.28), (0.1, 0.3), (-0.12, -0.28), (0.12, -0.3), (0.15, 0.0)], k)
+        out[seat] = [(m, dx, dy, round(rng.uniform(-0.5, 0.5), 2)) for m, (dx, dy) in zip(dict.fromkeys(models), spots)]
+    return out
+
+
 # ---------------------------------------------------------------- student poses
 # SeatedStudent joint fields (radians); 0 = Pedestrian rest pose (arms hanging, head straight).
 # Measured conventions (sim/worlds/pose_test.wbt): shoulder pitch < 0 swings the arm forward/up,
@@ -151,5 +236,10 @@ POSES = {
     "pass_left": {"torsoLean": -0.32, "headYaw": 0.7, "headPitch": 0.15, "leftShoulderPitch": -0.35,
                   "leftShoulderRoll": 1.35, "leftElbow": -0.15},
     "look_clock": {"headYaw": 1.2, "headPitch": -0.3},
+    # secretive phone use: both hands in the lap below the desk edge, head down at the lap
+    "phone_lap": {"headPitch": 0.75, "rightShoulderPitch": 0.0, "rightShoulderRoll": -0.2, "rightElbow": -1.15,
+                  "leftShoulderPitch": 0.0, "leftElbow": -1.15},
+    "hands_lap": {"headPitch": 0.6, "rightShoulderPitch": 0.05, "rightElbow": -1.1,
+                  "leftShoulderPitch": 0.05, "leftElbow": -1.1},       # innocent: resting / searching the bag
 }
 ITEMS = ("phone", "calculator", "paper")           # objects a student can hold (right hand)

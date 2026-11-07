@@ -1,3 +1,5 @@
 track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
 R1S4,phone_in_hand,9.12,6.11,0.731,0.851,6.500,0.000,-3.142,walking,OVERVIEW look: R1S4 (not confirmed before leaving)
 R1S1,phone_in_hand,20.58,17.57,0.51,0.617,6.500,1.909,1.571,P3,RE-OBSERVE R1S1 -> P3
+R5S5,phone_in_hand,55.71,52.51,0.485,0.6,1.261,-4.100,-3.142,R4,RE-OBSERVE R5S5 -> R4
+R4S2,head_turned,81.57,78.50,0.35,0.604,6.500,0.000,2.896,P0,OBSERVE pause: R4S2 (far seat)

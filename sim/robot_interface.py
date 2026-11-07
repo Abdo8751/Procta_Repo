@@ -64,6 +64,11 @@ class RobotInterface(ABC):
     def torso_yaw(self):
         return 0.0
 
+    def tilt_camera(self, pitch):
+        """Point the head camera down by pitch (rad), e.g. to look at a student's lap from beside the desk
+        (real G1: lean the upper body forward). Default: fixed camera, no-op."""
+        return None
+
     def step(self):
         """Advance one control tick. Returns False when the simulation / connection ends."""
         return True
@@ -137,6 +142,12 @@ class WebotsG1(RobotInterface):
 
     def torso_yaw(self):
         return self._torso
+
+    def tilt_camera(self, pitch):
+        pitch = round(float(pitch), 3)
+        if pitch != getattr(self, "_pitch", None):
+            self.node.getField("cameraRotation").setSFRotation([0, 1, 0, pitch])
+            self._pitch = pitch
 
     def camera_pose(self):
         """-> (position xyz, 3x3 rotation row-major) of the head camera in the world (Supervisor)."""

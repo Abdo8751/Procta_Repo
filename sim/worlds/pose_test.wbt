@@ -14,4 +14,4 @@ Floor { size 6 6 }
 Table { translation 0.5 0 0 size 0.5 0.75 0.74 feetSize 0.04 0.04 frameThickness 0.03 }
 WoodenChair { translation -0.05 0 0 }
 DEF S SeatedStudent { translation 0 0 0.76 }
-Robot { name "photographer" controller "pose_test" supervisor TRUE children [ Camera { name "photo" fieldOfView 1.204 width 960 height 540 } ] }
+Robot { name "photographer" controller "pose_test" supervisor TRUE children [ Camera { name "photo" fieldOfView 1.204 width 960 height 540 recognition Recognition { maxRange 14 maxObjects 50 occlusion 2 frameThickness 0 } } ] }

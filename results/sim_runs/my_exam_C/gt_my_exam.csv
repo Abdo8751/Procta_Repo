@@ -2,6 +2,7 @@ event_type,start_s,end_s,seat,note
 phone_in_hand,6.0,26.0,R1S4,phone
 lookalike_calculator,10.0,55.0,R2S2,calculator
 phone_in_hand,10.0,25.0,R1S1,phone
+lookalike_calculator,15.0,25.0,R1S3,calculator
 lookalike_clock,18.0,23.0,R3S5,look clock
 phone_in_hand,30.0,70.0,R5S5,phone
 head_turned,42.0,54.0,R3S2,head turn

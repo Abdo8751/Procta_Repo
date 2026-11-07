@@ -1,0 +1,149 @@
+# The PROCTA experiment
+
+**Research question.** Can temporal and contextual analysis improve the reliable detection of predefined exam-room events compared with simple frame-level detection?
+
+**In one sentence.** A Unitree G1 robot watches a simulated exam once. Every camera frame goes to three decision rules side by side. All three are scored against the same ground truth, so the only difference is the rule.
+
+## 1. What is compared
+
+| Rule | When it raises an alert | Role |
+|---|---|---|
+| **Frame-level** | as soon as one frame shows the behaviour ("phone seen → alert") | **baseline** |
+| **Temporal only** | the behaviour must last: phone 1.5 s, head turn 3 s, paper 1 s, seen in ≥ 60 % of the frames, mean confidence ≥ 0.45. One alert per student and behaviour; repeats within 30 s are added to that alert. | the *temporal* part of the RQ (ablation) |
+| **PROCTA** | temporal + **exam context**: (a) a calculator, or an object recognised on the desk in the last 5 s, is not a phone; (b) looking at the clock and handing the sheet to the invigilator are allowed; (c) a phone or a paper pass alerts the **first** time, a head turn only when it **repeats** (2nd confirmed turn within 60 s) | **proposed method** |
+
+The camera or the robot is **not** what is being compared. All three rules receive exactly the same detections from the same robot positions.
+
+## 2. The exam
+
+Each exam lasts 120 s, in a hall of 30 students (5 rows × 6 single desks, 1.25 m gaps). Every exam has the same **cast**; the seed decides *who* plays each role and *when*.
+
+| Role | What the student does | Correct answer |
+|---|---|---|
+| cheater: phone once | phone hidden **in the lap**, once (12-20 s) | 1 alert |
+| cheater: phone repeat | phone in the lap 3 times (6-10 s, breaks 6-10 s) | 1 alert (with 3 sightings) |
+| cheater: head repeat | looks at a neighbour's desk 2 times (5-9 s, 8-15 s apart) | 1 alert |
+| cheater: paper pass | passes a sheet to the neighbour beside them (2.5-5 s) | 1 alert (for the pair) |
+| innocent: calculator | calculator in the hand, 3 times | no alert |
+| innocent: hands in lap | hands in the lap, **no** phone | no alert |
+| innocent: single look | looks at a neighbour's desk once (3.5-6 s) | no alert |
+| innocent: clock | looks at the wall clock | no alert |
+| innocent: glance | head turn shorter than 2 s | no alert |
+| innocent: hand-over | gives the sheet to the invigilator, who walks over | no alert |
+| everyone else (~20) | writes | no alert |
+
+**Repeated behaviour (the alternation rule).** A repeated cheater does 3 rounds (phone) or 2 rounds (head turn). Each round lasts at least as long as PROCTA's confirmation time, so every round is a fair target. The breaks are longer than PROCTA's 1 s gap tolerance, so the rounds are really separate. All rounds fall within PROCTA's 30 s merge window, so the ideal result is **one** alert per cheater.
+
+**Desk objects.** Every desk has 1-3 objects (pencil case, ruler, eraser, bottle, calculator). The simulated detector sometimes mistakes them for a phone: calculator 12 %, pencil case 6 %, eraser 2 %, ruler and bottle 1 % of the frames in which they are visible. It also produces short random false detections (0.12 per student, per behaviour and per minute). These figures are assumptions; the pencil case is the confusion actually seen in the real Test_1 video.
+
+**Hidden phone.** The phone is held low in the lap. It is hidden by the desk (top and front panel) and the student's body. It is visible only from the student's right side, level with the chair. From the front the robot sees only *hands below the desk*.
+
+**How students are picked (seats dealt like cards).** Each exam type has a deck of allowed seats. It is shuffled once and handed out exam by exam, and reshuffled only when it runs out. So every seat gets a turn, and no result depends on one lucky seat. At most 2 cheaters are active at the same time, and a student does one thing at a time.
+
+**Four exam types, 5 test exams each:**
+
+| Type | Seeds | Cheaters sit | Extra difficulty |
+|---|---|---|---|
+| easy | 201-205 | rows 1-2 | none |
+| lookalikes | 206-210 | anywhere | every innocent role twice |
+| hard | 211-215 | rows 4-5 (far) | lights dimmed, invigilator walks through |
+| mixed | 216-220 | anywhere | dimmed lights, invigilator, a bag blocking an aisle |
+
+**Data separation.** All settings were chosen on 4 separate tuning exams (seeds 1-4, their own seat decks). The 20 test exams (201-220) were run **once**, after the settings were frozen.
+
+## 3. Robot behaviour (the same for every rule)
+
+1. **Overview.** The robot stands at the front centre (P0) and sweeps the camera over the hall.
+2. **Suspicion.** It reacts when something is seen for ≥ 1.2 s with confidence ≥ 0.4: a behaviour, or *hands below the desk*.
+3. **Look.** For a head turn it turns the camera to that student for 5 s. After a **first** confirmed head turn it keeps the camera on that student for up to 25 s; only a walk interrupts this.
+4. **Walk.** For hands below the desk it walks to the aisle **beside** the student (always ≥ 1 m away), because a phone in the lap cannot be seen from the front. There it tilts the camera down and watches.
+5. **Decide.** CONFIRMED when PROCTA raises the alert, REJECTED when nothing is seen for 5 s (or after 8 s). A confirmed student is left alone for 30 s, a rejected one for 20 s. Then it handles the next suspicion or walks back to the front. A blocked aisle is walked around.
+
+The robot's choices depend only on PROCTA's open (not yet confirmed) episodes and on the hands-below-desk cue. So the robot moves identically whichever rule is scored.
+
+## 4. Scoring
+
+* An alert is **true** if its event type **and** seat match a cheating round and it fires between the round's start and 1 s after its end. Every other alert is **false**.
+* A **cheater is caught** if at least one of their rounds has a true alert.
+
+| Metric | Meaning |
+|---|---|
+| cheaters caught | caught / all cheaters, with 95 % Wilson interval |
+| false alerts per exam | the alerts an invigilator would open for nothing |
+| alerts per caught cheater | 1 = one reviewable alert per cheating student |
+| innocent students flagged | lookalike students with at least one alert |
+| chance hit | share of 20 s windows in which an honest student who only writes gets a phone alert anyway: how often a rule "catches" a phone by luck |
+
+## 5. How to reproduce
+
+```powershell
+python sim\experiment.py --seeds 201 202          # print exams: roles, seats, times
+python sim\tools\run_batch.py --experiment         # 20 test exams, ~80 s each (results/sim_exp/s<seed>)
+python sim\tools\summarize_exp.py                  # results/sim_exp/summary.md + summary.json
+python sim\tools\exp_report.py                     # results/sim_exp/report.html
+```
+Tuning set: add `--tuning` to `run_batch.py` and use `--dir results/sim_exp_tune` for the other two.
+
+## 6. Results (20 test exams, 80 cheaters, 150 innocent students)
+
+Full tables: `results/sim_exp/summary.md`; page with charts: `results/sim_exp/report.html`.
+
+| Rule | Cheaters caught | False alerts per exam | Alerts per caught cheater | Innocent students flagged | Precision | Chance hit |
+|---|---|---|---|---|---|---|
+| Frame-level (baseline) | 61/80 (76 %, CI 66-84 %) | **806** | 7.4 | **149/150** | 0.03 | **70 %** |
+| Temporal only | 21/80 (26 %, CI 18-37 %) | 0.8 | 1.0 | 9/150 | 0.57 | 0 % |
+| **PROCTA** (temporal + context) | 21/80 (26 %, CI 18-37 %) | **0.0** | **1.0** | **0/150** | **1.00** | 0 % |
+
+**Per behaviour (caught / 20)**
+
+| Behaviour | Frame-level | Temporal only | PROCTA |
+|---|---|---|---|
+| phone in the lap, once | 18 | 3 | 5 |
+| phone in the lap, 3 times | 20 | 6 | 9 |
+| head turn, 2 times | 18 | 9 | 4 |
+| paper pass | 5 | 3 | 3 |
+
+**Innocent students wrongly flagged** (25 students of each kind)
+
+| Innocent behaviour | Frame-level | Temporal only | PROCTA |
+|---|---|---|---|
+| calculator | 25 | 0 | 0 |
+| hands in the lap | 25 | 0 | 0 |
+| single look at a neighbour | 24 | 5 | 0 |
+| clock | 25 | 2 | 0 |
+| glance | 25 | 0 | 0 |
+| hand-over to invigilator | 25 | 2 | 0 |
+
+## 7. What the results show (answer to the research question)
+
+1. **Temporal analysis makes the alerts reliable.**
+   * False alerts per exam drop from 806 to 0.8.
+   * Innocent students flagged drop from 149/150 to 9/150.
+   * Every caught cheater gets exactly one alert (frame-level: 7.4).
+
+   Frame-level's high caught rate is mostly luck. It gives an honest, writing student a phone alert in 70 % of all 20-second windows, so it "catches" almost anyone who is sitting there.
+2. **Context removes the remaining false alerts.**
+   * False alerts: 0.8 → 0.0 per exam (16 → 0 over 20 exams). Innocent students flagged: 9 → 0.
+   * The single look, the clock and the hand-over no longer raise alerts.
+   * It also catches more phones: 14 vs 9 phone cheaters. Without context, a desk object flickering as a "phone" merges with the real phone into one weak episode that the temporal rule rejects. With context, the object is recognised and only the real phone counts.
+3. **The price of context is head turns.** PROCTA caught 4 vs 9, because a head turn only counts the 2nd time. In 10 of the missed head-turn cases the robot saw one turn but not the second. This is a deliberate trade-off: no innocent "single look" is flagged, but repeated looks that the robot does not see twice are missed.
+4. **Recall is limited by observation, not by the rule.** Of the 59 cheaters PROCTA missed:
+
+   | Why missed | Count |
+   |---|---|
+   | never in view: the robot was elsewhere, or the phone was hidden from where it stood | 26 |
+   | seen too briefly: the robot arrived when the behaviour was ending | 21 |
+   | head turn seen once, not twice (repeat rule) | 10 |
+   | seen but not confirmed (flicker / low confidence) | 2 |
+
+   Paper passes (2.5-5 s) were almost never in view: 15 of 17 misses. A single robot covering 30 students is the bottleneck.
+
+**Short answer.** Yes. Temporal and contextual analysis turn about 800 mostly wrong alerts per exam into alerts that are always right (precision 1.00, no innocent student flagged), at the same recall as temporal alone. What limits recall is that a single robot can only see part of the hall at any moment.
+
+## 8. Limitations
+
+* Perception in the simulation is a noise model calibrated on distance, not a trained detector on rendered images. The simulation tests the decision rules and the robot behaviour; the detector itself was tested on real video (Test_1).
+* The confusion rates of desk objects and the false-detection rate are assumptions.
+* The robot walks kinematically at 0.9 m/s. A real G1 would add walking dynamics and localisation error.
+* 20 exams with 80 cheaters give wide intervals (± about 10 percentage points).
+* Settings were frozen on only 4 tuning exams.

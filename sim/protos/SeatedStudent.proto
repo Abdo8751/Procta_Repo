@@ -150,6 +150,13 @@ Robot {
                               Pose {
                                 translation 0.03 -0.26 -0.47
                                 children [
+                                  # recognition marker on the hand: visible above the desk = hands on the desk
+                                  Solid {
+                                    name "hand"
+                                    recognitionColors [ 0.9 0.7 0.6 ]
+                                    model "hand"
+                                    children [ Shape { appearance USE SKIN_APP geometry Sphere { radius 0.03 subdivision 1 } } ]
+                                  }
                                   Pose {
                                     translation 0.01 0 -0.035
                                     rotation 0 1 0 1.65

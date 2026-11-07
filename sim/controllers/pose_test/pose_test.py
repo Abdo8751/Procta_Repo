@@ -45,6 +45,39 @@ def main():
                     cv2.imwrite(str(out / f"det_{item}_{dist:.1f}m_{'side' if side else 'front'}.png"), img)
         sup.simulationQuit(0)
         return
+    if os.environ.get("LAP_TEST"):                   # hidden phone: which camera positions see phone / hand
+        import json
+        from geometry import axis_angle_to_matrix
+        cam.recognitionEnable(dt)
+        eyes = {"front_far_9m": (9.0, 0.6, 1.25), "front_near_2m": (2.0, 0.4, 1.25),
+                "side_level": (0.0, -1.025, 1.25), "side_behind": (-0.7, -1.025, 1.25),
+                "side_front": (0.8, -1.025, 1.25)}
+        report = {}
+        for pose, item in (("writing", None), ("phone_lap", "phone"), ("hands_lap", None), ("pass_right", "paper"), ("hold_calculator", "calculator")):
+            for k, a in {**H.WRITING, **H.POSES[pose]}.items():
+                st.getField(k).setSFFloat(a)
+            for it in H.ITEMS:
+                st.getField(f"{it}Scale").setSFVec3f([1, 1, 1] if it == item else [0.001] * 3)
+            for name, eye in eyes.items():
+                rot = look_at(eye, (0.15, 0.0, 0.75))
+                tf.setSFVec3f(list(eye))
+                rf.setSFRotation(list(rot))
+                for _ in range(4):
+                    sup.step(dt)
+                R = axis_angle_to_matrix(*rot)
+                seen = {}
+                for o in cam.getRecognitionObjects():
+                    p = o.getPosition()
+                    w = [eye[i] + sum(R[i][k] * p[k] for k in range(3)) for i in range(3)]
+                    if max(o.getSize()) > 0.02:
+                        seen[o.getModel()] = [round(c, 3) for c in w]
+                report[f"{pose}/{name}"] = seen
+                img = np.frombuffer(cam.getImage(), np.uint8).reshape(cam.getHeight(), cam.getWidth(), 4)[:, :, :3].copy()
+                cv2.putText(img, f"{pose} / {name}: {sorted(seen)}", (8, 24), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 255), 2)
+                cv2.imwrite(str(out / f"lap_{pose}_{name}.jpg"), img)
+        (out / "lap_test.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
+        sup.simulationQuit(0)
+        return
     if os.environ.get("POSE_SWEEP"):
         tiles = []
         tf.setSFVec3f(list(VIEWS["side"][0]))

@@ -1,0 +1,4 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R2S4,phone_in_hand,38.30,36.77,0.786,0.917,3.000,-2.050,-3.142,W2_4,RE-OBSERVE watching R2S4
+R1S1,phone_in_hand,64.22,62.69,0.885,1.0,4.750,4.100,-3.142,W1_1,RE-OBSERVE watching R1S1
+R2S5+R2S6,material_exchange,94.62,91.55,0.504,0.604,6.500,-3.605,-1.571,R4,RE-OBSERVE R5S5 -> R4

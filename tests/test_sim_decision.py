@@ -31,14 +31,18 @@ def test_patrol_loop_is_connected_and_a_blocked_aisle_is_routed_around():
     order = H.PATROL_ORDER + H.PATROL_ORDER[:1]
     for a, b in zip(order, order[1:]):
         assert g.shortest_path(a, b) is not None
-    direct = g.shortest_path("P1", "P2")
-    assert direct == ["P1", "P2"]
-    bag = ((H.OBSERVATION_POINTS["P1"][0] + H.OBSERVATION_POINTS["P2"][0]) / 2, H.OBSERVATION_POINTS["P1"][1])
-    g.block(*g.edge_at(*bag))
+    direct = g.shortest_path("P1", "P2")               # straight down the aisle (side points lie on it)
+    y1 = H.OBSERVATION_POINTS["P1"][1]
+    assert all(abs(g.pos[n][1] - y1) < 1e-6 for n in direct)
+    assert abs(g.length(direct) - math.dist(g.pos["P1"], g.pos["P2"])) < 1e-6
+    bag = ((H.OBSERVATION_POINTS["P1"][0] + H.OBSERVATION_POINTS["P2"][0]) / 2, y1)
+    a, b = g.edge_at(*bag)
+    g.block(a, b)
     detour = g.shortest_path("P1", "P2")
     assert detour and len(detour) > 2 and g.length(detour) > g.length(direct)
-    g.add_temp("HERE", bag, ["P1"])                    # stopped in front of the bag, came from P1
-    assert g.shortest_path("HERE", "P2")[1] == "P1"   # turns back
+    g.add_temp("HERE", bag, [a if g.pos[a][0] > g.pos[b][0] else b])   # stopped at the bag, came from P1's side
+    back = g.shortest_path("HERE", "P2")
+    assert g.pos[back[1]][0] > bag[0]                  # turns back towards P1
     g.remove("HERE")
     assert "HERE" not in g.pos
 
@@ -88,7 +92,7 @@ def test_decision_extends_first_then_walks_to_the_best_point_within_budget():
 
 
 def test_reobservation_outcome_confirm_or_reject():
-    obs = ActiveObserver(N.AisleGraph())
+    obs = ActiveObserver(N.AisleGraph(), ActiveParams())
     key = ("R5S1", "phone_in_hand")
     obs.last_seen[key] = 20.0
     assert obs.outcome(key, 21.0, 20.0, set()) == "watching"
@@ -135,7 +139,7 @@ def test_pipeline_frame_condition_alerts_on_every_onset(tmp_path):
 
 
 def test_one_cheap_look_per_candidate_then_walk_or_drop_it():
-    obs = ActiveObserver(N.AisleGraph())
+    obs = ActiveObserver(N.AisleGraph(), ActiveParams())
     pose = H.OBSERVATION_POINTS["P1"]
     c = cand("R2S3", conf=0.45, seen=10.0)
     assert obs.decide([c], pose, 10.0, "P1", 0.0, True)[0] == "extend"
@@ -146,7 +150,7 @@ def test_one_cheap_look_per_candidate_then_walk_or_drop_it():
 
 
 def test_walks_only_for_convincing_candidates():
-    obs = ActiveObserver(N.AisleGraph())
+    obs = ActiveObserver(N.AisleGraph(), ActiveParams())
     p0 = H.PERMITTED_POINTS["P0"]
     weak = cand("R5S2", conf=0.3, on=0.7, seen=10.0)                 # a short, weak blip at the back
     obs.last_seen[weak.key] = 10.0

@@ -6,7 +6,8 @@
    pass paper, look at the clock, ...), start and duration, "Add".
 2. Optional: invigilator walk, dimmed lights, blocked aisle; exam length.
 3. "Run live" saves the scenario (sim/scenarios/<name>.json), checks it, closes the Webots window
-   this editor started before, and opens Webots in real time with the robot (condition C by default).
+   this editor started before, and opens Webots in real time with the robot (condition P by default: the
+   experiment, PROCTA and frame-level scored on the same robot run).
 4. The right panel shows the score while it runs: every event CAUGHT / MISSED / ignored, false alerts.
 5. Change something, "Run live" again. "Stop" closes the simulation.
 
@@ -32,22 +33,27 @@ import scenario_files as F  # noqa: E402
 
 # label in the menu -> (scenario kind, extra field)
 ACTIONS = {
-    "phone in hand  (cheating)": ("phone", {}),
+    "phone hidden in the lap  (cheating)": ("phone", {}),
+    "phone held up, visible  (cheating)": ("phone_visible", {}),
     "look left  (cheating)": ("head_turn", {"towards": "left"}),
     "look right  (cheating)": ("head_turn", {"towards": "right"}),
     "pass paper to the left  (cheating)": ("pass_paper", {"to": "left"}),
     "pass paper to the right  (cheating)": ("pass_paper", {"to": "right"}),
     "calculator  (allowed)": ("calculator", {}),
+    "hands in the lap, no phone  (allowed)": ("hands_lap", {}),
     "look at the clock  (allowed)": ("look_clock", {}),
+    "one look left  (allowed once; repeated = cheating)": ("single_look", {"towards": "left"}),
+    "one look right  (allowed once; repeated = cheating)": ("single_look", {"towards": "right"}),
     "short glance left  (allowed, < 2 s)": ("glance", {"towards": "left"}),
     "short glance right  (allowed, < 2 s)": ("glance", {"towards": "right"}),
     "hand sheet to invigilator  (allowed)": ("hand_to_invigilator", {}),
     "raise hand  (no ground truth)": ("raise_hand", {}),
 }
-SHORT = {"phone": "PHONE", "head_turn": "LOOK", "pass_paper": "PASS", "calculator": "CALC", "look_clock": "CLOCK",
+SHORT = {"phone": "PHONE", "phone_visible": "PHONE", "hands_lap": "LAP", "single_look": "look1", "head_turn": "LOOK", "pass_paper": "PASS", "calculator": "CALC", "look_clock": "CLOCK",
          "glance": "glance", "hand_to_invigilator": "HAND-IN", "raise_hand": "HAND"}
-CHEAT = {"phone", "head_turn", "pass_paper"}
-CONDITIONS = {"C - robot looks / walks to check (proposed)": "C", "B - temporal rule, robot stays at the front": "B",
+CHEAT = {"phone", "phone_visible", "head_turn", "pass_paper"}
+CONDITIONS = {"P - experiment: one robot run, PROCTA vs frame-level": "P",
+              "C - robot looks / walks to check (earlier version)": "C", "B - temporal rule, robot stays at the front": "B",
               "A - frame-level baseline (alert every frame)": "A", "S - static wall camera": "S"}
 
 
@@ -69,7 +75,7 @@ class Editor(tk.Tk):
         self.events = []
         self.seat_btn = {}
         self._build()
-        self.load(SIM / "scenarios/showcase.json" if (SIM / "scenarios/showcase.json").exists()
+        self.load(SIM / "scenarios/showcase_exp.json" if (SIM / "scenarios/showcase_exp.json").exists()
                   else SIM / "scenarios/example.json")
         self.after(2000, self._tick)
 
@@ -197,7 +203,7 @@ class Editor(tk.Tk):
             messagebox.showerror("load", str(e))
             return
         self.files.set(Path(path).name)
-        self.name.set(Path(path).stem if Path(path).stem not in ("showcase", "example", "demo") else "my_exam")
+        self.name.set(Path(path).stem if Path(path).stem not in ("showcase", "showcase_exp", "example", "demo") else "my_exam")
         self.duration.set(str(int(d.get("duration", 180))))
         self.events = [dict(e) for e in d.get("events", [])]
         w = (d.get("invigilator_walks") or [None])[0]
@@ -283,7 +289,7 @@ class Editor(tk.Tk):
     def save(self):
         """Write the scenario and validate it. Returns the path or None."""
         name = "".join(c for c in (self.name.get().strip() or "my_exam") if c.isalnum() or c in "_-")
-        if name in ("showcase", "example", "demo"):
+        if name in ("showcase", "showcase_exp", "example", "demo"):
             name += "_edit"                                # keep the reference scenarios unchanged
             self.name.set(name)
         try:
@@ -327,7 +333,8 @@ class Editor(tk.Tk):
         strategy = self.strategy.get().split(" ")[0]
         rel = f"results/sim_runs/{p.stem}_{cond}"
         self.out_dir = ROOT / rel
-        for f in ("alerts.csv", "decisions.tsv", "robot_done.flag", "scenario_done.flag"):
+        for f in ("alerts.csv", "alerts_frame.csv", "alerts_temporal.csv", "alerts_procta.csv", "decisions.tsv",
+                  "robot_done.flag", "scenario_done.flag"):
             (self.out_dir / f).unlink(missing_ok=True)
         cfg = {"mode": "scenario", "scenario": str(p), "condition": cond, "strategy": strategy, "out": rel,
                "quit_when_done": False, "display": True, "evidence": True, "clips": False,
@@ -361,7 +368,13 @@ class Editor(tk.Tk):
         R_ = self.result
         R_.delete("1.0", "end")
         running = self.proc is not None and self.proc.poll() is None
-        R_.insert("end", f"{d.name}   sim time {t_now:.0f} s{'  (running)' if running else ''}\n\n", "head")
+        R_.insert("end", f"{d.name}   sim time {t_now:.0f} s{'  (running)' if running else ''}\n", "head")
+        if (d / "alerts_frame.csv").exists():                 # experiment: the baseline saw the same frames
+            n = {r: max(0, len((d / f"alerts_{r}.csv").read_text(encoding="utf-8").splitlines()) - 1)
+                 for r in ("procta", "temporal", "frame")}
+            R_.insert("end", f"same frames: PROCTA {n['procta']} alerts | temporal only {n['temporal']} | "
+                             f"frame-level {n['frame']}\n", "dim")
+        R_.insert("end", "\n")
         tg = [g for g in gt if g["target"]]
         caught = sum(1 for g in tg if g["alert"])
         false = sum(1 for g in gt if not g["target"] and g["alert"]) + len(extra)

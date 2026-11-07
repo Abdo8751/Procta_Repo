@@ -14,12 +14,15 @@ scenario is a short list you can write by hand. Example (sim/scenarios/example.j
    "blocked_aisles": [{"start": 0, "aisle": 1, "between_rows": [2, 3]}]}
 
 Event kinds (seat = R<row>S<seat>, start / duration in seconds):
-  phone               target    phone held above the desk               -> phone_in_hand
+  phone               target    phone hidden in the lap (seen only from beside the student) -> phone_in_hand
+  phone_visible       target    phone held above the desk               -> phone_in_hand
   head_turn           target    towards "left" | "right" (a neighbour)  -> head_turned
   pass_paper          target    to "left" | "right" neighbour           -> material_exchange (pair)
   calculator          lookalike permitted device in the hand
+  hands_lap           lookalike hands in the lap, no phone (the robot has to check)
   look_clock          lookalike looks at the wall clock
   glance              lookalike head turn shorter than 2 s ("towards")
+  single_look         lookalike one look at a neighbour's desk ("towards"); PROCTA alerts only a repeated one
   hand_to_invigilator lookalike the invigilator walks to the seat and takes the sheet
   raise_hand          -         no ground truth
 Aisles are the gaps between desk columns, numbered 0.. from the students' left (0 = between S1
@@ -35,16 +38,21 @@ from scenario import (DURATION_S, INVIG_SPEED, InvigilatorMove, Scenario, Script
                       _invig_path)
 
 KINDS = {                  # kind -> (pose, held item, ground-truth type)
-    "phone": ("hold_phone", "phone", "phone_in_hand"),
+    "phone": ("phone_lap", "phone", "phone_in_hand"),
+    "phone_visible": ("hold_phone", "phone", "phone_in_hand"),
     "head_turn": (None, None, "head_turned"),
     "pass_paper": (None, "paper", "material_exchange"),
     "calculator": ("hold_calculator", "calculator", "lookalike_calculator"),
+    "hands_lap": ("hands_lap", None, "lookalike_hands_lap"),
     "look_clock": ("look_clock", None, "lookalike_clock"),
     "glance": (None, None, "lookalike_glance"),
+    "single_look": (None, None, "lookalike_single_look"),
     "hand_to_invigilator": (None, "paper", "lookalike_authorised_exchange"),
     "raise_hand": ("raise_hand", None, ""),
 }
-_FROM_GENERATOR = {"phone_in_hand": "phone", "head_turned": "head_turn", "material_exchange": "pass_paper",
+_FROM_GENERATOR = {"phone_once": "phone", "phone_repeat": "phone", "head_repeat": "head_turn",
+                   "paper_pass": "pass_paper", "single_look": "single_look", "clock": "look_clock",
+                   "handover": "hand_to_invigilator", "phone_in_hand": "phone", "head_turned": "head_turn", "material_exchange": "pass_paper",
                    "calculator": "calculator", "clock": "look_clock", "glance": "glance",
                    "handover": "hand_to_invigilator"}
 
@@ -89,7 +97,7 @@ def load(path):
             continue
         partner = partner_pose = None
         gt_seat, note = seat, e.get("note", kind.replace("_", " "))
-        if kind in ("head_turn", "glance"):
+        if kind in ("head_turn", "glance", "single_look"):
             pose = f"head_{side}"
         if kind == "pass_paper":
             partner = H.neighbour(seat, side) if seat in seats else None
@@ -151,7 +159,7 @@ def save(scn, path):
     for e in scn.events:
         kind = _FROM_GENERATOR.get(e.kind, e.kind)
         x = {"kind": kind, "seat": e.seat, "start": round(e.start, 1), "duration": round(e.end - e.start, 1)}
-        if kind in ("head_turn", "glance"):
+        if kind in ("head_turn", "glance", "single_look"):
             x["towards"] = e.pose.split("_")[1]
         if kind == "pass_paper":
             x["to"] = e.pose.split("_")[1]

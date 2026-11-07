@@ -21,6 +21,12 @@
    "duration": 15.0
   },
   {
+   "kind": "calculator",
+   "seat": "R1S3",
+   "start": 15.0,
+   "duration": 10.0
+  },
+  {
    "kind": "look_clock",
    "seat": "R3S5",
    "start": 18,
@@ -80,18 +86,7 @@
    "duration": 20
   }
  ],
- "invigilator_walks": [
-  {
-   "start": 102.0,
-   "aisle": 2
-  }
- ],
- "dim_lights": [
-  {
-   "start": 146.0,
-   "duration": 30.0,
-   "level": 0.35
-  }
- ],
+ "invigilator_walks": [],
+ "dim_lights": [],
  "blocked_aisles": []
 }

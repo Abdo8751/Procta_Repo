@@ -1,0 +1,24 @@
+event_type,start_s,end_s,seat,note
+phone_in_hand,21.25,34.61,R3S5,inc=1 phone_once 1/1
+lookalike_calculator,22.99,30.33,R1S4,innocent calculator
+material_exchange,41.32,44.25,R4S5+R4S6,inc=4 paper_pass 1/1
+lookalike_calculator,42.3,47.44,R1S4,innocent calculator
+phone_in_hand,48.35,57.3,R4S5,inc=2 phone_repeat 1/3
+head_turned,48.99,55.4,R2S4,inc=3 head_repeat 1/2
+lookalike_single_look,52.64,57.67,R1S6,innocent single_look
+lookalike_calculator,54.85,62.06,R1S4,innocent calculator
+lookalike_authorised_exchange,54.98,58.56,R5S3+INV,innocent handover
+lookalike_hands_lap,61.7,69.4,R2S1,innocent hands_lap
+phone_in_hand,65.21,72.96,R4S5,inc=2 phone_repeat 2/3
+lookalike_glance,68.07,69.24,R3S4,innocent glance
+lookalike_single_look,68.81,72.95,R2S2,innocent single_look
+head_turned,69.7,77.09,R2S4,inc=3 head_repeat 2/2
+lookalike_clock,69.86,73.04,R5S5,innocent clock
+lookalike_calculator,72.88,77.59,R3S3,innocent calculator
+phone_in_hand,79.64,87.77,R4S5,inc=2 phone_repeat 3/3
+lookalike_clock,81.87,85.34,R3S2,innocent clock
+lookalike_glance,82.38,84.15,R1S2,innocent glance
+lookalike_calculator,83.77,91.53,R3S3,innocent calculator
+lookalike_hands_lap,89.42,98.99,R5S1,innocent hands_lap
+lookalike_authorised_exchange,98.62,102.79,R2S3+INV,innocent handover
+lookalike_calculator,101.98,108.15,R3S3,innocent calculator

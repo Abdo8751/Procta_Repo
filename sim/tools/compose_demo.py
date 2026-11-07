@@ -41,17 +41,22 @@ GRACE_S = 4.0            # an alert counts for an event until this long after it
 
 WHAT = {"phone_in_hand": "phone", "head_turned": "head turn", "material_exchange": "pass paper",
         "lookalike_calculator": "calculator", "lookalike_clock": "looks at clock", "lookalike_glance": "short glance",
-        "lookalike_authorised_exchange": "paper to invigilator"}
+        "lookalike_authorised_exchange": "paper to invigilator", "lookalike_hands_lap": "hands in lap",
+        "lookalike_single_look": "single look"}
 ALERT_TYPES = {"phone_in_hand": {"phone_in_hand"}, "head_turned": {"head_turned"},
                "material_exchange": {"material_exchange"}, "lookalike_calculator": {"phone_in_hand"},
                "lookalike_clock": {"head_turned"}, "lookalike_glance": {"head_turned"},
-               "lookalike_authorised_exchange": {"material_exchange", "head_turned"}}
+               "lookalike_authorised_exchange": {"material_exchange", "head_turned"},
+               "lookalike_hands_lap": {"phone_in_hand"}, "lookalike_single_look": {"head_turned"}}
 FALSE_WHY = {"lookalike_calculator": "calculator taken for a phone", "lookalike_clock": "clock glance judged a head turn",
              "lookalike_glance": "short glance judged a head turn",
-             "lookalike_authorised_exchange": "hand-over to the invigilator flagged"}
+             "lookalike_authorised_exchange": "hand-over to the invigilator flagged",
+             "lookalike_hands_lap": "hands in the lap taken for a phone", "lookalike_single_look": "one look judged cheating"}
 IGNORED_WHY = {"lookalike_calculator": "calculator is permitted", "lookalike_clock": "context: looking at the clock",
                "lookalike_glance": "shorter than the 3 s confirmation",
-               "lookalike_authorised_exchange": "context: invigilator takes the sheet"}
+               "lookalike_authorised_exchange": "context: invigilator takes the sheet",
+               "lookalike_hands_lap": "robot checked from the side: no phone", "lookalike_single_look":
+                   "context: a head turn counts only when repeated"}
 
 
 def text(img, s, org, scale=0.5, col=WHITE, th=1):
@@ -117,12 +122,30 @@ def load_run(d):
     for a in alerts:                                  # each alert to the first open matching event (targets first)
         m = next((g for g in sorted(gt, key=lambda g: not g["target"])
                   if g["alert"] is None and set(a["seats"]) & set(g["seats"]) and a["type"] in ALERT_TYPES[g["event_type"]]
-                  and g["start"] - 1 <= a["t0"] <= g["end"] + GRACE_S), None)
+                  and g["start"] - 1 <= a["t"] <= g["end"] + GRACE_S), None)
         if m is not None:
             m["alert"] = a
         else:
             extra.append(a)
+    for g in gt:                                      # rounds of one student: one alert covers them all
+        g["covered"] = None
+        if g["target"] and g["alert"] is None:
+            g["covered"] = next((h["alert"] for h in gt if h["target"] and h["alert"] and h["seats"] == g["seats"]
+                                 and h["event_type"] == g["event_type"]), None)
     return gt, extra
+
+
+def incidents(gt):
+    """Cheating students: target rounds grouped by (seats, event type) -> {key: [rows]}."""
+    out = {}
+    for g in gt:
+        if g["target"]:
+            out.setdefault((tuple(sorted(g["seats"])), g["event_type"]), []).append(g)
+    return out
+
+
+def caught_incidents(gt, t=1e9):
+    return sum(1 for rows in incidents(gt).values() if any(g["alert"] and g["alert"]["t"] <= t for g in rows))
 
 
 def read_frames(path, signals=False):
@@ -215,6 +238,12 @@ def status(g, t):
     if g["target"]:
         if a and a["t"] <= t:
             return f"CAUGHT +{a['t'] - g['start']:.0f} s - {a['how']}", GREEN
+        c = g.get("covered")
+        if c is not None and t > g["end"] + GRACE_S:
+            if c["t"] <= t:
+                return f"same student: part of the alert at {c['t']:.0f} s", GREEN
+            return ("seen - PROCTA waits for a repeat" if g["event_type"] == "head_turned"
+                    else "same student - alert follows"), YELLOW
         if t <= g["end"] + GRACE_S:
             return f"happening - in view {share(g['view_t'], g, t):.0%}, detected {share(g['det_t'], g, t):.0%}", YELLOW
         return "MISSED - " + g["why"], RED
@@ -238,6 +267,8 @@ class Composer:
                                                        f"{g['alert']['t'] - g['start']:.0f} s after it began", GREEN))
             elif g["alert"]:
                 self.captions.append((g["alert"]["t"], f"FALSE ALERT: {seat} {what} - {FALSE_WHY[g['event_type']]}", ORANGE))
+            elif g["target"] and g.get("covered"):
+                pass
             elif g["target"]:
                 self.captions.append((g["end"] + GRACE_S, f"MISSED: {seat} {what} - {g['why']}", RED))
             else:
@@ -330,10 +361,10 @@ class Composer:
 
     def right_panel(self, img, t, x0, y0, x1, y1):
         cv2.rectangle(img, (x0, y0), (x1, y1), PANEL, -1)
-        tg = [g for g in self.gt if g["target"]]
+        tg = list(incidents(self.gt).values())
         lk = [g for g in self.gt if not g["target"]]
-        caught = sum(1 for g in tg if g["alert"] and g["alert"]["t"] <= t)
-        missed = sum(1 for g in tg if not g["alert"] and t > g["end"] + GRACE_S)
+        caught = caught_incidents(self.gt, t)
+        missed = sum(1 for rows in tg if not any(g["alert"] for g in rows) and t > max(g["end"] for g in rows) + GRACE_S)
         false = sum(1 for g in lk if g["alert"] and g["alert"]["t"] <= t) + sum(1 for a in self.extra if a["t"] <= t)
         ignored = sum(1 for g in lk if not g["alert"] and t > g["end"] + GRACE_S)
         text(img, "score so far", (x0 + 10, y0 + 20), 0.5, WHITE)
@@ -369,17 +400,19 @@ class Composer:
         return img
 
     def intro(self):
-        tg = [g for g in self.gt if g["target"]]
+        inc = incidents(self.gt)
+        lk = sorted({WHAT[g["event_type"]] for g in self.gt if not g["target"]})
         return self.card("PROCTA in simulation: what the robot catches - and what it misses", [
             (f"{self.duration:.0f} s exam, 30 students, one Unitree G1 robot.   {self.cond_label}", WHITE, 0.75),
             ("", None, 0),
-            ("Strategy: stand at the front and sweep the hall; turn to look at near seats; walk through the", GREY, 0.65),
-            ("aisles to far or unclear seats (never closer than 1 m); alert only after 3 s of evidence (>= 60 %).", GREY, 0.65),
+            ("Robot: watch the hall from the front; turn to look at a head turn; for hands below the desk walk to", GREY, 0.65),
+            ("the aisle beside the student (never closer than 1 m) and look down at the lap; then back to the front.", GREY, 0.65),
+            ("PROCTA alerts a phone after 1.5 s, a paper pass after 1 s, a head turn only when it is repeated;", GREY, 0.65),
+            ("allowed objects and looks (calculator, clock, hand-over to the invigilator) never alert.", GREY, 0.65),
             ("", None, 0),
-            (f"Scripted: {len(tg)} cheating events and {len(self.gt) - len(tg)} allowed lookalikes "
-             f"(calculator, clock, glance, hand-over).", WHITE, 0.65),
-            ("Made hard on purpose: a 4 s paper pass in the back row, a head turn behind the walking invigilator,", WHITE, 0.65),
-            ("a phone in dim light, two events at the same time in different rows.", WHITE, 0.65),
+            (f"Scripted: {len(inc)} cheating students and {len(self.gt) - sum(len(r) for r in inc.values())} allowed "
+             f"lookalikes ({', '.join(lk)}).", WHITE, 0.65),
+            ("Phones are hidden in the lap: from the front the robot only sees hands below the desk.", WHITE, 0.65),
             ("", None, 0),
             ("Colours:   CAUGHT", GREEN, 0.7), ("           MISSED (with the reason)", RED, 0.7),
             ("           FALSE ALERT", ORANGE, 0.7), ("           allowed behaviour correctly ignored", BLUE, 0.7),
@@ -387,24 +420,26 @@ class Composer:
         ])
 
     def outro(self):
-        tg = [g for g in self.gt if g["target"]]
+        inc = incidents(self.gt)
         lk = [g for g in self.gt if not g["target"]]
-        caught = [g for g in tg if g["alert"]]
+        hit = {k: next(g for g in rows if g["alert"]) for k, rows in inc.items() if any(g["alert"] for g in rows)}
         false = [g for g in lk if g["alert"]] + self.extra
-        body = [(f"Caught {len(caught)} of {len(tg)} cheating events,  {len(false)} false alert(s),  "
+        body = [(f"Caught {len(hit)} of {len(inc)} cheating students,  {len(false)} false alert(s),  "
                  f"{sum(1 for g in lk if not g['alert'])} of {len(lk)} lookalikes ignored,  "
                  f"walked {self.walked(1e9):.0f} m", WHITE, 0.8), ("", None, 0),
                 ("Picked up well", GREEN, 0.75)]
-        for g in caught:
-            body.append((f"   {g['seat']} {WHAT[g['event_type']]}: {g['alert']['how']}, {g['alert']['t'] - g['start']:.0f} s "
+        for g in hit.values():
+            first = min(r["start"] for r in inc[(tuple(sorted(g["seats"])), g["event_type"])])
+            body.append((f"   {g['seat']} {WHAT[g['event_type']]}: {g['alert']['how']}, {g['alert']['t'] - first:.0f} s "
                          f"after it began ({g['dist']:.0f} m away, in view {g['in_view']:.0%})", GREY, 0.68))
         for g in lk:
             if not g["alert"]:
                 body.append((f"   {short_seat(g['seat'])} {WHAT[g['event_type']]}: not alerted - "
                              f"{IGNORED_WHY[g['event_type']]}", GREY, 0.68))
         body += [("", None, 0), ("Struggled with", RED, 0.75)]
-        for g in tg:
-            if not g["alert"]:
+        for k, rows in inc.items():
+            if k not in hit:
+                g = rows[-1]
                 body.append((f"   {g['seat']} {WHAT[g['event_type']]} missed: {g['why']}", GREY, 0.68))
         for g in lk:
             if g["alert"]:
@@ -414,17 +449,17 @@ class Composer:
             body.append((f"   {a['seat']} {WHAT.get(a['type'], a['type'])}: FALSE ALERT - detector noise", GREY, 0.68))
         if self.compare:
             cgt, cextra, clabel = self.compare
-            cc = sum(1 for g in cgt if g["target"] and g["alert"])
+            cc = caught_incidents(cgt)
             cf = sum(1 for g in cgt if not g["target"] and g["alert"]) + len(cextra)
-            body += [("", None, 0), (f"Same exam, {clabel}: caught {cc} of {len(tg)}, {cf} false alert(s)", YELLOW, 0.65)]
-            only = [g["seat"] for g, h in zip(self.gt, cgt) if g["target"] and g["alert"] and not h["alert"]]
-            lost = [g["seat"] for g, h in zip(self.gt, cgt) if g["target"] and not g["alert"] and h["alert"]]
-            if only:
-                body.append((f"   caught only with active re-observation: {', '.join(only)}", GREY, 0.68))
-            if lost:
-                body.append((f"   caught only without it: {', '.join(lost)}", GREY, 0.68))
-        body += [("", None, 0), ("One scripted exam - an illustration, not the evaluation (5 test exams x 10 events, "
-                                 "sim/README.md).", DIM, 0.55)]
+            body += [("", None, 0), (f"Same exam, {clabel}: caught {cc} of {len(inc)}, {cf} false alert(s)", YELLOW, 0.65)]
+            chit = {k for k, rows in incidents(cgt).items() if any(g["alert"] for g in rows)}
+            if chit - set(hit):
+                body.append((f"   caught only by {clabel.split(' (')[0]}: {', '.join(k[0][0] for k in chit - set(hit))}"
+                             f" (with {cf} false alerts, many of its catches are chance)", GREY, 0.68))
+            if set(hit) - chit:
+                body.append((f"   caught only by this rule: {', '.join(k[0][0] for k in set(hit) - chit)}", GREY, 0.68))
+        body += [("", None, 0), ("One scripted exam - an illustration, not the evaluation (20 test exams: docs/experiment.md).",
+                                 DIM, 0.55)]
         return self.card("Result of this exam", body)
 
 

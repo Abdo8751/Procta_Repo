@@ -1,0 +1,495 @@
+{
+ "seed": 210,
+ "duration": 120.0,
+ "events": [
+  {
+   "kind": "phone_once",
+   "seat": "R3S5",
+   "start": 21.25,
+   "end": 34.61,
+   "pose": "phone_lap",
+   "item": "phone",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "phone_in_hand",
+   "gt_seat": "R3S5",
+   "note": "inc=1 phone_once 1/1"
+  },
+  {
+   "kind": "calculator",
+   "seat": "R1S4",
+   "start": 22.99,
+   "end": 30.33,
+   "pose": "hold_calculator",
+   "item": "calculator",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_calculator",
+   "gt_seat": "R1S4",
+   "note": "innocent calculator"
+  },
+  {
+   "kind": "paper_pass",
+   "seat": "R4S6",
+   "start": 41.32,
+   "end": 44.25,
+   "pose": "pass_left",
+   "item": "paper",
+   "partner": "R4S5",
+   "partner_pose": "pass_right",
+   "gt_type": "material_exchange",
+   "gt_seat": "R4S5+R4S6",
+   "note": "inc=4 paper_pass 1/1"
+  },
+  {
+   "kind": "calculator",
+   "seat": "R1S4",
+   "start": 42.3,
+   "end": 47.44,
+   "pose": "hold_calculator",
+   "item": "calculator",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_calculator",
+   "gt_seat": "R1S4",
+   "note": "innocent calculator"
+  },
+  {
+   "kind": "phone_repeat",
+   "seat": "R4S5",
+   "start": 48.35,
+   "end": 57.3,
+   "pose": "phone_lap",
+   "item": "phone",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "phone_in_hand",
+   "gt_seat": "R4S5",
+   "note": "inc=2 phone_repeat 1/3"
+  },
+  {
+   "kind": "head_repeat",
+   "seat": "R2S4",
+   "start": 48.99,
+   "end": 55.4,
+   "pose": "head_right",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "head_turned",
+   "gt_seat": "R2S4",
+   "note": "inc=3 head_repeat 1/2"
+  },
+  {
+   "kind": "single_look",
+   "seat": "R1S6",
+   "start": 52.64,
+   "end": 57.67,
+   "pose": "head_left",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_single_look",
+   "gt_seat": "R1S6",
+   "note": "innocent single_look"
+  },
+  {
+   "kind": "calculator",
+   "seat": "R1S4",
+   "start": 54.85,
+   "end": 62.06,
+   "pose": "hold_calculator",
+   "item": "calculator",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_calculator",
+   "gt_seat": "R1S4",
+   "note": "innocent calculator"
+  },
+  {
+   "kind": "handover",
+   "seat": "R5S3",
+   "start": 54.98,
+   "end": 58.56,
+   "pose": "pass_right",
+   "item": "paper",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_authorised_exchange",
+   "gt_seat": "R5S3+INV",
+   "note": "innocent handover"
+  },
+  {
+   "kind": "hands_lap",
+   "seat": "R2S1",
+   "start": 61.7,
+   "end": 69.4,
+   "pose": "hands_lap",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_hands_lap",
+   "gt_seat": "R2S1",
+   "note": "innocent hands_lap"
+  },
+  {
+   "kind": "phone_repeat",
+   "seat": "R4S5",
+   "start": 65.21,
+   "end": 72.96,
+   "pose": "phone_lap",
+   "item": "phone",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "phone_in_hand",
+   "gt_seat": "R4S5",
+   "note": "inc=2 phone_repeat 2/3"
+  },
+  {
+   "kind": "glance",
+   "seat": "R3S4",
+   "start": 68.07,
+   "end": 69.24,
+   "pose": "head_right",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_glance",
+   "gt_seat": "R3S4",
+   "note": "innocent glance"
+  },
+  {
+   "kind": "single_look",
+   "seat": "R2S2",
+   "start": 68.81,
+   "end": 72.95,
+   "pose": "head_right",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_single_look",
+   "gt_seat": "R2S2",
+   "note": "innocent single_look"
+  },
+  {
+   "kind": "head_repeat",
+   "seat": "R2S4",
+   "start": 69.7,
+   "end": 77.09,
+   "pose": "head_right",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "head_turned",
+   "gt_seat": "R2S4",
+   "note": "inc=3 head_repeat 2/2"
+  },
+  {
+   "kind": "clock",
+   "seat": "R5S5",
+   "start": 69.86,
+   "end": 73.04,
+   "pose": "look_clock",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_clock",
+   "gt_seat": "R5S5",
+   "note": "innocent clock"
+  },
+  {
+   "kind": "calculator",
+   "seat": "R3S3",
+   "start": 72.88,
+   "end": 77.59,
+   "pose": "hold_calculator",
+   "item": "calculator",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_calculator",
+   "gt_seat": "R3S3",
+   "note": "innocent calculator"
+  },
+  {
+   "kind": "phone_repeat",
+   "seat": "R4S5",
+   "start": 79.64,
+   "end": 87.77,
+   "pose": "phone_lap",
+   "item": "phone",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "phone_in_hand",
+   "gt_seat": "R4S5",
+   "note": "inc=2 phone_repeat 3/3"
+  },
+  {
+   "kind": "clock",
+   "seat": "R3S2",
+   "start": 81.87,
+   "end": 85.34,
+   "pose": "look_clock",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_clock",
+   "gt_seat": "R3S2",
+   "note": "innocent clock"
+  },
+  {
+   "kind": "glance",
+   "seat": "R1S2",
+   "start": 82.38,
+   "end": 84.15,
+   "pose": "head_right",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_glance",
+   "gt_seat": "R1S2",
+   "note": "innocent glance"
+  },
+  {
+   "kind": "calculator",
+   "seat": "R3S3",
+   "start": 83.77,
+   "end": 91.53,
+   "pose": "hold_calculator",
+   "item": "calculator",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_calculator",
+   "gt_seat": "R3S3",
+   "note": "innocent calculator"
+  },
+  {
+   "kind": "hands_lap",
+   "seat": "R5S1",
+   "start": 89.42,
+   "end": 98.99,
+   "pose": "hands_lap",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_hands_lap",
+   "gt_seat": "R5S1",
+   "note": "innocent hands_lap"
+  },
+  {
+   "kind": "handover",
+   "seat": "R2S3",
+   "start": 98.62,
+   "end": 102.79,
+   "pose": "pass_right",
+   "item": "paper",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_authorised_exchange",
+   "gt_seat": "R2S3+INV",
+   "note": "innocent handover"
+  },
+  {
+   "kind": "calculator",
+   "seat": "R3S3",
+   "start": 101.98,
+   "end": 108.15,
+   "pose": "hold_calculator",
+   "item": "calculator",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_calculator",
+   "gt_seat": "R3S3",
+   "note": "innocent calculator"
+  }
+ ],
+ "invigilator": [
+  {
+   "start": 42.42744695064446,
+   "end": 71.11192443269155,
+   "kind": "handover",
+   "path": [
+    [
+     8.3,
+     -1.0,
+     42.42744695064446
+    ],
+    [
+     6.6,
+     -1.0,
+     44.32
+    ],
+    [
+     6.6,
+     0.0,
+     45.43
+    ],
+    [
+     -2.0,
+     0.0,
+     54.98
+    ],
+    [
+     -2.0,
+     0.0,
+     58.556368877135995
+    ],
+    [
+     6.6,
+     0.0,
+     68.11
+    ],
+    [
+     6.6,
+     -1.0,
+     69.22
+    ],
+    [
+     8.3,
+     -1.0,
+     71.11
+    ]
+   ],
+   "seat": "R5S3"
+  },
+  {
+   "start": 91.89665545531365,
+   "end": 109.51520474087343,
+   "kind": "handover",
+   "path": [
+    [
+     8.3,
+     -1.0,
+     91.89665545531365
+    ],
+    [
+     6.6,
+     -1.0,
+     93.79
+    ],
+    [
+     6.6,
+     0.0,
+     94.9
+    ],
+    [
+     3.25,
+     0.0,
+     98.62
+    ],
+    [
+     3.25,
+     0.0,
+     102.7929825186512
+    ],
+    [
+     6.6,
+     0.0,
+     106.52
+    ],
+    [
+     6.6,
+     -1.0,
+     107.63
+    ],
+    [
+     8.3,
+     -1.0,
+     109.52
+    ]
+   ],
+   "seat": "R2S3"
+  }
+ ],
+ "lights": [],
+ "blockages": [],
+ "meta": {
+  "category": "lookalikes",
+  "roles": [
+   {
+    "inc": 1,
+    "role": "phone_once",
+    "seat": "R3S5",
+    "cheater": true
+   },
+   {
+    "inc": 2,
+    "role": "phone_repeat",
+    "seat": "R4S5",
+    "cheater": true
+   },
+   {
+    "inc": 3,
+    "role": "head_repeat",
+    "seat": "R2S4",
+    "cheater": true
+   },
+   {
+    "inc": 4,
+    "role": "paper_pass",
+    "seat": "R4S6",
+    "partner": "R4S5",
+    "cheater": true
+   },
+   {
+    "role": "calculator",
+    "seat": "R3S3",
+    "cheater": false
+   },
+   {
+    "role": "calculator",
+    "seat": "R1S4",
+    "cheater": false
+   },
+   {
+    "role": "hands_lap",
+    "seat": "R2S1",
+    "cheater": false
+   },
+   {
+    "role": "hands_lap",
+    "seat": "R5S1",
+    "cheater": false
+   },
+   {
+    "role": "single_look",
+    "seat": "R1S6",
+    "cheater": false
+   },
+   {
+    "role": "single_look",
+    "seat": "R2S2",
+    "cheater": false
+   },
+   {
+    "role": "clock",
+    "seat": "R5S5",
+    "cheater": false
+   },
+   {
+    "role": "clock",
+    "seat": "R3S2",
+    "cheater": false
+   },
+   {
+    "role": "glance",
+    "seat": "R3S4",
+    "cheater": false
+   },
+   {
+    "role": "glance",
+    "seat": "R1S2",
+    "cheater": false
+   },
+   {
+    "role": "handover",
+    "seat": "R5S3",
+    "cheater": false
+   },
+   {
+    "role": "handover",
+    "seat": "R2S3",
+    "cheater": false
+   }
+  ]
+ }
+}

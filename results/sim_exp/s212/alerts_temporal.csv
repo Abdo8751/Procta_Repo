@@ -1,0 +1,4 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+INV+R2S4,material_exchange,21.60,20.58,0.622,0.75,6.500,0.000,-3.142,walking,OVERVIEW look: R4S5 (low confidence)
+R2S4,head_turned,23.58,20.58,0.61,0.83,6.500,0.000,-3.142,walking,OVERVIEW look: R2S4 (not confirmed before leaving)
+R4S4,head_turned,53.79,50.78,0.474,0.681,4.376,-4.100,-3.142,W4_5,RE-OBSERVE R4S5 -> W4_5

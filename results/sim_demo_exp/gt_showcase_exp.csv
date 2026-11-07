@@ -1,0 +1,11 @@
+event_type,start_s,end_s,seat,note
+phone_in_hand,8.0,44.0,R2S5,"phone hidden in the lap, once"
+lookalike_calculator,12.0,42.0,R1S2,permitted calculator
+lookalike_authorised_exchange,50.0,54.0,R2S3+INV,hand to invigilator
+lookalike_hands_lap,56.0,68.0,R3S4,"hands in the lap, no phone"
+head_turned,86.0,94.0,R1S3,looks at R1S4's desk (1/2)
+lookalike_single_look,88.0,93.0,R1S5,a single look
+head_turned,104.0,112.0,R1S3,looks at R1S4's desk (2/2)
+lookalike_clock,115.0,120.0,R4S2,look clock
+phone_in_hand,118.0,144.0,R5S1,"phone in the back row, lights dimmed"
+material_exchange,130.0,134.0,R3S2+R3S3,pass paper

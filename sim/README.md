@@ -5,6 +5,23 @@ reacts to uncertainty and logs evidence for a human invigilator. The decision co
 the PROCTA pipeline (`procta/temporal.py`, `events.py`, `evaluation.py`, `alert_log.py`,
 `scripts/dashboard.py`). Status: **Phase 1 done** (hall, robot, students, perception feasibility), **Phase 2 done** (two perception modes), **Phase 3 done** (scripted scenarios + ground truth), **Phase 4 done** (patrol, conditions S/A/B/C, active re-observation, in-sim display), **Phase 5 done** (batch experiment, summary, dashboard, demo video).
 
+## The experiment (current): frame-level vs temporal vs PROCTA on one robot run
+
+Design, robot behaviour, scoring, results and analysis: **`docs/experiment.md`**. In short: 20 test exams
+(`sim/experiment.py`, seeds 201-220, 120 s, 4 cheaters incl. repeated behaviour and phones hidden in the lap,
+6 innocent lookalikes, desk objects that look like phones); condition **P** sends every camera frame to the
+frame-level, temporal-only and PROCTA rules (`sim/pipeline.py`). Result: frame-level 806 false alerts per exam,
+PROCTA 0 with 0 of 150 innocent students flagged, at the same recall as temporal only (21/80).
+
+```powershell
+python sim\tools\run_batch.py --experiment            # results/sim_exp/s<seed>   (--tuning: seeds 1-4)
+python sim\tools\summarize_exp.py                     # results/sim_exp/summary.md + summary.json
+python sim\tools\exp_report.py                        # results/sim_exp/report.html
+```
+Demo exam `sim/scenarios/showcase_exp.json` (video: `results/sim_demo_exp/procta_demo_final.mp4`). The
+robot settings in `configs/robot.json` were changed for the experiment (0.9 m/s, 5 s looks, looks up to 12 m);
+the sections below describe the earlier phases (conditions S/A/B/C).
+
 ## Edit and run your own scenarios
 
 Point and click: `sim_editor.bat` (repo root) or `python sim\editor.py` - click a student, choose an action

@@ -32,6 +32,7 @@ PAUSE_S = _R["pause_s"]                   # condition C: stop and look at an unc
                                 # any candidate seen >= 1 s, not only far / low-confidence ones)
 PAUSE_EVERY_S = _R["pause_every_s"]
 SWEEP = _R["patrol_sweep_rad"]                    # torso sweep (rad) while dwelling
+LAP_PITCH = 0.5                 # camera pitch (rad) while checking a lap from beside the desk
 SHOW_S = 1.5                    # how long CONFIRMED / REJECTED / BLOCKED stay on the display
 
 
@@ -43,7 +44,9 @@ class Brain:
         self.period = self.cam.getSamplingPeriod() / 1000
         self.cam.recognitionEnable(self.cam.getSamplingPeriod())
         self.graph = N.AisleGraph()
-        self.active = ActiveObserver(self.graph) if cond == "C" else None
+        # experiment (P): phones are hidden in laps, so a phone or "hands below the desk" is checked from beside
+        self.active = (ActiveObserver(self.graph, beside=("hands_below_desk", "phone_in_hand")) if cond == "P"
+                       else ActiveObserver(self.graph) if cond == "C" else None)
         if perception == "yolo":
             from perception import YoloPerception
             from procta.config import Config
@@ -197,7 +200,7 @@ class Brain:
         for seat in perc.present:
             self.row_seat_s[H.parse(seat)[0]] += self.period
         if self.active:
-            self.active.update_seen(perc.signals, t)
+            self.active.update_seen({**perc.signals, **perc.cues}, t)
         alerted = {r[1] for r in self.pipe.records}
         annotated = draw_hud(frame, perc.dets, self.pipe.episodes(), self.pipe.records, self.state, self.detail,
                              self.cond, t, self.pose(), alerted,
@@ -316,9 +319,19 @@ class Brain:
     def _do_wait(self, t):
         self._set("PATROL", f"-> {self.goal}")
 
+    def _watched(self, t):
+        w = sorted(self.pipe.watch_seats(t), key=lambda x: -x[1])
+        return w[0][0] if w else None
+
     def _walk_torso(self, t):
         """Walking towards the front the camera would only see the backs of heads: look sideways at the
-        neighbouring columns instead (torso +-1.3 rad, switching sides every 4 s)."""
+        neighbouring columns instead (torso +-1.3 rad, switching sides every 4 s). A student whose first head
+        turn PROCTA holds is kept in view instead."""
+        seat = self._watched(t)
+        if seat is not None:
+            from active import torso_yaw_to
+            self.g1.turn_torso(torso_yaw_to(self.pose(), seat))
+            return
         if self.g1.is_moving() and math.cos(self.pose()[2]) > 0.5:
             self.g1.turn_torso(WALK_LOOK if int(t / 4.0) % 2 == 0 else -WALK_LOOK)
         else:
@@ -362,7 +375,12 @@ class Brain:
             self.detail = "sweeping the hall"
             return
         cands = candidates_from(self.pipe.episodes(), t)
+        watched = self._watched(t)
+        if watched is not None:                       # only a walk (phone suspicion) interrupts the watch
+            cands = [c for c in cands if c.key[1] in self.active.beside or c.seat == watched]
         act = self.active.decide(cands, self.pose(), t, "P0", 0.0, leaving=True)
+        if act[0] == "extend" and watched is not None and act[1] != watched:
+            act = ("none",)
         if act[0] == "extend":
             _, seat, yaw, reason = act
             self.g1.turn_torso(yaw)
@@ -375,6 +393,15 @@ class Brain:
         if act[0] == "goto":
             _, seat, point, reason, key = act
             self._start_reobs(t, seat, point, reason, key, "from the overview")
+            return
+        watch = sorted(self.pipe.watch_seats(t), key=lambda w: -w[1])
+        if watch:                                      # a first head turn: keep the camera on that student
+            from active import torso_yaw_to
+            seat = watch[0][0]
+            if not self.detail.startswith(f"watching {seat}"):
+                self.log(t, f"{seat}: head turned once -> keep watching (up to 25 s)")
+            self.g1.turn_torso(torso_yaw_to(self.pose(), seat))
+            self.detail = f"watching {seat} (head turned once)"
             return
         self.g1.turn_torso(_R["overview_sweep_rad"] * math.sin(ph))
         self.detail = "sweeping the hall"
@@ -437,8 +464,17 @@ class Brain:
         self.g1.turn_torso(0.0)
         self._next_patrol()
 
+    def _tilt(self, t):
+        """Experiment: looking at a lap from beside the desk needs the camera tilted down (the default pitch
+        shows the image down to ~28 deg below eye level, a lap 1 m away is ~33 deg down)."""
+        r = self.reobs
+        near = r is not None and r["key"][1] in self.active.beside and \
+            math.dist(self.pose()[:2], H.student_xy(r["seat"])) < 2.2
+        self.g1.tilt_camera(LAP_PITCH if near else _R["camera_pitch_rad"])
+
     def _do_re_observe(self, t):
         r = self.reobs
+        self._tilt(t)
         if r["t_arrived"] is None:
             # keep the camera on the target while walking there: the episode keeps accumulating
             rel = ((N.facing(self.pose()[:2], H.student_xy(r["seat"])) - self.pose()[2] + math.pi) % (2 * math.pi)) - math.pi
@@ -467,6 +503,8 @@ class Brain:
         kind = "reobserve_confirmed" if outcome == "confirmed" else "reobserve_rejected"
         self.pipe.observe(t, r["point"], kind, f"{r['seat']} {r['key'][1]}: {outcome}")
         self.reobs = None
+        self._tilt(t)
+        self.active.settle(r["seat"], t, outcome)
         self.log(t, f"{r['seat']} {r['key'][1]}: {outcome.upper()} after {t - r['t_start']:.0f} s")
         self.g1.turn_torso(0.0)
         self._set("CONFIRMED" if outcome == "confirmed" else "REJECTED", f"{r['seat']} {r['key'][1]}", hold=SHOW_S)

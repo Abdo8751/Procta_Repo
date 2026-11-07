@@ -1,0 +1,86 @@
+{
+ "name": "showcase_exp",
+ "duration": 150,
+ "events": [
+  {
+   "kind": "phone",
+   "seat": "R2S5",
+   "start": 8,
+   "duration": 36,
+   "note": "phone hidden in the lap, once"
+  },
+  {
+   "kind": "calculator",
+   "seat": "R1S2",
+   "start": 12,
+   "duration": 30,
+   "note": "permitted calculator"
+  },
+  {
+   "kind": "hand_to_invigilator",
+   "seat": "R2S3",
+   "start": 50,
+   "duration": 4
+  },
+  {
+   "kind": "hands_lap",
+   "seat": "R3S4",
+   "start": 56,
+   "duration": 12,
+   "note": "hands in the lap, no phone"
+  },
+  {
+   "kind": "head_turn",
+   "seat": "R1S3",
+   "start": 86,
+   "duration": 8,
+   "towards": "right",
+   "note": "looks at R1S4's desk (1/2)"
+  },
+  {
+   "kind": "single_look",
+   "seat": "R1S5",
+   "start": 88,
+   "duration": 5,
+   "towards": "left",
+   "note": "a single look"
+  },
+  {
+   "kind": "head_turn",
+   "seat": "R1S3",
+   "start": 104,
+   "duration": 8,
+   "towards": "right",
+   "note": "looks at R1S4's desk (2/2)"
+  },
+  {
+   "kind": "look_clock",
+   "seat": "R4S2",
+   "start": 115,
+   "duration": 5
+  },
+  {
+   "kind": "phone",
+   "seat": "R5S1",
+   "start": 118,
+   "duration": 26,
+   "note": "phone in the back row, lights dimmed"
+  },
+  {
+   "kind": "pass_paper",
+   "seat": "R3S2",
+   "start": 130,
+   "duration": 4,
+   "to": "right"
+  }
+ ],
+ "invigilator_walks": [],
+ "dim_lights": [
+  {
+   "start": 118,
+   "duration": 32,
+   "level": 0.35
+  }
+ ],
+ "blocked_aisles": []
+}

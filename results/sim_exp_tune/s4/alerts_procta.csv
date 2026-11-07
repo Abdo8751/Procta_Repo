@@ -1,0 +1,4 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R1S3,phone_in_hand,24.16,22.62,0.554,0.667,5.060,0.000,-3.142,W1_3,RE-OBSERVE R1S3 -> W1_3
+R3S2,head_turned,42.14,24.22,0.636,0.787,6.500,0.000,-3.139,walking,OVERVIEW look: R3S2 (not confirmed before leaving)
+R2S4+R2S5,material_exchange,78.30,77.28,0.643,0.813,6.500,0.000,-3.142,walking,OVERVIEW look: R2S4 (not confirmed before leaving)

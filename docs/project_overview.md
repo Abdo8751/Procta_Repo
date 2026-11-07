@@ -90,6 +90,14 @@ The robot is a **second, separate question**: does it help when the robot walks 
   - The head-turn and looking-down thresholds were adjusted on this same video.
   - It is one session, one camera position and one lighting condition.
 
+## 5b. The final experiment (7 Nov): see `docs/experiment.md`
+
+The experiment was redesigned so that only the decision rule differs: one robot run per exam, frame-level vs
+temporal-only vs PROCTA on the same frames, 20 fresh test exams with phones hidden in the lap, repeated
+behaviour and innocent lookalikes. Frame-level 806 false alerts per exam and 149/150 innocents flagged;
+PROCTA 0 false alerts, 0/150 innocents, 21/80 cheaters (same as temporal only). The section below is the
+earlier simulation phase.
+
 ## 5. Webots robot simulation (week 7): a controlled exam with a moving robot
 
 **Setup** (`sim/README.md`):

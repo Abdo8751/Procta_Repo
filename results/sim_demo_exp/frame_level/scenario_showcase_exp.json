@@ -1,0 +1,194 @@
+{
+ "seed": "showcase_exp",
+ "duration": 150.0,
+ "events": [
+  {
+   "kind": "phone",
+   "seat": "R2S5",
+   "start": 8.0,
+   "end": 44.0,
+   "pose": "phone_lap",
+   "item": "phone",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "phone_in_hand",
+   "gt_seat": "R2S5",
+   "note": "phone hidden in the lap, once"
+  },
+  {
+   "kind": "calculator",
+   "seat": "R1S2",
+   "start": 12.0,
+   "end": 42.0,
+   "pose": "hold_calculator",
+   "item": "calculator",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_calculator",
+   "gt_seat": "R1S2",
+   "note": "permitted calculator"
+  },
+  {
+   "kind": "hand_to_invigilator",
+   "seat": "R2S3",
+   "start": 50.0,
+   "end": 54.0,
+   "pose": "pass_right",
+   "item": "paper",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_authorised_exchange",
+   "gt_seat": "R2S3+INV",
+   "note": "hand to invigilator"
+  },
+  {
+   "kind": "hands_lap",
+   "seat": "R3S4",
+   "start": 56.0,
+   "end": 68.0,
+   "pose": "hands_lap",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_hands_lap",
+   "gt_seat": "R3S4",
+   "note": "hands in the lap, no phone"
+  },
+  {
+   "kind": "head_turn",
+   "seat": "R1S3",
+   "start": 86.0,
+   "end": 94.0,
+   "pose": "head_right",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "head_turned",
+   "gt_seat": "R1S3",
+   "note": "looks at R1S4's desk (1/2)"
+  },
+  {
+   "kind": "single_look",
+   "seat": "R1S5",
+   "start": 88.0,
+   "end": 93.0,
+   "pose": "head_left",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_single_look",
+   "gt_seat": "R1S5",
+   "note": "a single look"
+  },
+  {
+   "kind": "head_turn",
+   "seat": "R1S3",
+   "start": 104.0,
+   "end": 112.0,
+   "pose": "head_right",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "head_turned",
+   "gt_seat": "R1S3",
+   "note": "looks at R1S4's desk (2/2)"
+  },
+  {
+   "kind": "look_clock",
+   "seat": "R4S2",
+   "start": 115.0,
+   "end": 120.0,
+   "pose": "look_clock",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_clock",
+   "gt_seat": "R4S2",
+   "note": "look clock"
+  },
+  {
+   "kind": "phone",
+   "seat": "R5S1",
+   "start": 118.0,
+   "end": 144.0,
+   "pose": "phone_lap",
+   "item": "phone",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "phone_in_hand",
+   "gt_seat": "R5S1",
+   "note": "phone in the back row, lights dimmed"
+  },
+  {
+   "kind": "pass_paper",
+   "seat": "R3S2",
+   "start": 130.0,
+   "end": 134.0,
+   "pose": "pass_right",
+   "item": "paper",
+   "partner": "R3S3",
+   "partner_pose": "pass_left",
+   "gt_type": "material_exchange",
+   "gt_seat": "R3S2+R3S3",
+   "note": "pass paper"
+  }
+ ],
+ "invigilator": [
+  {
+   "start": 43.27777777777778,
+   "end": 60.72222222222222,
+   "kind": "handover",
+   "path": [
+    [
+     8.3,
+     -1.0,
+     43.27777777777778
+    ],
+    [
+     6.6,
+     -1.0,
+     45.17
+    ],
+    [
+     6.6,
+     0.0,
+     46.28
+    ],
+    [
+     3.25,
+     0.0,
+     50.0
+    ],
+    [
+     3.25,
+     0.0,
+     54.0
+    ],
+    [
+     6.6,
+     0.0,
+     57.72
+    ],
+    [
+     6.6,
+     -1.0,
+     58.83
+    ],
+    [
+     8.3,
+     -1.0,
+     60.72
+    ]
+   ],
+   "seat": "R2S3"
+  }
+ ],
+ "lights": [
+  {
+   "start": 118.0,
+   "end": 150.0,
+   "level": 0.35
+  }
+ ],
+ "blockages": []
+}

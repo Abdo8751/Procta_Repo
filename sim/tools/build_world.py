@@ -92,17 +92,35 @@ def lights():
     return out
 
 
+DESK_COLOURS = {"pencil_case": (0.15, 0.3, 0.7), "ruler": (0.85, 0.85, 0.6), "eraser": (0.9, 0.9, 0.92),
+                "bottle": (0.55, 0.75, 0.9), "calculator": (0.18, 0.18, 0.2)}
+
+
 def furniture(rng, rigid):
     out = []
+    items = H.desk_items()                     # objects on the desks (the sensor may mistake them for a phone)
     for seat in H.seat_ids():
         dx, dy = H.desk_xy(seat)
         sx, sy = H.student_xy(seat)
         out.append(f'Table {{ translation {v(dx, dy, 0)} name "desk {seat}" size {v(H.DESK_D, H.DESK_W, H.DESK_H)} '
                    f'feetSize 0.04 0.04 frameThickness 0.03 }}')
+        ph = H.DESK_H - 0.03 - H.PANEL_LOW                    # front panel (hides the lap from the front)
+        out.append(f'Solid {{ translation {v(dx + H.DESK_D / 2 - 0.01, dy, H.PANEL_LOW + ph / 2)} name "panel {seat}" '
+                   f'children [ Shape {{ appearance PBRAppearance {{ baseColor 0.55 0.42 0.3 roughness 0.8 metalness 0 }} '
+                   f'geometry Box {{ size 0.015 {H.DESK_W - 0.04} {ph} }} }} ] }}')
         out.append(f'Solid {{ translation {v(dx - 0.02, dy + 0.05 * rng.uniform(-1, 1), H.DESK_H + 0.001)} '
                    f'rotation 0 0 1 {rng.uniform(-0.12, 0.12):.3f} name "exam sheet {seat}" children [ Shape {{ '
                    f'appearance PBRAppearance {{ baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 }} '
                    f'geometry Box {{ size 0.297 0.21 0.001 }} }} ] }}')
+        for model, ox, oy, yaw in items.get(seat, []):        # pencil case, ruler, eraser, bottle, calculator
+            L, W, Hh = H.DESK_OBJECTS[model]
+            col = DESK_COLOURS[model]
+            geom = (f'Cylinder {{ height {Hh} radius {L / 2} }}' if model == "bottle"
+                    else f'Box {{ size {L} {W} {Hh} }}')
+            out.append(f'Solid {{ translation {v(dx + ox, dy + oy, H.DESK_H + Hh / 2 + 0.001)} rotation 0 0 1 {yaw} '
+                       f'name "{model} {seat}" model "{model}" recognitionColors [ {v(*col)} ] children [ Shape {{ '
+                       f'appearance PBRAppearance {{ baseColor {v(*col)} roughness 0.6 metalness 0 }} '
+                       f'geometry {geom} }} ] }}')
         out.append(f'WoodenChair {{ translation {v(sx - 0.05, sy, 0)} rotation 0 0 1 0 name "chair {seat}" }}')
         if rigid:
             continue
@@ -133,7 +151,7 @@ def robots():
     out = [f'DEF G1 G1 {{ translation {v(sx, sy, 0.793)} rotation 0 0 1 {syaw:.4f} controller "g1_patrol" '
            f'cameraRotation 0 1 0 {rc["camera_pitch_rad"]} cameraFieldOfView {rc["camera_fov_rad"]} '
            f'cameraWidth {rc["camera_width"]} cameraHeight {rc["camera_height"]} '
-           f'cameraRecognition Recognition {{ maxRange 14 maxObjects 200 occlusion 2 frameThickness 0 }} '
+           f'cameraRecognition Recognition {{ maxRange 14 maxObjects 400 occlusion 2 frameThickness 0 }} '
            f'bodySlot [ Display {{ name "hud" width 960 height 540 }} Display {{ name "map" width 320 height 240 }} ] }}']
     c = H.STATIC_CAMERA
     px, py, pz = c["position"]
@@ -141,7 +159,7 @@ def robots():
                f'name "static camera" controller "static_camera" supervisor TRUE children [ '
                f'Shape {{ appearance PBRAppearance {{ baseColor 0.1 0.1 0.1 }} geometry Box {{ size 0.12 0.1 0.08 }} }} '
                f'Camera {{ name "camera" fieldOfView {c["fov"]} width {c["width"]} height {c["height"]} far 30 '
-               f'recognition Recognition {{ maxRange 20 maxObjects 200 occlusion 2 frameThickness 0 }} }} '
+               f'recognition Recognition {{ maxRange 20 maxObjects 400 occlusion 2 frameThickness 0 }} }} '
                f'Display {{ name "hud" width {c["width"]} height {c["height"]} }} ] }}')
     out.append('DEF DIRECTOR Robot { translation -8.5 -7.3 3.3 name "director" controller "hall_director" '
                'supervisor TRUE children [ Camera { name "photo" fieldOfView 1.0 width 1280 height 720 far 40 } ] }')

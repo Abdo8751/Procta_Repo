@@ -1,0 +1,746 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R2S4,phone_in_hand,0.10,0.10,0.673,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S4,phone_in_hand,0.10,0.10,0.557,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S4,phone_in_hand,0.22,0.22,0.564,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S4,phone_in_hand,0.22,0.22,0.472,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S5,phone_in_hand,0.22,0.22,0.499,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R5S2,phone_in_hand,0.22,0.22,0.433,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S3,phone_in_hand,0.29,0.29,0.611,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,0.29,0.29,0.543,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,0.42,0.42,0.682,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,0.48,0.48,0.554,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,0.54,0.54,0.673,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S3,phone_in_hand,0.61,0.61,0.514,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,0.80,0.80,0.584,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,0.93,0.93,0.632,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R5S4,phone_in_hand,0.99,0.99,0.548,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,1.12,1.12,0.545,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S6,phone_in_hand,1.25,1.25,0.548,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S4,phone_in_hand,1.25,1.25,0.664,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R5S4,phone_in_hand,1.38,1.38,0.433,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S5,phone_in_hand,1.63,1.63,0.652,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,1.95,1.95,0.638,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,2.08,2.08,0.552,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S6,phone_in_hand,2.14,2.14,0.523,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,2.27,2.27,0.659,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S5,phone_in_hand,2.34,2.34,0.687,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S6,phone_in_hand,2.34,2.34,0.48,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,2.66,2.66,0.573,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,2.78,2.78,0.596,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S5,phone_in_hand,2.91,2.91,0.514,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,3.04,3.04,0.568,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S6,phone_in_hand,3.23,3.23,0.549,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S6,phone_in_hand,3.36,3.36,0.457,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S5,phone_in_hand,3.55,3.55,0.58,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S6,phone_in_hand,3.55,3.55,0.438,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,3.68,3.68,0.62,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,3.81,3.81,0.498,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S6,phone_in_hand,4.00,4.00,0.548,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S6,phone_in_hand,4.13,4.13,0.515,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S6,phone_in_hand,4.32,4.32,0.342,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S5,phone_in_hand,4.45,4.45,0.514,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R5S5,phone_in_hand,4.45,4.45,0.458,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,4.64,4.64,0.529,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S6,phone_in_hand,4.64,4.64,0.402,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S5,phone_in_hand,4.70,4.70,0.534,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S4,phone_in_hand,4.96,4.96,0.65,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S5,phone_in_hand,5.09,5.09,0.647,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S6,phone_in_hand,5.15,5.15,0.455,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S5,phone_in_hand,5.22,5.22,0.521,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S6,phone_in_hand,5.28,5.28,0.674,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,5.28,5.28,0.589,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,5.34,5.34,0.526,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,5.60,5.60,0.524,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S5,phone_in_hand,5.66,5.66,0.587,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,5.98,5.98,0.544,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S4,phone_in_hand,6.05,6.05,0.519,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R5S3,phone_in_hand,6.11,6.11,0.42,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,6.18,6.18,0.574,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,6.30,6.30,0.558,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S5,phone_in_hand,6.37,6.37,0.553,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S4,phone_in_hand,6.69,6.69,0.534,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,6.82,6.82,0.65,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R5S2,phone_in_hand,7.07,7.07,0.51,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S3,phone_in_hand,7.26,7.26,0.649,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,7.33,7.33,0.67,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S2,phone_in_hand,7.46,7.46,0.439,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S3,phone_in_hand,7.46,7.46,0.542,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S2,phone_in_hand,7.58,7.58,0.511,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R5S1,phone_in_hand,7.58,7.58,0.463,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S3,phone_in_hand,7.65,7.65,0.622,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S1,phone_in_hand,7.65,7.65,0.374,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S3,phone_in_hand,7.97,7.97,0.602,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S2,phone_in_hand,7.97,7.97,0.637,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S4,phone_in_hand,7.97,7.97,0.556,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S1,phone_in_hand,8.16,8.16,0.438,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S3,phone_in_hand,8.16,8.16,0.519,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S2,phone_in_hand,8.48,8.48,0.693,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S2,phone_in_hand,8.74,8.74,0.532,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S2,phone_in_hand,8.93,8.93,0.59,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S3,phone_in_hand,8.99,8.99,0.519,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S2,phone_in_hand,9.06,9.06,0.506,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S3,phone_in_hand,9.06,9.06,0.547,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S2,phone_in_hand,9.12,9.12,0.664,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S3,phone_in_hand,9.25,9.25,0.631,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S2,phone_in_hand,9.44,9.44,0.598,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S1,phone_in_hand,9.50,9.50,0.537,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S2,phone_in_hand,9.57,9.57,0.64,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R5S1,phone_in_hand,9.57,9.57,0.425,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S2,phone_in_hand,9.70,9.70,0.462,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S2,phone_in_hand,9.82,9.82,0.617,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S3,phone_in_hand,9.89,9.89,0.527,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S3,phone_in_hand,10.08,10.08,0.553,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S2,phone_in_hand,10.14,10.14,0.61,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S2,phone_in_hand,10.72,10.72,0.595,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S2,phone_in_hand,10.72,10.72,0.45,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S2,phone_in_hand,10.85,10.85,0.639,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S2,phone_in_hand,10.91,10.91,0.583,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S2,phone_in_hand,10.98,10.98,0.561,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S2,phone_in_hand,11.30,11.30,0.586,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S3,head_turned,11.30,11.30,0.322,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S1,phone_in_hand,11.62,11.62,0.558,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S2,phone_in_hand,11.81,11.81,0.568,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S2,phone_in_hand,11.81,11.81,0.472,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S2,phone_in_hand,11.94,11.94,0.62,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R3S2,phone_in_hand,12.00,12.00,0.528,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R4S3,phone_in_hand,12.00,12.00,0.449,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R2S1,phone_in_hand,12.13,12.13,0.566,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R1S3,phone_in_hand,12.45,12.45,0.544,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R2S4,phone_in_hand,12.45,12.45,0.607,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R2S3,head_turned,12.45,12.45,0.409,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R2S2,phone_in_hand,12.51,12.51,0.555,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R4S3,phone_in_hand,12.64,12.64,0.568,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R2S4,phone_in_hand,12.96,12.96,0.577,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R3S3,phone_in_hand,12.96,12.96,0.515,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R5S3,phone_in_hand,12.96,12.96,0.551,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R3S3,phone_in_hand,13.09,13.09,0.609,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R5S1,phone_in_hand,13.22,13.22,0.567,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R1S3,phone_in_hand,13.28,13.28,0.635,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R2S3,phone_in_hand,13.28,13.28,0.556,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R2S4,phone_in_hand,13.28,13.28,0.488,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R1S3,phone_in_hand,13.79,13.79,0.564,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R4S4,phone_in_hand,13.92,13.92,0.398,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R3S3,phone_in_hand,14.11,14.11,0.595,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R2S2,phone_in_hand,14.18,14.18,0.561,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R4S2,phone_in_hand,14.18,14.18,0.469,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R4S3,phone_in_hand,14.24,14.24,0.557,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R4S4,phone_in_hand,14.30,14.30,0.448,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R3S3,phone_in_hand,14.50,14.50,0.605,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R4S3,phone_in_hand,14.50,14.50,0.519,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R3S3,phone_in_hand,14.69,14.69,0.559,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R3S4,phone_in_hand,14.69,14.69,0.49,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R1S3,phone_in_hand,14.94,14.94,0.583,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R2S2,phone_in_hand,14.94,14.94,0.61,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R4S3,phone_in_hand,14.94,14.94,0.539,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R4S4,phone_in_hand,15.14,15.14,0.484,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R5S4,phone_in_hand,15.14,15.14,0.412,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R3S3,phone_in_hand,15.46,15.46,0.619,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R2S2,phone_in_hand,15.52,15.52,0.542,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R3S4,phone_in_hand,15.52,15.52,0.559,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R4S4,phone_in_hand,15.58,15.58,0.537,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R2S4,phone_in_hand,16.03,16.03,0.673,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R4S3,phone_in_hand,16.10,16.10,0.528,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R1S3,phone_in_hand,16.16,16.16,0.483,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R3S3,phone_in_hand,16.29,16.29,0.626,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R3S4,phone_in_hand,16.48,16.48,0.534,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R1S3,phone_in_hand,16.61,16.61,0.538,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R2S2,phone_in_hand,16.74,16.74,0.493,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (low confidence)
+R3S2,phone_in_hand,16.86,16.86,0.454,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R5S4,phone_in_hand,16.86,16.86,0.468,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R5S1,phone_in_hand,17.06,17.06,0.444,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S3,phone_in_hand,17.12,17.12,0.528,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S5,phone_in_hand,17.18,17.18,0.549,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,17.31,17.31,0.528,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S6,phone_in_hand,17.31,17.31,0.479,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R5S3,phone_in_hand,17.38,17.38,0.521,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,17.50,17.50,0.633,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S5,phone_in_hand,17.57,17.57,0.605,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S5,phone_in_hand,17.57,17.57,0.582,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S6,phone_in_hand,17.63,17.63,0.604,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S5,phone_in_hand,17.76,17.76,0.693,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,17.89,17.89,0.609,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S6,phone_in_hand,18.02,18.02,0.531,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S5,phone_in_hand,18.27,18.27,0.599,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,18.66,18.66,0.573,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,18.72,18.72,0.647,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,18.91,18.91,0.626,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S6,phone_in_hand,18.98,18.98,0.423,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S5,phone_in_hand,19.04,19.04,0.386,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,19.10,19.10,0.626,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S6,phone_in_hand,19.23,19.23,0.641,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,19.36,19.36,0.587,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,19.49,19.49,0.59,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S4,phone_in_hand,19.49,19.49,0.566,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S4,phone_in_hand,19.55,19.55,0.544,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,19.94,19.94,0.624,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S4,phone_in_hand,20.00,20.00,0.524,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S5,phone_in_hand,20.06,20.06,0.568,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R5S4,phone_in_hand,20.06,20.06,0.49,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S4,phone_in_hand,20.26,20.26,0.579,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,20.38,20.38,0.594,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,20.51,20.51,0.62,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S3,phone_in_hand,20.64,20.64,0.492,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S4,phone_in_hand,20.64,20.64,0.588,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S4,phone_in_hand,20.64,20.64,0.454,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,20.70,20.70,0.593,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S3,phone_in_hand,20.70,20.70,0.452,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,20.77,20.77,0.589,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S3,phone_in_hand,21.09,21.09,0.54,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S3,phone_in_hand,21.09,21.09,0.567,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S5,phone_in_hand,21.09,21.09,0.526,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S4,phone_in_hand,21.15,21.15,0.436,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,21.28,21.28,0.578,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S3,phone_in_hand,21.34,21.34,0.566,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S4,phone_in_hand,21.34,21.34,0.467,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S2,phone_in_hand,22.24,22.24,0.548,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S1,phone_in_hand,22.37,22.37,0.505,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S2,phone_in_hand,22.43,22.43,0.589,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S1,head_turned,22.62,22.62,0.583,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R5S3,phone_in_hand,22.75,22.75,0.44,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S2,phone_in_hand,23.26,23.26,0.554,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S2,phone_in_hand,23.33,23.33,0.574,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S1,phone_in_hand,23.52,23.52,0.583,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S2,phone_in_hand,23.97,23.97,0.672,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R5S2,phone_in_hand,23.97,23.97,0.44,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S3,phone_in_hand,24.10,24.10,0.615,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S2,phone_in_hand,24.35,24.35,0.631,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S2,phone_in_hand,24.74,24.74,0.594,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S2,phone_in_hand,25.18,25.18,0.43,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S2,phone_in_hand,25.25,25.25,0.657,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S1,phone_in_hand,25.25,25.25,0.394,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S2,phone_in_hand,25.31,25.31,0.467,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R5S1,head_turned,25.31,25.31,0.322,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S3,phone_in_hand,25.38,25.38,0.526,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S3,phone_in_hand,25.63,25.63,0.646,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S1,phone_in_hand,25.76,25.76,0.522,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S2,phone_in_hand,25.82,25.82,0.614,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S1,phone_in_hand,25.89,25.89,0.559,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S3,phone_in_hand,25.89,25.89,0.645,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R5S1,phone_in_hand,25.95,25.95,0.457,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S1,phone_in_hand,26.02,26.02,0.469,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S2,phone_in_hand,26.08,26.08,0.574,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S3,phone_in_hand,26.14,26.14,0.669,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S2,phone_in_hand,26.34,26.34,0.636,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S2,phone_in_hand,26.40,26.40,0.503,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S2,phone_in_hand,26.46,26.46,0.518,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S3,phone_in_hand,26.53,26.53,0.596,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S2,phone_in_hand,26.66,26.66,0.528,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S2,phone_in_hand,26.72,26.72,0.503,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S2,phone_in_hand,26.91,26.91,0.505,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S2,phone_in_hand,26.91,26.91,0.442,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S1,phone_in_hand,26.98,26.98,0.562,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S3,phone_in_hand,27.10,27.10,0.67,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S3,phone_in_hand,27.36,27.36,0.615,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S1,phone_in_hand,27.42,27.42,0.488,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S2,phone_in_hand,27.62,27.62,0.486,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S4,phone_in_hand,27.68,27.68,0.458,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S3,phone_in_hand,27.87,27.87,0.494,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S3,phone_in_hand,27.94,27.94,0.527,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R5S2,phone_in_hand,27.94,27.94,0.523,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S3,phone_in_hand,28.00,28.00,0.447,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,28.06,28.06,0.662,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S2,phone_in_hand,28.19,28.19,0.391,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S4,phone_in_hand,28.32,28.32,0.435,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S3,phone_in_hand,28.38,28.38,0.559,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S2,phone_in_hand,28.38,28.38,0.598,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S6,phone_in_hand,28.38,28.38,0.442,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R5S3,phone_in_hand,28.45,28.45,0.506,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S5,phone_in_hand,28.51,28.51,0.565,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R5S2,phone_in_hand,28.51,28.51,0.481,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S4,phone_in_hand,28.58,28.58,0.477,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,28.70,28.70,0.62,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S4,phone_in_hand,28.70,28.70,0.543,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S6,phone_in_hand,28.70,28.70,0.539,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,28.83,28.83,0.693,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,28.83,28.83,0.657,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,29.09,29.09,0.659,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S4,phone_in_hand,29.09,29.09,0.51,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R5S4,phone_in_hand,29.09,29.09,0.491,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,29.28,29.28,0.601,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,29.47,29.47,0.693,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,29.54,29.54,0.612,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,29.66,29.66,0.643,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,29.92,29.92,0.54,1.0,6.500,0.000,-2.911,W3_5,RE-OBSERVE R3S5 -> W3_5
+R3S4,phone_in_hand,29.92,29.92,0.582,1.0,6.500,0.000,-2.911,W3_5,RE-OBSERVE R3S5 -> W3_5
+R2S6,phone_in_hand,29.98,29.98,0.538,1.0,6.500,0.000,-2.854,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S6,phone_in_hand,29.98,29.98,0.404,1.0,6.500,0.000,-2.854,W3_5,RE-OBSERVE R3S5 -> W3_5
+R5S4,phone_in_hand,30.05,30.05,0.471,1.0,6.500,0.000,-2.796,W3_5,RE-OBSERVE R3S5 -> W3_5
+R1S5,phone_in_hand,30.18,30.18,0.532,1.0,6.500,0.000,-2.681,W3_5,RE-OBSERVE R3S5 -> W3_5
+R2S4,phone_in_hand,30.24,30.24,0.633,1.0,6.500,0.000,-2.623,W3_5,RE-OBSERVE R3S5 -> W3_5
+R2S6,phone_in_hand,30.24,30.24,0.528,1.0,6.500,0.000,-2.623,W3_5,RE-OBSERVE R3S5 -> W3_5
+R1S4,phone_in_hand,30.37,30.37,0.572,1.0,6.500,0.000,-2.508,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S6,phone_in_hand,30.43,30.43,0.435,1.0,6.500,0.000,-2.450,W3_5,RE-OBSERVE R3S5 -> W3_5
+R2S5,phone_in_hand,30.50,30.50,0.424,1.0,6.500,0.000,-2.393,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S4,phone_in_hand,30.56,30.56,0.46,1.0,6.500,0.000,-2.335,W3_5,RE-OBSERVE R3S5 -> W3_5
+R1S4,phone_in_hand,30.69,30.69,0.554,1.0,6.500,0.000,-2.220,W3_5,RE-OBSERVE R3S5 -> W3_5
+R2S4,phone_in_hand,30.94,30.94,0.693,1.0,6.500,0.000,-1.990,W3_5,RE-OBSERVE R3S5 -> W3_5
+R1S4,phone_in_hand,31.07,31.07,0.622,1.0,6.500,-0.012,-1.874,W3_5,RE-OBSERVE R3S5 -> W3_5
+R2S4,phone_in_hand,31.33,31.33,0.567,1.0,6.500,-0.163,-1.644,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S6,phone_in_hand,31.33,31.33,0.412,1.0,6.500,-0.163,-1.644,W3_5,RE-OBSERVE R3S5 -> W3_5
+R2S5,phone_in_hand,31.78,31.78,0.553,1.0,6.500,-0.559,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R3S6,phone_in_hand,31.84,31.84,0.47,1.0,6.500,-0.617,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R1S4,phone_in_hand,31.97,31.97,0.637,1.0,6.500,-0.732,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R1S5,phone_in_hand,32.10,32.10,0.467,1.0,6.500,-0.847,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R2S4,phone_in_hand,32.10,32.10,0.654,1.0,6.500,-0.847,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R2S5,phone_in_hand,32.16,32.16,0.585,1.0,6.500,-0.905,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S6,phone_in_hand,32.16,32.16,0.379,1.0,6.500,-0.905,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R2S4,phone_in_hand,32.22,32.22,0.542,1.0,6.500,-0.963,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R2S5,phone_in_hand,32.48,32.48,0.545,1.0,6.500,-1.193,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S4,phone_in_hand,32.48,32.48,0.493,1.0,6.500,-1.193,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R2S4,phone_in_hand,32.61,32.61,0.612,1.0,6.500,-1.308,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R2S4,phone_in_hand,32.74,32.74,0.496,1.0,6.500,-1.423,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R3S4,phone_in_hand,32.74,32.74,0.452,1.0,6.500,-1.423,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S4,phone_in_hand,32.93,32.93,0.537,1.0,6.500,-1.596,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R3S5,phone_in_hand,32.99,32.99,0.556,1.0,6.500,-1.654,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R2S4,phone_in_hand,33.06,33.06,0.563,1.0,6.500,-1.711,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R1S5,phone_in_hand,33.12,33.12,0.625,1.0,6.500,-1.769,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R2S4,phone_in_hand,33.18,33.18,0.635,1.0,6.500,-1.827,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R5S4,phone_in_hand,33.18,33.18,0.435,1.0,6.500,-1.827,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R5S6,phone_in_hand,33.95,33.95,0.408,1.0,6.500,-2.482,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R1S5,phone_in_hand,34.08,34.08,0.649,1.0,6.500,-2.597,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S5,phone_in_hand,34.27,34.27,0.449,1.0,6.500,-2.770,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S4,phone_in_hand,34.53,34.53,0.468,1.0,6.500,-3.000,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R1S5,phone_in_hand,34.59,34.59,0.546,1.0,6.500,-3.058,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R2S4,phone_in_hand,34.59,34.59,0.578,1.0,6.500,-3.058,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S3,phone_in_hand,34.66,34.66,0.5,1.0,6.500,-3.116,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R1S5,phone_in_hand,34.78,34.78,0.668,1.0,6.500,-3.231,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S6,phone_in_hand,34.85,34.85,0.519,1.0,6.500,-3.288,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R1S5,phone_in_hand,34.91,34.91,0.555,1.0,6.500,-3.346,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S3,phone_in_hand,34.98,34.98,0.454,1.0,6.500,-3.404,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S4,phone_in_hand,35.04,35.04,0.454,1.0,6.500,-3.461,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R2S4,phone_in_hand,35.10,35.10,0.659,1.0,6.500,-3.519,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R2S6,phone_in_hand,35.17,35.17,0.592,1.0,6.500,-3.576,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S6,phone_in_hand,35.23,35.23,0.542,1.0,6.500,-3.634,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R2S5,phone_in_hand,35.49,35.49,0.627,1.0,6.500,-3.864,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R3S6,phone_in_hand,35.49,35.49,0.547,1.0,6.500,-3.864,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S6,phone_in_hand,35.55,35.55,0.565,1.0,6.500,-3.922,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R1S5,phone_in_hand,35.68,35.68,0.629,1.0,6.500,-4.037,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R2S4,phone_in_hand,35.74,35.74,0.555,1.0,6.500,-4.095,-1.571,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S5,phone_in_hand,35.81,35.81,0.641,1.0,6.500,-4.100,-1.600,W3_5,RE-OBSERVE R3S5 -> W3_5
+R1S5,phone_in_hand,35.87,35.87,0.617,1.0,6.500,-4.100,-1.657,W3_5,RE-OBSERVE R3S5 -> W3_5
+R2S4,phone_in_hand,36.06,36.06,0.657,1.0,6.500,-4.100,-1.830,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S4,phone_in_hand,36.06,36.06,0.463,1.0,6.500,-4.100,-1.830,W3_5,RE-OBSERVE R3S5 -> W3_5
+R5S3,phone_in_hand,36.06,36.06,0.473,1.0,6.500,-4.100,-1.830,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S6,phone_in_hand,36.19,36.19,0.464,1.0,6.500,-4.100,-1.945,W3_5,RE-OBSERVE R3S5 -> W3_5
+R5S3,phone_in_hand,36.19,36.19,0.372,1.0,6.500,-4.100,-1.945,W3_5,RE-OBSERVE R3S5 -> W3_5
+R2S5,phone_in_hand,36.26,36.26,0.643,1.0,6.500,-4.100,-2.003,W3_5,RE-OBSERVE R3S5 -> W3_5
+R1S5,phone_in_hand,36.38,36.38,0.581,1.0,6.500,-4.100,-2.118,W3_5,RE-OBSERVE R3S5 -> W3_5
+R3S5,phone_in_hand,36.51,36.51,0.621,1.0,6.500,-4.100,-2.233,W3_5,RE-OBSERVE R3S5 -> W3_5
+R3S4,phone_in_hand,36.58,36.58,0.474,1.0,6.500,-4.100,-2.291,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S5,phone_in_hand,36.58,36.58,0.517,1.0,6.500,-4.100,-2.291,W3_5,RE-OBSERVE R3S5 -> W3_5
+R2S4,phone_in_hand,36.70,36.70,0.647,1.0,6.500,-4.100,-2.406,W3_5,RE-OBSERVE R3S5 -> W3_5
+R2S5,phone_in_hand,36.83,36.83,0.633,1.0,6.500,-4.100,-2.521,W3_5,RE-OBSERVE R3S5 -> W3_5
+R3S4,phone_in_hand,36.90,36.90,0.484,1.0,6.500,-4.100,-2.579,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S4,phone_in_hand,36.90,36.90,0.493,1.0,6.500,-4.100,-2.579,W3_5,RE-OBSERVE R3S5 -> W3_5
+R1S5,phone_in_hand,36.96,36.96,0.519,1.0,6.500,-4.100,-2.636,W3_5,RE-OBSERVE R3S5 -> W3_5
+R1S5,phone_in_hand,37.09,37.09,0.424,1.0,6.500,-4.100,-2.752,W3_5,RE-OBSERVE R3S5 -> W3_5
+R3S4,phone_in_hand,37.15,37.15,0.522,1.0,6.500,-4.100,-2.809,W3_5,RE-OBSERVE R3S5 -> W3_5
+R1S5,phone_in_hand,37.28,37.28,0.693,1.0,6.442,-4.100,-2.924,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S4,phone_in_hand,37.28,37.28,0.418,1.0,6.442,-4.100,-2.924,W3_5,RE-OBSERVE R3S5 -> W3_5
+R5S5,phone_in_hand,37.28,37.28,0.43,1.0,6.442,-4.100,-2.924,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S2,phone_in_hand,37.41,37.41,0.407,1.0,6.361,-4.100,-3.040,W3_5,RE-OBSERVE R3S5 -> W3_5
+R3S6,phone_in_hand,37.47,37.47,0.641,1.0,6.312,-4.100,-3.097,W3_5,RE-OBSERVE R3S5 -> W3_5
+R5S3,phone_in_hand,37.47,37.47,0.36,1.0,6.312,-4.100,-3.097,W3_5,RE-OBSERVE R3S5 -> W3_5
+R3S4,phone_in_hand,37.66,37.66,0.491,1.0,6.142,-4.100,-3.142,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S4,phone_in_hand,37.86,37.86,0.472,1.0,5.969,-4.100,-3.142,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S4,phone_in_hand,38.11,38.11,0.477,1.0,5.739,-4.100,-3.142,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S6,phone_in_hand,38.30,38.30,0.592,1.0,5.566,-4.100,-3.142,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S4,phone_in_hand,38.43,38.43,0.52,1.0,5.451,-4.100,-3.142,W3_5,RE-OBSERVE R3S5 -> W3_5
+R2S5,phone_in_hand,38.56,38.56,0.665,1.0,5.336,-4.100,-3.142,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S6,phone_in_hand,38.56,38.56,0.568,1.0,5.336,-4.100,-3.142,W3_5,RE-OBSERVE R3S5 -> W3_5
+R3S6,phone_in_hand,38.88,38.88,0.623,1.0,5.048,-4.100,-3.142,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S6,phone_in_hand,39.20,39.20,0.663,1.0,4.760,-4.100,-3.142,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S5,phone_in_hand,39.26,39.26,0.517,1.0,4.721,-4.100,-3.142,W3_5,RE-OBSERVE R3S5 -> W3_5
+R5S2,head_turned,39.26,39.26,0.536,1.0,4.721,-4.100,-3.142,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S6,phone_in_hand,39.33,39.33,0.529,1.0,4.664,-4.100,-3.142,W3_5,RE-OBSERVE R3S5 -> W3_5
+R5S3,phone_in_hand,39.52,39.52,0.382,1.0,4.491,-4.100,-3.142,W3_5,RE-OBSERVE R3S5 -> W3_5
+R3S4,phone_in_hand,39.90,39.90,0.479,1.0,4.145,-4.100,-3.142,W3_5,RE-OBSERVE R3S5 -> W3_5
+R5S6,phone_in_hand,39.90,39.90,0.556,1.0,4.145,-4.100,-3.142,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S4,phone_in_hand,40.03,40.03,0.528,1.0,4.030,-4.100,-3.142,W3_5,RE-OBSERVE R3S5 -> W3_5
+R5S3,phone_in_hand,40.10,40.10,0.493,1.0,3.972,-4.100,-3.142,W3_5,RE-OBSERVE R3S5 -> W3_5
+R3S5,phone_in_hand,40.22,40.22,0.584,1.0,3.857,-4.100,-3.142,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S4,phone_in_hand,40.22,40.22,0.603,1.0,3.857,-4.100,-3.142,W3_5,RE-OBSERVE R3S5 -> W3_5
+R5S3,phone_in_hand,40.29,40.29,0.365,1.0,3.800,-4.100,-3.142,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S4,phone_in_hand,41.18,41.18,0.589,1.0,3.000,-4.100,-3.142,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S4,phone_in_hand,41.31,41.31,0.611,1.0,2.914,-4.100,-3.142,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S5,phone_in_hand,42.59,42.59,0.668,1.0,1.799,-4.100,-3.142,W3_5,RE-OBSERVE R3S5 -> W3_5
+R3S4,phone_in_hand,43.10,43.10,0.693,1.0,1.338,-4.100,-3.142,W3_5,RE-OBSERVE R3S5 -> W3_5
+R4S4,phone_in_hand,44.58,44.58,0.621,1.0,1.250,-4.100,-3.142,W3_5,RE-OBSERVE watching R3S5
+R2S3,phone_in_hand,44.83,44.83,0.526,1.0,1.250,-4.100,-3.142,W3_5,RE-OBSERVE watching R3S5
+R4S4,phone_in_hand,45.15,45.15,0.545,1.0,1.250,-4.100,-3.142,W3_5,RE-OBSERVE watching R3S5
+R4S4,phone_in_hand,45.28,45.28,0.673,1.0,1.250,-4.100,-3.142,W3_5,RE-OBSERVE watching R3S5
+R4S4,phone_in_hand,45.47,45.47,0.615,1.0,1.250,-4.100,-3.142,W3_5,RE-OBSERVE watching R3S5
+R4S4,head_turned,45.66,45.66,0.252,1.0,1.250,-4.100,-3.142,W3_5,RE-OBSERVE watching R3S5
+R3S4,phone_in_hand,45.98,45.98,0.535,1.0,1.250,-4.100,-3.142,W3_5,RE-OBSERVE watching R3S5
+R4S4,phone_in_hand,46.69,46.69,0.625,1.0,1.250,-4.100,-3.142,W3_5,RE-OBSERVE watching R3S5
+R4S4,phone_in_hand,46.82,46.82,0.666,1.0,1.250,-4.100,-3.142,W3_5,RE-OBSERVE watching R3S5
+R3S4,phone_in_hand,46.88,46.88,0.598,1.0,1.250,-4.100,-3.142,W3_5,RE-OBSERVE watching R3S5
+R4S4,phone_in_hand,47.58,47.58,0.566,1.0,1.250,-4.100,-3.142,W3_5,RE-OBSERVE watching R3S5
+R4S4,phone_in_hand,47.97,47.97,0.53,1.0,1.250,-4.100,-3.142,W3_5,RE-OBSERVE watching R3S5
+R5S3,phone_in_hand,48.67,48.67,0.55,1.0,1.250,-4.100,-3.142,walking,REJECTED R3S5 hands_below_desk
+R3S2,phone_in_hand,48.74,48.74,0.531,1.0,1.250,-4.100,-3.142,walking,REJECTED R3S5 hands_below_desk
+R5S4,phone_in_hand,48.86,48.86,0.573,1.0,1.250,-4.100,-3.142,walking,REJECTED R3S5 hands_below_desk
+R4S4,phone_in_hand,48.93,48.93,0.625,1.0,1.250,-4.100,-3.142,walking,REJECTED R3S5 hands_below_desk
+R4S4,phone_in_hand,49.06,49.06,0.622,1.0,1.250,-4.100,-3.142,walking,REJECTED R3S5 hands_below_desk
+R4S5,phone_in_hand,49.06,49.06,0.64,1.0,1.250,-4.100,-3.142,walking,REJECTED R3S5 hands_below_desk
+R4S5,phone_in_hand,49.76,49.76,0.61,1.0,1.250,-4.100,-3.142,walking,REJECTED R3S5 hands_below_desk
+R4S6,phone_in_hand,49.95,49.95,0.499,1.0,1.250,-4.100,-3.113,P0,OBSERVE pause: R4S5 (not confirmed before leaving)
+R4S5,phone_in_hand,50.34,50.34,0.542,1.0,1.250,-4.100,-3.113,P0,OBSERVE pause: R4S5 (not confirmed before leaving)
+R5S3,phone_in_hand,50.91,50.91,0.526,1.0,1.250,-4.100,-3.113,P0,OBSERVE pause: R4S5 (not confirmed before leaving)
+R5S4,phone_in_hand,51.49,51.49,0.628,1.0,1.250,-4.100,-3.113,P0,OBSERVE pause: R4S5 (not confirmed before leaving)
+R5S5,phone_in_hand,51.49,51.49,0.606,1.0,1.250,-4.100,-3.113,P0,OBSERVE pause: R4S5 (not confirmed before leaving)
+R4S4,phone_in_hand,51.68,51.68,0.61,1.0,1.250,-4.100,-3.113,P0,OBSERVE pause: R4S5 (not confirmed before leaving)
+R5S4,phone_in_hand,51.68,51.68,0.464,1.0,1.250,-4.100,-3.113,P0,OBSERVE pause: R4S5 (not confirmed before leaving)
+R4S5,phone_in_hand,52.19,52.19,0.612,1.0,1.250,-4.100,-3.113,P0,OBSERVE pause: R4S5 (not confirmed before leaving)
+R5S4,phone_in_hand,52.77,52.77,0.583,1.0,1.250,-4.100,-3.113,P0,OBSERVE pause: R4S5 (not confirmed before leaving)
+R4S4,phone_in_hand,53.02,53.02,0.643,1.0,1.250,-4.100,-3.113,P0,OBSERVE pause: R4S5 (not confirmed before leaving)
+R5S3,phone_in_hand,53.15,53.15,0.515,1.0,1.250,-4.100,-3.113,P0,OBSERVE pause: R4S5 (not confirmed before leaving)
+R5S5,phone_in_hand,53.28,53.28,0.528,1.0,1.250,-4.100,-3.113,P0,OBSERVE pause: R4S5 (not confirmed before leaving)
+R4S4,phone_in_hand,53.47,53.47,0.552,1.0,1.250,-4.100,-3.113,P0,OBSERVE pause: R4S5 (not confirmed before leaving)
+R4S5,phone_in_hand,53.54,53.54,0.604,1.0,1.250,-4.100,-3.113,P0,OBSERVE pause: R4S5 (not confirmed before leaving)
+R4S4,phone_in_hand,53.66,53.66,0.523,1.0,1.250,-4.100,-3.113,P0,OBSERVE pause: R4S5 (not confirmed before leaving)
+R4S5,phone_in_hand,53.79,53.79,0.58,1.0,1.250,-4.100,-3.113,P0,OBSERVE pause: R4S5 (not confirmed before leaving)
+R4S4,phone_in_hand,53.98,53.98,0.504,1.0,1.250,-4.100,-3.113,P0,OBSERVE pause: R4S5 (not confirmed before leaving)
+R4S5,phone_in_hand,54.30,54.30,0.638,1.0,1.250,-4.100,-3.113,P0,OBSERVE pause: R4S5 (not confirmed before leaving)
+R5S3,phone_in_hand,54.30,54.30,0.569,1.0,1.250,-4.100,-3.113,P0,OBSERVE pause: R4S5 (not confirmed before leaving)
+R4S4,phone_in_hand,54.88,54.88,0.581,1.0,1.194,-4.100,-3.142,W4_5,RE-OBSERVE R4S5 -> W4_5
+R4S5,phone_in_hand,54.88,54.88,0.843,1.0,1.194,-4.100,-3.142,W4_5,RE-OBSERVE R4S5 -> W4_5
+R5S5,phone_in_hand,55.14,55.14,0.557,1.0,0.963,-4.100,-3.142,W4_5,RE-OBSERVE R4S5 -> W4_5
+R4S5,phone_in_hand,55.33,55.33,0.613,1.0,0.791,-4.100,-3.142,W4_5,RE-OBSERVE R4S5 -> W4_5
+R5S5,phone_in_hand,55.71,55.71,0.693,1.0,0.445,-4.100,-3.142,W4_5,RE-OBSERVE R4S5 -> W4_5
+R4S5,phone_in_hand,56.10,56.10,0.58,1.0,0.099,-4.100,-3.142,W4_5,RE-OBSERVE R4S5 -> W4_5
+R4S4,phone_in_hand,56.16,56.16,0.673,1.0,0.042,-4.100,-3.142,W4_5,RE-OBSERVE R4S5 -> W4_5
+R4S4,phone_in_hand,56.42,56.42,0.678,1.0,-0.189,-4.100,-3.142,W4_5,RE-OBSERVE R4S5 -> W4_5
+R4S5,phone_in_hand,56.67,56.67,0.564,1.0,-0.419,-4.100,-3.142,W4_5,RE-OBSERVE R4S5 -> W4_5
+R4S5,phone_in_hand,56.86,56.86,0.968,1.0,-0.500,-4.100,-3.142,W4_5,RE-OBSERVE watching R4S5
+R5S4,phone_in_hand,56.99,56.99,0.578,1.0,-0.500,-4.100,-3.142,W4_5,RE-OBSERVE watching R4S5
+R4S4,phone_in_hand,57.06,57.06,0.582,1.0,-0.500,-4.100,-3.142,W4_5,RE-OBSERVE watching R4S5
+R4S4,phone_in_hand,57.18,57.18,0.611,1.0,-0.500,-4.100,-3.142,W4_5,RE-OBSERVE watching R4S5
+R5S4,phone_in_hand,57.25,57.25,0.655,1.0,-0.500,-4.100,-3.142,W4_5,RE-OBSERVE watching R4S5
+R4S4,phone_in_hand,57.44,57.44,0.501,1.0,-0.500,-4.100,-3.142,W4_5,RE-OBSERVE watching R4S5
+R4S5,phone_in_hand,57.63,57.63,0.541,1.0,-0.500,-4.100,-3.142,W4_5,RE-OBSERVE watching R4S5
+R4S5,phone_in_hand,57.82,57.82,0.418,1.0,-0.500,-4.100,-3.142,W4_5,RE-OBSERVE watching R4S5
+R4S4,phone_in_hand,58.14,58.14,0.569,1.0,-0.500,-4.100,-3.142,W4_5,RE-OBSERVE watching R4S5
+R4S5,phone_in_hand,58.46,58.46,0.616,1.0,-0.500,-4.100,-3.142,W4_5,RE-OBSERVE watching R4S5
+R4S5,phone_in_hand,58.66,58.66,0.647,1.0,-0.500,-4.100,-3.142,W4_5,RE-OBSERVE watching R4S5
+R4S4,phone_in_hand,59.04,59.04,0.622,1.0,-0.500,-4.100,-3.142,W4_5,RE-OBSERVE watching R4S5
+R4S4,phone_in_hand,59.30,59.30,0.57,1.0,-0.500,-4.100,-3.142,W4_5,RE-OBSERVE watching R4S5
+R4S4,phone_in_hand,59.49,59.49,0.57,1.0,-0.500,-4.100,-3.142,W4_5,RE-OBSERVE watching R4S5
+R4S4,phone_in_hand,59.62,59.62,0.693,1.0,-0.500,-4.100,-3.142,W4_5,RE-OBSERVE watching R4S5
+R4S4,phone_in_hand,60.00,60.00,0.575,1.0,-0.500,-4.100,-3.142,W4_5,RE-OBSERVE watching R4S5
+R5S4,phone_in_hand,60.26,60.26,0.628,1.0,-0.500,-4.100,-3.142,W4_5,RE-OBSERVE watching R4S5
+R4S4,phone_in_hand,60.51,60.51,0.58,1.0,-0.500,-4.100,-3.142,W4_5,RE-OBSERVE watching R4S5
+R5S4,phone_in_hand,60.51,60.51,0.537,1.0,-0.500,-4.100,-3.142,W4_5,RE-OBSERVE watching R4S5
+R4S4,phone_in_hand,60.90,60.90,0.615,1.0,-0.500,-4.100,-3.142,W4_5,RE-OBSERVE watching R4S5
+R4S5,phone_in_hand,61.02,61.02,0.59,1.0,-0.500,-4.100,-3.142,W4_5,RE-OBSERVE watching R4S5
+R5S4,phone_in_hand,61.09,61.09,0.556,1.0,-0.500,-4.100,-3.142,W4_5,RE-OBSERVE watching R4S5
+R5S4,phone_in_hand,61.47,61.47,0.628,1.0,-0.500,-4.100,-3.142,W4_5,RE-OBSERVE watching R4S5
+R4S4,phone_in_hand,61.73,61.73,0.612,1.0,-0.500,-4.100,-3.142,W4_5,RE-OBSERVE watching R4S5
+R5S4,phone_in_hand,61.98,61.98,0.664,1.0,-0.500,-4.100,-3.142,W4_5,RE-OBSERVE watching R4S5
+R4S4,phone_in_hand,62.50,62.50,0.66,1.0,-0.500,-4.100,-3.142,walking,REJECTED R4S5 hands_below_desk
+R5S3,phone_in_hand,62.50,62.50,0.52,1.0,-0.500,-4.100,-3.142,walking,REJECTED R4S5 hands_below_desk
+R4S2,head_turned,62.56,62.56,0.519,1.0,-0.500,-4.100,-3.142,walking,REJECTED R4S5 hands_below_desk
+R5S4,phone_in_hand,62.69,62.69,0.693,1.0,-0.500,-4.100,-3.142,walking,REJECTED R4S5 hands_below_desk
+R5S3,phone_in_hand,62.75,62.75,0.54,1.0,-0.500,-4.100,-3.142,walking,REJECTED R4S5 hands_below_desk
+R5S3,phone_in_hand,63.07,63.07,0.526,1.0,-0.500,-4.100,-3.142,walking,REJECTED R4S5 hands_below_desk
+R5S6,phone_in_hand,64.48,64.48,0.612,1.0,-0.500,-4.100,-2.623,walking,PATROL -> P0 (overview)
+R4S6,phone_in_hand,66.08,66.08,0.693,1.0,-0.500,-4.100,-1.183,walking,PATROL -> P0 (overview)
+R1S5,phone_in_hand,66.59,66.59,0.517,1.0,-0.500,-4.100,-0.722,walking,PATROL -> P0 (overview)
+R2S4,phone_in_hand,66.98,66.98,0.512,1.0,-0.500,-4.100,-0.377,walking,PATROL -> P0 (overview)
+R4S5,phone_in_hand,67.10,67.10,0.599,1.0,-0.461,-4.100,-0.262,walking,PATROL -> P0 (overview)
+R2S4,phone_in_hand,67.17,67.17,0.589,1.0,-0.428,-4.100,-0.204,walking,PATROL -> P0 (overview)
+R3S4,phone_in_hand,67.17,67.17,0.564,1.0,-0.428,-4.100,-0.204,walking,PATROL -> P0 (overview)
+R4S4,phone_in_hand,67.36,67.36,0.514,1.0,-0.294,-4.100,-0.031,walking,PATROL -> P0 (overview)
+R3S3,phone_in_hand,67.42,67.42,0.463,1.0,-0.238,-4.100,0.000,walking,PATROL -> P0 (overview)
+R5S3,phone_in_hand,67.42,67.42,0.551,1.0,-0.238,-4.100,0.000,walking,PATROL -> P0 (overview)
+R4S3,phone_in_hand,67.62,67.62,0.535,1.0,-0.065,-4.100,0.000,walking,PATROL -> P0 (overview)
+R2S2,phone_in_hand,67.68,67.68,0.535,1.0,-0.008,-4.100,0.000,walking,PATROL -> P0 (overview)
+R3S3,phone_in_hand,67.74,67.74,0.446,1.0,0.050,-4.100,0.000,walking,PATROL -> P0 (overview)
+R3S4,phone_in_hand,67.74,67.74,0.558,1.0,0.050,-4.100,0.000,walking,PATROL -> P0 (overview)
+R4S1,head_turned,67.74,67.74,0.404,1.0,0.050,-4.100,0.000,walking,PATROL -> P0 (overview)
+R4S4,phone_in_hand,67.74,67.74,0.591,1.0,0.050,-4.100,0.000,walking,PATROL -> P0 (overview)
+R4S4,phone_in_hand,67.87,67.87,0.68,1.0,0.165,-4.100,0.000,walking,PATROL -> P0 (overview)
+R4S3,phone_in_hand,68.00,68.00,0.588,1.0,0.280,-4.100,0.000,walking,PATROL -> P0 (overview)
+R4S4,phone_in_hand,68.00,68.00,0.565,1.0,0.280,-4.100,0.000,walking,PATROL -> P0 (overview)
+R3S4,phone_in_hand,68.06,68.06,0.627,1.0,0.338,-4.100,0.000,walking,PATROL -> P0 (overview)
+R3S2,head_turned,68.13,68.13,0.554,1.0,0.396,-4.100,0.000,walking,PATROL -> P0 (overview)
+R3S5,phone_in_hand,68.13,68.13,0.657,1.0,0.396,-4.100,0.000,walking,PATROL -> P0 (overview)
+R3S4,head_turned,68.19,68.19,0.675,1.0,0.453,-4.100,0.000,walking,PATROL -> P0 (overview)
+R2S4,phone_in_hand,68.64,68.64,0.624,1.0,0.856,-4.100,0.000,walking,PATROL -> P0 (overview)
+R1S6,phone_in_hand,68.90,68.90,0.486,1.0,1.087,-4.100,0.000,walking,PATROL -> P0 (overview)
+R1S6,phone_in_hand,69.15,69.15,0.535,1.0,1.308,-4.100,0.000,walking,PATROL -> P0 (overview)
+R1S5,phone_in_hand,69.28,69.28,0.596,1.0,1.423,-4.100,0.000,walking,PATROL -> P0 (overview)
+R1S6,phone_in_hand,69.28,69.28,0.571,1.0,1.423,-4.100,0.000,walking,PATROL -> P0 (overview)
+R2S6,phone_in_hand,69.34,69.34,0.608,1.0,1.480,-4.100,0.000,walking,PATROL -> P0 (overview)
+R1S6,phone_in_hand,69.41,69.41,0.553,1.0,1.538,-4.100,0.000,walking,PATROL -> P0 (overview)
+R1S6,phone_in_hand,69.54,69.54,0.486,1.0,1.653,-4.100,0.000,walking,PATROL -> P0 (overview)
+R1S6,phone_in_hand,69.66,69.66,0.585,1.0,1.768,-4.100,0.000,walking,PATROL -> P0 (overview)
+R2S6,phone_in_hand,71.39,71.39,0.693,1.0,3.259,-4.100,0.000,walking,PATROL -> P0 (overview)
+R1S3,phone_in_hand,74.27,74.27,0.693,1.0,5.816,-4.100,0.000,walking,PATROL -> P0 (overview)
+R2S4,head_turned,75.68,75.68,0.919,1.0,6.500,-4.100,0.547,walking,PATROL -> P0 (overview)
+R2S4,phone_in_hand,75.74,75.74,0.589,1.0,6.500,-4.100,0.605,walking,PATROL -> P0 (overview)
+R1S4,phone_in_hand,75.81,75.81,0.587,1.0,6.500,-4.100,0.662,walking,PATROL -> P0 (overview)
+R1S5,phone_in_hand,75.87,75.87,0.643,1.0,6.500,-4.100,0.720,walking,PATROL -> P0 (overview)
+R1S4,phone_in_hand,75.94,75.94,0.527,1.0,6.500,-4.100,0.778,walking,PATROL -> P0 (overview)
+R2S2,phone_in_hand,76.00,76.00,0.493,1.0,6.500,-4.100,0.835,walking,PATROL -> P0 (overview)
+R1S5,phone_in_hand,76.06,76.06,0.565,1.0,6.500,-4.100,0.893,walking,PATROL -> P0 (overview)
+R1S5,phone_in_hand,76.19,76.19,0.568,1.0,6.500,-4.100,1.008,walking,PATROL -> P0 (overview)
+R2S4,phone_in_hand,76.32,76.32,0.664,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R5S4,phone_in_hand,76.45,76.45,0.421,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R4S4,phone_in_hand,76.58,76.58,0.501,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R1S5,phone_in_hand,76.64,76.64,0.66,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R2S2,phone_in_hand,76.70,76.70,0.506,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R3S5,phone_in_hand,76.90,76.90,0.669,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R3S3,phone_in_hand,76.96,76.96,0.5,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R3S4,phone_in_hand,76.96,76.96,0.453,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R1S5,phone_in_hand,77.02,77.02,0.631,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R1S5,phone_in_hand,77.15,77.15,0.648,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R3S3,phone_in_hand,77.15,77.15,0.478,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R2S5,phone_in_hand,77.28,77.28,0.648,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R2S4,phone_in_hand,77.41,77.41,0.467,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R3S3,phone_in_hand,77.41,77.41,0.542,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R1S5,phone_in_hand,77.47,77.47,0.559,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R1S4,phone_in_hand,77.54,77.54,0.583,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R2S5,phone_in_hand,77.73,77.73,0.603,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R4S5,phone_in_hand,77.73,77.73,0.607,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R2S4,phone_in_hand,77.98,77.98,0.594,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R2S4,phone_in_hand,78.30,78.30,0.607,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R3S4,phone_in_hand,78.30,78.30,0.508,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R1S5,phone_in_hand,78.43,78.43,0.531,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R2S4,phone_in_hand,78.43,78.43,0.582,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R3S3,phone_in_hand,78.43,78.43,0.553,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R4S4,phone_in_hand,78.62,78.62,0.482,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R2S4,phone_in_hand,78.69,78.69,0.521,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R1S5,phone_in_hand,78.75,78.75,0.617,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R1S4,phone_in_hand,78.82,78.82,0.598,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R2S4,phone_in_hand,78.88,78.88,0.525,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R3S5,phone_in_hand,78.88,78.88,0.561,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R4S4,phone_in_hand,79.20,79.20,0.55,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R2S4,phone_in_hand,79.26,79.26,0.674,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R2S5,phone_in_hand,79.26,79.26,0.588,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R4S4,phone_in_hand,79.39,79.39,0.491,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R3S2,phone_in_hand,79.46,79.46,0.483,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R5S1,head_turned,79.52,79.52,0.315,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R3S3,phone_in_hand,79.65,79.65,0.451,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R1S5,phone_in_hand,79.71,79.71,0.596,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R4S3,phone_in_hand,79.71,79.71,0.528,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R3S5,phone_in_hand,79.78,79.78,0.595,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R4S5,phone_in_hand,79.78,79.78,0.774,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R2S2,phone_in_hand,79.84,79.84,0.57,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R5S1,phone_in_hand,79.84,79.84,0.408,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R1S5,phone_in_hand,79.90,79.90,0.657,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R1S5,phone_in_hand,80.16,80.16,0.655,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R4S4,phone_in_hand,80.35,80.35,0.547,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R1S5,phone_in_hand,80.42,80.42,0.467,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R2S4,phone_in_hand,80.54,80.54,0.614,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R2S5,phone_in_hand,80.67,80.67,0.553,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R5S1,phone_in_hand,80.67,80.67,0.365,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R2S4,phone_in_hand,80.74,80.74,0.547,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R4S4,phone_in_hand,80.80,80.80,0.499,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R2S5,phone_in_hand,80.99,80.99,0.597,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R3S2,phone_in_hand,80.99,80.99,0.49,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R1S5,phone_in_hand,81.06,81.06,0.566,1.0,6.500,-4.100,1.008,P0,OBSERVE pause: R2S4 (not confirmed before leaving)
+R1S5,phone_in_hand,81.38,81.38,0.595,1.0,6.500,-4.100,1.152,walking,PATROL -> P0
+R2S4,phone_in_hand,81.38,81.38,0.627,1.0,6.500,-4.100,1.152,walking,PATROL -> P0
+R1S4,phone_in_hand,81.44,81.44,0.482,1.0,6.500,-4.100,1.210,walking,PATROL -> P0
+R1S5,phone_in_hand,81.50,81.50,0.418,1.0,6.500,-4.088,1.267,walking,PATROL -> P0
+R1S4,phone_in_hand,81.70,81.70,0.547,1.0,6.500,-3.983,1.440,walking,PATROL -> P0
+R2S5,phone_in_hand,81.70,81.70,0.513,1.0,6.500,-3.983,1.440,walking,PATROL -> P0
+R1S4,phone_in_hand,81.89,81.89,0.644,1.0,6.500,-3.829,1.571,walking,PATROL -> P0
+R1S5,phone_in_hand,81.89,81.89,0.58,1.0,6.500,-3.829,1.571,walking,PATROL -> P0
+R3S2,head_turned,82.08,82.08,0.375,1.0,6.500,-3.656,1.571,walking,PATROL -> P0
+R2S4,phone_in_hand,82.14,82.14,0.583,1.0,6.500,-3.598,1.571,walking,PATROL -> P0
+R2S2,phone_in_hand,83.94,83.94,0.577,1.0,6.500,-2.021,1.571,walking,PATROL -> P0
+R1S3,phone_in_hand,84.00,84.00,0.615,1.0,6.500,-1.964,1.571,walking,PATROL -> P0
+R1S2,head_turned,84.32,84.32,0.38,1.0,6.500,-1.676,1.571,walking,PATROL -> P0
+R2S2,phone_in_hand,84.45,84.45,0.579,1.0,6.500,-1.560,1.571,walking,PATROL -> P0
+R2S1,phone_in_hand,84.90,84.90,0.549,1.0,6.500,-1.157,1.571,walking,PATROL -> P0
+R2S1,phone_in_hand,85.15,85.15,0.489,1.0,6.500,-0.927,1.571,walking,PATROL -> P0
+R1S2,phone_in_hand,85.22,85.22,0.586,1.0,6.500,-0.869,1.571,walking,PATROL -> P0
+R1S2,phone_in_hand,85.60,85.60,0.513,1.0,6.500,-0.524,1.571,walking,PATROL -> P0
+R2S2,phone_in_hand,86.50,86.50,0.629,1.0,6.500,0.000,1.830,walking,PATROL -> P0
+R1S2,phone_in_hand,86.75,86.75,0.496,1.0,6.500,0.000,2.060,walking,PATROL -> P0
+R1S3,phone_in_hand,86.75,86.75,0.673,1.0,6.500,0.000,2.060,walking,PATROL -> P0
+R2S2,phone_in_hand,86.75,86.75,0.535,1.0,6.500,0.000,2.060,walking,PATROL -> P0
+R1S3,phone_in_hand,86.94,86.94,0.624,1.0,6.500,0.000,2.233,walking,PATROL -> P0
+R2S2,phone_in_hand,87.46,87.46,0.565,1.0,6.500,0.000,2.694,walking,PATROL -> P0
+R2S3,phone_in_hand,87.71,87.71,0.61,1.0,6.500,0.000,2.924,walking,PATROL -> P0
+R1S3,phone_in_hand,87.84,87.84,0.547,1.0,6.500,0.000,3.040,walking,PATROL -> P0
+R2S4,phone_in_hand,87.84,87.84,0.667,1.0,6.500,0.000,3.040,walking,PATROL -> P0
+R4S3,phone_in_hand,87.84,87.84,0.515,1.0,6.500,0.000,3.040,walking,PATROL -> P0
+R4S4,phone_in_hand,88.03,88.03,0.519,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S4,phone_in_hand,88.16,88.16,0.478,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S6,phone_in_hand,88.29,88.29,0.426,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S4,phone_in_hand,88.35,88.35,0.473,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R5S4,phone_in_hand,88.42,88.42,0.496,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,88.61,88.61,0.612,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,88.74,88.74,0.57,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S5,phone_in_hand,88.80,88.80,0.597,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,89.06,89.06,0.616,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S5,phone_in_hand,89.12,89.12,0.593,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S5,phone_in_hand,89.18,89.18,0.589,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S5,phone_in_hand,89.18,89.18,0.521,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R5S4,phone_in_hand,89.25,89.25,0.423,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S4,phone_in_hand,89.31,89.31,0.57,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S4,phone_in_hand,89.50,89.50,0.512,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S4,phone_in_hand,89.50,89.50,0.535,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,89.57,89.57,0.57,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,89.63,89.63,0.656,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S4,phone_in_hand,89.70,89.70,0.423,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S5,phone_in_hand,89.76,89.76,0.584,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,89.76,89.76,0.466,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,89.89,89.89,0.64,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S5,phone_in_hand,89.89,89.89,0.598,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S4,phone_in_hand,89.89,89.89,0.438,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,89.95,89.95,0.538,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S5,phone_in_hand,90.08,90.08,0.504,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S6,phone_in_hand,90.08,90.08,0.59,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,90.27,90.27,0.599,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S5,phone_in_hand,90.27,90.27,0.64,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S5,phone_in_hand,90.27,90.27,0.467,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S6,phone_in_hand,90.27,90.27,0.554,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S6,phone_in_hand,90.59,90.59,0.559,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,90.72,90.72,0.575,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S5,phone_in_hand,90.91,90.91,0.646,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,91.17,91.17,0.619,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S5,phone_in_hand,91.23,91.23,0.56,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S5,phone_in_hand,91.55,91.55,0.561,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S5,phone_in_hand,91.74,91.74,0.599,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S5,phone_in_hand,91.81,91.81,0.647,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S5,phone_in_hand,91.81,91.81,0.374,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S6,phone_in_hand,92.00,92.00,0.51,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S5,phone_in_hand,92.00,92.00,0.496,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S6,phone_in_hand,92.13,92.13,0.516,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,92.13,92.13,0.569,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S5,phone_in_hand,92.26,92.26,0.565,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,92.32,92.32,0.561,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S5,phone_in_hand,92.32,92.32,0.47,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,92.70,92.70,0.604,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,92.90,92.90,0.608,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S5,phone_in_hand,92.90,92.90,0.519,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,93.15,93.15,0.693,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R5S5,phone_in_hand,93.22,93.22,0.497,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,93.47,93.47,0.527,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S5,phone_in_hand,93.54,93.54,0.664,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S6,phone_in_hand,93.73,93.73,0.437,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S4,phone_in_hand,93.86,93.86,0.538,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S5,phone_in_hand,94.05,94.05,0.5,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S4,phone_in_hand,94.24,94.24,0.514,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,94.43,94.43,0.622,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R5S6,head_turned,94.50,94.50,0.332,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S5,phone_in_hand,94.69,94.69,0.5,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S3,phone_in_hand,94.75,94.75,0.566,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S4,phone_in_hand,94.88,94.88,0.645,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S3,phone_in_hand,94.94,94.94,0.623,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S3,phone_in_hand,95.14,95.14,0.504,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S2,phone_in_hand,95.20,95.20,0.475,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S3,phone_in_hand,95.33,95.33,0.536,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S3,phone_in_hand,95.33,95.33,0.506,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R3S4,phone_in_hand,95.90,95.90,0.442,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R4S2,phone_in_hand,96.10,96.10,0.431,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S1,phone_in_hand,96.22,96.22,0.538,1.0,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R2S2,phone_in_hand,96.74,96.74,0.613,1.0,6.500,0.000,2.767,W5_1,RE-OBSERVE invigilator ahead
+R2S3,phone_in_hand,96.80,96.80,0.564,1.0,6.500,0.000,2.710,W5_1,RE-OBSERVE invigilator ahead
+R2S1,phone_in_hand,96.86,96.86,0.492,1.0,6.500,0.000,2.652,W5_1,RE-OBSERVE invigilator ahead
+R2S2,phone_in_hand,97.12,97.12,0.559,1.0,6.500,0.000,2.422,W5_1,RE-OBSERVE invigilator ahead
+R2S1,phone_in_hand,97.31,97.31,0.51,1.0,6.500,0.000,2.249,W5_1,RE-OBSERVE invigilator ahead
+R4S3,phone_in_hand,97.38,97.38,0.456,1.0,6.500,0.000,2.191,W5_1,RE-OBSERVE invigilator ahead
+R2S2,phone_in_hand,97.44,97.44,0.501,1.0,6.500,0.000,2.134,W5_1,RE-OBSERVE invigilator ahead
+R2S1,phone_in_hand,97.50,97.50,0.458,1.0,6.500,0.000,2.076,W5_1,RE-OBSERVE invigilator ahead
+R2S2,phone_in_hand,97.63,97.63,0.55,1.0,6.500,0.000,1.961,W5_1,RE-OBSERVE invigilator ahead
+R2S2,phone_in_hand,97.76,97.76,0.604,1.0,6.500,0.026,1.846,W5_1,RE-OBSERVE invigilator ahead
+R1S3,phone_in_hand,97.82,97.82,0.535,1.0,6.500,0.058,1.788,W5_1,RE-OBSERVE invigilator ahead
+R3S3,phone_in_hand,97.82,97.82,0.54,1.0,6.500,0.058,1.788,W5_1,RE-OBSERVE invigilator ahead
+R2S3,phone_in_hand,97.89,97.89,0.514,1.0,6.500,0.096,1.730,W5_1,RE-OBSERVE invigilator ahead
+R4S3,phone_in_hand,97.89,97.89,0.415,1.0,6.500,0.096,1.730,W5_1,RE-OBSERVE invigilator ahead
+R2S3,phone_in_hand,98.02,98.02,0.568,1.0,6.500,0.188,1.615,W5_1,RE-OBSERVE invigilator ahead
+R2S1,phone_in_hand,98.27,98.27,0.436,1.0,6.500,0.415,1.571,W5_1,RE-OBSERVE invigilator ahead
+R4S2,phone_in_hand,98.66,98.66,0.463,1.0,6.500,0.761,1.571,W5_1,RE-OBSERVE invigilator ahead
+R4S3,phone_in_hand,98.85,98.85,0.505,1.0,6.500,0.934,1.571,W5_1,RE-OBSERVE invigilator ahead
+R5S1,phone_in_hand,98.85,98.85,0.44,1.0,6.500,0.934,1.571,W5_1,RE-OBSERVE invigilator ahead
+R2S3,head_turned,98.91,98.91,0.481,1.0,6.500,0.991,1.571,W5_1,RE-OBSERVE invigilator ahead
+R2S3+R2S4,material_exchange,98.91,98.91,0.914,1.0,6.500,0.991,1.571,W5_1,RE-OBSERVE invigilator ahead
+R3S2,phone_in_hand,98.91,98.91,0.551,1.0,6.500,0.991,1.571,W5_1,RE-OBSERVE invigilator ahead
+R2S3,phone_in_hand,98.98,98.98,0.566,1.0,6.500,1.049,1.571,W5_1,RE-OBSERVE invigilator ahead
+R2S3,phone_in_hand,99.10,99.10,0.675,1.0,6.500,1.164,1.571,W5_1,RE-OBSERVE invigilator ahead
+R3S2,phone_in_hand,99.10,99.10,0.575,1.0,6.500,1.164,1.571,W5_1,RE-OBSERVE invigilator ahead
+R5S2,phone_in_hand,99.10,99.10,0.476,1.0,6.500,1.164,1.571,W5_1,RE-OBSERVE invigilator ahead
+R2S2,phone_in_hand,99.30,99.30,0.593,1.0,6.500,1.337,1.571,W5_1,RE-OBSERVE invigilator ahead
+R2S3,phone_in_hand,99.36,99.36,0.505,1.0,6.500,1.395,1.571,W5_1,RE-OBSERVE invigilator ahead
+R2S2,phone_in_hand,99.49,99.49,0.539,1.0,6.500,1.510,1.571,W5_1,RE-OBSERVE invigilator ahead
+R3S1,phone_in_hand,99.49,99.49,0.564,1.0,6.500,1.510,1.571,W5_1,RE-OBSERVE invigilator ahead
+R2S3,phone_in_hand,99.62,99.62,0.652,1.0,6.500,1.625,1.571,W5_1,RE-OBSERVE invigilator ahead
+R2S1,phone_in_hand,99.68,99.68,0.514,1.0,6.500,1.683,1.571,W5_1,RE-OBSERVE invigilator ahead
+R2S3,phone_in_hand,99.74,99.74,0.519,1.0,6.500,1.740,1.571,W5_1,RE-OBSERVE invigilator ahead
+R2S2,phone_in_hand,99.81,99.81,0.562,1.0,6.500,1.798,1.571,W5_1,RE-OBSERVE invigilator ahead
+R2S1,phone_in_hand,100.00,100.00,0.44,1.0,6.500,1.971,1.571,W5_1,RE-OBSERVE invigilator ahead
+R3S3,phone_in_hand,100.00,100.00,0.58,1.0,6.500,1.971,1.571,W5_1,RE-OBSERVE invigilator ahead
+R1S2,phone_in_hand,100.38,100.38,0.586,1.0,6.500,2.316,1.571,W5_1,RE-OBSERVE invigilator ahead
+R2S2,phone_in_hand,100.38,100.38,0.595,1.0,6.500,2.316,1.571,W5_1,RE-OBSERVE invigilator ahead
+R3S2,phone_in_hand,100.58,100.58,0.5,1.0,6.500,2.489,1.571,W5_1,RE-OBSERVE invigilator ahead
+R3S2,phone_in_hand,100.77,100.77,0.512,1.0,6.500,2.662,1.571,W5_1,RE-OBSERVE invigilator ahead
+R1S2,phone_in_hand,100.83,100.83,0.54,1.0,6.500,2.719,1.571,W5_1,RE-OBSERVE invigilator ahead
+R2S2,phone_in_hand,100.90,100.90,0.512,1.0,6.500,2.777,1.571,W5_1,RE-OBSERVE invigilator ahead
+R2S2,phone_in_hand,101.02,101.02,0.545,1.0,6.500,2.892,1.571,W5_1,RE-OBSERVE invigilator ahead
+R5S1,phone_in_hand,101.09,101.09,0.571,1.0,6.500,2.950,1.571,W5_1,RE-OBSERVE invigilator ahead
+R4S1,phone_in_hand,101.15,101.15,0.477,1.0,6.500,3.007,1.571,W5_1,RE-OBSERVE invigilator ahead
+R4S2,phone_in_hand,101.15,101.15,0.552,1.0,6.500,3.007,1.571,W5_1,RE-OBSERVE invigilator ahead
+R2S2,phone_in_hand,101.34,101.34,0.652,1.0,6.500,3.180,1.571,W5_1,RE-OBSERVE invigilator ahead
+R2S1,phone_in_hand,101.47,101.47,0.578,1.0,6.500,3.295,1.571,W5_1,RE-OBSERVE invigilator ahead
+R2S2,phone_in_hand,101.47,101.47,0.612,1.0,6.500,3.295,1.571,W5_1,RE-OBSERVE invigilator ahead
+R2S2,phone_in_hand,101.73,101.73,0.6,1.0,6.500,3.526,1.571,W5_1,RE-OBSERVE invigilator ahead
+R1S2,phone_in_hand,101.79,101.79,0.559,1.0,6.500,3.583,1.571,W5_1,RE-OBSERVE invigilator ahead
+R2S2,phone_in_hand,101.86,101.86,0.619,1.0,6.500,3.641,1.571,W5_1,RE-OBSERVE invigilator ahead
+R2S2,phone_in_hand,102.24,102.24,0.605,1.0,6.500,3.987,1.571,W5_1,RE-OBSERVE invigilator ahead
+R2S2,phone_in_hand,102.37,102.37,0.57,1.0,6.500,4.100,1.571,W5_1,RE-OBSERVE invigilator ahead
+R4S3,phone_in_hand,102.82,102.82,0.469,1.0,6.500,4.100,1.945,W5_1,RE-OBSERVE invigilator ahead
+R2S1,phone_in_hand,103.01,103.01,0.652,1.0,6.500,4.100,2.118,W5_1,RE-OBSERVE invigilator ahead
+R2S2,phone_in_hand,103.07,103.07,0.606,1.0,6.500,4.100,2.176,W5_1,RE-OBSERVE invigilator ahead
+R2S1,phone_in_hand,103.14,103.14,0.61,1.0,6.500,4.100,2.233,W5_1,RE-OBSERVE invigilator ahead
+R5S1,phone_in_hand,103.33,103.33,0.405,1.0,6.500,4.100,2.406,W5_1,RE-OBSERVE invigilator ahead
+R2S2,phone_in_hand,103.52,103.52,0.544,1.0,6.500,4.100,2.579,W5_1,RE-OBSERVE invigilator ahead
+R1S2,phone_in_hand,103.71,103.71,0.623,1.0,6.500,4.100,2.752,W5_1,RE-OBSERVE invigilator ahead
+R2S1,phone_in_hand,103.71,103.71,0.574,1.0,6.500,4.100,2.752,W5_1,RE-OBSERVE invigilator ahead
+R2S2,phone_in_hand,103.71,103.71,0.605,1.0,6.500,4.100,2.752,W5_1,RE-OBSERVE invigilator ahead
+R2S2,phone_in_hand,103.90,103.90,0.651,1.0,6.442,4.100,2.924,W5_1,RE-OBSERVE invigilator ahead
+R2S2,phone_in_hand,104.03,104.03,0.681,1.0,6.361,4.100,3.040,W5_1,RE-OBSERVE invigilator ahead
+R5S2,phone_in_hand,104.03,104.03,0.491,1.0,6.361,4.100,3.040,W5_1,RE-OBSERVE invigilator ahead
+R4S2,phone_in_hand,104.10,104.10,0.596,1.0,6.312,4.100,3.097,W5_1,RE-OBSERVE invigilator ahead
+R5S1,phone_in_hand,104.10,104.10,0.466,1.0,6.312,4.100,3.097,W5_1,RE-OBSERVE invigilator ahead
+R2S1,phone_in_hand,104.16,104.16,0.59,1.0,6.257,4.100,-3.142,W5_1,RE-OBSERVE invigilator ahead
+R2S1,phone_in_hand,104.67,104.67,0.528,1.0,5.797,4.100,-3.142,W5_1,RE-OBSERVE invigilator ahead
+R5S2,phone_in_hand,105.06,105.06,0.59,1.0,5.451,4.100,-3.142,W5_1,RE-OBSERVE invigilator ahead
+R2S1,phone_in_hand,105.44,105.44,0.521,1.0,5.105,4.100,-3.142,W5_1,RE-OBSERVE invigilator ahead
+R4S1,phone_in_hand,105.70,105.70,0.546,1.0,4.875,4.100,-3.142,W5_1,RE-OBSERVE invigilator ahead
+R5S2,phone_in_hand,105.70,105.70,0.528,1.0,4.875,4.100,-3.142,W5_1,RE-OBSERVE invigilator ahead
+R5S3,phone_in_hand,105.95,105.95,0.516,1.0,4.664,4.100,-3.142,W5_1,RE-OBSERVE invigilator ahead
+R5S1,phone_in_hand,106.02,106.02,0.479,1.0,4.606,4.100,-3.142,W5_1,RE-OBSERVE invigilator ahead
+R5S2,phone_in_hand,106.02,106.02,0.64,1.0,4.606,4.100,-3.142,W5_1,RE-OBSERVE invigilator ahead
+R5S1,phone_in_hand,106.27,106.27,0.468,1.0,4.376,4.100,-3.142,W5_1,RE-OBSERVE invigilator ahead
+R5S1,phone_in_hand,106.85,106.85,0.564,1.0,3.857,4.100,-3.142,W5_1,RE-OBSERVE invigilator ahead
+R4S2,phone_in_hand,107.04,107.04,0.583,1.0,3.684,4.100,-3.142,W5_1,RE-OBSERVE invigilator ahead
+R4S1,phone_in_hand,107.81,107.81,0.639,1.0,3.000,4.100,-3.142,W5_1,RE-OBSERVE invigilator ahead
+R5S1,phone_in_hand,107.87,107.87,0.578,1.0,2.971,4.100,-3.142,W5_1,RE-OBSERVE invigilator ahead
+R4S2,phone_in_hand,108.45,108.45,0.575,1.0,2.453,4.100,-3.142,W5_1,RE-OBSERVE invigilator ahead
+R5S1,phone_in_hand,108.51,108.51,0.624,1.0,2.395,4.100,-3.142,W5_1,RE-OBSERVE invigilator ahead
+R4S1,phone_in_hand,108.58,108.58,0.652,1.0,2.375,4.100,-3.142,W5_1,RE-OBSERVE invigilator ahead
+R4S1,phone_in_hand,109.41,109.41,0.622,1.0,1.626,4.100,-3.142,W5_1,RE-OBSERVE invigilator ahead
+R5S1,phone_in_hand,109.60,109.60,0.693,1.0,1.453,4.100,-3.142,W5_1,RE-OBSERVE invigilator ahead
+R5S2,phone_in_hand,109.92,109.92,0.533,1.0,1.192,4.100,-3.142,W5_1,RE-OBSERVE invigilator ahead
+R5S1,phone_in_hand,110.43,110.43,0.59,1.0,0.732,4.100,-3.142,W5_1,RE-OBSERVE invigilator ahead
+R5S1,phone_in_hand,110.94,110.94,0.533,1.0,0.271,4.100,-3.142,W5_1,RE-OBSERVE invigilator ahead
+R5S1,phone_in_hand,111.07,111.07,0.615,1.0,0.156,4.100,-3.142,W5_1,RE-OBSERVE invigilator ahead
+R5S1,phone_in_hand,111.20,111.20,0.639,1.0,0.040,4.100,-3.142,W5_1,RE-OBSERVE invigilator ahead
+R5S1,phone_in_hand,111.65,111.65,0.59,1.0,-0.363,4.100,-3.142,W5_1,RE-OBSERVE invigilator ahead
+R5S1,phone_in_hand,112.10,112.10,0.673,1.0,-0.730,4.100,-3.142,W5_1,RE-OBSERVE invigilator ahead
+R5S1,phone_in_hand,112.74,112.74,0.622,1.0,-1.269,4.100,-3.142,W5_1,RE-OBSERVE invigilator ahead
+R5S1,phone_in_hand,113.50,113.50,0.647,1.0,-1.960,4.100,-3.142,W5_1,RE-OBSERVE invigilator ahead
+R5S1,phone_in_hand,114.08,114.08,0.525,1.0,-2.250,4.100,-3.142,W5_1,RE-OBSERVE watching R5S1
+R5S1,phone_in_hand,114.59,114.59,0.572,1.0,-2.250,4.100,-3.142,W5_1,RE-OBSERVE watching R5S1
+R5S1,phone_in_hand,114.85,114.85,0.543,1.0,-2.250,4.100,-3.142,W5_1,RE-OBSERVE watching R5S1
+R5S1,phone_in_hand,114.98,114.98,0.645,1.0,-2.250,4.100,-3.142,W5_1,RE-OBSERVE watching R5S1
+R5S1,phone_in_hand,115.17,115.17,0.665,1.0,-2.250,4.100,-3.142,W5_1,RE-OBSERVE watching R5S1
+R5S1,phone_in_hand,115.36,115.36,0.568,1.0,-2.250,4.100,-3.142,W5_1,RE-OBSERVE watching R5S1
+R5S1,phone_in_hand,116.13,116.13,0.61,1.0,-2.250,4.100,-3.142,W5_1,RE-OBSERVE watching R5S1
+R5S1,phone_in_hand,117.54,117.54,0.533,1.0,-2.250,4.100,-3.142,W5_1,RE-OBSERVE watching R5S1
+R5S1,phone_in_hand,118.24,118.24,0.587,1.0,-2.250,4.100,-3.142,W5_1,RE-OBSERVE watching R5S1

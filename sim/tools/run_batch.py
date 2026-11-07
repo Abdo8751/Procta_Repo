@@ -26,7 +26,7 @@ import scenario as S  # noqa: E402
 WEBOTS = Path(os.environ.get("WEBOTS_HOME", r"C:\Program Files\Webots")) / "msys64/mingw64/bin/webots.exe"
 
 
-def run_one(seed, cond, out_rel, timeout_s, strategy=None):
+def run_one(seed, cond, out_rel, timeout_s, strategy=None, generator=None):
     out = ROOT / out_rel
     if (out / "robot_metrics.json").exists() and (out / "alerts.csv").exists():
         print(f"  {cond} seed {seed}: done already")
@@ -35,6 +35,8 @@ def run_one(seed, cond, out_rel, timeout_s, strategy=None):
            "display": False, "evidence": False, "clips": False}
     if strategy:
         cfg["strategy"] = strategy
+    if generator:
+        cfg["generator"] = generator
     (SIM / "run_config.json").write_text(json.dumps(cfg), encoding="utf-8")
     env = dict(os.environ)
     env["PATH"] = str(ROOT / ".venv" / "Scripts") + os.pathsep + env["PATH"]
@@ -60,7 +62,18 @@ def main():
     ap.add_argument("--out", default="results/sim_eval")
     ap.add_argument("--timeout", type=int, default=900)
     ap.add_argument("--strategy", choices=["overview", "patrol"], help="override sim/configs/robot.json")
+    ap.add_argument("--experiment", action="store_true",
+                    help="the experiment (sim/experiment.py): condition P, seeds 201-220 (--tuning: 1-4), "
+                         "out results/sim_exp/s<seed>")
     args = ap.parse_args()
+    if args.experiment:
+        import experiment as E
+        seeds = args.seeds or list(E.TUNING_SEEDS if args.tuning else E.TEST_SEEDS)
+        out = args.out if args.out != "results/sim_eval" else ("results/sim_exp_tune" if args.tuning else "results/sim_exp")
+        print(f"experiment: seeds {seeds} -> {out}")
+        failed = [s for s in seeds if not run_one(s, "P", f"{out}/s{s}", args.timeout, "overview", "experiment")]
+        print(f"finished; failed: {failed or 'none'}")
+        return
     seeds = args.seeds or list((S.TUNING_SEEDS if args.tuning else S.TEST_SEEDS)[:args.n])
     print(f"seeds {seeds} x conditions {args.conditions} -> {args.out}")
     failed = []

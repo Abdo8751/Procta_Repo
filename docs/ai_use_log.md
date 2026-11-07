@@ -194,3 +194,19 @@ looking_down or material_exchange signal. Speed: 0.33 s per processed frame (~22
 | file | AI-written change |
 |---|---|
 | `docs/project_overview.md` | New. All runs and tests so far (webcam, noise simulation, Test_1, Webots), what each tested, the results copied from the results files, and how they answer the research question; open gaps. |
+
+## Experiment: frame-level vs temporal vs PROCTA on one robot run (7 Nov 2026)
+
+| file | AI-written change |
+|---|---|
+| `sim/experiment.py` | New. Exam generator: fixed roles (4 cheaters incl. repeated behaviour, 6 innocent lookalikes), 4 categories, seats dealt like cards, separate tuning / test seeds, 120 s. |
+| `sim/pipeline.py` | Condition P: the same frames go to three rules (frame-level, temporal only, PROCTA = temporal + context with head-turn repeat rule); one alerts file per rule; "hands below the desk" cue tracker for the robot. |
+| `sim/perception.py` | Raw and context-filtered detections in one pass; desk objects mistaken for a phone; context memory of recognised desk objects; hidden lap phone; hands-below-desk cue. |
+| `sim/hall_layout.py` | Lap poses, side points beside every student, desk / front-panel line-of-sight check, lap visibility rule, desk objects. |
+| `sim/active.py`, `sim/brain.py`, `sim/robot_interface.py` | Robot: walk beside the student for a hidden phone, camera tilt at the lap, keep watching after a first head turn, settle after a decision, repeat looks. |
+| `sim/navigation.py`, `sim/scenario.py`, `sim/scenario_files.py`, `sim/settings.py`, `sim/configs/robot.json` | Side points in the aisle graph; exam metadata; new kinds (hidden phone, hands in lap, single look); new sensor / robot settings. |
+| `sim/protos/SeatedStudent.proto`, `sim/tools/build_world.py`, `sim/worlds/pose_test.wbt`, `sim/controllers/pose_test/pose_test.py` | Hand marker, desk objects, desk front panels; lap visibility test. |
+| `sim/tools/run_batch.py`, `sim/tools/summarize_exp.py`, `sim/tools/exp_report.py` | Batch mode `--experiment`; scoring (incidents, false alerts, innocents, chance hits, 95 % CI); HTML report. |
+| `sim/editor.py`, `sim/tools/compose_demo.py`, `sim/scenarios/showcase_exp.json` | Editor actions and condition P; demo exam for the experiment. |
+| `tests/test_sim_experiment.py`, `tests/test_sim_decision.py` | New experiment tests; decision tests pinned to the condition-C parameters, graph test updated for side points. |
+| `docs/experiment.md` | New. Experiment design, robot behaviour, scoring, results. |

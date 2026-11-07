@@ -22,7 +22,7 @@ class AisleGraph:
         for i, y in enumerate(lines):
             self._node(f"F{i}", fx, y)
             self._node(f"B{i}", bx, y)
-        for pid, (x, y, _) in H.PERMITTED_POINTS.items():
+        for pid, (x, y, _) in {**H.PERMITTED_POINTS, **H.SIDE_POINTS}.items():
             self._node(pid, x, y)
         self._node("START", *H.ROBOT_START[:2])
         # edges along every aisle line (nodes sorted by x)

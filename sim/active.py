@@ -38,6 +38,7 @@ class ActiveParams:
     walk_min_on_time_s: float = 1.2  # walk only for a candidate seen this long ...
     walk_min_conf: float = 0.4       # ... with at least this mean confidence (false-positive bursts are short, weak)
     max_per_loop: int = 3            # re-observation walks per patrol loop
+    look_again_s: float = 1e9        # experiment: a new look at the same seat / event after this long
 
 
 @dataclass
@@ -52,6 +53,10 @@ class Candidate:
     @property
     def seat(self):
         return str(self.key[0]).split("+")[0]
+
+
+# candidates checked from beside the student (side point), and the alert that confirms them
+UNDER_DESK = {"hands_below_desk": "phone_in_hand", "phone_in_hand": "phone_in_hand"}
 
 
 def candidates_from(episodes, t):
@@ -89,14 +94,22 @@ def torso_yaw_to(robot_pose, seat):
 
 
 class ActiveObserver:
-    def __init__(self, graph, params=None):
+    def __init__(self, graph, params=None, beside=("hands_below_desk",)):
         import settings
         self.g = graph
         self.p = params or ActiveParams(**settings.load("robot")["active"])
         self.walks_this_loop = 0
         self.last_seen = {}          # key -> last time the signal was on
         self.tries = {}              # key -> cheap looks (pause / dwell extension) already spent on it
+        self.try_t = {}              # key -> time of the last cheap look
         self.ignore_until = {}       # key -> time until which it is not pursued again (nothing better to do)
+        self.seat_done = {}          # seat -> time until which it is left alone (just confirmed / rejected)
+        self.beside = tuple(beside)  # event types checked from beside the student (experiment: phones are in laps)
+
+    def settle(self, seat, t, outcome):
+        """After an investigation: a confirmed student is left alone for 30 s (the alert is consolidated anyway),
+        a rejected one for 20 s (e.g. hands in the lap without a phone)."""
+        self.seat_done[seat] = t + (30.0 if outcome == "confirmed" else 20.0)
 
     def new_loop(self):
         self.walks_this_loop = 0
@@ -109,7 +122,7 @@ class ActiveObserver:
         """Most uncertain candidate -> (candidate, reason) or (None, None)."""
         best = None
         for c in cands:
-            if self.ignore_until.get(c.key, -1e9) > t:
+            if self.ignore_until.get(c.key, -1e9) > t or self.seat_done.get(c.seat, -1e9) > t:
                 continue
             c.last_seen = self.last_seen.get(c.key, c.last_seen)
             r = uncertainty(c, robot_pose[:2], t, self.p, leaving)
@@ -126,18 +139,28 @@ class ActiveObserver:
         if c is None:
             return ("leave",) if leaving else ("none",)
         seat = c.seat
-        # one cheap look (pause or dwell extension) per candidate; if that did not confirm it, go closer
-        if self.tries.get(c.key, 0) < 1 and extended_s < self.p.max_extend_s and reason != "occluded" and                 seat_distance(robot_pose[:2], seat) <= min(self.p.far_m, self.p.look_max_m):
+        under_desk = c.key[1] in self.beside
+        # one cheap look (pause or dwell extension) per candidate; if that did not confirm it, go closer.
+        # Hands below the desk cannot be checked from the front: no look, walk beside the student.
+        if t - self.try_t.get(c.key, -1e9) > self.p.look_again_s:      # a later episode deserves a new look
+            self.tries.pop(c.key, None)
+        if not under_desk and self.tries.get(c.key, 0) < 1 and extended_s < self.p.max_extend_s and \
+                reason != "occluded" and seat_distance(robot_pose[:2], seat) <= self.p.look_max_m:
             self.tries[c.key] = self.tries.get(c.key, 0) + 1
+            self.try_t[c.key] = t
             return ("extend", seat, torso_yaw_to(robot_pose, seat), reason)
         if c.on_time < self.p.walk_min_on_time_s or c.conf < self.p.walk_min_conf:
             return ("leave",) if leaving else ("none",)            # not convincing enough to walk for (yet)
         if self.walks_this_loop >= self.p.max_per_loop:
             self.ignore_until[c.key] = t + 30.0
             return ("leave",) if leaving else ("none",)
-        cur = N.view_score(robot_pose[:2], seat)
-        point = N.best_point_for(seat)
-        gain = N.view_score(H.PERMITTED_POINTS[point][:2], seat) - cur
+        if under_desk:
+            point = H.side_point_for(seat)
+            gain = 0.0 if math.dist(robot_pose[:2], H.SIDE_POINTS[point][:2]) < 0.3 else math.inf
+        else:
+            cur = N.view_score(robot_pose[:2], seat)
+            point = N.best_point_for(seat)
+            gain = N.view_score(H.PERMITTED_POINTS[point][:2], seat) - cur
         if point == here or gain < self.p.min_gain:
             self.ignore_until[c.key] = t + 30.0          # already at the best view: nothing more to do
             return ("leave",) if leaving else ("none",)
@@ -150,10 +173,12 @@ class ActiveObserver:
         return ("goto", seat, point, reason, c.key)
 
     def outcome(self, key, t, t_arrived, alerted_keys):
-        """While re-observing: "confirmed" | "rejected" | "watching"."""
-        if key in alerted_keys or any(k[1] == key[1] and str(key[0]).split("+")[0] in str(k[0]) for k in alerted_keys):
+        """While re-observing: "confirmed" | "rejected" | "watching". A cue (hands below the desk) is confirmed
+        by the phone alert it leads to; it is rejected when neither the cue nor a phone is seen any more."""
+        ev = UNDER_DESK.get(key[1], key[1])
+        if key in alerted_keys or any(k[1] == ev and str(key[0]).split("+")[0] in str(k[0]) for k in alerted_keys):
             return "confirmed"
-        seen = self.last_seen.get(key, -1e9)
+        seen = max(self.last_seen.get(key, -1e9), self.last_seen.get((key[0], ev), -1e9))
         if t - max(seen, t_arrived) > self.p.reject_after_s or t - t_arrived > self.p.reobserve_s:
             return "rejected"
         return "watching"

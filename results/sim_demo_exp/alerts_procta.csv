@@ -1,0 +1,4 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R2S5,phone_in_hand,29.73,28.19,0.845,1.0,3.000,-4.100,-3.142,W2_5,RE-OBSERVE watching R2S5
+R1S3,head_turned,107.30,86.69,0.784,0.872,6.500,0.000,-3.142,walking,OVERVIEW look: R1S3 (not confirmed before leaving)
+R5S1,phone_in_hand,142.88,141.34,0.846,1.0,-2.250,4.100,-3.142,W5_1,RE-OBSERVE watching R5S1

@@ -42,6 +42,19 @@
    "note": "phone"
   },
   {
+   "kind": "calculator",
+   "seat": "R1S3",
+   "start": 15.0,
+   "end": 25.0,
+   "pose": "hold_calculator",
+   "item": "calculator",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_calculator",
+   "gt_seat": "R1S3",
+   "note": "calculator"
+  },
+  {
    "kind": "look_clock",
    "seat": "R3S5",
    "start": 18.0,
@@ -207,62 +220,8 @@
     ]
    ],
    "seat": "R2S4"
-  },
-  {
-   "start": 102.0,
-   "end": 131.44444444444446,
-   "kind": "walk",
-   "path": [
-    [
-     8.3,
-     -1.0,
-     102.0
-    ],
-    [
-     6.6,
-     -1.0,
-     103.89
-    ],
-    [
-     6.6,
-     0.0,
-     105.0
-    ],
-    [
-     -2.15,
-     0.0,
-     114.72
-    ],
-    [
-     -2.15,
-     0.0,
-     118.72222222222223
-    ],
-    [
-     6.6,
-     0.0,
-     128.44
-    ],
-    [
-     6.6,
-     -1.0,
-     129.56
-    ],
-    [
-     8.3,
-     -1.0,
-     131.44
-    ]
-   ],
-   "seat": null
   }
  ],
- "lights": [
-  {
-   "start": 146.0,
-   "end": 176.0,
-   "level": 0.35
-  }
- ],
+ "lights": [],
  "blockages": []
 }

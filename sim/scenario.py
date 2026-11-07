@@ -71,13 +71,16 @@ class Scenario:
         return json.dumps({"seed": self.seed, "duration": self.duration,
                            "events": [asdict(e) for e in self.events],
                            "invigilator": [asdict(m) for m in self.invigilator],
-                           "lights": self.lights, "blockages": self.blockages}, indent=1)
+                           "lights": self.lights, "blockages": self.blockages,
+                           **({"meta": self.meta} if getattr(self, "meta", None) else {})}, indent=1)
 
     @classmethod
     def from_json(cls, text):
         d = json.loads(text)
-        return cls(d["seed"], d["duration"], [ScriptedEvent(**e) for e in d["events"]],
-                   [InvigilatorMove(**m) for m in d["invigilator"]], d["lights"], d["blockages"])
+        scn = cls(d["seed"], d["duration"], [ScriptedEvent(**e) for e in d["events"]],
+                  [InvigilatorMove(**m) for m in d["invigilator"]], d["lights"], d["blockages"])
+        scn.meta = d.get("meta", {})
+        return scn
 
     def ground_truth(self):
         rows = [(e.gt_type, round(e.start, 2), round(e.end, 2), e.gt_seat, e.note) for e in self.events]
@@ -322,4 +325,7 @@ def resolve(cfg):
         p = Path(cfg["scenario"])
         return scenario_files.load(p if p.is_absolute() else Path(__file__).resolve().parents[1] / p)
     seed = cfg.get("seed", TUNING_SEEDS[0])
+    if cfg.get("generator") == "experiment":           # the experiment's exams (sim/experiment.py)
+        import experiment
+        return experiment.generate(int(seed))
     return demo() if seed == "demo" else generate(int(seed))

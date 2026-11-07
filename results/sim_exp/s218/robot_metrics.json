@@ -1,0 +1,49 @@
+{
+ "condition": "P",
+ "strategy": "overview",
+ "looks": 3,
+ "distance_walked_m": 3.48,
+ "patrol_loops": 0,
+ "observation_seat_seconds_per_row": {
+  "1": 232.7,
+  "2": 289.4,
+  "3": 271.2,
+  "4": 226.5,
+  "5": 194.9
+ },
+ "time_in_state_s": {
+  "PATROL": 8.7,
+  "OVERVIEW": 94.5,
+  "RE-OBSERVE": 10.0,
+  "REJECTED": 1.5,
+  "OBSERVE": 5.0
+ },
+ "dwell_extensions": 0,
+ "pauses": 1,
+ "reobservations": [
+  {
+   "seat": "R1S3",
+   "key": [
+    "R1S3",
+    "hands_below_desk"
+   ],
+   "point": "W1_3",
+   "reason": "not confirmed before leaving",
+   "t_start": 43.616,
+   "t_arrived": 45.6,
+   "from": "from the overview",
+   "outcome": "rejected",
+   "t_end": 53.6,
+   "duration": 10.0
+  }
+ ],
+ "reobservations_confirmed": 0,
+ "blocked_aisles": [],
+ "blocked_recoveries": 0,
+ "alerts": 1,
+ "alerts_per_rule": {
+  "procta": 1,
+  "temporal": 3,
+  "frame": 971
+ }
+}

@@ -3,6 +3,7 @@
   python sim/run.py --scenario sim/scenarios/example.json --condition C --watch   # watch it in Webots
   python sim/run.py --scenario sim/scenarios/example.json --condition S A B C     # fast, then a score table
   python sim/run.py --seed 103 --condition B                                      # a generated scenario
+  python sim/run.py --scenario sim/scenarios/showcase_exp.json --condition P --watch   # experiment: 3 rules, 1 run
   python sim/run.py --new-scenario sim/scenarios/mine.json --seed 7               # editable copy of seed 7
   python sim/run.py --check sim/scenarios/mine.json                               # validate a scenario file
 
@@ -59,7 +60,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--scenario", help="editable scenario file (sim/scenarios/*.json)")
     ap.add_argument("--seed", type=int, help="generated scenario (tuning seeds 1-5, test seeds 101-110)")
-    ap.add_argument("--condition", nargs="+", default=["C"], choices=["S", "A", "B", "C"])
+    ap.add_argument("--condition", nargs="+", default=["C"], choices=["S", "A", "B", "C", "P"])
     ap.add_argument("--strategy", choices=["overview", "patrol"], help="override robot.json")
     ap.add_argument("--watch", action="store_true", help="open Webots, real time, in-sim displays on")
     ap.add_argument("--out", default="results/sim_runs")
