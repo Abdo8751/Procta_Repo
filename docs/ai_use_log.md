@@ -210,3 +210,12 @@ looking_down or material_exchange signal. Speed: 0.33 s per processed frame (~22
 | `sim/editor.py`, `sim/tools/compose_demo.py`, `sim/scenarios/showcase_exp.json` | Editor actions and condition P; demo exam for the experiment. |
 | `tests/test_sim_experiment.py`, `tests/test_sim_decision.py` | New experiment tests; decision tests pinned to the condition-C parameters, graph test updated for side points. |
 | `docs/experiment.md` | New. Experiment design, robot behaviour, scoring, results. |
+
+## Dashboard alarm and fresh start (7 Nov 2026)
+
+| file | AI-written change |
+|---|---|
+| `scripts/dashboard.py` | Alarm on every new alert (banner, flashing title, beep after "Sound on"); `--fresh` and a "Start fresh" button (old log archived to `results/alerts_archive/`). |
+| `sim/editor.py` | Starts the dashboard and opens the browser when a simulation is launched, if it is not running. |
+| `sim/controllers/g1_patrol/g1_patrol.py`, `sim/tools/run_batch.py` | Batch runs keep their alert log in their own folder, not on the live dashboard. |
+| `tests/test_week5.py`, `.gitignore` | Fresh-start test; alert archive and per-run logs never go to git. |

@@ -352,3 +352,23 @@ def test_context_mode_needs_two_flags_improved_does_not():
     assert len(run_policy(one_turn, "improved", cfg, context=ctx, point=pt)) == 1
     assert run_policy(one_turn, "context", cfg, context=ctx, point=pt) == []
     assert len(run_policy(one_turn, "context", cfg, context=ctx, point=pt, min_flags=1)) == 1
+
+
+def test_dashboard_start_fresh_archives_and_empties_the_log(tmp_path):
+    from datetime import datetime
+    from procta.alert_log import AlertLog, connect
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import dashboard as D
+    db = tmp_path / "alerts.db"
+    log = AlertLog(db, "sim_P_s1_x", "sim_P", datetime(2026, 11, 7, 10, 0, 0))
+    log.add(Alert("R2S5", "phone_in_hand", 29.7, 27.0, 0.8, 0.9))
+    log.observe(30.0, "W2_5", "arrive", "R2S5")
+    log.close()
+    arch = D.start_fresh(db, tmp_path)
+    assert arch.exists() and connect(arch).execute("SELECT COUNT(*) FROM alerts").fetchone()[0] == 1
+    con = connect(db)
+    assert con.execute("SELECT COUNT(*) FROM alerts").fetchone()[0] == 0
+    assert con.execute("SELECT COUNT(*) FROM observations").fetchone()[0] == 0
+    assert con.execute("SELECT COUNT(*) FROM sessions WHERE NOT deleted").fetchone()[0] == 0
+    con.close()
+    assert "NEW ALERT" in D.PAGE and "/api/fresh" in D.PAGE      # the page raises the alarm

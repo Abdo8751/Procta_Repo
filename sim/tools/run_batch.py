@@ -32,7 +32,7 @@ def run_one(seed, cond, out_rel, timeout_s, strategy=None, generator=None):
         print(f"  {cond} seed {seed}: done already")
         return True
     cfg = {"mode": "scenario", "seed": seed, "condition": cond, "out": out_rel, "quit_when_done": True,
-           "display": False, "evidence": False, "clips": False}
+           "display": False, "evidence": False, "clips": False, "dashboard": False}
     if strategy:
         cfg["strategy"] = strategy
     if generator:

@@ -7,6 +7,10 @@ do not count; an exchange alert counts for both students. 2 = Elevated, 3 or mor
 
   python scripts/dashboard.py                # then open http://localhost:8765
   python scripts/dashboard.py --port 9000
+  python scripts/dashboard.py --fresh        # start with an empty log (old log copied to results/alerts_archive/)
+
+A new alert raises an alarm on the page: a red banner, a flashing tab title and a beep (click
+"Sound on" once - browsers only play sound after a click on the page).
 
 Only listens on 127.0.0.1: evidence images show real people and never leave this PC.
 Older results/live_* sessions (from before the log existed) are imported on start.
@@ -34,6 +38,24 @@ CSV_COLS = ["id", "session", "mode", "timestamp", "t_session_s", "track_id", "ev
             "evidence", "observation_point", "sightings", "last_seen_s", "clips", "region", "context_note",
             "review", "reviewed_at"]
 MEDIA = {".jpg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".gif": "image/gif", ".mp4": "video/mp4"}
+
+
+def start_fresh(db=None, results=None):
+    """Empty the log for a clean demo. The old log is copied to results/alerts_archive/ first;
+    evidence files stay where they are. Returns the archive path (None if there was no log)."""
+    db, results = Path(db or DB), Path(results or RESULTS)
+    if not db.exists():
+        return None
+    arch = results / "alerts_archive" / f"alerts_{datetime.now():%Y%m%d_%H%M%S}.db"
+    arch.parent.mkdir(parents=True, exist_ok=True)
+    con = connect(db)
+    con.execute("VACUUM INTO ?", (str(arch),))
+    with con:
+        con.execute("DELETE FROM alerts")
+        con.execute("DELETE FROM observations")
+        con.execute("UPDATE sessions SET deleted=1")          # kept, so old live_* dirs are not re-imported
+    con.close()
+    return arch
 
 
 def query_alerts(session=None):
@@ -109,6 +131,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         path = urlparse(self.path).path
         body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
+        if path == "/api/fresh":
+            arch = start_fresh()
+            return self._send(json.dumps({"ok": True, "archive": arch.name if arch else None}))
         if path in ("/api/delete", "/api/delete_session"):
             con = connect(DB)
             if path == "/api/delete":
@@ -170,8 +195,15 @@ button.del{border-color:var(--low);color:var(--low)} button.ok{border-color:var(
 tr.hi td:first-child{box-shadow:inset 4px 0 0 var(--low)} tr.el td:first-child{box-shadow:inset 4px 0 0 var(--med)}
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;padding:16px}
 #modal img,#modal video{max-width:100%;max-height:100%} th.grp{text-align:left;color:var(--text);border-bottom:2px solid var(--line)}
+#alarm{position:sticky;top:0;z-index:5;display:none;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 20px;
+ background:#b42318;color:#fff;font-size:16px;animation:al 1s infinite}
+#alarm b{font-size:20px} #alarm button{background:#fff;color:#b42318;border-color:#fff;font-weight:600}
+@keyframes al{50%{background:#7a1610}}
+button.snd.on{border-color:var(--ok);color:var(--ok)}
 th.human,td.human{border-left:2px solid var(--accent)} a.clip{margin-right:6px;font-size:12px} .muted{color:var(--muted)} .empty{padding:24px;text-align:center;color:var(--muted)}
 </style></head><body>
+<div id="alarm" role="alert"><b>&#9888; NEW ALERT</b><span id="alarmtxt"></span>
+ <button onclick="ackAlarm()">Acknowledge</button></div>
 <header><h1>PROCTA alert log</h1>
  <label>Session <select id="session"><option value="">All sessions</option></select></label>
  <label>Alert <select id="type"><option value="">All types</option></select></label>
@@ -179,6 +211,8 @@ th.human,td.human{border-left:2px solid var(--accent)} a.clip{margin-right:6px;f
  <button class="del" id="delsess" style="display:none" onclick="delSession()">Delete session</button>
  <label><input type="checkbox" id="showdis"> Show dismissed (<span id="ndis">0</span>)</label>
  <label><input type="checkbox" id="byprio"> Sort by priority</label>
+ <button class="snd" id="snd" onclick="toggleSound()">&#128264; Sound off &ndash; click to enable alarm</button>
+ <button class="del" onclick="fresh()">Start fresh</button>
  <span class="live"><span class="dot" id="dot"></span><span id="livetxt">idle</span></span>
  <div class="note">Alerts are prompts for human review only &mdash; the system never decides that a student cheated.
  Confidence = detector confidence &times; how consistently the behaviour was seen. Accuracy = confirmed &divide; reviewed.
@@ -278,14 +312,34 @@ function render(){
   <td class="human">${a.review?`<span class="tag ${a.review}">${a.review}</span> <button onclick="review(${a.id},null)">undo</button>`
    :`<button class="ok" onclick="review(${a.id},'confirmed')">Confirm</button> <button class="no" onclick="review(${a.id},'dismissed')">Dismiss</button>`}</td>
   <td><button class="del" title="Delete this alert" onclick="delAlert(${a.id})">Delete</button></td></tr>`}).join('')
-  ||'<tr><td colspan="14" class="empty">No alerts yet &mdash; run python scripts/live.py</td></tr>';
+  ||'<tr><td colspan="14" class="empty">No alerts yet &mdash; run python scripts/live.py or start a simulation in the exam scenario editor</td></tr>';
  const kinds={arrive:'Arrived at point',leave:'Left point',insufficient_view:'Insufficient view - asked to move',
   permitted_device:'Permitted device seen (logged, not alerted)',authorised_exchange:'Authorised exchange with invigilator (logged, not alerted)',
   single_flag:'Single flag (alert only after a repeat)'};
  $('obs').innerHTML=obs.map(o=>`<tr><td>${esc(o.timestamp.replace('T',' '))}</td><td>${num(o.t_session_s,1)} s</td><td>${esc(o.point)}</td><td>${esc(kinds[o.kind]||o.kind)}</td><td class="muted">${esc(o.note)}</td></tr>`).join('')
   ||'<tr><td colspan="5" class="empty">No robot observations yet</td></tr>';
+ if(seen){const fresh=alerts.filter(a=>!seen.has(a.id)); if(fresh.length) alarm(fresh);}
  seen=ids;
 }
+// ---- alarm: banner + flashing title + beep for every new alert
+let audio=null, soundOn=false, flash=null, unacked=0; const TITLE=document.title;
+function toggleSound(){soundOn=!soundOn; if(soundOn){audio=audio||new (window.AudioContext||window.webkitAudioContext)(); audio.resume(); beep(1);}
+ try{localStorage.setItem('procta_sound',soundOn?'1':'0')}catch(e){}
+ $('snd').className='snd'+(soundOn?' on':''); $('snd').innerHTML=soundOn?'&#128276; Sound on':'&#128264; Sound off &ndash; click to enable alarm';}
+function beep(n){if(!soundOn||!audio) return; const t0=audio.currentTime;
+ for(let i=0;i<n*2;i++){const o=audio.createOscillator(), g=audio.createGain(); o.type='square'; o.frequency.value=i%2?660:990;
+  g.gain.setValueAtTime(0.0001,t0+i*0.22); g.gain.exponentialRampToValueAtTime(0.25,t0+i*0.22+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,t0+i*0.22+0.2); o.connect(g).connect(audio.destination); o.start(t0+i*0.22); o.stop(t0+i*0.22+0.21);}}
+function alarm(list){unacked+=list.length; const a=list[0];
+ $('alarmtxt').textContent=`${a.alert_name} – student ${a.track_id} – at ${num(a.t_session_s,1)} s (${a.session})`+(unacked>1?`  (+${unacked-1} more)`:'');
+ $('alarm').style.display='flex'; beep(3);
+ if(!flash){let on=false; flash=setInterval(()=>{on=!on; document.title=on?`(${unacked}) NEW ALERT`:TITLE},800);}}
+function ackAlarm(){unacked=0; $('alarm').style.display='none'; clearInterval(flash); flash=null; document.title=TITLE;}
+async function fresh(){if(!confirm(`Start fresh?
+
+All sessions and alerts are removed from the dashboard. A copy of the old log is kept in results/alerts_archive/.`)) return;
+ ackAlarm(); await fetch('/api/fresh',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}); sig=''; seen=null; $('session').value=''; await load();}
+try{if(localStorage.getItem('procta_sound')==='1') document.addEventListener('click',function u(e){if(e.target.id!=='snd'&&!soundOn) toggleSound(); document.removeEventListener('click',u);});}catch(e){}
 async function review(id,r){await fetch('/api/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,review:r})}); await load();}
 async function post(url,body){await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}); sig=''; await load();}
 function delAlert(id){const a=alerts.find(x=>x.id===id);
@@ -307,8 +361,12 @@ load(); setInterval(load,2000);
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--fresh", action="store_true", help="start with an empty log (old log is archived)")
     args = ap.parse_args()
-    added = import_live_dirs(DB, RESULTS)
+    if args.fresh:
+        arch = start_fresh()
+        print(f"Fresh log. Old log copied to {arch}" if arch else "Fresh log.")
+    added = [] if args.fresh else import_live_dirs(DB, RESULTS)
     if added:
         print(f"Imported {len(added)} older live session(s): {', '.join(added)}")
     srv = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)

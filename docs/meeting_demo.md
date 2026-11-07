@@ -4,14 +4,18 @@
 ```powershell
 cd "C:\Users\Ar\Downloads\procta_repo (1)\procta"
 .\.venv\Scripts\Activate.ps1
-python -m pytest -q                 # expect 77 passed
+python -m pytest -q                 # expect 85 passed
 ```
-Optional clean slate: open http://localhost:8765 and use "Delete session" on old test sessions.
+Clean slate: start the dashboard with `--fresh`, or click **Start fresh** on the page (the old log is
+copied to `results/alerts_archive/`).
 
 ## 1. Terminal 1 - dashboard (leave it running)
 ```powershell
-python scripts/dashboard.py         # -> http://localhost:8765
+python scripts/dashboard.py --fresh   # -> http://localhost:8765, empty log
 ```
+Click **Sound on** once (browsers only play sound after a click). Every new alert then raises the
+alarm: red banner with event, student and time, flashing tab title and a beep; **Acknowledge** stops it.
+The scenario editor starts the dashboard by itself (and opens the browser) if it is not running.
 
 ## 2. Terminal 2 - recorded video (Test_1)
 Smooth replay from the saved detections (YOLO-World + CLIP), context mode:
@@ -90,6 +94,7 @@ with the demo exam `showcase_exp` and condition **P** (the experiment).
 2. **Run live in Webots**. Watch the windows **"G1: hud"** (robot camera, decisions top left, alerts
    bottom left) and **"G1: map"**. The editor's right panel shows the score live and the alert count of all
    three rules on the same frames.
+   Each PROCTA alert appears on the dashboard (http://localhost:8765) and raises its alarm there.
 3. Change something, **Run live** again; **Stop simulation** closes it. If Webots asks to save: **Don't save**.
 
 Command-line alternative (Terminal 1 keeps the dashboard running):

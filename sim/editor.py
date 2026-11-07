@@ -31,6 +31,8 @@ import hall_layout as H  # noqa: E402
 import run as R  # noqa: E402
 import scenario_files as F  # noqa: E402
 
+DASH_PORT = 8765
+
 # label in the menu -> (scenario kind, extra field)
 ACTIONS = {
     "phone hidden in the lap  (cheating)": ("phone", {}),
@@ -342,9 +344,25 @@ class Editor(tk.Tk):
         (SIM / "run_config.json").write_text(json.dumps(cfg), encoding="utf-8")
         env = dict(**__import__("os").environ)
         env["PATH"] = str(ROOT / ".venv" / "Scripts") + ";" + env["PATH"]
+        dash = self.ensure_dashboard()
         self.proc = subprocess.Popen([str(R.WEBOTS), "--mode=realtime", str(R.WORLD)], env=env)
         self.status.configure(text=f"Webots starting: {p.name}, condition {cond}, {strategy}. "
-                                   f"Watch the 'G1: hud' and 'G1: map' windows.", foreground="#070")
+                                   f"Watch the 'G1: hud' and 'G1: map' windows. {dash}", foreground="#070")
+
+    def ensure_dashboard(self):
+        """The alert dashboard (scripts/dashboard.py, 127.0.0.1 only): started and opened in the browser
+        if it is not running yet; every PROCTA alert of the run then raises its alarm there."""
+        import socket
+        import webbrowser
+        with socket.socket() as s:
+            s.settimeout(0.3)
+            if s.connect_ex(("127.0.0.1", DASH_PORT)) == 0:
+                return f"Alerts: dashboard http://localhost:{DASH_PORT}"
+        flags = getattr(subprocess, "CREATE_NEW_CONSOLE", 0)
+        subprocess.Popen([sys.executable, str(ROOT / "scripts/dashboard.py"), "--port", str(DASH_PORT)],
+                         cwd=str(ROOT), creationflags=flags)
+        self.after(1500, lambda: webbrowser.open(f"http://localhost:{DASH_PORT}"))
+        return f"Dashboard started: http://localhost:{DASH_PORT}"
 
     # ------------------------------------------------------------ live result
     def _tick(self):
