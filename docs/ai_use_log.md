@@ -219,3 +219,4 @@ looking_down or material_exchange signal. Speed: 0.33 s per processed frame (~22
 | `sim/editor.py` | Starts the dashboard and opens the browser when a simulation is launched, if it is not running. |
 | `sim/controllers/g1_patrol/g1_patrol.py`, `sim/tools/run_batch.py` | Batch runs keep their alert log in their own folder, not on the live dashboard. |
 | `tests/test_week5.py`, `.gitignore` | Fresh-start test; alert archive and per-run logs never go to git. |
+| `sim/tools/build_world.py`, `sim/worlds/exam_hall.wbt` | Desks: white table top, black legs, frame and front panel (8 Nov 2026). |
