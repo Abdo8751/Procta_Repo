@@ -1,0 +1,4 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R4S3,phone_in_hand,32.03,30.50,0.66,0.792,-0.500,0.000,-3.142,W4_3,RE-OBSERVE watching R4S3
+R5S4,head_turned,58.08,55.07,0.497,0.702,6.500,0.000,-3.139,walking,OVERVIEW look: R5S4 (far seat)
+R3S2,head_turned,94.43,91.42,0.637,1.0,6.500,0.000,-3.139,walking,OVERVIEW look: R5S2 (far seat)

@@ -1,0 +1,64 @@
+{
+ "condition": "P",
+ "strategy": "overview",
+ "looks": 2,
+ "distance_walked_m": 28.39,
+ "patrol_loops": 0,
+ "observation_seat_seconds_per_row": {
+  "1": 202.9,
+  "2": 226.3,
+  "3": 201.5,
+  "4": 184.3,
+  "5": 164.1
+ },
+ "time_in_state_s": {
+  "PATROL": 26.9,
+  "OVERVIEW": 62.1,
+  "RE-OBSERVE": 27.7,
+  "CONFIRMED": 1.5,
+  "REJECTED": 1.5
+ },
+ "dwell_extensions": 0,
+ "pauses": 0,
+ "reobservations": [
+  {
+   "seat": "R1S2",
+   "key": [
+    "R1S2",
+    "hands_below_desk"
+   ],
+   "point": "W1_2",
+   "reason": "not confirmed before leaving",
+   "t_start": 21.536,
+   "t_arrived": 28.8,
+   "from": "from the overview",
+   "outcome": "confirmed",
+   "t_end": 29.0,
+   "duration": 7.4
+  },
+  {
+   "seat": "R5S2",
+   "key": [
+    "R5S2",
+    "phone_in_hand"
+   ],
+   "point": "W5_2",
+   "reason": "low confidence",
+   "t_start": 81.888,
+   "t_arrived": 97.152,
+   "from": "from the overview",
+   "outcome": "rejected",
+   "t_end": 102.2,
+   "duration": 20.3
+  }
+ ],
+ "reobservations_confirmed": 1,
+ "blocked_aisles": [],
+ "blocked_recoveries": 0,
+ "alerts": 2,
+ "alerts_per_rule": {
+  "procta": 2,
+  "temporal": 3,
+  "frame": 774
+ }
+}

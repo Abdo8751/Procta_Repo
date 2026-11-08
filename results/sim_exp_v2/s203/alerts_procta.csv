@@ -1,0 +1,2 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R2S5,phone_in_hand,30.18,28.64,0.637,0.75,3.000,-4.100,-3.142,W2_5,RE-OBSERVE watching R2S5

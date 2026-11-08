@@ -1,0 +1,2 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R2S1,phone_in_hand,80.54,79.01,0.863,1.0,0.165,4.100,0.000,P0,OBSERVE pause: R3S1 (not confirmed before leaving)

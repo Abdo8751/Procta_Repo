@@ -140,6 +140,30 @@ Full tables: `results/sim_exp/summary.md`; page with charts: `results/sim_exp/re
 
 **Short answer.** Yes. Temporal and contextual analysis turn about 800 mostly wrong alerts per exam into alerts that are always right (precision 1.00, no innocent student flagged), at the same recall as temporal alone. What limits recall is that a single robot can only see part of the hall at any moment.
 
+## 7b. Robustness check: open desks (rerun, 8 Nov 2026)
+
+The 20 test exams were run again after the desk front panels were removed (white top, black legs, open
+front). Same seeds, same settings, nothing tuned. The lap phone is still hidden from the front by the desk
+top and the student's body; a sheet held out between two desks is now visible from a few more spots.
+Results: `results/sim_exp_v2/summary.md`, `report.html`.
+
+| Rule | Caught | False alerts per exam | Innocents flagged | Precision |
+|---|---|---|---|---|
+| Frame-level | 61/80 (CI 66-84 %) | 806 | 147/150 | 0.03 |
+| Temporal only | 23/80 (CI 20-39 %) | 0.85 | 11/150 | 0.58 |
+| **PROCTA** | 19/80 (CI 16-34 %) | **0.05** (1 in 20 exams) | **1/150** | **0.95** |
+
+The picture is the same: temporal analysis removes almost all false alerts, context removes nearly all of the
+rest. The differences in recall between the two runs (21 → 19, 21 → 23) are well inside the confidence
+intervals.
+
+**New failure case (PROCTA's one false alert, exam 210).** R5S3 handed the sheet to the invigilator. With the
+open desk the robot, standing beside R4S5, now saw the sheet, but not the invigilator, who was outside the
+camera view. Without the invigilator in the frame, the context rule could not tell a hand-over from a pass to
+the neighbour R5S4, so it raised "paper exchange". A fix (remember where the invigilator was for a few
+seconds, as is done for desk objects) is left for future work: changing the rule after seeing test results
+would mix tuning and testing.
+
 ## 8. Limitations
 
 * Perception in the simulation is a noise model calibrated on distance, not a trained detector on rendered images. The simulation tests the decision rules and the robot behaviour; the detector itself was tested on real video (Test_1).

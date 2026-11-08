@@ -231,3 +231,4 @@ looking_down or material_exchange signal. Speed: 0.33 s per processed frame (~22
 | `sim/tools/compose_demo.py` | Calculator-under-desk labels; "checked from the side" only when the robot walked there. |
 | `tests/test_sim_editor.py` | Seat formula fits 16 editor actions. |
 | `docs/meeting_demo.md`, `sim/README.md` | New demo timeline and paths. |
+| `docs/experiment.md`, `results/sim_exp_v2/` | Rerun of the 20 test exams with open desks (robustness check) and its analysis. |
