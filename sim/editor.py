@@ -78,7 +78,7 @@ class Editor(tk.Tk):
         self.events = []
         self.seat_btn = {}
         self._build()
-        self.load(SIM / "scenarios/showcase_exp.json" if (SIM / "scenarios/showcase_exp.json").exists()
+        self.load(SIM / "scenarios/demo_exam.json" if (SIM / "scenarios/demo_exam.json").exists()
                   else SIM / "scenarios/example.json")
         self.after(2000, self._tick)
 
@@ -206,7 +206,7 @@ class Editor(tk.Tk):
             messagebox.showerror("load", str(e))
             return
         self.files.set(Path(path).name)
-        self.name.set(Path(path).stem if Path(path).stem not in ("showcase", "showcase_exp", "example", "demo") else "my_exam")
+        self.name.set(Path(path).stem if Path(path).stem not in ("showcase", "showcase_exp", "demo_exam", "example", "demo") else "my_exam")
         self.duration.set(str(int(d.get("duration", 180))))
         self.events = [dict(e) for e in d.get("events", [])]
         w = (d.get("invigilator_walks") or [None])[0]
@@ -292,7 +292,7 @@ class Editor(tk.Tk):
     def save(self):
         """Write the scenario and validate it. Returns the path or None."""
         name = "".join(c for c in (self.name.get().strip() or "my_exam") if c.isalnum() or c in "_-")
-        if name in ("showcase", "showcase_exp", "example", "demo"):
+        if name in ("showcase", "showcase_exp", "demo_exam", "example", "demo"):
             name += "_edit"                                # keep the reference scenarios unchanged
             self.name.set(name)
         try:

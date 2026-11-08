@@ -18,7 +18,8 @@ python sim\tools\run_batch.py --experiment            # results/sim_exp/s<seed> 
 python sim\tools\summarize_exp.py                     # results/sim_exp/summary.md + summary.json
 python sim\tools\exp_report.py                        # results/sim_exp/report.html
 ```
-Demo exam `sim/scenarios/showcase_exp.json` (video: `results/sim_demo_exp/procta_demo_final.mp4`). The
+Demo exam `sim/scenarios/demo_exam.json` (240 s, 6 cheaters, 8 lookalikes incl. a calculator under the desk;
+video: `results/sim_demo_v3/procta_demo_final.mp4`). Earlier demo: `showcase_exp.json` / `results/sim_demo_exp/`. The
 robot settings in `configs/robot.json` were changed for the experiment (0.9 m/s, 5 s looks, looks up to 12 m);
 the sections below describe the earlier phases (conditions S/A/B/C).
 

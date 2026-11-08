@@ -220,3 +220,14 @@ looking_down or material_exchange signal. Speed: 0.33 s per processed frame (~22
 | `sim/controllers/g1_patrol/g1_patrol.py`, `sim/tools/run_batch.py` | Batch runs keep their alert log in their own folder, not on the live dashboard. |
 | `tests/test_week5.py`, `.gitignore` | Fresh-start test; alert archive and per-run logs never go to git. |
 | `sim/tools/build_world.py`, `sim/worlds/exam_hall.wbt` | Desks: white table top, black legs, frame and front panel (8 Nov 2026). |
+
+## Open desks, calculator under the desk, new demo (8 Nov 2026)
+
+| file | AI-written change |
+|---|---|
+| `sim/hall_layout.py`, `sim/tools/build_world.py`, `sim/worlds/exam_hall.wbt` | Front panels removed (`FRONT_PANELS = False`); the lap is hidden by the desk top and the body (side rule unchanged). |
+| `sim/scenario_files.py`, `sim/editor.py` | New lookalike kind `calculator_lap` (calculator held under the desk); editor opens `demo_exam`. |
+| `sim/scenarios/demo_exam.json` | New demo exam: 240 s, 6 cheaters, 8 lookalikes. |
+| `sim/tools/compose_demo.py` | Calculator-under-desk labels; "checked from the side" only when the robot walked there. |
+| `tests/test_sim_editor.py` | Seat formula fits 16 editor actions. |
+| `docs/meeting_demo.md`, `sim/README.md` | New demo timeline and paths. |

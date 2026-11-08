@@ -88,9 +88,9 @@ windows. PROCTA's misses are mostly *observation*: 47 of 59 were never or only b
 (one robot, 30 students, phones hidden in laps); 10 are head turns it saw once, not twice.
 
 **Live demo: the scenario editor.** Double-click `sim_editor.bat` (or `python sim\editor.py`). It opens
-with the demo exam `showcase_exp` and condition **P** (the experiment).
+with the demo exam `demo_exam` and condition **P** (the experiment).
 1. Click a student; pick an action (phone hidden in the lap, look left / right, one look, pass paper,
-   calculator, hands in the lap, clock, glance, hand-in); start + duration, **Add**.
+   calculator, calculator under the desk, hands in the lap, clock, glance, hand-in); start + duration, **Add**.
 2. **Run live in Webots**. Watch the windows **"G1: hud"** (robot camera, decisions top left, alerts
    bottom left) and **"G1: map"**. The editor's right panel shows the score live and the alert count of all
    three rules on the same frames.
@@ -99,30 +99,37 @@ with the demo exam `showcase_exp` and condition **P** (the experiment).
 
 Command-line alternative (Terminal 1 keeps the dashboard running):
 ```powershell
-python sim\run.py --scenario sim\scenarios\showcase_exp.json --condition P --watch
+python sim\run.py --scenario sim\scenarios\demo_exam.json --condition P --watch
 ```
 
-What happens in the demo exam (150 s; times = sim time in the HUD):
+What happens in the demo exam `demo_exam` (240 s, 6 cheaters, 8 lookalikes; times = sim time in the HUD).
+Desks: white top, black legs, open front - a phone in the lap is still hidden by the desk top and the student's body.
 
 | sim time | what to point out | outcome |
 |---|---|---|
-| 0-18 s | robot at the front sweeps the hall; R2S5 has a phone **hidden in the lap** | from the front only "hands below desk" |
-| 18-30 s | "R2S5 hands_below_desk -> walk to W2_5": walks to the aisle beside R2S5, tilts the camera down | **CAUGHT** at 30 s |
-| 12-42 s | R1S2 calculator (and pencil cases, rulers on every desk) | ignored (frame-level: hundreds of alerts) |
-| 50-54 s | R2S3 hands the sheet to the invigilator | ignored (context) - temporal-only alerts it |
-| 56-68 s | R3S4 hands in the lap, no phone | ignored |
-| 86-94 s | R1S3 looks at the neighbour's desk: "head turned once -> keep watching" | held, not yet an alert |
-| 88-93 s | R1S5 looks sideways once | ignored (a single look is allowed) |
-| 104-112 s | R1S3 looks again | **CAUGHT** at 107 s (the repeat) |
-| 118-144 s | lights dimmed; R5S1 phone in the back row: walks 13 m | **CAUGHT** at 143 s |
-| 130-134 s | R3S2 -> R3S3 paper pass, 4 s, while the robot is walking | **MISSED** (failure case) |
+| 6-40 s | R2S5 phone **hidden in the lap**; from the front only "hands below desk" -> walks to the aisle beside R2S5, tilts the camera down | **CAUGHT** at 30 s |
+| 10-40 s | R1S2 calculator on the desk (plus pencil cases, rulers, bottles on every desk) | ignored (frame-level: hundreds of alerts) |
+| 46-64 s | R3S3 **calculator under the desk**: hands below the desk -> robot walks beside, sees a calculator | ignored - REJECTED at 66 s |
+| 72-80 s | R1S3 looks at the neighbour's desk: "head turned once -> keep watching" | held, not yet an alert |
+| 74-79 s | R1S5 looks sideways once | ignored (a single look is allowed) |
+| 90-98 s | R1S3 looks again | **CAUGHT** at 93 s (the repeat) |
+| 102-106 s | R2S3 hands the sheet to the invigilator | ignored (context) |
+| 110-145 s | R4S2 phone in the lap, row 4: walks 9 m to beside R4S2 | **CAUGHT** at 137 s |
+| 120 s | R2S6 short glance | ignored (< 3 s) |
+| 150-171 s | R3S1 looks at the neighbour twice; the robot only sees the 2nd look | **MISSED** (failure case: repeat rule needs both) |
+| 176-181 s | R2S2 passes a sheet to R2S3 | **CAUGHT** at 181 s |
+| 178-183 s | R4S1 looks at the clock | ignored (context) |
+| 186-198 s | R4S4 hands in the lap, no phone | ignored |
+| 200-236 s | lights dimmed; R5S5 phone in the back row: walks 13 m | **CAUGHT** at 231 s |
+| 205-230 s | R3S6 calculator on the desk | ignored |
 
-Result: 3 of 4 cheaters, 0 false alerts, 5 of 5 lookalikes ignored. Frame-level on the same frames: 1026 alerts.
+Result: 5 of 6 cheaters, 0 false alerts, 8 of 8 lookalikes ignored. Frame-level on the same frames: 1529
+alerts (1522 false). Video: `results\sim_demo_v3\procta_demo_final.mp4` (4.5 min).
 
 Rerun the whole experiment (about 30 min, fast mode):
 ```powershell
 python sim\tools\run_batch.py --experiment; python sim\tools\summarize_exp.py; python sim\tools\exp_report.py
 ```
 
-**Backup** (no live run possible): video `results\sim_demo_exp\procta_demo_final.mp4`, results
+**Backup** (no live run possible): video `results\sim_demo_v3\procta_demo_final.mp4`, results
 `results\sim_exp\summary.md` and `report.html`. Earlier phase (conditions S/A/B/C): `results\sim_eval\`.
