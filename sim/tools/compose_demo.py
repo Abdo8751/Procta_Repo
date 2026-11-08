@@ -42,20 +42,25 @@ GRACE_S = 4.0            # an alert counts for an event until this long after it
 WHAT = {"phone_in_hand": "phone", "head_turned": "head turn", "material_exchange": "pass paper",
         "lookalike_calculator": "calculator", "lookalike_clock": "looks at clock", "lookalike_glance": "short glance",
         "lookalike_authorised_exchange": "paper to invigilator", "lookalike_hands_lap": "hands in lap",
+        "lookalike_calculator_lap": "calculator under desk",
         "lookalike_single_look": "single look"}
 ALERT_TYPES = {"phone_in_hand": {"phone_in_hand"}, "head_turned": {"head_turned"},
                "material_exchange": {"material_exchange"}, "lookalike_calculator": {"phone_in_hand"},
                "lookalike_clock": {"head_turned"}, "lookalike_glance": {"head_turned"},
                "lookalike_authorised_exchange": {"material_exchange", "head_turned"},
-               "lookalike_hands_lap": {"phone_in_hand"}, "lookalike_single_look": {"head_turned"}}
+               "lookalike_hands_lap": {"phone_in_hand"}, "lookalike_calculator_lap": {"phone_in_hand"},
+               "lookalike_single_look": {"head_turned"}}
 FALSE_WHY = {"lookalike_calculator": "calculator taken for a phone", "lookalike_clock": "clock glance judged a head turn",
              "lookalike_glance": "short glance judged a head turn",
              "lookalike_authorised_exchange": "hand-over to the invigilator flagged",
-             "lookalike_hands_lap": "hands in the lap taken for a phone", "lookalike_single_look": "one look judged cheating"}
+             "lookalike_hands_lap": "hands in the lap taken for a phone",
+             "lookalike_calculator_lap": "calculator under the desk taken for a phone", "lookalike_single_look": "one look judged cheating"}
+LAP_CHECKS = {"lookalike_hands_lap", "lookalike_calculator_lap"}   # "checked from the side" only if it walked there
 IGNORED_WHY = {"lookalike_calculator": "calculator is permitted", "lookalike_clock": "context: looking at the clock",
                "lookalike_glance": "shorter than the 3 s confirmation",
                "lookalike_authorised_exchange": "context: invigilator takes the sheet",
-               "lookalike_hands_lap": "robot checked from the side: no phone", "lookalike_single_look":
+               "lookalike_hands_lap": "robot checked from the side: no phone",
+               "lookalike_calculator_lap": "robot checked from the side: a calculator, permitted", "lookalike_single_look":
                    "context: a head turn counts only when repeated"}
 
 
@@ -116,8 +121,16 @@ def load_run(d):
                            "seat": a["track_id"], "type": a["event_type"], "how": how_from_state(a.get("state", "")),
                            "conf": float(a["confidence"])})
     alerts.sort(key=lambda a: a["t"])
+    walks = []                                        # the robot's checks from beside a student
+    if (d / "robot_metrics.json").exists():
+        walks = json.loads((d / "robot_metrics.json").read_text(encoding="utf-8")).get("reobservations", [])
     for g in gt:
         g["alert"] = None
+        g["ignored_why"] = IGNORED_WHY.get(g["event_type"], "")
+        if g["event_type"] in LAP_CHECKS and not any(
+                w["seat"] in g["seats"] and w.get("t_arrived") is not None
+                and g["start"] - 1 <= w["t_arrived"] <= g["end"] + GRACE_S for w in walks):
+            g["ignored_why"] = "no phone seen, so no alert (the robot did not walk there)"
     extra = []
     for a in alerts:                                  # each alert to the first open matching event (targets first)
         m = next((g for g in sorted(gt, key=lambda g: not g["target"])
@@ -251,7 +264,7 @@ def status(g, t):
         return f"FALSE ALERT - {FALSE_WHY[g['event_type']]} ({a['how']})", ORANGE
     if t <= g["end"] + GRACE_S:
         return "happening (allowed behaviour)", TEAL
-    return "correctly ignored - " + IGNORED_WHY[g["event_type"]], BLUE
+    return "correctly ignored - " + g["ignored_why"], BLUE
 
 
 # ---------------------------------------------------------------- drawing
@@ -273,7 +286,7 @@ class Composer:
                 self.captions.append((g["end"] + GRACE_S, f"MISSED: {seat} {what} - {g['why']}", RED))
             else:
                 self.captions.append((g["end"] + GRACE_S, f"Correctly ignored: {seat} {what} - "
-                                                           f"{IGNORED_WHY[g['event_type']]}", BLUE))
+                                                           f"{g["ignored_why"]}", BLUE))
         for a in extra:
             self.captions.append((a["t"], f"FALSE ALERT: {a['seat']} {WHAT.get(a['type'], a['type'])} - "
                                           f"nothing happened there (detector noise)", ORANGE))
@@ -435,7 +448,7 @@ class Composer:
         for g in lk:
             if not g["alert"]:
                 body.append((f"   {short_seat(g['seat'])} {WHAT[g['event_type']]}: not alerted - "
-                             f"{IGNORED_WHY[g['event_type']]}", GREY, 0.68))
+                             f"{g["ignored_why"]}", GREY, 0.68))
         body += [("", None, 0), ("Struggled with", RED, 0.75)]
         for k, rows in inc.items():
             if k not in hit:

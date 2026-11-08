@@ -106,10 +106,11 @@ def furniture(rng, rigid):
         sx, sy = H.student_xy(seat)
         out.append(f'Table {{ translation {v(dx, dy, 0)} name "desk {seat}" size {v(H.DESK_D, H.DESK_W, H.DESK_H)} '
                    f'feetSize 0.04 0.04 frameThickness 0.03 trayAppearance {DESK_TOP} legAppearance {DESK_LEGS} }}')
-        ph = H.DESK_H - 0.03 - H.PANEL_LOW                    # front panel (hides the lap from the front)
-        out.append(f'Solid {{ translation {v(dx + H.DESK_D / 2 - 0.01, dy, H.PANEL_LOW + ph / 2)} name "panel {seat}" '
-                   f'children [ Shape {{ appearance {DESK_LEGS} '
-                   f'geometry Box {{ size 0.015 {H.DESK_W - 0.04} {ph} }} }} ] }}')
+        ph = H.DESK_H - 0.03 - H.PANEL_LOW                    # front panel (optional, H.FRONT_PANELS)
+        if H.FRONT_PANELS:
+            out.append(f'Solid {{ translation {v(dx + H.DESK_D / 2 - 0.01, dy, H.PANEL_LOW + ph / 2)} name "panel {seat}" '
+                       f'children [ Shape {{ appearance {DESK_LEGS} '
+                       f'geometry Box {{ size 0.015 {H.DESK_W - 0.04} {ph} }} }} ] }}')
         out.append(f'Solid {{ translation {v(dx - 0.02, dy + 0.05 * rng.uniform(-1, 1), H.DESK_H + 0.001)} '
                    f'rotation 0 0 1 {rng.uniform(-0.12, 0.12):.3f} name "exam sheet {seat}" children [ Shape {{ '
                    f'appearance PBRAppearance {{ baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 }} '

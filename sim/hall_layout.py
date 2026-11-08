@@ -149,7 +149,8 @@ def side_point_for(seat):
     return f"W{r}_{s}"
 
 
-PANEL_LOW = 0.30                                   # exam desks have a front panel from 0.30 m up to the top
+FRONT_PANELS = False                               # open desks (white top, black legs), no front panel
+PANEL_LOW = 0.30                                   # with FRONT_PANELS: a panel from 0.30 m up to the top
 
 
 def desk_blocks_view(cam, obj, margin=0.0):
@@ -166,7 +167,7 @@ def desk_blocks_view(cam, obj, margin=0.0):
             dx, dy = desk_xy(seat)
             if abs(x - dx) <= DESK_D / 2 + margin and abs(y - dy) <= DESK_W / 2 + margin:
                 return True
-    for seat in seat_ids():                            # through a front panel (plane x = desk front edge)
+    for seat in (seat_ids() if FRONT_PANELS else ()):  # through a front panel (plane x = desk front edge)
         dx, dy = desk_xy(seat)
         px = dx + DESK_D / 2
         if (cam[0] - px) * (obj[0] - px) >= 0:
@@ -184,9 +185,9 @@ LAP_REACH_M = 0.55                                 # objects farther from the st
 
 
 def lap_visible(cam, obj):
-    """An object in the lap (below the desk top) is hidden by the desk and the student's own body: it is visible
-    only from the student's right (the phone is held in the right hand), level with the chair (at most
-    LAP_FRONT_M in front of it), and not through a desk top or front panel."""
+    """An object in the lap (below the desk top) is hidden by the desk top and the student's own body and hands
+    (held low, screen turned towards the student): it is visible only from the student's right (the phone is in
+    the right hand), level with the chair (at most LAP_FRONT_M in front of it), and not through a desk top."""
     if obj[2] >= DESK_H:
         return True
     sx, sy = min((student_xy(s) for s in seat_ids()), key=lambda p: math.dist(p, obj[:2]))

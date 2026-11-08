@@ -43,6 +43,7 @@ ACTIONS = {
     "pass paper to the right  (cheating)": ("pass_paper", {"to": "right"}),
     "calculator  (allowed)": ("calculator", {}),
     "hands in the lap, no phone  (allowed)": ("hands_lap", {}),
+    "calculator under the desk  (allowed)": ("calculator_lap", {}),
     "look at the clock  (allowed)": ("look_clock", {}),
     "one look left  (allowed once; repeated = cheating)": ("single_look", {"towards": "left"}),
     "one look right  (allowed once; repeated = cheating)": ("single_look", {"towards": "right"}),
@@ -51,7 +52,7 @@ ACTIONS = {
     "hand sheet to invigilator  (allowed)": ("hand_to_invigilator", {}),
     "raise hand  (no ground truth)": ("raise_hand", {}),
 }
-SHORT = {"phone": "PHONE", "phone_visible": "PHONE", "hands_lap": "LAP", "single_look": "look1", "head_turn": "LOOK", "pass_paper": "PASS", "calculator": "CALC", "look_clock": "CLOCK",
+SHORT = {"phone": "PHONE", "phone_visible": "PHONE", "hands_lap": "LAP", "single_look": "look1", "head_turn": "LOOK", "pass_paper": "PASS", "calculator": "CALC", "calculator_lap": "CALC-LAP", "look_clock": "CLOCK",
          "glance": "glance", "hand_to_invigilator": "HAND-IN", "raise_hand": "HAND"}
 CHEAT = {"phone", "phone_visible", "head_turn", "pass_paper"}
 CONDITIONS = {"P - experiment: one robot run, PROCTA vs frame-level": "P",

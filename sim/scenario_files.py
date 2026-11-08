@@ -20,6 +20,7 @@ Event kinds (seat = R<row>S<seat>, start / duration in seconds):
   pass_paper          target    to "left" | "right" neighbour           -> material_exchange (pair)
   calculator          lookalike permitted device in the hand
   hands_lap           lookalike hands in the lap, no phone (the robot has to check)
+  calculator_lap      lookalike calculator held in the lap, under the desk (the robot has to check)
   look_clock          lookalike looks at the wall clock
   glance              lookalike head turn shorter than 2 s ("towards")
   single_look         lookalike one look at a neighbour's desk ("towards"); PROCTA alerts only a repeated one
@@ -44,6 +45,7 @@ KINDS = {                  # kind -> (pose, held item, ground-truth type)
     "pass_paper": (None, "paper", "material_exchange"),
     "calculator": ("hold_calculator", "calculator", "lookalike_calculator"),
     "hands_lap": ("hands_lap", None, "lookalike_hands_lap"),
+    "calculator_lap": ("phone_lap", "calculator", "lookalike_calculator_lap"),
     "look_clock": ("look_clock", None, "lookalike_clock"),
     "glance": (None, None, "lookalike_glance"),
     "single_look": (None, None, "lookalike_single_look"),

@@ -16,7 +16,7 @@ def test_every_action_makes_a_valid_scenario(tmp_path):
     events, t = [], 2.0
     for i, (label, (kind, extra)) in enumerate(E.ACTIONS.items()):
         assert kind in F.KINDS, label
-        seat = f"R{2 + i % 3}S{2 + i // 3}"                 # inner seats: neighbours on both sides
+        seat = f"R{2 + i % 3}S{2 + (i // 3) % 4}"          # inner seats: neighbours on both sides
         events.append({"kind": kind, "seat": seat, "start": t, "duration": 1.5 if kind == "glance" else 6, **extra})
         t += 8
     p = tmp_path / "all.json"
