@@ -22,6 +22,7 @@ take from it for our own experiment, and how PROCTA goes beyond it.
 | D1 | Cheating Scenario Dataset in Online Exam (Mendeley Data) | dataset | external test of the head-direction module | **tested** |
 | S1 | Ahmad & Refik (2022), "No Chit Chat!", Frontiers in Robotics and AI | study | robot invigilator setup, peeking rule, cheating rates, false-warning count | **read** |
 | S2 | Mubin et al. (2020), "Can a robot invigilator prevent cheating?", AI & Society | study | group exam with a robot, how long students look at a neighbour's paper, copying rate, annotation method | **read** |
+| S3 | Alaoui Mrani et al. (2026), "Cheatomaly", Frontiers in Big Data | study + dataset | mix of cheating types in real classroom video, failure cases, a classroom dataset with time intervals | **read**; dataset on request |
 
 ---
 
@@ -263,6 +264,108 @@ events, a detector that alerts on every frame produces mostly false alarms.
 
 ---
 
+## S3. Alaoui Mrani et al. (2026): Cheatomaly, weakly supervised video anomaly ranking for exam cheating detection
+
+Alaoui Mrani, E. M., Bouayad, A., & Fardousse, K. (2026). *Front. Big Data* 9:1817120.
+doi:10.3389/fdata.2026.1817120. Dataset: on request from the corresponding author.
+
+### What the study did
+
+* **Goal:** detect cheating in **real in-person classroom exams** from surveillance video, without defining the
+  behaviours in advance: cheating is treated as an *anomaly*, a deviation from normal exam behaviour.
+* **Dataset (Cheatomaly):** 94 video clips collected from public online sources and open datasets, 1920 × 1080,
+  30 fps, classroom surveillance viewpoints. 48 clips with only normal behaviour (training) and 46 mixed clips
+  (testing). The test clips were labelled by **two annotators independently**, who marked the time intervals of
+  cheating and then agreed on the final intervals (no agreement score reported). Labels are per clip, not per
+  student.
+* **Method:** each clip is cut into short segments; a frozen Vision Transformer (ViT-Base) describes each frame; a
+  small network scores each segment, trained with only "this clip contains cheating / does not" (Multiple Instance
+  Learning, top 10 % of segment scores, margin ranking loss). Repeated over 5 splits and 15 random seeds.
+* **Metrics:** ranking metrics only: PR-AUC and ROC-AUC per clip and per frame. No threshold, no alerts, no event
+  counts, no false alerts over time.
+
+### Numbers we can use
+
+| Dataset property | Value |
+|---|---|
+| Clips | 94 (48 normal for training, 46 mixed for testing) |
+| Resolution, frame rate | 1920 × 1080, 30 fps |
+| Clip length | "30" in the paper's table (unit not given; the plotted examples are ~600 frames, i.e. ~20 s) |
+| Test frames | 11,918 normal and 15,551 cheating (Table 1); the text gives 16,561 and 19,464 |
+
+The test clips are **more than half cheating** (56 % of the frames). In a real exam cheating is rare (S2: 0.24 % of
+the time spent looking at a neighbour), so the dataset is much denser than reality.
+
+**Mix of cheating types** (share of the cheating instances):
+
+| Type | Share |
+|---|---|
+| Mobile phone | 39.3 % (51.4 % in Table 1, which includes "looking around") |
+| Material under the table | 24.3 % |
+| Cheat sheet on paper | 13.5 % |
+| Looking around | 12.1 % |
+| Passing papers / interaction | 10.8 % |
+
+**Results:**
+
+| Method | Clip PR-AUC | Clip ROC-AUC | Frame PR-AUC | Frame ROC-AUC |
+|---|---|---|---|---|
+| MIL-Max (baseline) | 0.982 ± 0.011 | - | 0.709 ± 0.081 | - |
+| Mean pooling + Top-K | 0.956 ± 0.033 | 0.835 ± 0.133 | 0.781 ± 0.092 | 0.754 ± 0.076 |
+| MSD + Top-K | 0.950 ± 0.040 | 0.810 ± 0.117 | 0.784 ± 0.093 | 0.743 ± 0.084 |
+
+Telling a cheating clip from a normal clip is easy (PR-AUC ~0.95); finding *when* the cheating happens is much
+harder (frame PR-AUC ~0.78).
+
+**Failure cases reported by the authors:**
+
+| Kind | What went wrong |
+|---|---|
+| False positives | repeated head movements, posture adjustments, handling pens, papers or the desk |
+| False negatives | brief eye movements, discreet glances, small gestures |
+| Occlusion | hands and desks hide the behaviour |
+| Temporal sparsity | short cheating is diluted inside long normal footage |
+| Environment | lighting and camera angle change the results |
+| Context | "looking sideways, adjusting posture or handling objects may be normal or suspicious depending on the situation"; the authors conclude that **context, not the model, is the central challenge**, and plan to add it (vision-language models) |
+
+### What we take from it for our experiment
+
+| Design choice | Cheatomaly (2026) | PROCTA experiment now | Decision |
+|---|---|---|---|
+| Behaviours covered | phone, under-table material, cheat sheet, looking around, passing papers | phone (hidden under the desk), head turn, paper pass | Phone + under-table = 64 % of their cases: our hidden phone covers the largest group. **Cheat sheets (13.5 %) are not modelled**: state as a gap. |
+| Mix of cheating roles | phone-type ~64 %, looking ~12 %, passing ~11 % | 2 phone, 1 head turn, 1 paper pass out of 4 (50 / 25 / 25 %) | Head turns and passes are over-represented in ours; acceptable because they test the context and pair rules, but **report results per behaviour**, never only pooled (already done). |
+| Look-alikes | posture changes, pens / papers / desk handling, repeated head movements | calculator, clock, glance, single look, hands in lap, hand-in | Supported; **add "stretching / posture change"** as a look-alike. |
+| Lighting and camera angle | named as a cause of errors | normal / dimmed (35 %) | Supported: keep the dimmed condition. |
+| How dense cheating is | 56 % of test frames | 4 of 30 students, short rounds | Ours is closer to reality (S1, S2); the density of Cheatomaly must be kept in mind when comparing. |
+| Labelling | 2 independent annotators, consensus | - | Adopt (with an agreement score, as in S2). |
+
+### How PROCTA relates to it
+
+| Cheatomaly | PROCTA |
+|---|---|
+| Learns "normal" and ranks anything unusual; no behaviour definitions | defined behaviours (E1-E3) from a pre-trained detector + pose; no training |
+| Output: a score per segment; no decision, no alert | output: an alert with time, student, reason and confidence |
+| Metrics: PR-AUC / ROC-AUC (ranking) | event precision / recall, false alerts per hour, delay (what an invigilator experiences) |
+| Context named as the main open problem | context is built in: permitted objects, clock, invigilator, repeat rule |
+| Fixed surveillance cameras, labels per clip | robot camera, labels per student |
+
+**For the thesis:** this is the most recent and closest vision paper for in-person exams. Its own conclusion,
+that errors come from *context* and *short, sparse events*, is exactly what PROCTA's temporal and contextual layer
+targets. It also confirms that nobody reports false alerts over time for classroom cheating detection.
+
+### Can PROCTA be tested on Cheatomaly?
+
+Yes, once access is granted (request draft: `docs/dataset_requests.md`):
+
+* **E1 phone, E2 passing papers and the "looking around" part of E3** are in the dataset, in real classrooms.
+* **The 48 normal clips** are ideal for measuring **false alerts per hour** when nobody cheats.
+* **Labels are per clip, not per student**, so an alert counts as correct if it falls inside a labelled interval
+  (any student); per-student precision cannot be measured.
+* For a direct comparison with the paper, PROCTA's alerts can also be turned into frame scores to compute frame
+  PR-AUC, next to our event metrics.
+
+---
+
 ## Running design table
 
 Each design choice of the simulated experiment, with the published value behind it. Filled in as studies are read.
@@ -278,16 +381,20 @@ Each design choice of the simulated experiment, with the published value behind 
 | Invigilator distance | ≥ 1 m from a student | ~1.5 m (S2) | supported |
 | Robot size | G1, ~1.3 m | Nao (58 cm) too small to have authority (S2) | supported |
 | Exam length | 120 s | 5 min (S1), 18-30 min (S2) | limitation |
-| Lighting | normal / 35 % | not varied (S1, S2) | needs source |
+| Lighting | normal / 35 % | not varied (S1, S2); lighting and camera angle cause errors in real classrooms (S3) | supported: keep dimmed condition; a lighting level still needs a source |
+| Mix of cheating types | 50 % phone, 25 % head turn, 25 % paper pass | phone + under-table 64 %, cheat sheet 13.5 %, looking 12 %, passing 11 % (S3) | keep, report per behaviour; cheat sheets = gap |
+| Look-alikes | calculator, clock, glance, single look, hands in lap, hand-in | posture changes, handling pens / papers, repeated head movements (S3) | add stretching / posture change |
 | Camera height and distance | robot head ~1.26 m | webcam ~1 m (S1); phone camera ~1.5 m in front (S2) | needs source |
 | Phone use duration | 6-20 s | - | needs source |
 | Paper pass duration | 2.5-5 s | - | needs source |
 | Talking | not detected | main indiscipline with a robot (S1, S2) | stated as out of scope |
-| Labelling own recordings | not done yet | 2 coders, κ 0.6-0.75 on 17 % (S2) | adopt |
+| Labelling own recordings | not done yet | 2 coders, κ 0.6-0.75 on 17 % (S2); 2 independent annotators + consensus (S3) | adopt |
 
 ## Next steps
 
 1. Add short repeated peeks (1-3 s, three times) to the scenarios and score the S1 rule (3 looks of ≥ 1 s) next to
    PROCTA's rule on the same robot frames. That gives a published baseline in our comparison.
 2. Label Test_1 with two annotators on at least 20 % of the video and report Cohen's κ, as in S2.
-3. Continue with the next dataset and studies; fill the design table.
+3. Send the Cheatomaly access request; when granted, run PROCTA on the 46 test clips and the 48 normal clips.
+4. Add a "stretching / posture change" look-alike to the scenarios (S3).
+5. Continue with the next dataset and studies; fill the design table.
