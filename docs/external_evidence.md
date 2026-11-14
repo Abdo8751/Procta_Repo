@@ -36,6 +36,7 @@ The supervisor's request for the next meeting, and where each item is answered:
 | S3 | Alaoui Mrani et al. (2026), "Cheatomaly", Frontiers in Big Data | study + dataset | mix of cheating types in real classroom video, failure cases, a classroom dataset with time intervals | **read**; dataset on request |
 | S4 | Keerthana et al. (2026), AI-based online exam proctoring, IJCOPE | study | a "basic detector" from the literature (same YOLOv8n), per-alert precision / recall, causes of false positives | **read** |
 | S5 | Atoum et al., "Automated Online Exam Proctoring" (OEP), IEEE Trans. Multimedia | study + dataset | temporal-window detection, false alarms per cheat-free minute, human-proctor comparison, the public OEP dataset | **read**; dataset public |
+| S6-S11 | Six further papers from the literature-review sheet (2 reviews, 4 systems) | studies | evaluation gap in the field; S11 uses the same YOLOv8n-pose head-direction approach in an exam hall | **summarised** (from the sheet) |
 
 ---
 
@@ -536,6 +537,38 @@ microphone); PROCTA needs one robot per room.
 
 ---
 
+## S6-S11. Further papers (from the literature-review sheet)
+
+Source: the literature-review sheet "Prof_Slim_Literature_Review_AbdelrahmanAbualhuda". The details below are
+taken from that sheet and have **not yet been checked against the papers themselves**.
+
+| # | Paper | Setting | Method | Data | Reported results | Limits (per the sheet) |
+|---|---|---|---|---|---|---|
+| S6 | Nigam et al. (2021), systematic review of AI-based proctoring, *Educ. Inf. Technol.* 26, 6421-6445 | online | review of 43 papers (2015-2021) | none | no accuracy, precision or false-alert numbers | AI is not fully accurate → human in the loop; a calculator was misflagged as a phone |
+| S7 | Malhotra & Chhabra (2026), decade-long systematic review, *Discover Education* 5, 207 | mostly online, some in-person | review of 80 papers (ML, DL, IoT, hybrid) | none | in-person examples: YOLOv8 + ECA 82.7 % at 27 FPS on two 20-min classroom videos (Zuo); TPR 0.78 at FPR 0.19 (Plocha) | **35 % of studies did not fully disclose their data, 40 % tested one model, 30 % not reproducible, 20 % no standard metrics**; 100 % results come from tiny in-house sets; a stretch mistaken for signalling; low light |
+| S8 | Saba et al. (2021), L2-GraftNet + ASO, *IEEE Access* 9, 47639-47656 | in-person, classroom surveillance | CNN features from single images + feature selection + SVM / KNN | CUI-EXAM: 11,340 images (augmented ×4), 6 classes | 93.9 % accuracy, precision 75.7 % | single frames only; "looking left or right" the most confused class; one student per crop; no cross-room test |
+| S9 | Anshar et al. (2026), *JOIV* 10(4), 1481-1489 | paper exam, webcam | face detection + VGG16 + SVM / KNN; YOLOv5 | ~3,000 images, 100 students, 3 classes (normal / suspicious / cheating) | ~89-93 % accuracy | head-pose thresholds set by hand; "suspicious" vs "cheating" overlap; no objects; inconsistencies |
+| S10 | Motwani et al. (SSRN 3866446), AI-based proctoring for online tests | online | LBPH face recognition, YOLOv3 phone / person, head pose, voice | own webcam captures every 10 s | accuracy only | no overall quantitative evaluation |
+| S11 | Haider et al. (2025), GPU-free pose estimation for invigilation, *Automation* 6, 82 | **in-person exam hall** | **YOLOv8n-pose** (as PROCTA) → nose-eye / nose-ear triangles → head angle → threshold → **duration tracking** → log | own exam room, ~60 students / day over 6 days + controlled tests; on request | 96 % accuracy for left / right / backward / normal; 6 FPS on a Raspberry Pi 5 | false positives from yawning, glancing, scratching; seating distance and camera quality disturb calibration; occlusion; one room |
+
+### What they add
+
+* **S11 is the closest head-direction method to ours:** the same pre-trained YOLOv8n-pose, head direction from
+  the nose, eyes and ears, a duration condition before flagging, run in a real exam hall. It reports frame or
+  class **accuracy**, not event recall or false alerts per hour, and names everyday movements (yawning,
+  scratching, glancing) as the false-positive source. That supports both our signal choice and our temporal +
+  context layer, and the event metrics.
+* **S7 quantifies the evaluation gap:** a fifth of the studies report no standard metrics and a third cannot be
+  reproduced. Our protocol (fixed tuning / test split, event metrics, scripts in the repository) answers that.
+* **S8 and S9 classify single images:** they cannot tell a glance from a sustained look, which is exactly the
+  temporal question PROCTA addresses. S8 also finds "looking left or right" the hardest class.
+* **S6 and S7:** human-in-the-loop is the recommended design; calculators taken for phones and stretching taken for
+  signalling are known false positives (same look-alikes as in our scenarios).
+* **Datasets:** CUI-EXAM (S8) consists of single images (no time), S9 is small and in-house, S11 is on request.
+  None has per-student time intervals.
+
+---
+
 ## Dataset suitability and selection
 
 E1 = phone interaction, E2 = material exchange, E3 = head direction. "(handoff)" marks information taken from the
@@ -547,6 +580,8 @@ literature-review handoff, not yet checked against the dataset itself.
 | **Cheatomaly (S3)** | E1 (phone, under-table), E2 (passing papers), E3 (looking around), cheat sheets | time intervals per clip (2 annotators), not per student | fixed classroom surveillance cameras, 1080p | on request | **high:** real classrooms, temporal labels, 48 normal clips for false alerts per hour; no per-student labels | **selected**: main external test once access is granted |
 | **OEP** (S5) | E1 (phone use, phone call: ~7 % of 569 instances), E3 proxy (talking to a person in the room: the head turns towards them); also reading notes, internet | start / end / type per cheating instance, 5 types | webcam on the monitor + camera on glasses + microphone, 1 person, 640 × 480, 25 fps | public (MSU project page; Kaggle mirror ~12 GB; check terms) | **medium:** 24 sessions × ~17 min, 80 % cheat-free → false alerts per hour and instance recall with the same definitions as ours; but online, one person, few phone instances, no classroom look-alikes | **selected**: second external test (temporal metrics), webcam stream only |
 | **Hussein et al. 2022** (handoff) | E1-E3 (5 classes) | per sequence | staged in-person, 8 actors, 37 short sequences | on request | **medium:** in-person but short staged clips | fallback if Cheatomaly is not granted |
+| **CUI-EXAM** (S8) | looking left / right / back, passing gestures, other suspicious (6 classes) | one class per image | classroom surveillance, real exams | not stated in the sheet | **low** for the algorithm (single images, no time) | not selected |
+| **Haider et al. exam room** (S11) | head direction (left / right / backward) | per frame | real exam hall, Full HD | on request | **medium:** real exam hall; head direction only | candidate (request) |
 | **SCB-Dataset** (handoff) | phone, head turn (classroom) | images with boxes | classroom cameras | public | **low for the algorithm** (no time); could test the detector | not selected (no training planned) |
 | **Test_1** (own) | E1, E2, E3 + calculator, pencil cases | not labelled yet | phone camera at the front, 6 students | own | **high** (robot-like view, look-alikes); needs labels | label with 2 annotators, then evaluate |
 | **Webots simulation** (own) | E1, E2, E3 + 8 look-alikes | exact per student and time | robot head camera, 30 students | own | **high** for the decision rules and the robot; detector is simulated | **done**: 2 × 20 exams |
@@ -615,6 +650,7 @@ Each design choice of the simulated experiment, with the published value behind 
 | Lighting | normal / 35 % | not varied (S1, S2); lighting and camera angle cause errors in real classrooms (S3) | supported: keep dimmed condition; a lighting level still needs a source |
 | Mix of cheating types | 50 % phone, 25 % head turn, 25 % paper pass | phone + under-table 64 %, cheat sheet 13.5 %, looking 12 %, passing 11 % (S3) | keep, report per behaviour; cheat sheets = gap |
 | Look-alikes | calculator, clock, glance, single look, hands in lap, hand-in | posture changes, handling pens / papers, repeated head movements (S3); reading head movements, calculators, notebook edges (S4) | add stretching / posture change and rearranging papers |
+| Head-direction signal | YOLOv8n-pose: nose vs eyes (yaw) | YOLOv8n-pose: nose-eye / nose-ear triangles + duration tracking (S11) | supported |
 | Basic detector (baseline) | YOLOv8n per frame, alert on every positive frame | YOLOv8n phone ≥ 0.45 and yaw > 25° per frame (S4) | supported: B0 matches a published system |
 | Temporal window | 3 s confirmation (phone 1.5 s) | 5 s best of 3-7 s; cheating is short (S5) | supported |
 | Cheating instance duration | 2.5-20 s per round | mean ~12.7 s; phone use ~38 s, reading ~6 s (S5, estimated) | phone rounds short side; note |
