@@ -15,6 +15,17 @@ This report collects both. Each dataset section says what the dataset is, what p
 it was tested, the metrics, and the limits. Each study section says what the authors did, what numbers we can
 take from it for our own experiment, and how PROCTA goes beyond it.
 
+The supervisor's request for the next meeting, and where each item is answered:
+
+| Requested | Where |
+|---|---|
+| For each dataset: event coverage, annotations, viewpoint, access, suitability | [Dataset suitability](#dataset-suitability-and-selection) |
+| Gaps needing staged mock-exam recordings, incl. normal actions that could trigger false alerts | [Staged mock-exam recordings](#gaps-that-need-staged-mock-exam-recordings) |
+| Comparison of the closest existing methods and the gap | [Closest methods](#comparison-of-the-closest-existing-methods) |
+| Dataset suitability table and justified selection | [Dataset suitability](#dataset-suitability-and-selection) |
+| Working demonstration, basic detector vs proposed method | demo exam + video (`docs/meeting_demo.md`, section 5) |
+| Event precision and recall, false alerts per hour, duplicates, delay | [Preliminary results](#preliminary-results-in-the-requested-metrics) |
+
 ## Overview
 
 | # | Source | Type | What it gives PROCTA | Status |
@@ -23,6 +34,31 @@ take from it for our own experiment, and how PROCTA goes beyond it.
 | S1 | Ahmad & Refik (2022), "No Chit Chat!", Frontiers in Robotics and AI | study | robot invigilator setup, peeking rule, cheating rates, false-warning count | **read** |
 | S2 | Mubin et al. (2020), "Can a robot invigilator prevent cheating?", AI & Society | study | group exam with a robot, how long students look at a neighbour's paper, copying rate, annotation method | **read** |
 | S3 | Alaoui Mrani et al. (2026), "Cheatomaly", Frontiers in Big Data | study + dataset | mix of cheating types in real classroom video, failure cases, a classroom dataset with time intervals | **read**; dataset on request |
+| S4 | Keerthana et al. (2026), AI-based online exam proctoring, IJCOPE | study | a "basic detector" from the literature (same YOLOv8n), per-alert precision / recall, causes of false positives | **read** |
+
+---
+
+## Comparison of the closest existing methods
+
+| | S1 Ahmad & Refik 2022 | S2 Mubin et al. 2020 | S3 Cheatomaly 2026 | S4 Keerthana et al. 2026 | **PROCTA** |
+|---|---|---|---|---|---|
+| Setting | lab, 2 students at one table | lab, 4 students in a row | real classrooms (public videos) | online exam, 1 student per webcam | exam hall, 30 students |
+| Observer | Nao + fixed webcam | passive Nao + hidden phone camera | fixed surveillance cameras | the student's webcam | **mobile humanoid robot** that walks to check |
+| Behaviours | peeking, talking | (measured by hand) peeking, talking, copying | phone, under-table, cheat sheet, looking around, passing papers | face absent, extra person, head turn, phone, tab switch | phone (hidden in the lap), material exchange, head direction |
+| Detection | MediaPipe head pose, speech recognition | none | ViT features + weakly supervised ranking | MediaPipe, PnP head pose, YOLOv8n phone | YOLOv8 detection + pose |
+| Decision rule | 3 peeks of 1 s → warning | - | anomaly score, no decision | every frame (each 2 s) above a threshold → alert; 5 warnings → session terminated | temporal confirmation + exam context + one alert per student |
+| Look-alikes handled | no | - | no (named as main error source) | no (named as false-positive sources) | yes: calculator, desk objects, clock, invigilator hand-over, single look |
+| Detection accuracy reported | no | no | PR-AUC / ROC-AUC (ranking) | precision / recall / F1 per alert type | **event precision / recall, false alerts per hour, duplicates, delay** |
+| False alerts over time | no (3 noticed by watching) | no | no | no (only counts) | yes |
+| Decision maker | robot warns the student | - | - | system terminates the session | **a human invigilator** reviews the evidence |
+
+**The gap PROCTA addresses.** Robot-invigilator studies (S1, S2) measure whether a robot *deters* cheating, never
+how *reliably it detects* it. Vision systems (S3, S4) report frame or clip accuracy, but not how many false
+alerts an invigilator would receive per hour, and they handle look-alikes not at all. Two of them name exactly
+what PROCTA adds as the open problem: S3 concludes that *context* is the central challenge, and S4 lists
+"temporal smoothing and contextual analysis" as the fix for its false positives (reading movements, calculators
+taken for phones). PROCTA is the temporal + contextual verification layer, on a mobile robot, measured in the
+units an invigilator experiences.
 
 ---
 
@@ -366,6 +402,119 @@ Yes, once access is granted (request draft: `docs/dataset_requests.md`):
 
 ---
 
+## S4. Keerthana et al. (2026): AI-based online exam proctoring system
+
+Keerthana, R., Padmaja, S., & Kavibharathi, K. (2026). *International Journal of Creative and Open Research in
+Engineering and Management* 2(4). doi:10.55041/ijcope.v2i4.1045
+
+**Note on the source:** a new journal (volume 2); the author e-mail addresses use a generic "@email.com" domain,
+and several references (e.g. the "IAOL 2023" report, Chen & Park 2024) could not be checked here. Use the paper
+as an example of a typical system, and check the references before citing its numbers.
+
+### What the study did
+
+* **Setting:** online exams; one student in front of their own webcam (within 2 m).
+* **Detectors:** MediaPipe face detection (face absent, several faces), head pose from 6 face landmarks (PnP; yaw
+  smoothed with α = 0.4, alert when the yaw deviation exceeds **25°**), **YOLOv8 Nano, COCO class "cell phone",
+  confidence ≥ 0.45** (the same model PROCTA starts from), browser tab switching.
+* **Decision rule:** a frame is sent every **2 s**; any detection above the threshold is an alert; alerts are
+  graded low / medium / high / critical; **after 5 warnings the exam session is terminated automatically**.
+* **Evaluation:** 47 participants (23 honest, 24 performing scripted violations at least twice per session), six
+  45-minute sessions.
+
+### Numbers we can use
+
+| Alert type | TP | FP | FN | Precision | Recall | F1 |
+|---|---|---|---|---|---|---|
+| Face not detected | 142 | 8 | 11 | 94.7 % | 92.8 % | 93.7 % |
+| Multiple faces | 89 | 5 | 7 | 94.7 % | 92.7 % | 93.7 % |
+| Head turned away | 203 | 19 | 22 | 91.4 % | 90.2 % | 90.8 % |
+| Phone detected | 76 | 4 | 9 | 95.0 % | 89.4 % | 92.1 % |
+| Tab switch | 118 | 2 | 0 | 98.3 % | 100 % | 99.2 % |
+| Overall | 628 | 38 | 49 | 93.7 % | 91.2 % | 92.4 % |
+
+* **False positives per hour (our calculation):** 38 false alerts over about 35 student-hours (47 × 45 min) ≈
+  **1.1 per student-hour**; head turns alone ≈ 0.5. How TP / FP were counted (per frame or per event) is not
+  stated.
+* **Where the false positives came from:** 61 % natural head movements while reading; 23 % the face briefly
+  hidden by a hand or hair; **16 % objects that look like a phone: dark calculators, notebook edges**.
+* The authors' own conclusion: these "highlight the importance of temporal smoothing, contextual analysis, and
+  domain-specific fine-tuning".
+* Phone misses: mostly when less than 40 % of the phone was visible.
+
+### What we take from it
+
+| Point | Decision |
+|---|---|
+| Their per-frame rule (YOLOv8n phone ≥ 0.45, yaw > 25°) is a published **basic detector** with the same model | Supports PROCTA's frame-level baseline (B0) as a fair "basic detector": it is what typical systems do. |
+| False positives from reading head movements and calculators / notebook edges | Same look-alikes as ours; supports keeping calculator and desk objects, and adding **rearranging papers / notebooks**. |
+| They recommend temporal smoothing and context as future work | That is PROCTA's contribution; cite as motivation. |
+| Automatic session termination after 5 warnings | PROCTA deliberately does the opposite: evidence for a human; never decides alone. |
+| Single webcam at < 2 m, one person | Not representative of a classroom robot; results are not directly comparable. |
+
+---
+
+## Dataset suitability and selection
+
+E1 = phone interaction, E2 = material exchange, E3 = head direction. "(handoff)" marks information taken from the
+literature-review handoff, not yet checked against the dataset itself.
+
+| Dataset | Events covered | Annotations | Viewpoint | Access | Suitability for PROCTA | Use |
+|---|---|---|---|---|---|---|
+| **D1 Mendeley Cheating Scenario** | E3 only (head pose); also eyes, mouth | per frame, boxes + class; one pose per clip | webcam, 1 person, ~1 m | public, CC BY 4.0 | **low-medium:** tests the head-direction signal only; no on/off events, no look-alikes | **done**: head-direction check (precision 1.00, recall 0.90) |
+| **Cheatomaly (S3)** | E1 (phone, under-table), E2 (passing papers), E3 (looking around), cheat sheets | time intervals per clip (2 annotators), not per student | fixed classroom surveillance cameras, 1080p | on request | **high:** real classrooms, temporal labels, 48 normal clips for false alerts per hour; no per-student labels | **selected**: main external test once access is granted |
+| **OEP** (MSU) (handoff) | E1 (phone), E3 proxy (asking a friend) | start / end / type per cheat instance | webcam + wearable camera, 1 person, 640 × 480 | public (Kaggle mirror ~12 GB; licence to check) | **medium:** long sessions (~17 min × 24) with temporal labels → false alerts per hour; but online, one person, phone instances rare | **selected**: second external test (temporal metrics) |
+| **Hussein et al. 2022** (handoff) | E1-E3 (5 classes) | per sequence | staged in-person, 8 actors, 37 short sequences | on request | **medium:** in-person but short staged clips | fallback if Cheatomaly is not granted |
+| **SCB-Dataset** (handoff) | phone, head turn (classroom) | images with boxes | classroom cameras | public | **low for the algorithm** (no time); could test the detector | not selected (no training planned) |
+| **Test_1** (own) | E1, E2, E3 + calculator, pencil cases | not labelled yet | phone camera at the front, 6 students | own | **high** (robot-like view, look-alikes); needs labels | label with 2 annotators, then evaluate |
+| **Webots simulation** (own) | E1, E2, E3 + 8 look-alikes | exact per student and time | robot head camera, 30 students | own | **high** for the decision rules and the robot; detector is simulated | **done**: 2 × 20 exams |
+| **Staged mock exams** (to record) | E1-E3 + all look-alikes below | per student, 2 annotators | robot / front camera, 4-6 students | own | **highest**: the only source with robot viewpoint, per-student labels and every look-alike | planned (see next section) |
+
+**Justified selection.** No public dataset combines in-person exams, per-student temporal labels and the
+look-alikes that cause false alerts. Therefore: (1) **Cheatomaly** as the main external, real-classroom test of
+E1/E2/E3 and of false alerts on normal footage; (2) **OEP** for long sessions and false alerts per hour in an
+online setting; (3) **D1** for the head-direction module (done); (4) **own staged mock exams** for everything the
+public data lacks: robot viewpoint, per-student labels, look-alikes; (5) the **Webots simulation** for the robot
+strategy and controlled repetitions.
+
+## Gaps that need staged mock-exam recordings
+
+What no available dataset provides, and must therefore be recorded (4-6 students, 30-40 min sessions, robot or
+front camera, per-student intervals labelled by two annotators with an agreement score):
+
+**Normal actions that could trigger false alerts** (each scripted 15-40 times):
+
+| Normal action | Could be mistaken for | Evidence |
+|---|---|---|
+| Using a calculator | E1 phone | S4 (16 % of false positives), Test_1 |
+| Rearranging papers, turning a page, notebook on the desk | E1 phone / E2 exchange | S3, S4 (notebook edges) |
+| Looking at the wall clock or the board | E3 head direction | handoff, PROCTA context rule |
+| Reading head movements, stretching, posture change, neck stretch | E3 head direction | S3, S4 (61 % of false positives) |
+| Handing the sheet to the invigilator | E2 exchange | S3 (interaction), PROCTA's open-desk false alert |
+| Pencil case, eraser, ruler, water bottle on the desk | E1 phone | Test_1 (pencil case taken for a phone) |
+| Picking up a dropped pen, hands in the lap | E1 phone under the desk | own simulation |
+| A single short glance at a neighbour | E3 (should never alert) | S1, S2 (looks are short and rare) |
+
+**Cheating behaviours missing or rare in public data:** phone hidden under the desk (seen from a robot), short
+repeated peeks (1-3 s, three times, S1), passing a sheet between neighbours, a cheat sheet on the desk (S3),
+the same student repeating a behaviour.
+
+**Plus at least 2 hours of normal exam footage** with nobody cheating, to measure false alerts per hour.
+
+## Preliminary results in the requested metrics
+
+| Dataset | Basic detector (frame-level) | PROCTA | Source |
+|---|---|---|---|
+| Webots, 20 exams (front panels) | precision 0.00, recall 0.76, **24,059 false alerts / h**, 7.85 duplicates per match, delay 2.7 s | precision **1.00**, recall 0.26, **0.0 false alerts / h**, 0 duplicates, delay 19.6 s | `results/eval/webots_sim_exp.md` |
+| Webots, 20 exams (open desks) | precision 0.00, recall 0.78, 24,048 false alerts / h, 7.79 duplicates, delay 1.7 s | precision **0.95**, recall 0.24, **1.5 false alerts / h**, 0 duplicates, delay 19.6 s | `results/eval/webots_sim_exp_v2.md` |
+| D1 Mendeley (head direction) | per frame: precision 1.00, recall 0.90; alerts on all 24 turned clips | alerts on 19 of 24 turned clips (all ≥ 3 s), 0 of 36 others | `results/eval/mendeley/summary.md` |
+| Test_1 (real, 4.5 min, 6 students) | 908 alerts | 26 alerts (35 × fewer); no labels yet | `results/test_1/summary.md` |
+
+Time units: Webots false alerts per hour are per hour of exam with 30 students. The Webots recall loss comes
+mainly from what one robot can see (docs/experiment.md, section 7).
+
+---
+
 ## Running design table
 
 Each design choice of the simulated experiment, with the published value behind it. Filled in as studies are read.
@@ -383,7 +532,8 @@ Each design choice of the simulated experiment, with the published value behind 
 | Exam length | 120 s | 5 min (S1), 18-30 min (S2) | limitation |
 | Lighting | normal / 35 % | not varied (S1, S2); lighting and camera angle cause errors in real classrooms (S3) | supported: keep dimmed condition; a lighting level still needs a source |
 | Mix of cheating types | 50 % phone, 25 % head turn, 25 % paper pass | phone + under-table 64 %, cheat sheet 13.5 %, looking 12 %, passing 11 % (S3) | keep, report per behaviour; cheat sheets = gap |
-| Look-alikes | calculator, clock, glance, single look, hands in lap, hand-in | posture changes, handling pens / papers, repeated head movements (S3) | add stretching / posture change |
+| Look-alikes | calculator, clock, glance, single look, hands in lap, hand-in | posture changes, handling pens / papers, repeated head movements (S3); reading head movements, calculators, notebook edges (S4) | add stretching / posture change and rearranging papers |
+| Basic detector (baseline) | YOLOv8n per frame, alert on every positive frame | YOLOv8n phone ≥ 0.45 and yaw > 25° per frame (S4) | supported: B0 matches a published system |
 | Camera height and distance | robot head ~1.26 m | webcam ~1 m (S1); phone camera ~1.5 m in front (S2) | needs source |
 | Phone use duration | 6-20 s | - | needs source |
 | Paper pass duration | 2.5-5 s | - | needs source |
@@ -396,5 +546,6 @@ Each design choice of the simulated experiment, with the published value behind 
    PROCTA's rule on the same robot frames. That gives a published baseline in our comparison.
 2. Label Test_1 with two annotators on at least 20 % of the video and report Cohen's κ, as in S2.
 3. Send the Cheatomaly access request; when granted, run PROCTA on the 46 test clips and the 48 normal clips.
-4. Add a "stretching / posture change" look-alike to the scenarios (S3).
-5. Continue with the next dataset and studies; fill the design table.
+4. Add "stretching / posture change" and "rearranging papers" look-alikes to the scenarios (S3, S4).
+5. Record the staged mock exams listed above.
+6. Continue with the next dataset and studies; fill the design table.
