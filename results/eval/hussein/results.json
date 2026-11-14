@@ -1,0 +1,216 @@
+{
+ "hussein_test": {
+  "B0 frame-level": {
+   "alerts": 107,
+   "matched": 12,
+   "duplicates": 40,
+   "false": 55,
+   "events": 14,
+   "detected": 12,
+   "lookalikes": 0,
+   "lookalikes_flagged": 0,
+   "precision": 0.11214953271028037,
+   "recall": 0.8571428571428571,
+   "false_per_hour": 1155.6125709636585,
+   "duplicates_per_match": 3.3333333333333335,
+   "delay_median_s": 3.6285,
+   "delay_p90_s": 7.0818,
+   "false_by_tag": {
+    "other": 55
+   },
+   "hours": 0.04759380555555555,
+   "ci95": {}
+  },
+  "B1 3-s persistence": {
+   "alerts": 7,
+   "matched": 2,
+   "duplicates": 0,
+   "false": 5,
+   "events": 14,
+   "detected": 2,
+   "lookalikes": 0,
+   "lookalikes_flagged": 0,
+   "precision": 0.2857142857142857,
+   "recall": 0.14285714285714285,
+   "false_per_hour": 105.0556882694235,
+   "duplicates_per_match": 0.0,
+   "delay_median_s": 6.8405000000000005,
+   "delay_p90_s": 8.7089,
+   "false_by_tag": {
+    "other": 5
+   },
+   "hours": 0.04759380555555555,
+   "ci95": {}
+  },
+  "B1 + consolidation": {
+   "alerts": 10,
+   "matched": 4,
+   "duplicates": 0,
+   "false": 6,
+   "events": 14,
+   "detected": 4,
+   "lookalikes": 0,
+   "lookalikes_flagged": 0,
+   "precision": 0.4,
+   "recall": 0.2857142857142857,
+   "false_per_hour": 126.0668259233082,
+   "duplicates_per_match": 0.0,
+   "delay_median_s": 6.8405000000000005,
+   "delay_p90_s": 8.9258,
+   "false_by_tag": {
+    "other": 6
+   },
+   "hours": 0.04759380555555555,
+   "ci95": {}
+  },
+  "temporal, robot-experiment settings": {
+   "alerts": 9,
+   "matched": 4,
+   "duplicates": 0,
+   "false": 5,
+   "events": 14,
+   "detected": 4,
+   "lookalikes": 0,
+   "lookalikes_flagged": 0,
+   "precision": 0.4444444444444444,
+   "recall": 0.2857142857142857,
+   "false_per_hour": 105.0556882694235,
+   "duplicates_per_match": 0.0,
+   "delay_median_s": 6.0895,
+   "delay_p90_s": 8.475200000000001,
+   "false_by_tag": {
+    "other": 5
+   },
+   "hours": 0.04759380555555555,
+   "ci95": {}
+  },
+  "PROCTA live (+ repeat rule)": {
+   "alerts": 1,
+   "matched": 0,
+   "duplicates": 0,
+   "false": 1,
+   "events": 14,
+   "detected": 0,
+   "lookalikes": 0,
+   "lookalikes_flagged": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "false_per_hour": 21.0111376538847,
+   "duplicates_per_match": NaN,
+   "delay_median_s": NaN,
+   "delay_p90_s": NaN,
+   "false_by_tag": {
+    "other": 1
+   },
+   "hours": 0.04759380555555555,
+   "ci95": {}
+  }
+ },
+ "hussein_all_default": {
+  "B0 frame-level": {
+   "alerts": 127,
+   "matched": 21,
+   "duplicates": 64,
+   "false": 42,
+   "events": 29,
+   "detected": 21,
+   "lookalikes": 0,
+   "lookalikes_flagged": 0,
+   "precision": 0.16535433070866143,
+   "recall": 0.7241379310344828,
+   "false_per_hour": 437.2953973791776,
+   "duplicates_per_match": 3.0476190476190474,
+   "delay_median_s": 3.837,
+   "delay_p90_s": 7.508,
+   "false_by_tag": {
+    "other": 42
+   },
+   "hours": 0.09604491666666667,
+   "ci95": {}
+  },
+  "B1 3-s persistence": {
+   "alerts": 3,
+   "matched": 0,
+   "duplicates": 0,
+   "false": 3,
+   "events": 29,
+   "detected": 0,
+   "lookalikes": 0,
+   "lookalikes_flagged": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "false_per_hour": 31.235385527084112,
+   "duplicates_per_match": NaN,
+   "delay_median_s": NaN,
+   "delay_p90_s": NaN,
+   "false_by_tag": {
+    "other": 3
+   },
+   "hours": 0.09604491666666667,
+   "ci95": {}
+  },
+  "B1 + consolidation": {
+   "alerts": 5,
+   "matched": 2,
+   "duplicates": 0,
+   "false": 3,
+   "events": 29,
+   "detected": 2,
+   "lookalikes": 0,
+   "lookalikes_flagged": 0,
+   "precision": 0.4,
+   "recall": 0.06896551724137931,
+   "false_per_hour": 31.235385527084112,
+   "duplicates_per_match": 0.0,
+   "delay_median_s": 7.007,
+   "delay_p90_s": 8.075000000000001,
+   "false_by_tag": {
+    "other": 3
+   },
+   "hours": 0.09604491666666667,
+   "ci95": {}
+  },
+  "temporal, robot-experiment settings": {
+   "alerts": 4,
+   "matched": 2,
+   "duplicates": 0,
+   "false": 2,
+   "events": 29,
+   "detected": 2,
+   "lookalikes": 0,
+   "lookalikes_flagged": 0,
+   "precision": 0.5,
+   "recall": 0.06896551724137931,
+   "false_per_hour": 20.82359035138941,
+   "duplicates_per_match": 0.0,
+   "delay_median_s": 6.256,
+   "delay_p90_s": 6.7232,
+   "false_by_tag": {
+    "other": 2
+   },
+   "hours": 0.09604491666666667,
+   "ci95": {}
+  },
+  "PROCTA live (+ repeat rule)": {
+   "alerts": 1,
+   "matched": 0,
+   "duplicates": 0,
+   "false": 1,
+   "events": 29,
+   "detected": 0,
+   "lookalikes": 0,
+   "lookalikes_flagged": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "false_per_hour": 10.411795175694705,
+   "duplicates_per_match": NaN,
+   "delay_median_s": NaN,
+   "delay_p90_s": NaN,
+   "false_by_tag": {
+    "other": 1
+   },
+   "hours": 0.09604491666666667,
+   "ci95": {}
+  }
+ }
+}

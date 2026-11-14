@@ -48,3 +48,9 @@ results/alerts_archive/
 results/sim_*/**/alerts.db*
 results/eval/*/frames.csv
 results/*_run.log
+results/eval/**/clips/
+results/eval/**/*.mp4
+results/eval/hussein/tune_tmp/
+results/eval/hussein/test/
+results/eval/hussein/tune/
+results/eval/hussein/all_default/

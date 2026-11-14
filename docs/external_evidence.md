@@ -31,6 +31,7 @@ The supervisor's request for the next meeting, and where each item is answered:
 | # | Source | Type | What it gives PROCTA | Status |
 |---|---|---|---|---|
 | D1 | Cheating Scenario Dataset in Online Exam (Mendeley Data) | dataset | external test of the head-direction module | **tested** |
+| D2 | Student cheating in paper-based exams (Hussein et al., 2022) | dataset | real classroom, two students, phone / exchange / looking / cheat sheet / normal | **tested** |
 | S1 | Ahmad & Refik (2022), "No Chit Chat!", Frontiers in Robotics and AI | study | robot invigilator setup, peeking rule, cheating rates, false-warning count | **read** |
 | S2 | Mubin et al. (2020), "Can a robot invigilator prevent cheating?", AI & Society | study | group exam with a robot, how long students look at a neighbour's paper, copying rate, annotation method | **read** |
 | S3 | Alaoui Mrani et al. (2026), "Cheatomaly", Frontiers in Big Data | study + dataset | mix of cheating types in real classroom video, failure cases, a classroom dataset with time intervals | **read**; dataset on request |
@@ -150,6 +151,99 @@ shorter than 3 s is treated as a glance and is not alerted, by design.
   have 0 false alerts here. **This dataset cannot show PROCTA's main benefit (fewer false alerts)**; it shows that
   the head-direction signal it builds on is sound.
 * 3 subjects; frame rate not published.
+
+---
+
+## D2. Student cheating in paper-based exams (Hussein et al., 2022, Hashemite University)
+
+Source: the dataset of Hussein et al. (2022), "Advances in contextual action recognition: automatic cheating
+detection using machine learning techniques", *Data* 7:122 (cited by S3), as downloaded (folder
+`Dataset_cheating`, with a README). The `train2014` / `captions` folders in the same download are the general
+MS-COCO image set and are not used.
+
+### What the dataset is
+
+| Property | Value |
+|---|---|
+| Setting | **real classroom**, paper exam; two students side by side, camera ~3 m in front (Canon 70D) |
+| Footage | 37 clips, 5-14 s each (5.8 min in total), 1920 × 1080, 24 fps |
+| Subjects | 8 (4 female, 4 male), in pairs (1-2, 3-4, 5-6, 7-8) |
+| Classes (from the README order and the images) | c1 using a phone, c2 exchanging exam papers, c3 looking at a neighbour's paper, c4 using a cheat sheet, c5 not cheating |
+| Labels | one class per clip, in the file name, with the subject(s) who cheat (odd = left student, even = right) |
+| Access | downloaded (Kaggle) |
+
+### What it can and cannot test
+
+| PROCTA event | Covered? |
+|---|---|
+| E1 phone | **yes** (c1, 13 clips; phones held low or under the desk) |
+| E2 material exchange | **yes** (c2, 4 clips) |
+| E3 head direction | **yes** (c3, 8 clips; each clip shows **one** look) |
+| False alerts | **yes**: c5 not cheating (4 clips) and c4 cheat sheet (8 clips; not a PROCTA event, so every E1-E3 alert there is false) |
+| Start / end times | **no**: the label covers the whole clip, so delay is measured from the start of the clip |
+
+### How it was tested
+
+* **Detector:** YOLOv8n-pose + YOLOv8n (COCO), no training; every 2nd frame (12 frames/s).
+* **Students:** each tracked person is assigned to the left or right seat by position.
+* **Rules compared on the same detections:** B0 frame-level; B1 3-s persistence; B1 + consolidation; the temporal
+  rule with the robot experiment's frozen settings (phone 1.5 s, paper 1 s, head turn 3 s, mean confidence ≥ 0.45);
+  and the live PROCTA rule, which alerts only when a student is flagged twice.
+* **Split by participant, as required:** the only tuned value, the head-turn threshold, was chosen on subjects 1-4
+  (best E3 F1: 0.12; the Test_1 value 0.25 detected no look at all in this camera view) and then used once on
+  subjects 5-8. Results without tuning (0.25) are reported for all 37 clips.
+* Matching as in "Preliminary results": same student and event, alert overlapping the clip (± 2 s).
+* Scripts: `scripts/eval_hussein.py`, `scripts/hussein_clip.py`; tables: `results/eval/hussein/`.
+
+### Results (test subjects 5-8, 18 clips, 2.9 min)
+
+| Rule | Alerts | Correct | Duplicates | False | Event precision | Event recall | Median delay |
+|---|---|---|---|---|---|---|---|
+| B0 frame-level | 107 | 12 | 40 | 55 | 0.11 | **0.86** (12 / 14) | 3.6 s |
+| B1 3-s persistence | 7 | 2 | 0 | 5 | 0.29 | 0.14 (2 / 14) | 6.8 s |
+| B1 + consolidation | 10 | 4 | 0 | 6 | 0.40 | 0.29 (4 / 14) | 6.8 s |
+| Temporal, robot-experiment settings | 9 | 4 | 0 | 5 | **0.44** | 0.29 (4 / 14) | 6.1 s |
+| PROCTA live (two flags needed) | 1 | 0 | 0 | 1 | - | 0.00 | - |
+
+Per class (test clips; cheating classes: clips where the right event fired on the right student; c4 / c5: number
+of false alerts):
+
+| Class | Clips | Frame-level | Temporal (robot settings) | PROCTA live |
+|---|---|---|---|---|
+| c1 phone | 6 | 5 | 1 | 0 |
+| c2 exchange | 2 | 1 | 0 | 0 |
+| c3 looking | 4 | 4 | 3 | 0 |
+| c4 cheat sheet (false alerts) | 4 | 15 | **0** | 0 |
+| c5 not cheating (false alerts) | 2 | 5 | **0** | 0 |
+
+Untuned (head-turn threshold 0.25), all 37 clips: frame-level recall 0.72 with precision 0.17; temporal recall
+0.07, precision 0.50. False alerts per hour are not quoted as a headline: 2.9 minutes of footage is far too short.
+
+### What this shows, and why
+
+* **The false-alert result holds on independent, real classroom footage.** On the clips with no PROCTA event
+  (cheat sheet, not cheating) the frame-level rule raised 20 false alerts; the temporal rule raised none. Every
+  frame-level hit on a cheating clip came with 3 duplicate alerts on average.
+* **Recall collapses, for two clear reasons:**
+  1. **The phone detector flickers at 3 m.** While a phone is used, YOLOv8n (COCO) sees it in only part of the
+     frames, often well under half (phones are small, held low, partly covered by the hand). The temporal rule needs ≥ 60 % of the
+     frames, so it treats the phone as a glitch. This is a **detector** limit, not a rule limit: Test_1 showed that
+     YOLO-World + CLIP finds phones far more reliably.
+  2. **Each clip shows one short behaviour.** A look at the neighbour lasts ~3 s, about the confirmation time, and
+     happens once. The live PROCTA rule deliberately waits for a second flag, so on single-behaviour clips it can
+     never alert (by design: "a single glance must never be an alert"). Real exams are long; these clips are not.
+* **The head-turn threshold does not transfer between rooms:** 0.25 (set on Test_1) missed every look here; 0.12
+  (tuned on other subjects) works. Thresholds must be set per viewpoint, or calibrated per student (as S1 does).
+* **Look-alikes seen in the clips:** a student resting the head on a hand reads as "head turned"; a cap hides the
+  eyes and breaks the head-direction signal.
+
+### Explainer clip
+
+`results/eval/hussein/clips/v_c3_s7_explained.mp4` (test subject 7, "looking at the neighbour's paper", half
+speed). Top: the video with pose, each student's head yaw, and the signal when it is on. Bottom: per student, the
+label, the raw signal, frame-level alerts (orange) and the temporal rule's alert (blue). Frame-level raises 4 alerts
+for one look; the temporal rule raises 1, at 5.3 s, once the look has lasted. The clip shows real people, so it is
+kept on this computer and not in the repository.
 
 ---
 
@@ -579,7 +673,7 @@ literature-review handoff, not yet checked against the dataset itself.
 | **D1 Mendeley Cheating Scenario** | E3 only (head pose); also eyes, mouth | per frame, boxes + class; one pose per clip | webcam, 1 person, ~1 m | public, CC BY 4.0 | **low-medium:** tests the head-direction signal only; no on/off events, no look-alikes | **done**: head-direction check (precision 1.00, recall 0.90) |
 | **Cheatomaly (S3)** | E1 (phone, under-table), E2 (passing papers), E3 (looking around), cheat sheets | time intervals per clip (2 annotators), not per student | fixed classroom surveillance cameras, 1080p | on request | **high:** real classrooms, temporal labels, 48 normal clips for false alerts per hour; no per-student labels | **selected**: main external test once access is granted |
 | **OEP** (S5) | E1 (phone use, phone call: ~7 % of 569 instances), E3 proxy (talking to a person in the room: the head turns towards them); also reading notes, internet | start / end / type per cheating instance, 5 types | webcam on the monitor + camera on glasses + microphone, 1 person, 640 × 480, 25 fps | public (MSU project page; Kaggle mirror ~12 GB; check terms) | **medium:** 24 sessions × ~17 min, 80 % cheat-free → false alerts per hour and instance recall with the same definitions as ours; but online, one person, few phone instances, no classroom look-alikes | **selected**: second external test (temporal metrics), webcam stream only |
-| **Hussein et al. 2022** (handoff) | E1-E3 (5 classes) | per sequence | staged in-person, 8 actors, 37 short sequences | on request | **medium:** in-person but short staged clips | fallback if Cheatomaly is not granted |
+| **D2 Hussein et al. 2022** | E1 phone, E2 exchange, E3 looking; also cheat sheet and not cheating | one class per clip (file name), per student | real classroom, 2 students, camera ~3 m in front, 1080p | downloaded (Kaggle) | **medium-high:** real classroom and a robot-like viewpoint, per-student labels, normal clips; but 5-14 s clips with one behaviour each, no start / end times | **done**: frame-level vs temporal, split by participant |
 | **CUI-EXAM** (S8) | looking left / right / back, passing gestures, other suspicious (6 classes) | one class per image | classroom surveillance, real exams | not stated in the sheet | **low** for the algorithm (single images, no time) | not selected |
 | **Haider et al. exam room** (S11) | head direction (left / right / backward) | per frame | real exam hall, Full HD | on request | **medium:** real exam hall; head direction only | candidate (request) |
 | **SCB-Dataset** (handoff) | phone, head turn (classroom) | images with boxes | classroom cameras | public | **low for the algorithm** (no time); could test the detector | not selected (no training planned) |
@@ -625,6 +719,7 @@ the same student repeating a behaviour.
 | Webots, 20 exams (front panels) | precision 0.00, recall 0.76, **24,059 false alerts / h**, 7.85 duplicates per match, delay 2.7 s | precision **1.00**, recall 0.26, **0.0 false alerts / h**, 0 duplicates, delay 19.6 s | `results/eval/webots_sim_exp.md` |
 | Webots, 20 exams (open desks) | precision 0.00, recall 0.78, 24,048 false alerts / h, 7.79 duplicates, delay 1.7 s | precision **0.95**, recall 0.24, **1.5 false alerts / h**, 0 duplicates, delay 19.6 s | `results/eval/webots_sim_exp_v2.md` |
 | D1 Mendeley (head direction) | per frame: precision 1.00, recall 0.90; alerts on all 24 turned clips | alerts on 19 of 24 turned clips (all ≥ 3 s), 0 of 36 others | `results/eval/mendeley/summary.md` |
+| D2 Hussein (real classroom, test subjects 5-8, 18 clips) | precision 0.11, recall 0.86; 55 false + 40 duplicate alerts; 20 false alerts on clips with no PROCTA event | temporal: precision 0.44, recall 0.29; 5 false alerts, 0 duplicates, 0 on clips with no PROCTA event; live PROCTA (two flags): no alerts on single-behaviour clips | `results/eval/hussein/` |
 | Test_1 (real, 4.5 min, 6 students) | 908 alerts | 26 alerts (35 × fewer); no labels yet | `results/test_1/summary.md` |
 
 Time units: Webots false alerts per hour are per hour of exam with 30 students. The Webots recall loss comes
