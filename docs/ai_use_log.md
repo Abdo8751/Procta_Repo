@@ -243,3 +243,4 @@ looking_down or material_exchange signal. Speed: 0.33 s per processed frame (~22
 | `tests/test_event_eval.py` | Matching, duplicates, look-alike attribution, bootstrap, label files, OEP parser. |
 | `results/eval/` | Webots experiments scored with the handoff metrics. |
 | `docs/handoff_status.md`, `docs/dataset_requests.md` | Task status, mapping of B0-B3 to the existing modes, deviations; access request drafts. |
+| `scripts/eval_mendeley_headpose.py`, `results/eval/mendeley/summary.md` | Head-direction check on the Mendeley online-exam dataset (15,048 frames, 3 subjects). |
