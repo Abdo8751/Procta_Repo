@@ -35,26 +35,29 @@ The supervisor's request for the next meeting, and where each item is answered:
 | S2 | Mubin et al. (2020), "Can a robot invigilator prevent cheating?", AI & Society | study | group exam with a robot, how long students look at a neighbour's paper, copying rate, annotation method | **read** |
 | S3 | Alaoui Mrani et al. (2026), "Cheatomaly", Frontiers in Big Data | study + dataset | mix of cheating types in real classroom video, failure cases, a classroom dataset with time intervals | **read**; dataset on request |
 | S4 | Keerthana et al. (2026), AI-based online exam proctoring, IJCOPE | study | a "basic detector" from the literature (same YOLOv8n), per-alert precision / recall, causes of false positives | **read** |
+| S5 | Atoum et al., "Automated Online Exam Proctoring" (OEP), IEEE Trans. Multimedia | study + dataset | temporal-window detection, false alarms per cheat-free minute, human-proctor comparison, the public OEP dataset | **read**; dataset public |
 
 ---
 
 ## Comparison of the closest existing methods
 
-| | S1 Ahmad & Refik 2022 | S2 Mubin et al. 2020 | S3 Cheatomaly 2026 | S4 Keerthana et al. 2026 | **PROCTA** |
-|---|---|---|---|---|---|
-| Setting | lab, 2 students at one table | lab, 4 students in a row | real classrooms (public videos) | online exam, 1 student per webcam | exam hall, 30 students |
-| Observer | Nao + fixed webcam | passive Nao + hidden phone camera | fixed surveillance cameras | the student's webcam | **mobile humanoid robot** that walks to check |
-| Behaviours | peeking, talking | (measured by hand) peeking, talking, copying | phone, under-table, cheat sheet, looking around, passing papers | face absent, extra person, head turn, phone, tab switch | phone (hidden in the lap), material exchange, head direction |
-| Detection | MediaPipe head pose, speech recognition | none | ViT features + weakly supervised ranking | MediaPipe, PnP head pose, YOLOv8n phone | YOLOv8 detection + pose |
-| Decision rule | 3 peeks of 1 s → warning | - | anomaly score, no decision | every frame (each 2 s) above a threshold → alert; 5 warnings → session terminated | temporal confirmation + exam context + one alert per student |
-| Look-alikes handled | no | - | no (named as main error source) | no (named as false-positive sources) | yes: calculator, desk objects, clock, invigilator hand-over, single look |
-| Detection accuracy reported | no | no | PR-AUC / ROC-AUC (ranking) | precision / recall / F1 per alert type | **event precision / recall, false alerts per hour, duplicates, delay** |
-| False alerts over time | no (3 noticed by watching) | no | no | no (only counts) | yes |
-| Decision maker | robot warns the student | - | - | system terminates the session | **a human invigilator** reviews the evidence |
+| | S1 Ahmad & Refik 2022 | S2 Mubin et al. 2020 | S3 Cheatomaly 2026 | S4 Keerthana et al. 2026 | S5 Atoum et al. (OEP) | **PROCTA** |
+|---|---|---|---|---|---|---|
+| Setting | lab, 2 students at one table | lab, 4 students in a row | real classrooms (public videos) | online exam, 1 student per webcam | online exam, 1 student, 24 subjects | exam hall, 30 students |
+| Observer | Nao + fixed webcam | passive Nao + hidden phone camera | fixed surveillance cameras | the student's webcam | webcam + camera on glasses + microphone | **mobile humanoid robot** that walks to check |
+| Behaviours | peeking, talking | (measured by hand) peeking, talking, copying | phone, under-table, cheat sheet, looking around, passing papers | face absent, extra person, head turn, phone, tab switch | reading notes, talking to a person, internet, phone call, phone use | phone (hidden in the lap), material exchange, head direction |
+| Detection | MediaPipe head pose, speech recognition | none | ViT features + weakly supervised ranking | MediaPipe, PnP head pose, YOLOv8n phone | six components (face, text, speech, window, gaze, phone) | YOLOv8 detection + pose |
+| Decision rule | 3 peeks of 1 s → warning | - | anomaly score, no decision | every frame (each 2 s) above a threshold → alert; 5 warnings → session terminated | 5 s sliding window → features → SVM; threshold on the score | temporal confirmation + exam context + one alert per student |
+| Look-alikes handled | no | - | no (named as main error source) | no (named as false-positive sources) | partly (screen vs printed text; other sounds vs speech) | yes: calculator, desk objects, clock, invigilator hand-over, single look |
+| Detection accuracy reported | no | no | PR-AUC / ROC-AUC (ranking) | precision / recall / F1 per alert type | per segment and **per cheating instance** | **event precision / recall, false alerts per hour, duplicates, delay** |
+| False alerts over time | no (3 noticed by watching) | no | no | no (only counts) | **yes: 0.2 per cheat-free minute (12 / h)** at 80 % instance recall | yes |
+| Decision maker | robot warns the student | - | - | system terminates the session | suggests human inspection of high scores | **a human invigilator** reviews the evidence |
 
 **The gap PROCTA addresses.** Robot-invigilator studies (S1, S2) measure whether a robot *deters* cheating, never
 how *reliably it detects* it. Vision systems (S3, S4) report frame or clip accuracy, but not how many false
-alerts an invigilator would receive per hour, and they handle look-alikes not at all. Two of them name exactly
+alerts an invigilator would receive per hour, and they handle look-alikes not at all. The one exception, the OEP
+system (S5), reports false alarms per minute, but for a single online test taker with a camera on their glasses,
+not for a classroom. Two of them name exactly
 what PROCTA adds as the open problem: S3 concludes that *context* is the central challenge, and S4 lists
 "temporal smoothing and contextual analysis" as the fix for its false positives (reading movements, calculators
 taken for phones). PROCTA is the temporal + contextual verification layer, on a mobile robot, measured in the
@@ -454,6 +457,85 @@ as an example of a typical system, and check the references before citing its nu
 
 ---
 
+## S5. Atoum et al.: Automated Online Exam Proctoring (OEP)
+
+Atoum, Y., Chen, L., Liu, A. X., Hsu, S. D. H., & Liu, X. *Automated Online Exam Proctoring.* IEEE Transactions
+on Multimedia (accepted manuscript, Dec 2015). Michigan State University. Dataset: http://cvlab.cse.msu.edu/project-OEP.html
+
+### What the study did
+
+* **Setting:** online exams at home or in an office; one test taker at a computer.
+* **Sensors:** a webcam on the monitor, a second camera attached to the test taker's glasses ("wearcam", sees
+  what the student sees) and a microphone. 640 × 480, 25 fps.
+* **Six components, per frame:** user verification (face + clothing colour), text detection (printed text seen
+  by the wearcam), speech detection, active-window count, head gaze, phone detection (a bright phone screen
+  in the wearcam).
+* **Temporal decision:** the per-frame outputs are summarised over a **5 s sliding window** (mean, standard
+  deviation, covariance between components) and classified by an SVM. Windows of 3, 5 and 7 s were compared;
+  longer windows were avoided "because the majority of cheat behaviors tend to be short".
+* **Dataset:** 24 MSU students: 15 actors who cheated as they liked, and 9 students taking a real exam, whom
+  the proctor tempted (talking to them, walking up, handing them a book). Sessions of ~17 min.
+* **Labels:** start time, end time and type of every cheating instance; 5 types (reading text, talking to a
+  person in the room, internet, calling a friend, using a phone). Labelling took **30-35 min per 17-min session**.
+* **Two kinds of metric:** per 5 s segment, and **per cheating instance** (an instance counts as detected if more
+  than half of its segments are flagged; a false alarm is ≥ 3 consecutive falsely flagged segments, counted **per
+  cheat-free minute**).
+* **Human proctors:** three people with teaching experience watched the same test videos and pressed a button
+  when they saw cheating.
+
+### Numbers we can use
+
+| Dataset property | Value |
+|---|---|
+| Sessions | 24, ~17 min each (about 6.8 h in total) |
+| Cheating share of the footage | ~20 % (the authors note real exams are more like 1 %) |
+| Cheating instances | 569, total 7,235 s (**mean ~12.7 s per instance**, our calculation) |
+| By number of instances | talking to a person 50 %, reading text 34 %, internet 10 %, phone use 4 %, phone call 3 % |
+| By duration | talking 50 %, internet 21 %, reading text 16 %, phone use 12 %, phone call 1 % |
+
+From the two pie charts (our estimate): phone-use instances are long (about 38 s each), reading text short
+(about 6 s), talking about 13 s.
+
+**Results:**
+
+| System | Instance detection rate | False alarms per cheat-free minute |
+|---|---|---|
+| OEP (5 s window, multi-class SVM) | 0.80 ± 0.04 | 0.2 (≈ **12 per hour**) |
+| OEP at the operating point matched to the humans | 0.85 | 0.42 |
+| Human proctor 1 / 2 / 3 | 0.88 / 0.83 / 0.72 | 0.90 / 0.69 / 0.77 |
+| Majority of the 3 humans | 0.85 | 0.77 |
+| All 3 humans agree | 0.58 | 0.33 |
+
+* Per segment: 87 % detection at a 2 % false-alarm rate. Phone detection found all phone instances, but there
+  were only 23 of them.
+* Humans needed **about 2 s** to react, marked much longer cheating than there was, and lost attention over time.
+* The authors stress that what counts as cheating **depends on the exam context** (open book, oral exam) and make
+  their components switchable for that reason. They propose that a human inspects the instances the system scores
+  highly, rather than the system deciding.
+
+### What we take from it for our experiment
+
+| Design choice | OEP | PROCTA now | Decision |
+|---|---|---|---|
+| Temporal window | 5 s best (3-7 s tested); cheating is short | 3 s confirmation (phone 1.5 s in the robot experiment) | Supported: same order. |
+| Cheating duration | mean ~12.7 s per instance; phone use ~38 s, reading ~6 s (estimates) | phone rounds 6-20 s, head turns 5-9 s, pass 2.5-5 s | Phone rounds are on the short side; keep (harder case) but note it. |
+| Event-level metric | instance detected if > 50 % of its segments flagged; false alarms per cheat-free minute | event recall, false alerts per hour | Same idea; our numbers can be quoted next to theirs. |
+| A reference false-alarm rate | 12 per hour for one online test taker at 80 % recall | 0-1.5 per hour for a hall of 30 (simulation) | Use as the published reference point; settings differ (online vs hall). |
+| Human proctors | 0.33-0.90 false alarms per minute, ~2 s reaction | the human reviews PROCTA's alerts | Supports the design: the human is not a perfect baseline either, so the alert list must be short and precise. |
+| Labelling cost | ~2 × real time per session | Test_1 not labelled | Plan ~10 min of labelling per 5 min of video, per annotator. |
+| Cheating share | 20 % of the time (authors: real ≈ 1 %) | sparse (13 % of students, short rounds) | Ours is closer to reality. |
+| Exam context | definition of cheating depends on the exam | context file (permitted objects, clock, invigilator) | Supported. |
+
+### How PROCTA relates to it
+
+OEP is the closest **method**: per-frame cues, combined over a time window, scored per instance and per cheat-free
+minute. PROCTA applies the same idea to a different and harder setting: many students in one room, a mobile
+robot instead of a camera on each student, look-alikes that are allowed in an exam hall (calculator, clock,
+invigilator), and alerts reviewed by a human. OEP needs special hardware on every student (glasses camera,
+microphone); PROCTA needs one robot per room.
+
+---
+
 ## Dataset suitability and selection
 
 E1 = phone interaction, E2 = material exchange, E3 = head direction. "(handoff)" marks information taken from the
@@ -463,7 +545,7 @@ literature-review handoff, not yet checked against the dataset itself.
 |---|---|---|---|---|---|---|
 | **D1 Mendeley Cheating Scenario** | E3 only (head pose); also eyes, mouth | per frame, boxes + class; one pose per clip | webcam, 1 person, ~1 m | public, CC BY 4.0 | **low-medium:** tests the head-direction signal only; no on/off events, no look-alikes | **done**: head-direction check (precision 1.00, recall 0.90) |
 | **Cheatomaly (S3)** | E1 (phone, under-table), E2 (passing papers), E3 (looking around), cheat sheets | time intervals per clip (2 annotators), not per student | fixed classroom surveillance cameras, 1080p | on request | **high:** real classrooms, temporal labels, 48 normal clips for false alerts per hour; no per-student labels | **selected**: main external test once access is granted |
-| **OEP** (MSU) (handoff) | E1 (phone), E3 proxy (asking a friend) | start / end / type per cheat instance | webcam + wearable camera, 1 person, 640 × 480 | public (Kaggle mirror ~12 GB; licence to check) | **medium:** long sessions (~17 min × 24) with temporal labels → false alerts per hour; but online, one person, phone instances rare | **selected**: second external test (temporal metrics) |
+| **OEP** (S5) | E1 (phone use, phone call: ~7 % of 569 instances), E3 proxy (talking to a person in the room: the head turns towards them); also reading notes, internet | start / end / type per cheating instance, 5 types | webcam on the monitor + camera on glasses + microphone, 1 person, 640 × 480, 25 fps | public (MSU project page; Kaggle mirror ~12 GB; check terms) | **medium:** 24 sessions × ~17 min, 80 % cheat-free → false alerts per hour and instance recall with the same definitions as ours; but online, one person, few phone instances, no classroom look-alikes | **selected**: second external test (temporal metrics), webcam stream only |
 | **Hussein et al. 2022** (handoff) | E1-E3 (5 classes) | per sequence | staged in-person, 8 actors, 37 short sequences | on request | **medium:** in-person but short staged clips | fallback if Cheatomaly is not granted |
 | **SCB-Dataset** (handoff) | phone, head turn (classroom) | images with boxes | classroom cameras | public | **low for the algorithm** (no time); could test the detector | not selected (no training planned) |
 | **Test_1** (own) | E1, E2, E3 + calculator, pencil cases | not labelled yet | phone camera at the front, 6 students | own | **high** (robot-like view, look-alikes); needs labels | label with 2 annotators, then evaluate |
@@ -534,6 +616,10 @@ Each design choice of the simulated experiment, with the published value behind 
 | Mix of cheating types | 50 % phone, 25 % head turn, 25 % paper pass | phone + under-table 64 %, cheat sheet 13.5 %, looking 12 %, passing 11 % (S3) | keep, report per behaviour; cheat sheets = gap |
 | Look-alikes | calculator, clock, glance, single look, hands in lap, hand-in | posture changes, handling pens / papers, repeated head movements (S3); reading head movements, calculators, notebook edges (S4) | add stretching / posture change and rearranging papers |
 | Basic detector (baseline) | YOLOv8n per frame, alert on every positive frame | YOLOv8n phone ≥ 0.45 and yaw > 25° per frame (S4) | supported: B0 matches a published system |
+| Temporal window | 3 s confirmation (phone 1.5 s) | 5 s best of 3-7 s; cheating is short (S5) | supported |
+| Cheating instance duration | 2.5-20 s per round | mean ~12.7 s; phone use ~38 s, reading ~6 s (S5, estimated) | phone rounds short side; note |
+| Reference false-alarm rate | 0-1.5 / h for 30 students (sim) | 12 / h for one online test taker at 80 % recall (S5); humans 20-54 / h (S5) | reference point |
+| Labelling effort | - | 30-35 min per 17-min session (S5) | plan ~2 × real time |
 | Camera height and distance | robot head ~1.26 m | webcam ~1 m (S1); phone camera ~1.5 m in front (S2) | needs source |
 | Phone use duration | 6-20 s | - | needs source |
 | Paper pass duration | 2.5-5 s | - | needs source |
@@ -548,4 +634,6 @@ Each design choice of the simulated experiment, with the published value behind 
 3. Send the Cheatomaly access request; when granted, run PROCTA on the 46 test clips and the 48 normal clips.
 4. Add "stretching / posture change" and "rearranging papers" look-alikes to the scenarios (S3, S4).
 5. Record the staged mock exams listed above.
-6. Continue with the next dataset and studies; fill the design table.
+6. Download OEP (public) and run PROCTA on the webcam stream: instance recall and false alerts per cheat-free
+   hour, directly comparable with S5's 0.80 and 12 / h.
+7. Continue with the next dataset and studies; fill the design table.
