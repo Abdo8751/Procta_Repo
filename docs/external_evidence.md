@@ -21,6 +21,7 @@ take from it for our own experiment, and how PROCTA goes beyond it.
 |---|---|---|---|---|
 | D1 | Cheating Scenario Dataset in Online Exam (Mendeley Data) | dataset | external test of the head-direction module | **tested** |
 | S1 | Ahmad & Refik (2022), "No Chit Chat!", Frontiers in Robotics and AI | study | robot invigilator setup, peeking rule, cheating rates, false-warning count | **read** |
+| S2 | Mubin et al. (2020), "Can a robot invigilator prevent cheating?", AI & Society | study | group exam with a robot, how long students look at a neighbour's paper, copying rate, annotation method | **read** |
 
 ---
 
@@ -187,25 +188,106 @@ detection works. That is the gap PROCTA fills.
 
 ---
 
+## S2. Mubin et al. (2020): Can a robot invigilator prevent cheating?
+
+Mubin, O., Cappuccio, M., Alnajjar, F., Ahmad, M. I., & Shahid, S. (2020). *AI & Society* 35, 981-989.
+doi:10.1007/s00146-020-00954-8
+
+### What the study did
+
+* **Question:** does a Nao robot deter students from cheating and keep discipline as well as a human invigilator,
+  compared with no invigilator?
+* **Participants:** 56 high-school students aged 15-17, in **14 groups of 4**. Robot: 6 groups (24 students),
+  human: 3 groups (12), no invigilator: 5 groups (20). Video was analysed for 48 students (two recordings failed).
+* **Setup:** a usability lab; **4 students in a single row**, side by side; the invigilator (human or Nao) about
+  **1.5 m in front**; a smartphone hidden behind the invigilator recorded the students from the front.
+* **The robot was passive:** Nao in its "autonomous mode" only turned its head towards motion or sound. It
+  detected nothing and said nothing.
+* **Exam:** an English reading test (8 questions), up to 20 min, then 10 min of marking each other's sheets;
+  sessions lasted **18.2 min on average**.
+* **Lure:** every student had the solution sheet of the neighbour's version; 2 of its 8 answers were deliberately
+  wrong, so copying could be proven afterwards.
+* **Labelling:** the videos were coded by hand in ELAN, once per student. Codes: time spent looking at a
+  neighbour's exam materials, time talking about the exam, time talking about other things, number of times
+  talking. A second coder labelled 17 % of the videos (2 sessions); agreement was moderate (0.6 < κ < 0.75).
+
+### Numbers we can use
+
+| Measure | Robot | Human | No invigilator |
+|---|---|---|---|
+| Looking at a neighbour's materials, % of session time (mean, SD) | 0.24 (0.5) | 0 (0) | 0.05 (0.17) |
+| Talking about the exam, % of session time | 8.3 (7.03) | 1.41 (2.5) | 0.8 (1.43) |
+| Talking about other things, % of session time | 8.9 (8.9) | 3.57 (2.33) | 5.5 (3.9) |
+| Talking, utterances per 10 min | 5.2 (2.98) | 1.69 (1.48) | 3.24 (3.20) |
+| Copied wrong answers (instances) | 4 (24 students) | 0 (12) | 4 (20) |
+
+* **Looking at a neighbour is rare and short:** 0.24 % of an 18.2-minute session is about **2.6 s per student**
+  in total (our calculation).
+* **Copying:** 4 instances among 24 students with the robot, i.e. at most 17 % of the students.
+* **Explicit cheating was rare** in every condition; once a student asked for the answers and was refused.
+* **Talking was the main problem with the robot:** significantly more than with a human invigilator.
+* **The authors' own limits:** small sample, novelty of the robot, an artificial lab rather than a real exam,
+  low stakes (average score about 70 %).
+* **Their conclusion for robot design:** "A static robot invigilator can only monitor and control a low number
+  of students effectively, unless it can navigate around the classroom." A taller, more imposing and *active*
+  robot that tracks gaze and responds is suggested for future work.
+
+### What we take from it for our experiment
+
+| Design choice | Mubin et al. (2020) | PROCTA experiment now | Decision |
+|---|---|---|---|
+| Group size | 4 students in a row | 30 students, 5 rows × 6 | We go beyond; the paper itself says a static robot cannot handle more without moving. |
+| Share of students who copy | at most 4 of 24 (≤ 17 %) | 13 % | **Keep**: inside the range of S1 and S2. |
+| Time spent looking at a neighbour | 0.24 % of session time with a robot (~2.6 s per student) | head-turn cheater looks 10-18 s in a 120 s exam; across all 30 students about 0.4 % of the time | Same order: keep. Real looks are short, which supports adding **short peeks** (see S1). |
+| Invigilator distance | about 1.5 m in front of the row | robot at the front (P0), walks to ≥ 1 m beside a student | Supported: ≥ 1 m is in line with 1.5 m. |
+| Camera | smartphone at about 1.5 m, frontal | robot head camera | - |
+| Exam length | 18-30 min | 120 s per simulated exam | Limitation: our exams are a short window of a real exam. |
+| Robot height | Nao, 58 cm, judged too small to have authority | Unitree G1, about 1.3 m | Supported: the authors recommend a taller robot. |
+| Robot behaviour | passive (no detection) | active: detects, looks, walks to check | This is what the authors call for. |
+| Talking | the main indiscipline with a robot | not detected (no audio) | **Gap to state:** PROCTA covers visual events only; talking is out of scope. |
+| Ground-truth labelling | ELAN, second coder on 17 %, κ 0.6-0.75 | Test_1 not labelled yet | **Adopt for our own recordings:** two annotators on at least 20 % of the footage, report Cohen's κ. |
+
+### How PROCTA builds on this study
+
+| Mubin et al. (2020) | PROCTA |
+|---|---|
+| Passive robot: presence only, no detection | active detection of phone use, material exchange and head direction |
+| Static robot, 4 students | mobile robot, 30 students; walks to check a student |
+| Behaviour measured afterwards by human video coding | behaviour detected automatically, live, with time-stamped evidence for review |
+| Suggests a robot that "tracks gaze ... and responds" | head-direction tracking with a temporal rule, so that single glances do not alert |
+
+**For the thesis:** together, S1 and S2 show that robot-invigilator research has focused on *whether a robot
+deters cheating*, not on *how reliably it detects it*. Both measured behaviour by hand afterwards, or not at all.
+Both found that cheating in a lab is rare and brief, which is exactly why false alerts matter: with few real
+events, a detector that alerts on every frame produces mostly false alarms.
+
+---
+
 ## Running design table
 
 Each design choice of the simulated experiment, with the published value behind it. Filled in as studies are read.
 
 | Design choice | Current value | Evidence | Status |
 |---|---|---|---|
-| Share of cheating students | 13 % | 12-19 % (S1) | supported |
+| Share of cheating students | 13 % | 12-19 % attempted (S1); ≤ 17 % copied (S2) | supported |
 | Misbehaviour frequency | ~0.6 per student per 5 min | 0.4-1.5 per student per 5 min (S1) | supported |
-| Peek duration | 5-9 s | 1 s units, 3 peeks (S1) | revise |
-| Students per room | 30 | 2 (S1) | needs source |
+| Time spent looking at a neighbour | ~0.4 % of all student time | 0.24 % of session time with a robot (S2) | supported |
+| Peek duration | 5-9 s | 1 s units, 3 peeks (S1); ~2.6 s in total per student per session (S2) | revise: add short peeks |
+| Students per room | 30 | 2 (S1), 4 (S2); both call for more | needs source for real exam halls |
 | Desk spacing | 1.25 m | - | needs source |
-| Exam length | 120 s | 5 min (S1) | limitation |
-| Lighting | normal / 35 % | - | needs source |
-| Camera height and distance | robot head ~1.26 m | webcam ~1 m in front (S1) | needs source |
+| Invigilator distance | ≥ 1 m from a student | ~1.5 m (S2) | supported |
+| Robot size | G1, ~1.3 m | Nao (58 cm) too small to have authority (S2) | supported |
+| Exam length | 120 s | 5 min (S1), 18-30 min (S2) | limitation |
+| Lighting | normal / 35 % | not varied (S1, S2) | needs source |
+| Camera height and distance | robot head ~1.26 m | webcam ~1 m (S1); phone camera ~1.5 m in front (S2) | needs source |
 | Phone use duration | 6-20 s | - | needs source |
 | Paper pass duration | 2.5-5 s | - | needs source |
+| Talking | not detected | main indiscipline with a robot (S1, S2) | stated as out of scope |
+| Labelling own recordings | not done yet | 2 coders, κ 0.6-0.75 on 17 % (S2) | adopt |
 
 ## Next steps
 
 1. Add short repeated peeks (1-3 s, three times) to the scenarios and score the S1 rule (3 looks of ≥ 1 s) next to
    PROCTA's rule on the same robot frames. That gives a published baseline in our comparison.
-2. Continue with the next dataset and studies; fill the design table.
+2. Label Test_1 with two annotators on at least 20 % of the video and report Cohen's κ, as in S2.
+3. Continue with the next dataset and studies; fill the design table.
