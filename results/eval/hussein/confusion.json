@@ -1,0 +1,68 @@
+{
+ "test/frame": {
+  "phone|phone": 6,
+  "normal|no alert": 14,
+  "phone|head turn": 2,
+  "normal|head turn": 1,
+  "exchange|head turn": 4,
+  "looking|head turn": 4,
+  "cheat sheet|phone": 1,
+  "cheat sheet|no alert": 1,
+  "cheat sheet|head turn": 2,
+  "normal|phone": 1
+ },
+ "test/improved_exp": {
+  "phone|no alert": 5,
+  "normal|no alert": 15,
+  "phone|phone": 1,
+  "phone|head turn": 2,
+  "normal|head turn": 1,
+  "exchange|head turn": 2,
+  "exchange|no alert": 2,
+  "looking|no alert": 1,
+  "looking|head turn": 3,
+  "cheat sheet|no alert": 4
+ },
+ "test/context": {
+  "phone|no alert": 8,
+  "normal|no alert": 15,
+  "normal|head turn": 1,
+  "exchange|no alert": 4,
+  "looking|no alert": 4,
+  "cheat sheet|no alert": 4
+ },
+ "all_default/frame": {
+  "phone|phone": 13,
+  "phone|no alert": 4,
+  "normal|no alert": 29,
+  "normal|head turn": 1,
+  "exchange|no alert": 2,
+  "exchange|head turn": 4,
+  "exchange|exchange": 1,
+  "exchange|phone": 1,
+  "looking|no alert": 2,
+  "looking|head turn": 6,
+  "cheat sheet|phone": 5,
+  "cheat sheet|no alert": 3,
+  "normal|phone": 3
+ },
+ "all_default/improved_exp": {
+  "phone|no alert": 16,
+  "normal|no alert": 32,
+  "phone|phone": 1,
+  "normal|head turn": 1,
+  "exchange|no alert": 7,
+  "exchange|head turn": 1,
+  "looking|no alert": 7,
+  "looking|head turn": 1,
+  "cheat sheet|no alert": 8
+ },
+ "all_default/context": {
+  "phone|no alert": 17,
+  "normal|no alert": 32,
+  "normal|head turn": 1,
+  "exchange|no alert": 8,
+  "looking|no alert": 8,
+  "cheat sheet|no alert": 8
+ }
+}
