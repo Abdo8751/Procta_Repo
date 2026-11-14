@@ -244,3 +244,4 @@ looking_down or material_exchange signal. Speed: 0.33 s per processed frame (~22
 | `results/eval/` | Webots experiments scored with the handoff metrics. |
 | `docs/handoff_status.md`, `docs/dataset_requests.md` | Task status, mapping of B0-B3 to the existing modes, deviations; access request drafts. |
 | `scripts/eval_mendeley_headpose.py`, `results/eval/mendeley/summary.md` | Head-direction check on the Mendeley online-exam dataset (15,048 frames, 3 subjects). |
+| `docs/external_evidence.md` | Report on external datasets (D1 Mendeley) and studies (S1 Ahmad & Refik 2022), with the design table. |

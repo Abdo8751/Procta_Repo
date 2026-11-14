@@ -1,0 +1,211 @@
+# PROCTA: external datasets and published studies
+
+*Living report, started 15 Nov 2026. One section is added for every dataset tested and every study read.*
+
+## Why this report exists
+
+Until now PROCTA was only tested on data we produced ourselves: a detector-noise simulation, one recorded exam
+(Test_1) and the Webots exam hall. The supervisors asked for two things:
+
+1. **Test the algorithm on datasets recorded by other researchers**, each with its own score.
+2. **Base the design of our experiment on published studies**: how many students, how often and how long
+   students cheat, lighting, camera position, and so on.
+
+This report collects both. Each dataset section says what the dataset is, what part of PROCTA it can test, how
+it was tested, the metrics, and the limits. Each study section says what the authors did, what numbers we can
+take from it for our own experiment, and how PROCTA goes beyond it.
+
+## Overview
+
+| # | Source | Type | What it gives PROCTA | Status |
+|---|---|---|---|---|
+| D1 | Cheating Scenario Dataset in Online Exam (Mendeley Data) | dataset | external test of the head-direction module | **tested** |
+| S1 | Ahmad & Refik (2022), "No Chit Chat!", Frontiers in Robotics and AI | study | robot invigilator setup, peeking rule, cheating rates, false-warning count | **read** |
+
+---
+
+## D1. Cheating Scenario Dataset in Online Exam (Mendeley Data)
+
+Source: Mendeley Data, https://data.mendeley.com/datasets/mjrfmvsh7d/1 (licence CC BY 4.0). *[Add the authors
+and year from the Mendeley page for the citation.]*
+
+### What the dataset is
+
+| Property | Value |
+|---|---|
+| Setting | online exam: one person in front of a webcam, close to the camera |
+| Subjects | 3 |
+| Footage | 60 scenario clips, 15,051 frames (1280 × 720), consecutive frames from webcam video |
+| Labels | one bounding-box label file per frame (YOLO format), 13 classes in 3 groups: head pose (5), eyes (6), mouth (2) |
+| Design | every combination of 5 head poses × 6 eye states × 2 mouth states; **one combination per clip**, held for the whole clip |
+| Frame rate | not published (we assume 30 fps; it only affects the per-clip result) |
+
+The class names are not included in the download. From the images: class 3 = facing the screen, 1 = head down,
+2 = head up, 0 and 4 = head turned sideways (one per side).
+
+### What it can and cannot test
+
+| PROCTA event | Covered? |
+|---|---|
+| E3 head direction ("looking at a neighbour") | **yes**: head turned sideways vs facing the screen, looking up or down |
+| E1 phone use | no |
+| E2 material exchange | no |
+| Eye gaze, lip movement | in the dataset, but not part of PROCTA (we use head direction only, as agreed) |
+
+Because each clip holds one pose, the dataset has no on/off changes inside a clip. It can test **the head-direction
+signal** and whether the temporal rule fires on a clip, but not the start and end times of events.
+
+### How it was tested
+
+* **Detector:** YOLOv8n-pose (the model PROCTA uses), image size 416, no training or fine-tuning.
+* **Head-turn signal:** the same rule as in the PROCTA pipeline: yaw = (nose x − midpoint of the eyes) / eye
+  distance; "turned" when |yaw| ≥ 0.25; one eye hidden (profile) also counts as turned.
+* **Per frame:** the signal is compared with the labelled head pose. Positive = head turned sideways; negatives =
+  facing the screen, head up, head down.
+* **Per clip:** frame-level rule (alert on every turned frame) vs PROCTA's temporal rule (turned in ≥ 60 % of the
+  frames over ≥ 3 s).
+* Script: `scripts/eval_mendeley_headpose.py`; results: `results/eval/mendeley/summary.md`.
+
+### Results
+
+**Per frame** (15,048 frames with a head label):
+
+| Precision | Recall | Accuracy | True positives | False positives | False negatives | True negatives |
+|---|---|---|---|---|---|---|
+| **1.00** | **0.90** | **0.96** | 5,739 | 0 | 618 | 8,691 |
+
+| Labelled head pose | Frames | Signal says "turned" | No face found |
+|---|---|---|---|
+| turned, side A | 2,948 | 90 % | 0 % |
+| turned, side B | 3,409 | 91 % | 0 % |
+| facing the screen | 3,662 | 0 % | 0 % |
+| head up | 2,498 | 0 % | 0 % |
+| head down | 2,531 | 0 % | 0 % |
+
+**Per clip:**
+
+| Clips | Number | Frame-level: clips with an alert | PROCTA temporal rule: clips with an alert |
+|---|---|---|---|
+| head turned sideways | 24 | 24 | 19 |
+| not turned (screen, up, down) | 36 | 0 | 0 |
+
+The 5 turned clips without a PROCTA alert are all shorter than 3 s (7, 11, 43, 52 and 56 frames). A turn
+shorter than 3 s is treated as a glance and is not alerted, by design.
+
+### What this shows
+
+* The head-direction signal PROCTA uses works on independent footage: it never called a head "turned" when it was
+  not (precision 1.00), and it found 90 % of the turned frames.
+* Looking up or down, which is normal while writing or thinking, is never mistaken for a sideways turn.
+* The temporal rule alerts every sustained turn (≥ 3 s) and nothing else.
+
+### Limits
+
+* Online-exam webcam: one face, about 1 m from the camera. A classroom seen by a robot is harder (smaller faces,
+  more people, occlusion).
+* Only head direction; no phone or exchange events.
+* One pose per clip: there are no detector errors for the temporal rule to filter, so frame-level and PROCTA both
+  have 0 false alerts here. **This dataset cannot show PROCTA's main benefit (fewer false alerts)**; it shows that
+  the head-direction signal it builds on is sound.
+* 3 subjects; frame rate not published.
+
+---
+
+## S1. Ahmad & Refik (2022): "No Chit Chat!" A warning from a physical versus virtual robot invigilator
+
+Ahmad, M. I., & Refik, R. (2022). *Front. Robot. AI* 9:908013. doi:10.3389/frobt.2022.908013. Code:
+https://github.com/reemrafik/Robot-Invigilator
+
+### What the study did
+
+* **Question:** does a physical Nao robot invigilator work better than a virtual one (on a screen)? Measured with
+  questionnaires (quality of invigilation, trust, animacy, intelligence, ethics) and behaviour counts.
+* **System ("Invigibot"):** a laptop webcam in front of a table with **2 examinees** side by side; the Nao sits on
+  the table corner and gives spoken warnings.
+* **Two behaviours detected:**
+  1. *Looking at the other examinee's paper:* head pose from MediaPipe face landmarks (depth difference between the
+     outer eye corners, points 247 and 467). Each examinee is **calibrated** first: they swivel their head between
+     two tape strips for 5 s, which sets the allowed range. Looking outside the range towards the neighbour is
+     "actionable". The image is split in half, one face per half, because the library swapped the two faces.
+  2. *Talking:* speech recognition on 10 s audio windows (one microphone, so not per person).
+* **Warning rule for peeking (temporal):** a frame counter starts when the examinee looks towards the neighbour;
+  **1 s of looking = 1 peek; a warning is given when the peek counter reaches 3.** The authors did this "to
+  ensure an accurate selection of behaviours that can be categorised as cheating".
+* **Studies:** an online video study (76 participants rated two 30 s clips) and an **in-person study with 26
+  participants in pairs**. Each pair took two **5-minute** quizzes (10 multiple-choice programming questions), once
+  with each invigilator. To provoke cheating, each participant had the other's answers on the back of their sheet,
+  and the reward (up to £5) grew with the score.
+
+### Numbers we can use
+
+| Measure (in-person study, per participant per 5-minute quiz) | Physical robot | Virtual robot |
+|---|---|---|
+| Peeks (mean, SD) | 0.42 (1.39) | 0.50 (1.07) |
+| Speaking (mean, SD) | 0.73 (1.82) | 1.54 (2.60) |
+| Warnings (mean, SD) | 1.69 (3.37) | 1.96 (3.43) |
+| Share of participants who attempted to cheat | 0.12 | 0.19 |
+| Test score out of 10 | 5.69 | 5.38 |
+
+* **Unjustified peeking warnings** (false alerts) were observed **3 times** (1 physical, 2 virtual) in 26
+  sessions of 5 minutes with 2 examinees: about **1.4 per exam-hour**, or **0.7 per student-hour** (our
+  calculation from the reported counts; they were found by watching, not by a labelled evaluation).
+* **Detection accuracy is not measured.** The paper states the head-pose module "accurately detects the
+  direction" from example images; there is no precision, recall or false-alert rate.
+* **Behaviours the system missed:** one participant peeked by moving only the eyes, and moved the answer sheet
+  towards the other participant. Head pose alone cannot see either.
+* Speech: "almost always" detected, but delayed by the 10 s windows, and whispering was missed.
+* **The authors' own limits:** only 2 examinees (future: 4-8); hard to recreate the stress of a real exam;
+  cheating was rare; small sample.
+
+### What we take from it for our experiment
+
+| Design choice | Ahmad & Refik (2022) | PROCTA experiment now | Decision |
+|---|---|---|---|
+| Students watched at once | 2 | 30 (5 × 6) | We go well beyond; the room size needs other sources (see later studies). |
+| Share of students who cheat | 12-19 % attempted cheating, with answers placed in front of them and a reward | 4 of 30 = 13 % | **Keep**: inside the observed range. |
+| How often a student misbehaves | 0.4-0.5 peeks and 0.7-1.5 talking episodes per student per 5 min | about 0.6 cheating rounds per student per 5 min (7 rounds, 30 students, 2 min) | Same order: keep. |
+| Duration of a peek | counted in 1 s units; 3 peeks → warning | head-turn rounds of 5-9 s; a turn counts after 3 s, alert at the 2nd turn | **Revise**: peeks of 1-3 s are realistic and our 3 s confirmation would miss them. Add short, repeated peeks to the scenarios and test the rule "3 looks of ≥ 1 s" (also the rule in our handoff) next to ours. |
+| Per-student calibration of head direction | yes, 5 s swivel | yes, each seat's own baseline yaw | Supported: keep. |
+| Head-direction method | MediaPipe face landmarks, webcam about 1 m away | pose keypoints (works at several metres) | Keep ours for robot distance; D1 shows it is accurate. |
+| Exam length | 5 min | 120 s per simulated exam | Note as a limitation, or lengthen. |
+| Lighting | daylight room with windows; not varied | normal + dimmed (35 %) | No evidence here; needs other sources. |
+| Eyes-only peeking, moving the paper | observed, missed by their system | not simulated; paper passing simulated | Supports having material exchange (E2) as a separate event. |
+
+### How PROCTA builds on this study
+
+| Ahmad & Refik (2022) | PROCTA |
+|---|---|
+| 2 examinees at one table, fixed webcam | a mobile robot in a hall of 30 students, walking to check |
+| Peeking and talking | phone use, material exchange, head direction (with look-alikes that must not alert) |
+| Temporal rule: 3 peeks of 1 s | temporal confirmation + exam context (calculator, clock, invigilator hand-over) + consolidation into one alert per student |
+| Detection accuracy not measured; false warnings noticed by watching | measured at the event level: precision, recall, false alerts per hour, duplicates, delay, on several datasets |
+| Warns the student directly | evidence for a human invigilator; the system never decides that a student cheated |
+
+**For the thesis:** this is the closest robot-invigilator system to PROCTA, and it already uses a temporal rule
+(several peeks before a warning) for the same reason we do: to avoid wrong warnings. It does not measure how well
+detection works. That is the gap PROCTA fills.
+
+---
+
+## Running design table
+
+Each design choice of the simulated experiment, with the published value behind it. Filled in as studies are read.
+
+| Design choice | Current value | Evidence | Status |
+|---|---|---|---|
+| Share of cheating students | 13 % | 12-19 % (S1) | supported |
+| Misbehaviour frequency | ~0.6 per student per 5 min | 0.4-1.5 per student per 5 min (S1) | supported |
+| Peek duration | 5-9 s | 1 s units, 3 peeks (S1) | revise |
+| Students per room | 30 | 2 (S1) | needs source |
+| Desk spacing | 1.25 m | - | needs source |
+| Exam length | 120 s | 5 min (S1) | limitation |
+| Lighting | normal / 35 % | - | needs source |
+| Camera height and distance | robot head ~1.26 m | webcam ~1 m in front (S1) | needs source |
+| Phone use duration | 6-20 s | - | needs source |
+| Paper pass duration | 2.5-5 s | - | needs source |
+
+## Next steps
+
+1. Add short repeated peeks (1-3 s, three times) to the scenarios and score the S1 rule (3 looks of ≥ 1 s) next to
+   PROCTA's rule on the same robot frames. That gives a published baseline in our comparison.
+2. Continue with the next dataset and studies; fill the design table.
