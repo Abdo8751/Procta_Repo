@@ -1,0 +1,24 @@
+student_id,event,start_s,end_s,lookalike_tag,incident
+R3S5,E1,21.25,34.61,,inc=1
+R1S4,E1,22.99,30.33,calculator,
+R4S5+R4S6,E2,41.32,44.25,,inc=4
+R1S4,E1,42.3,47.44,calculator,
+R4S5,E1,48.35,57.3,,inc=2
+R2S4,E3,48.99,55.4,,inc=3
+R1S6,E3,52.64,57.67,single look,
+R1S4,E1,54.85,62.06,calculator,
+R5S3+INV,E2,54.98,58.56,invigilator hand-over,
+R2S1,E1,61.7,69.4,hands in lap,
+R4S5,E1,65.21,72.96,,inc=2
+R3S4,E3,68.07,69.24,short glance,
+R2S2,E3,68.81,72.95,single look,
+R2S4,E3,69.7,77.09,,inc=3
+R5S5,E3,69.86,73.04,clock,
+R3S3,E1,72.88,77.59,calculator,
+R4S5,E1,79.64,87.77,,inc=2
+R3S2,E3,81.87,85.34,clock,
+R1S2,E3,82.38,84.15,short glance,
+R3S3,E1,83.77,91.53,calculator,
+R5S1,E1,89.42,98.99,hands in lap,
+R2S3+INV,E2,98.62,102.79,invigilator hand-over,
+R3S3,E1,101.98,108.15,calculator,

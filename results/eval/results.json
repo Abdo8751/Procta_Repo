@@ -1,0 +1,226 @@
+{
+ "webots_sim_exp": {
+  "B0 frame-level": {
+   "alerts": 16579,
+   "matched": 61,
+   "duplicates": 479,
+   "false": 16039,
+   "events": 80,
+   "detected": 61,
+   "lookalikes": 200,
+   "lookalikes_flagged": 107,
+   "precision": 0.0036793533988780987,
+   "recall": 0.7625,
+   "false_per_hour": 24058.5,
+   "duplicates_per_match": 7.852459016393443,
+   "delay_median_s": 2.740000000000002,
+   "delay_p90_s": 21.210000000000004,
+   "false_by_tag": {
+    "other": 15585,
+    "calculator": 249,
+    "clock": 41,
+    "invigilator hand-over": 24,
+    "short glance": 19,
+    "single look": 47,
+    "hands in lap": 74
+   },
+   "hours": 0.6666666666666666,
+   "ci95": {
+    "precision": [
+     0.003329102654945352,
+     0.00399073783139732
+    ],
+    "recall": [
+     0.6875,
+     0.8375
+    ],
+    "false_per_hour": [
+     22966.425,
+     25092.0375
+    ]
+   }
+  },
+  "B1+B3 temporal + consolidation": {
+   "alerts": 37,
+   "matched": 21,
+   "duplicates": 0,
+   "false": 16,
+   "events": 80,
+   "detected": 21,
+   "lookalikes": 200,
+   "lookalikes_flagged": 8,
+   "precision": 0.5675675675675675,
+   "recall": 0.2625,
+   "false_per_hour": 24.0,
+   "duplicates_per_match": 0.0,
+   "delay_median_s": 11.380000000000003,
+   "delay_p90_s": 33.88,
+   "false_by_tag": {
+    "other": 8,
+    "single look": 5,
+    "invigilator hand-over": 1,
+    "clock": 2
+   },
+   "hours": 0.6666666666666666,
+   "ci95": {
+    "precision": [
+     0.47058823529411764,
+     0.6774193548387096
+    ],
+    "recall": [
+     0.1875,
+     0.35
+    ],
+    "false_per_hour": [
+     13.5,
+     34.5
+    ]
+   }
+  },
+  "B3 full PROCTA (+ context)": {
+   "alerts": 21,
+   "matched": 21,
+   "duplicates": 0,
+   "false": 0,
+   "events": 80,
+   "detected": 21,
+   "lookalikes": 200,
+   "lookalikes_flagged": 0,
+   "precision": 1.0,
+   "recall": 0.2625,
+   "false_per_hour": 0.0,
+   "duplicates_per_match": 0.0,
+   "delay_median_s": 19.61,
+   "delay_p90_s": 35.41,
+   "false_by_tag": {},
+   "hours": 0.6666666666666666,
+   "ci95": {
+    "precision": [
+     1.0,
+     1.0
+    ],
+    "recall": [
+     0.1875,
+     0.35
+    ],
+    "false_per_hour": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "webots_sim_exp_v2": {
+  "B0 frame-level": {
+   "alerts": 16577,
+   "matched": 62,
+   "duplicates": 483,
+   "false": 16032,
+   "events": 80,
+   "detected": 62,
+   "lookalikes": 200,
+   "lookalikes_flagged": 107,
+   "precision": 0.0037401218555830366,
+   "recall": 0.775,
+   "false_per_hour": 24048.0,
+   "duplicates_per_match": 7.790322580645161,
+   "delay_median_s": 1.6599999999999966,
+   "delay_p90_s": 21.053,
+   "false_by_tag": {
+    "other": 15557,
+    "calculator": 256,
+    "hands in lap": 84,
+    "single look": 50,
+    "invigilator hand-over": 36,
+    "clock": 33,
+    "short glance": 16
+   },
+   "hours": 0.6666666666666666,
+   "ci95": {
+    "precision": [
+     0.0034096332281508294,
+     0.0040717002669751895
+    ],
+    "recall": [
+     0.7,
+     0.85
+    ],
+    "false_per_hour": [
+     22694.9625,
+     25203.075
+    ]
+   }
+  },
+  "B1+B3 temporal + consolidation": {
+   "alerts": 40,
+   "matched": 23,
+   "duplicates": 0,
+   "false": 17,
+   "events": 80,
+   "detected": 23,
+   "lookalikes": 200,
+   "lookalikes_flagged": 7,
+   "precision": 0.575,
+   "recall": 0.2875,
+   "false_per_hour": 25.5,
+   "duplicates_per_match": 0.0,
+   "delay_median_s": 18.650000000000006,
+   "delay_p90_s": 33.44800000000001,
+   "false_by_tag": {
+    "other": 10,
+    "single look": 5,
+    "invigilator hand-over": 1,
+    "clock": 1
+   },
+   "hours": 0.6666666666666666,
+   "ci95": {
+    "precision": [
+     0.4615,
+     0.7000675675675672
+    ],
+    "recall": [
+     0.2125,
+     0.35
+    ],
+    "false_per_hour": [
+     15.0,
+     36.0
+    ]
+   }
+  },
+  "B3 full PROCTA (+ context)": {
+   "alerts": 20,
+   "matched": 19,
+   "duplicates": 0,
+   "false": 1,
+   "events": 80,
+   "detected": 19,
+   "lookalikes": 200,
+   "lookalikes_flagged": 0,
+   "precision": 0.95,
+   "recall": 0.2375,
+   "false_per_hour": 1.5,
+   "duplicates_per_match": 0.0,
+   "delay_median_s": 19.64,
+   "delay_p90_s": 35.016000000000005,
+   "false_by_tag": {
+    "other": 1
+   },
+   "hours": 0.6666666666666666,
+   "ci95": {
+    "precision": [
+     0.85,
+     1.0
+    ],
+    "recall": [
+     0.1625,
+     0.3125
+    ],
+    "false_per_hour": [
+     0.0,
+     4.5
+    ]
+   }
+  }
+ }
+}

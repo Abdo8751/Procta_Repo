@@ -232,3 +232,14 @@ looking_down or material_exchange signal. Speed: 0.33 s per processed frame (~22
 | `tests/test_sim_editor.py` | Seat formula fits 16 editor actions. |
 | `docs/meeting_demo.md`, `sim/README.md` | New demo timeline and paths. |
 | `docs/experiment.md`, `results/sim_exp_v2/` | Rerun of the 20 test exams with open desks (robustness check) and its analysis. |
+
+## Handoff: common labels, adapters, evaluate.py (14 Nov 2026)
+
+| file | AI-written change |
+|---|---|
+| `docs/PROCTA_HANDOFF.md` | The handoff, saved as given (plus a pointer to the status file). |
+| `procta/labels.py`, `procta/adapters/procta_gt.py`, `procta/adapters/oep.py` | Common label format; adapters for PROCTA / Webots ground truth and OEP `gt.txt`. |
+| `procta/event_eval.py`, `scripts/evaluate.py` | Handoff metrics: event precision / recall, false alerts per hour, duplicates, delay median / p90, per event and dataset, bootstrap CI, look-alike breakdown. |
+| `tests/test_event_eval.py` | Matching, duplicates, look-alike attribution, bootstrap, label files, OEP parser. |
+| `results/eval/` | Webots experiments scored with the handoff metrics. |
+| `docs/handoff_status.md`, `docs/dataset_requests.md` | Task status, mapping of B0-B3 to the existing modes, deviations; access request drafts. |
