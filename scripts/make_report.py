@@ -233,24 +233,54 @@ def main():
          "Compare against a rule someone else designed, not only our own", "Ahmad &amp; Refik 2022 (robot invigilator, same peek rule)"],
         ["Ablation", "Temporal only, then temporal + context (PROCTA)", "Shows what time and what context each contribute",
          "Thesis brief (B0-B3 configurations); Cheatomaly (ablation of aggregation)"]])
+    d_grid = table(
+        ["", "Ahmad &amp; Refik 2022", "Mubin et al. 2020", "Hussein et al. 2022", "Cheatomaly 2026", "OEP (Atoum)",
+         "Keerthana 2026", "Haider 2025", "PROCTA v3"],
+        [["Setting", "lab, robot invigilator", "usability lab, robot invigilator", "real classroom, paper exam",
+          "real classrooms (public video)", "online exam", "online exam", "real exam hall", "simulated exam hall"],
+         ["Students watched at once", "2 (pairs)", "4 in a row", "2 side by side", "a whole class", "1", "1",
+          "~60 per day", "30"],
+         ["Participants", "26 in person", "56 (48 analysed)", "8", "-", "24", "47", "6 days of exams", "600 student-exams"],
+         ["Share who cheat", "12-19 % attempted", "&le; 17 % copied", "33 of 37 clips", "56 % of test frames",
+          "~20 % of the time (real &asymp; 1 %)", "24 of 47 scripted", "-", "5 of 30 (17 %)"],
+         ["Session length", "5 min", "18 min", "5-14 s clips", "~20 s clips", "~17 min", "45 min", "real exams",
+          "3 min &times; 20 exams"],
+         ["Camera", "webcam + Nao", "phone, 1.5 m in front", "~3 m in front", "fixed surveillance", "webcam + glasses camera",
+          "webcam &lt; 2 m", "fixed camera", "robot head, 1.3 m, moving"],
+         ["Conditions varied", "none", "none", "none", "lighting and angle named as errors", "none", "none",
+          "seating distance named as an error", "light, distance, occlusion, look-alikes"],
+         ["Look-alikes / everyday movement", "no", "no", "no", "named as main error", "no",
+          "61 % of false positives", "yawning, scratching", "6 roles + ~4 movements per student"]],
+        "studygrid", hl=8)
+
     d_scenario = dtable([
-        ["Events", "Phone use, passing paper, looking at a neighbour", "The behaviours that dominate real classroom cheating",
-         "Cheatomaly: phone + under-table 64 %, looking 12 %, passing 11 %; Ahmad &amp; Refik: peeking"],
+        ["Students in the hall", "30 students per exam",
+         "The robot studies watched only 2-4 students, and Mubin et al. say a static robot cannot watch more unless it moves. Real exam halls are larger. 30 is the group one invigilator must supervise",
+         "Ahmad &amp; Refik: 2; Mubin et al.: 4 (\"a static robot invigilator can only monitor and control a low number of students effectively, unless it can navigate around the classroom\"); Haider et al.: ~60 per day in a real hall; JCQ ICE 12.8(2): one invigilator per 30"],
+        ["Cheaters per exam", "5 cheating students of 30 (17 %); one paper pass also involves a neighbour",
+         "At the top of what real students did, so each exam has enough cases to measure, while 25 students stay honest",
+         "Ahmad &amp; Refik: 12-19 % attempted to cheat; Mubin et al.: 4 of 24 copied (&le; 17 %). Datasets are far denser: Cheatomaly 56 % of test frames, OEP 20 % of the time (authors: real &asymp; 1 %)"],
+        ["Which cheating", "2 phone (once, three times), 1 head turn, 1 short peeks, 1 paper pass",
+         "Phone and under-desk use is the largest group, so it gets two cheaters; each other type once, so results are reported per behaviour",
+         "Cheatomaly: phone + under-table 64 %, looking 12 %, passing 11 %, cheat sheet 13.5 % (not modelled); Ahmad &amp; Refik: peeking"],
         ["Phone hidden in the lap", "Phone held below the desk, visible only from beside the student",
-         "Real students hide the phone; a phone on the desk is too easy", "Cheatomaly: under-table material 24 %; OEP: phones held under the desk"],
-        ["Share of cheaters", "5 of 30 students (17 %)", "Matches the rates observed with incentives to cheat",
-         "Ahmad &amp; Refik: 12-19 % attempted; Mubin et al.: copying &le; 17 %"],
-        ["Short peeks", "3 looks of 1-2.5 s, 3-8 s apart", "Real looks at a neighbour are short and repeated",
-         "Ahmad &amp; Refik: peeks counted in 1-s units; Mubin et al.: 0.24 % of the session (~2.6 s per student)"],
-        ["Longer head turns", "2 turns of 5-9 s; a single look is never an alert", "Separates repeated looking from an innocent glance",
-         "Supervisor requirement; Ahmad &amp; Refik warn only after repeated peeks"],
-        ["Cheating durations", "Phone rounds 6-20 s, paper pass 2.5-5 s", "Short rounds are the harder case",
-         "OEP: cheating instances last ~13 s on average, phone use longer"],
-        ["Innocent look-alikes", "Calculator, hands in the lap, single look, clock, glance, hand-in to the invigilator",
-         "These are what make detectors raise false alerts", "Keerthana: calculators 16 % of false positives; Nigam et al.: calculator flagged as phone; supervisor email (calculator, clock, papers)"],
-        ["Everyday movements", "Stretching, fixing clothes, touching the face, scratching, head on hand, posture, papers, looking around (~4 per student per exam)",
-         "Real students are never still; their movements are the main source of false alerts", "Cheatomaly (posture, handling objects, head movements); Keerthana (reading movements 61 %, hands at the face 23 %); Haider (yawning, scratching)"],
-        ["Dimmed light", "Lights at 35 % in half of the exams", "Lighting changes detection", "Cheatomaly: lighting and camera angle cause errors"]])
+         "Real students hide the phone; a phone on the desk is too easy", "Cheatomaly: under-table material 24 %; OEP and Hussein: phones held low or under the desk"],
+        ["How long cheating lasts", "Phone 6-20 s; head turns 2 &times; 5-9 s; short peeks 3 &times; 1-2.5 s, 3-8 s apart; paper pass 2.5-5 s",
+         "Real cheating is short and repeated; a single look is never an alert",
+         "Mubin et al.: looking at a neighbour 0.24 % of the session (~2.6 s per student); Ahmad &amp; Refik: peeks counted in 1-s units, 3 peeks = warning; OEP (estimated from its charts): reading ~6 s, talking ~13 s, phone use ~38 s"],
+        ["Innocent look-alikes", "6 roles: calculator, hands in the lap, single look, clock, glance, hand-in to the invigilator",
+         "These are what make detectors raise false alerts", "Keerthana: dark calculators and notebook edges 16 % of false positives; Nigam et al.: a calculator flagged as a phone; supervisor email: calculator, clock, papers"],
+        ["Everyday movements", "Every student, about one every 50 s, 1-10 s: stretching, fixing clothes, touching the face, scratching, head on hand, posture, papers, looking around",
+         "Real students are never still, and these movements are the main cause of false alerts",
+         "Keerthana: reading head movements 61 %, hand at the face 23 % of false positives; Cheatomaly: posture, pens, papers, repeated head movements; Haider: yawning, glancing, scratching; Malhotra &amp; Chhabra: a stretch taken for signalling. The rate of one per 50 s is an assumption"],
+        ["Exam length and amount", "180 s per exam, 20 test exams = 1 h of exam and 30 student-hours",
+         "Long enough for repeated behaviour; 20 exams give confidence intervals; the total is close to the largest study",
+         "Sessions: Ahmad &amp; Refik 5 min, OEP ~17 min, Mubin 18 min, Keerthana 45 min (47 &times; 45 min &asymp; 35 student-hours, ours 30)"],
+        ["Conditions (5 exams each)", "Easy: cheaters in the front rows, normal light. Look-alikes: every innocent role twice. Hard: back rows, lights dimmed, an invigilator walking. Mixed: dimmed, walking, a bag blocking an aisle",
+         "Each condition is a failure cause named in the studies, so results show where the method breaks",
+         "Cheatomaly: lighting, camera angle and occlusion by hands and desks cause errors; Haider: seating distance and camera quality disturb calibration; Malhotra &amp; Chhabra: low light. None of the robot studies varied conditions"],
+        ["Dimmed light", "Lights at 35 % for 45 s in hard and mixed exams", "Tests the detector below normal light",
+         "Cheatomaly and Malhotra &amp; Chhabra: lighting causes errors; Ahmad &amp; Refik and Mubin: not varied. The 35 % level is an assumption"]])
     d_rules = dtable([
         ["Temporal confirmation", "Phone 1.5 s, paper 1 s, head turn 3 s; seen in &ge; 60 % of frames",
          "A real behaviour lasts; detector glitches do not", "OEP: a 5-s window works best (3-7 s tested); Haider: duration tracking"],
@@ -281,8 +311,8 @@ def main():
          "Supervisor email; Malhotra &amp; Chhabra: 40 % of studies test only one model"],
         ["Labelling our recordings", "Two annotators, agreement reported", "Ground truth must be checkable", "Mubin et al. (second coder, &kappa; 0.6-0.75); Cheatomaly (two annotators)"]])
     d_env = dtable([
-        ["Students in the hall", "30 students, one robot", "One robot takes the load of one human invigilator; earlier robot studies watched only 2-4 students",
-         "JCQ ICE 12.8(2): at least one invigilator for each group of 30 candidates or fewer; Mubin et al. and Ahmad &amp; Refik: 2-4 students"],
+        ["One robot per hall", "30 students, one robot", "One robot takes the load of one human invigilator",
+         "JCQ ICE 12.8(2): at least one invigilator for each group of 30 candidates or fewer; Mubin et al.: a robot must navigate to watch more than a few students"],
         ["Desk spacing", "Single desks, 1.25 m clear gap: 2.05 m between chair centres sideways, 1.75 m front to back",
          "Exam halls must stop students seeing each other's work; we meet the minimum with room to spare, so the robot can walk the aisles",
          "JCQ ICE 11.10: at least 1.25 m centre to centre of candidates' chairs, in all directions"],
@@ -389,7 +419,10 @@ every rule, so the comparison isolates the rule.</p>
 <section><h2>3. Experimental design and its backing</h2>
 <p>Each choice in the experiment, why it was made, and the study it rests on. Choices with no published value are listed as assumptions at the end.</p>
 <h3>Comparison and baselines</h3>{d_compare}
-<h3>The exam: students and behaviours</h3>{d_scenario}
+<h3>What the studies used, next to ours</h3>
+<p>Each column is a study or dataset we used. The last column is our experiment. The robot studies watched 2-4 students for a few minutes in one condition; we take their rates of cheating and their behaviours, and scale up the hall.</p>{d_grid}
+<h3>The exam: student count, cheaters and conditions</h3>{d_scenario}
+{say("Every number in the exam comes from a study. 30 students, because the robot studies used only 2 to 4 and Mubin says a robot must move to watch more. 5 cheaters, 17 %, the top of what Ahmad &amp; Refik and Mubin observed. Two of them use a phone, because Cheatomaly found phone and under-desk use is two thirds of real cases. Looks are short and repeated, as Mubin and Ahmad &amp; Refik measured. The look-alikes and everyday movements are the false-positive causes Keerthana, Cheatomaly and Haider report. And the four conditions, light, distance and occlusion, are the failure causes Cheatomaly and Haider name.")}
 <h3>The decision rules</h3>{d_rules}
 <h3>The hall, the students and how the robot moves</h3>
 <p>The hall follows the UK exam rules (JCQ Instructions for Conducting Examinations, 2026-27), because the robot studies give no numbers for a full hall.</p>{d_env}
@@ -569,6 +602,9 @@ table.n3 td:nth-child(2),table.n3 td:nth-child(3),table.n3 th:nth-child(2),table
 table.design td:first-child{font-weight:600;min-width:9em}
 table.design td:nth-child(4){color:var(--muted);font-size:13px}
 table.design td{width:auto}
+table.studygrid{font-size:12.5px}
+table.studygrid td:first-child{font-weight:600;min-width:7.5em}
+table.studygrid th,table.studygrid td{padding:8px 7px}
 .callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 6px 6px 0;max-width:none;margin-top:16px}
 ul,ol{margin:0;padding-left:22px}li{margin:6px 0;max-width:80ch}
 footer{font-size:12.5px;color:var(--muted);padding:6px 4px}
