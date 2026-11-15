@@ -348,6 +348,10 @@ class Editor(tk.Tk):
             F.load(p)
         except ValueError as e:
             self.status.configure(text=f"Saved {p.name}, but fix these first:\n{e}")
+            messagebox.showwarning("PROCTA - fix the scenario first",
+                                   f"The simulation was not started. Fix these in the event list:\n\n{e}\n\n"
+                                   "Tip: two events on the same student must not overlap in time "
+                                   "(new events last 15 s unless you change the duration).")
             return None
         self.files.configure(values=self._scenario_files())
         self.files.set(p.name)
