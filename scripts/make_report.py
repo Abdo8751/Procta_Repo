@@ -176,6 +176,46 @@ def main():
     cm_sim_frame, cm_sim_procta = sim_cm("frame"), sim_cm("procta")
     cm_sim_ahmad, cm_sim_temporal = sim_cm("ahmad"), sim_cm("temporal")
 
+    # 15 students instead of 30 (same exams, same 5 cheaters, same settings)
+    s15 = json.loads((ROOT / "results/sim_exp3_n15/summary.json").read_text(encoding="utf-8"))
+    o15, e15 = s15["overall"], ev["webots_sim_exp3_n15"]
+    m30 = json.loads((ROOT / "results/sim_exp3/misses.json").read_text(encoding="utf-8"))
+    m15 = json.loads((ROOT / "results/sim_exp3_n15/misses.json").read_text(encoding="utf-8"))
+
+    def arrow(a, b):
+        return f'{a} <span class="ar">&rarr;</span> <b>{b}</b>'
+
+    def rn(rule):
+        a, b, ea, eb = o3[rule], o15[rule], e3[ekey[rule]], e15[ekey[rule]]
+        ip = lambda o: f'{o["innocents_flagged"]}/{o["innocents"]}'
+        return [dict(rules)[rule],
+                arrow(f'{a["caught"]}', f'{b["caught"]}'),
+                f'{b["caught_ci95"][0] * 100:.0f}-{b["caught_ci95"][1] * 100:.0f} %',
+                arrow(f'{ea["false_per_hour"]:,.0f}', f'{eb["false_per_hour"]:,.0f}'),
+                arrow(f'{a["false_alerts"] / (20 * 30):,.2f}', f'{b["false_alerts"] / (20 * 15):,.2f}'),
+                arrow(ip(a), ip(b)),
+                arrow(f'{ea["precision"]:.2f}', f'{eb["precision"]:.2f}'),
+                arrow(f'{ea["delay_median_s"]:.0f} s', f'{eb["delay_median_s"]:.0f} s')]
+
+    n15 = table(["Rule (30 &rarr; 15 students)", "Cheaters caught (of 100)", "95 % CI, 15 students", "False alerts / hour",
+                 "False alerts per student per exam", "Innocent look-alike students flagged", "Event precision",
+                 "Median delay"], [rn(r) for r, _ in rules], "num", hl_row=3)
+    n15_roles = table(["Cheating behaviour (20 each)", "Frame-level 30", "Frame-level 15", "PROCTA 30", "PROCTA 15"],
+                      [[n, o3["frame"]["per_role"][k]["caught"], o15["frame"]["per_role"][k]["caught"],
+                        o3["procta"]["per_role"][k]["caught"], f'<b>{o15["procta"]["per_role"][k]["caught"]}</b>']
+                       for k, n in roles], "num")
+    n15_miss = table(["PROCTA's cheaters", "30 students", "15 students"], [
+        ["Caught", m30["caught"], f'<b>{m15["caught"]}</b>'],
+        ["Missed: never detected (robot elsewhere, phone hidden)", m30["never_detected"], m15["never_detected"]],
+        ["Missed: detected in less than 30 % of the frames", m30["detected_under_30pct"], m15["detected_under_30pct"]],
+        ["Missed: detected, but not confirmed", m30["detected_not_confirmed"], m15["detected_not_confirmed"]],
+        ["Robot: walks to a student / viewpoint looks", f'{s3["robot"]["walks"]} / {s3["robot"]["looks"]}',
+         f'{s15["robot"]["walks"]} / {s15["robot"]["looks"]}']], "num")
+    sc15 = json.loads((ROOT / "results/sim_exp3_n15/confusion.json").read_text(encoding="utf-8"))
+    cm15 = {r: heat(srows, sc15["cols"], (lambda m: lambda k, c: m.get(f"{k}|{c}", 0))(sc15["rules"][r]), scorr)
+            for r in ("frame", "procta")}
+
+
     hrows = [("phone", "Phone (8)"), ("exchange", "Exchange (4)"), ("looking", "Looking at neighbour (4)"),
              ("cheat sheet", "Cheat sheet (4)"), ("normal", "Normal (16)")]
     hcorr = {"phone": "phone", "exchange": "exchange", "looking": "head turn", "cheat sheet": "no alert",
@@ -345,6 +385,8 @@ def main():
         ["Exam length", "180 s per simulated exam", "limitation: real studies used 5-18 min sessions (Ahmad &amp; Refik 5 min, OEP 17 min, Mubin 18 min)"],
         ["Detector confusion rates", "Hand at the face read as a phone in 15 % of frames, etc.", "assumption, guided by Keerthana's false-positive shares; to be measured on staged recordings"]])
 
+    cm15_frame, cm15_procta = cm15["frame"], cm15["procta"]
+    m30_never, m15_never = m30["never_detected"], m15["never_detected"]
     css = CSS
     html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PROCTA Progress Report</title>
@@ -371,6 +413,7 @@ most missed cheaters were never or only briefly seen.</p>
 <li><b>What I built.</b> "Not a new detector: a verification layer on top of YOLOv8 and pose, on a walking robot. It turns noisy frame detections into a few alerts that a human invigilator reviews."</li>
 <li><b>How I tested it.</b> "On five datasets: two published ones (a real classroom set and an online head-pose set), my own recording, and a simulated exam hall with 100 cheaters among students who fidget like real people."</li>
 <li><b>Main result.</b> "False alerts drop on every dataset: from 1,380 to 0.1 per simulated exam; innocent look-alike students flagged from 149 to 2 of 150; on real classroom clips with nothing to flag from 20 to 0; on my recording from 908 alerts to 26."</li>
+<li><b>Class size.</b> "With 15 students instead of 30 and the same 5 cheaters, PROCTA keeps 3 false alerts per hour and 2 flagged innocents, and catches 19 instead of 15; the change is within the uncertainty."</li>
 <li><b>Against a published rule.</b> "The Ahmad &amp; Refik robot-invigilator rule on the same frames catches 12 of 100 with 1 false alert per exam and flags 11 innocent students. PROCTA catches 15 with 0.1 false alerts and flags 2."</li>
 <li><b>Head direction on public data.</b> "On 15,048 labelled frames, my head-turn signal has precision 1.00 and recall 0.90, and never confuses looking down with looking sideways."</li>
 <li><b>Weak point, said openly.</b> "Recall is low: 15 %. 76 of the 85 misses were never or only briefly seen by the single robot, and on real video the phone detector flickers at 3 m. So the next problem is coverage and the detector, not the decision rule."</li>
@@ -461,7 +504,22 @@ reports the right event for every student it alerts on, but leaves most cheaters
 <p class="note">Demo exam (video, 240 s): PROCTA caught 3 of 6 with 0 false alerts and ignored 7 of 7 look-alikes; frame-level caught 5 of 6 with 1,786 false alerts.</p>
 </div>
 
-<div class="res"><h3>4.2 Real classroom: Hussein et al. (2022)</h3>
+<div class="res"><h3>4.2 Simulated exam hall with 15 students instead of 30</h3>
+<p class="meta">The same 20 test exams (seeds 201-220), the same 5 cheaters per exam, the same hall, robot and settings (nothing re-tuned) &middot;
+15 students seated 3 per row in all 5 rows, so near and far rows and side neighbours stay &middot; the other 15 desks empty &middot;
+look-alike exams have 9 innocent roles instead of 12 (no more seats)</p>
+{n15}
+{say("I halved the class and kept the 5 cheaters. PROCTA held: still 3 false alerts per hour, 2 innocent students flagged, and precision 0.87. It caught a few more cheaters, 19 instead of 15, because the robot sees each student more often, but the intervals overlap, so I do not claim an improvement. Frame-level got worse per student: about 68 false alerts per student per exam instead of 46.")}
+<div class="two"><div><h4>Confusion matrix: frame-level, 15 students</h4>{cm15_frame}</div><div><h4>Confusion matrix: PROCTA, 15 students</h4>{cm15_procta}</div></div>
+<div class="two"><div><h4>Caught per behaviour</h4>{n15_roles}</div><div><h4>Why cheaters were missed</h4>{n15_miss}</div></div>
+<p class="note">Reading: with fewer students the robot's camera stays longer on each one. That helps every rule see real cheating
+(fewer cheaters never detected: {m30_never} &rarr; {m15_never}) but also gives the per-frame rules more chances to fire on normal
+movement: the Ahmad &amp; Refik rule flagged twice the share of innocent students. PROCTA's confirmation and context keep the false
+alerts where they were. Limits: in easy and hard exams the 5 cheaters fill 5 of the 6 seats in their two rows, so the paper-pass partner
+is sometimes another cheater; recall is still low for the same reason as with 30 students (one robot cannot watch every lap).</p>
+</div>
+
+<div class="res"><h3>4.3 Real classroom: Hussein et al. (2022)</h3>
 <p class="meta">Published dataset &middot; 18 test clips (students 5-8), 2.9 min &middot; camera ~3 m in front &middot; head-turn threshold tuned on students 1-4 &middot; PROCTA's temporal rule with the robot-experiment settings (the repeat rule needs two behaviours, and each clip shows one)</p>
 {hus_t}
 <div class="two"><div><h4>Confusion matrix: frame-level (students)</h4>{cm_frame}</div><div><h4>Confusion matrix: temporal rule (students)</h4>{cm_temp}</div></div>
@@ -471,7 +529,7 @@ as a head turn. With 2.9 min of test footage the numbers are indicative.</p>
 {say("On real classroom footage the false-alert result holds: 20 false alerts on clips with nothing to flag for frame-level, 0 for the temporal rule, and no duplicates. Recall drops because the phone detector sees a phone held low at 3 m in too few frames, a detector problem I can address without training.")}
 </div>
 
-<div class="res"><h3>4.3 Online exam head poses: Mendeley dataset</h3>
+<div class="res"><h3>4.4 Online exam head poses: Mendeley dataset</h3>
 <p class="meta">Published dataset &middot; 15,048 labelled frames, 60 clips, 3 people &middot; tests the head-direction signal (no phones or exchanges)</p>
 {mend_t}
 <div class="two"><div><h4>Confusion matrix: head-turn signal (frames)</h4>{cm_mend}</div><div><h4>Confusion matrix: per clip, frame-level vs temporal</h4>{cm_mend_clip}</div></div>
@@ -480,7 +538,7 @@ Each clip holds one pose, so there is nothing for the temporal rule to filter he
 {say("The head-turn signal is sound on independent data: precision 1.00, recall 0.90, and no false turns in 8,691 frames of people looking at the screen, up or down.")}
 </div>
 
-<div class="res"><h3>4.4 Our own recording: Test_1</h3>
+<div class="res"><h3>4.5 Our own recording: Test_1</h3>
 <p class="meta">4.5 min &middot; 6 students &middot; phone camera at the front &middot; not labelled yet, so no precision or recall; alert counts and 13 cases checked by eye</p>
 <div class="two"><div>{t1_t}</div><div>{t1_checks}</div></div>
 {say("On my own recording, temporal analysis cuts the alerts an invigilator would have to open from 908 to 26. Labelling it with two annotators is the next step, to get real precision and recall.")}
@@ -605,6 +663,7 @@ table.design td{width:auto}
 table.studygrid{font-size:12.5px}
 table.studygrid td:first-child{font-weight:600;min-width:7.5em}
 table.studygrid th,table.studygrid td{padding:8px 7px}
+.ar{color:var(--muted);padding:0 2px}
 .callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 6px 6px 0;max-width:none;margin-top:16px}
 ul,ol{margin:0;padding-left:22px}li{margin:6px 0;max-width:80ch}
 footer{font-size:12.5px;color:var(--muted);padding:6px 4px}

@@ -1,0 +1,6 @@
+{
+ "caught": 19,
+ "never_detected": 38,
+ "detected_under_30pct": 32,
+ "detected_not_confirmed": 11
+}

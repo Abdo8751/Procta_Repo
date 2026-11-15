@@ -1,0 +1,4 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R1S4,head_turned,60.83,57.44,0.689,0.774,6.500,0.000,-3.142,walking,OVERVIEW look: R1S4 (not confirmed before leaving)
+INV+R2S3,material_exchange,87.07,86.05,0.864,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R4S4 (low confidence)
+R4S4,head_turned,117.34,114.34,0.739,1.0,-0.500,-2.050,-3.142,W4_4,RE-OBSERVE watching R4S4

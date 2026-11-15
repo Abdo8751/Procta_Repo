@@ -1,0 +1,3 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R1S4,head_turned,17.18,15.20,0.731,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R1S4 (not confirmed before leaving)
+R3S3,head_turned,59.42,57.63,0.821,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R3S3 (not confirmed before leaving)

@@ -1,0 +1,1136 @@
+{
+ "seed": 218,
+ "duration": 180.0,
+ "events": [
+  {
+   "kind": "fidget_posture_shift",
+   "seat": "R2S3",
+   "start": 0.02,
+   "end": 2.41,
+   "pose": "posture_shift",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R2S3",
+   "note": "normal posture_shift"
+  },
+  {
+   "kind": "fidget_scratch_head",
+   "seat": "R2S5",
+   "start": 0.11,
+   "end": 2.79,
+   "pose": "scratch_head",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R2S5",
+   "note": "normal scratch_head"
+  },
+  {
+   "kind": "fidget_arrange_papers",
+   "seat": "R4S4",
+   "start": 0.93,
+   "end": 3.89,
+   "pose": "arrange_papers",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R4S4",
+   "note": "normal arrange_papers"
+  },
+  {
+   "kind": "fidget_stretch",
+   "seat": "R3S3",
+   "start": 1.33,
+   "end": 3.73,
+   "pose": "stretch",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R3S3",
+   "note": "normal stretch"
+  },
+  {
+   "kind": "fidget_look_around",
+   "seat": "R4S5",
+   "start": 2.6,
+   "end": 3.65,
+   "pose": "head_right",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R4S5",
+   "note": "normal look_around"
+  },
+  {
+   "kind": "fidget_stretch",
+   "seat": "R2S4",
+   "start": 3.44,
+   "end": 6.48,
+   "pose": "stretch",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R2S4",
+   "note": "normal stretch"
+  },
+  {
+   "kind": "fidget_touch_face",
+   "seat": "R3S4",
+   "start": 4.01,
+   "end": 6.08,
+   "pose": "touch_face",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R3S4",
+   "note": "normal touch_face"
+  },
+  {
+   "kind": "fidget_touch_face",
+   "seat": "R5S3",
+   "start": 5.33,
+   "end": 7.8,
+   "pose": "touch_face",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R5S3",
+   "note": "normal touch_face"
+  },
+  {
+   "kind": "fidget_scratch_head",
+   "seat": "R1S2",
+   "start": 5.99,
+   "end": 7.5,
+   "pose": "scratch_head",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R1S2",
+   "note": "normal scratch_head"
+  },
+  {
+   "kind": "fidget_head_on_hand",
+   "seat": "R1S3",
+   "start": 6.46,
+   "end": 13.75,
+   "pose": "head_on_hand",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R1S3",
+   "note": "normal head_on_hand"
+  },
+  {
+   "kind": "fidget_head_on_hand",
+   "seat": "R4S3",
+   "start": 9.9,
+   "end": 16.79,
+   "pose": "head_on_hand",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R4S3",
+   "note": "normal head_on_hand"
+  },
+  {
+   "kind": "fidget_posture_shift",
+   "seat": "R3S2",
+   "start": 10.16,
+   "end": 14.57,
+   "pose": "posture_shift",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R3S2",
+   "note": "normal posture_shift"
+  },
+  {
+   "kind": "fidget_look_around",
+   "seat": "R2S3",
+   "start": 16.11,
+   "end": 17.81,
+   "pose": "head_left",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R2S3",
+   "note": "normal look_around"
+  },
+  {
+   "kind": "calculator",
+   "seat": "R4S3",
+   "start": 18.06,
+   "end": 24.21,
+   "pose": "hold_calculator",
+   "item": "calculator",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_calculator",
+   "gt_seat": "R4S3",
+   "note": "innocent calculator"
+  },
+  {
+   "kind": "glance",
+   "seat": "R1S4",
+   "start": 18.71,
+   "end": 19.64,
+   "pose": "head_left",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_glance",
+   "gt_seat": "R1S4",
+   "note": "innocent glance"
+  },
+  {
+   "kind": "fidget_head_on_hand",
+   "seat": "R1S2",
+   "start": 20.23,
+   "end": 27.04,
+   "pose": "head_on_hand",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R1S2",
+   "note": "normal head_on_hand"
+  },
+  {
+   "kind": "fidget_stretch",
+   "seat": "R5S2",
+   "start": 22.65,
+   "end": 26.58,
+   "pose": "stretch",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R5S2",
+   "note": "normal stretch"
+  },
+  {
+   "kind": "fidget_scratch_head",
+   "seat": "R5S4",
+   "start": 24.07,
+   "end": 26.86,
+   "pose": "scratch_head",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R5S4",
+   "note": "normal scratch_head"
+  },
+  {
+   "kind": "fidget_look_around",
+   "seat": "R1S4",
+   "start": 24.95,
+   "end": 26.52,
+   "pose": "head_left",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R1S4",
+   "note": "normal look_around"
+  },
+  {
+   "kind": "phone_once",
+   "seat": "R1S3",
+   "start": 33.09,
+   "end": 51.38,
+   "pose": "phone_lap",
+   "item": "phone",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "phone_in_hand",
+   "gt_seat": "R1S3",
+   "note": "inc=1 phone_once 1/1"
+  },
+  {
+   "kind": "calculator",
+   "seat": "R4S3",
+   "start": 34.38,
+   "end": 38.87,
+   "pose": "hold_calculator",
+   "item": "calculator",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_calculator",
+   "gt_seat": "R4S3",
+   "note": "innocent calculator"
+  },
+  {
+   "kind": "fidget_stretch",
+   "seat": "R1S2",
+   "start": 38.01,
+   "end": 41.73,
+   "pose": "stretch",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R1S2",
+   "note": "normal stretch"
+  },
+  {
+   "kind": "fidget_arrange_papers",
+   "seat": "R3S2",
+   "start": 39.19,
+   "end": 41.64,
+   "pose": "arrange_papers",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R3S2",
+   "note": "normal arrange_papers"
+  },
+  {
+   "kind": "fidget_look_around",
+   "seat": "R4S4",
+   "start": 40.95,
+   "end": 42.09,
+   "pose": "head_left",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R4S4",
+   "note": "normal look_around"
+  },
+  {
+   "kind": "fidget_scratch_head",
+   "seat": "R3S4",
+   "start": 44.87,
+   "end": 47.36,
+   "pose": "scratch_head",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R3S4",
+   "note": "normal scratch_head"
+  },
+  {
+   "kind": "calculator",
+   "seat": "R4S3",
+   "start": 46.27,
+   "end": 52.79,
+   "pose": "hold_calculator",
+   "item": "calculator",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_calculator",
+   "gt_seat": "R4S3",
+   "note": "innocent calculator"
+  },
+  {
+   "kind": "fidget_fix_clothes",
+   "seat": "R5S2",
+   "start": 47.17,
+   "end": 49.63,
+   "pose": "fix_clothes",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R5S2",
+   "note": "normal fix_clothes"
+  },
+  {
+   "kind": "fidget_fix_clothes",
+   "seat": "R1S4",
+   "start": 48.52,
+   "end": 51.16,
+   "pose": "fix_clothes",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R1S4",
+   "note": "normal fix_clothes"
+  },
+  {
+   "kind": "head_repeat",
+   "seat": "R5S3",
+   "start": 49.24,
+   "end": 56.17,
+   "pose": "head_left",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "head_turned",
+   "gt_seat": "R5S3",
+   "note": "inc=3 head_repeat 1/2"
+  },
+  {
+   "kind": "fidget_arrange_papers",
+   "seat": "R3S4",
+   "start": 53.13,
+   "end": 56.8,
+   "pose": "arrange_papers",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R3S4",
+   "note": "normal arrange_papers"
+  },
+  {
+   "kind": "fidget_fix_clothes",
+   "seat": "R1S3",
+   "start": 53.89,
+   "end": 56.12,
+   "pose": "fix_clothes",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R1S3",
+   "note": "normal fix_clothes"
+  },
+  {
+   "kind": "fidget_stretch",
+   "seat": "R1S2",
+   "start": 54.9,
+   "end": 58.12,
+   "pose": "stretch",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R1S2",
+   "note": "normal stretch"
+  },
+  {
+   "kind": "fidget_arrange_papers",
+   "seat": "R1S3",
+   "start": 61.87,
+   "end": 65.09,
+   "pose": "arrange_papers",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R1S3",
+   "note": "normal arrange_papers"
+  },
+  {
+   "kind": "fidget_posture_shift",
+   "seat": "R1S2",
+   "start": 62.97,
+   "end": 65.47,
+   "pose": "posture_shift",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R1S2",
+   "note": "normal posture_shift"
+  },
+  {
+   "kind": "head_repeat",
+   "seat": "R5S3",
+   "start": 64.22,
+   "end": 70.99,
+   "pose": "head_left",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "head_turned",
+   "gt_seat": "R5S3",
+   "note": "inc=3 head_repeat 2/2"
+  },
+  {
+   "kind": "fidget_touch_face",
+   "seat": "R5S2",
+   "start": 66.81,
+   "end": 69.86,
+   "pose": "touch_face",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R5S2",
+   "note": "normal touch_face"
+  },
+  {
+   "kind": "handover",
+   "seat": "R4S4",
+   "start": 70.98,
+   "end": 74.25,
+   "pose": "pass_left",
+   "item": "paper",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_authorised_exchange",
+   "gt_seat": "R4S4+INV",
+   "note": "innocent handover"
+  },
+  {
+   "kind": "fidget_stretch",
+   "seat": "R1S2",
+   "start": 76.97,
+   "end": 79.27,
+   "pose": "stretch",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R1S2",
+   "note": "normal stretch"
+  },
+  {
+   "kind": "fidget_fix_clothes",
+   "seat": "R2S4",
+   "start": 77.0,
+   "end": 80.31,
+   "pose": "fix_clothes",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R2S4",
+   "note": "normal fix_clothes"
+  },
+  {
+   "kind": "fidget_arrange_papers",
+   "seat": "R5S3",
+   "start": 79.32,
+   "end": 82.17,
+   "pose": "arrange_papers",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R5S3",
+   "note": "normal arrange_papers"
+  },
+  {
+   "kind": "fidget_look_around",
+   "seat": "R1S2",
+   "start": 87.13,
+   "end": 88.9,
+   "pose": "head_left",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R1S2",
+   "note": "normal look_around"
+  },
+  {
+   "kind": "fidget_posture_shift",
+   "seat": "R3S4",
+   "start": 88.85,
+   "end": 91.03,
+   "pose": "posture_shift",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R3S4",
+   "note": "normal posture_shift"
+  },
+  {
+   "kind": "fidget_look_around",
+   "seat": "R2S4",
+   "start": 90.06,
+   "end": 91.83,
+   "pose": "head_right",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R2S4",
+   "note": "normal look_around"
+  },
+  {
+   "kind": "fidget_touch_face",
+   "seat": "R5S4",
+   "start": 91.39,
+   "end": 94.26,
+   "pose": "touch_face",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R5S4",
+   "note": "normal touch_face"
+  },
+  {
+   "kind": "phone_repeat",
+   "seat": "R5S2",
+   "start": 93.31,
+   "end": 101.62,
+   "pose": "phone_lap",
+   "item": "phone",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "phone_in_hand",
+   "gt_seat": "R5S2",
+   "note": "inc=2 phone_repeat 1/3"
+  },
+  {
+   "kind": "fidget_scratch_head",
+   "seat": "R1S2",
+   "start": 93.92,
+   "end": 95.71,
+   "pose": "scratch_head",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R1S2",
+   "note": "normal scratch_head"
+  },
+  {
+   "kind": "fidget_fix_clothes",
+   "seat": "R3S2",
+   "start": 97.62,
+   "end": 99.9,
+   "pose": "fix_clothes",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R3S2",
+   "note": "normal fix_clothes"
+  },
+  {
+   "kind": "fidget_arrange_papers",
+   "seat": "R2S3",
+   "start": 97.75,
+   "end": 99.93,
+   "pose": "arrange_papers",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R2S3",
+   "note": "normal arrange_papers"
+  },
+  {
+   "kind": "fidget_touch_face",
+   "seat": "R4S3",
+   "start": 102.6,
+   "end": 104.84,
+   "pose": "touch_face",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R4S3",
+   "note": "normal touch_face"
+  },
+  {
+   "kind": "fidget_posture_shift",
+   "seat": "R4S4",
+   "start": 104.69,
+   "end": 106.86,
+   "pose": "posture_shift",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R4S4",
+   "note": "normal posture_shift"
+  },
+  {
+   "kind": "fidget_arrange_papers",
+   "seat": "R2S4",
+   "start": 104.77,
+   "end": 108.49,
+   "pose": "arrange_papers",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R2S4",
+   "note": "normal arrange_papers"
+  },
+  {
+   "kind": "fidget_stretch",
+   "seat": "R1S3",
+   "start": 104.96,
+   "end": 108.4,
+   "pose": "stretch",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R1S3",
+   "note": "normal stretch"
+  },
+  {
+   "kind": "fidget_stretch",
+   "seat": "R5S3",
+   "start": 106.58,
+   "end": 110.48,
+   "pose": "stretch",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R5S3",
+   "note": "normal stretch"
+  },
+  {
+   "kind": "peek_repeat",
+   "seat": "R3S4",
+   "start": 106.87,
+   "end": 108.51,
+   "pose": "head_left",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "head_turned",
+   "gt_seat": "R3S4",
+   "note": "inc=5 peek_repeat 1/3"
+  },
+  {
+   "kind": "phone_repeat",
+   "seat": "R5S2",
+   "start": 110.17,
+   "end": 119.79,
+   "pose": "phone_lap",
+   "item": "phone",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "phone_in_hand",
+   "gt_seat": "R5S2",
+   "note": "inc=2 phone_repeat 2/3"
+  },
+  {
+   "kind": "peek_repeat",
+   "seat": "R3S4",
+   "start": 112.08,
+   "end": 114.09,
+   "pose": "head_left",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "head_turned",
+   "gt_seat": "R3S4",
+   "note": "inc=5 peek_repeat 2/3"
+  },
+  {
+   "kind": "fidget_scratch_head",
+   "seat": "R1S4",
+   "start": 114.57,
+   "end": 116.46,
+   "pose": "scratch_head",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R1S4",
+   "note": "normal scratch_head"
+  },
+  {
+   "kind": "peek_repeat",
+   "seat": "R3S4",
+   "start": 117.49,
+   "end": 119.08,
+   "pose": "head_left",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "head_turned",
+   "gt_seat": "R3S4",
+   "note": "inc=5 peek_repeat 3/3"
+  },
+  {
+   "kind": "paper_pass",
+   "seat": "R2S4",
+   "start": 121.61,
+   "end": 126.07,
+   "pose": "pass_right",
+   "item": "paper",
+   "partner": "R2S5",
+   "partner_pose": "pass_left",
+   "gt_type": "material_exchange",
+   "gt_seat": "R2S4+R2S5",
+   "note": "inc=4 paper_pass 1/1"
+  },
+  {
+   "kind": "phone_repeat",
+   "seat": "R5S2",
+   "start": 127.72,
+   "end": 133.98,
+   "pose": "phone_lap",
+   "item": "phone",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "phone_in_hand",
+   "gt_seat": "R5S2",
+   "note": "inc=2 phone_repeat 3/3"
+  },
+  {
+   "kind": "fidget_stretch",
+   "seat": "R4S3",
+   "start": 134.62,
+   "end": 138.45,
+   "pose": "stretch",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R4S3",
+   "note": "normal stretch"
+  },
+  {
+   "kind": "fidget_arrange_papers",
+   "seat": "R3S3",
+   "start": 138.61,
+   "end": 142.08,
+   "pose": "arrange_papers",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R3S3",
+   "note": "normal arrange_papers"
+  },
+  {
+   "kind": "clock",
+   "seat": "R2S3",
+   "start": 141.76,
+   "end": 147.53,
+   "pose": "look_clock",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_clock",
+   "gt_seat": "R2S3",
+   "note": "innocent clock"
+  },
+  {
+   "kind": "fidget_posture_shift",
+   "seat": "R4S5",
+   "start": 142.68,
+   "end": 146.94,
+   "pose": "posture_shift",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R4S5",
+   "note": "normal posture_shift"
+  },
+  {
+   "kind": "fidget_scratch_head",
+   "seat": "R3S4",
+   "start": 143.46,
+   "end": 145.37,
+   "pose": "scratch_head",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R3S4",
+   "note": "normal scratch_head"
+  },
+  {
+   "kind": "fidget_arrange_papers",
+   "seat": "R5S4",
+   "start": 149.58,
+   "end": 152.21,
+   "pose": "arrange_papers",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R5S4",
+   "note": "normal arrange_papers"
+  },
+  {
+   "kind": "fidget_head_on_hand",
+   "seat": "R4S3",
+   "start": 153.89,
+   "end": 161.05,
+   "pose": "head_on_hand",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R4S3",
+   "note": "normal head_on_hand"
+  },
+  {
+   "kind": "fidget_touch_face",
+   "seat": "R1S2",
+   "start": 155.71,
+   "end": 158.26,
+   "pose": "touch_face",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R1S2",
+   "note": "normal touch_face"
+  },
+  {
+   "kind": "hands_lap",
+   "seat": "R4S5",
+   "start": 159.69,
+   "end": 167.75,
+   "pose": "hands_lap",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_hands_lap",
+   "gt_seat": "R4S5",
+   "note": "innocent hands_lap"
+  },
+  {
+   "kind": "fidget_touch_face",
+   "seat": "R3S2",
+   "start": 164.59,
+   "end": 167.64,
+   "pose": "touch_face",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R3S2",
+   "note": "normal touch_face"
+  },
+  {
+   "kind": "single_look",
+   "seat": "R3S3",
+   "start": 164.9,
+   "end": 169.45,
+   "pose": "head_right",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_single_look",
+   "gt_seat": "R3S3",
+   "note": "innocent single_look"
+  },
+  {
+   "kind": "fidget_look_around",
+   "seat": "R3S3",
+   "start": 172.0,
+   "end": 172.98,
+   "pose": "head_left",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R3S3",
+   "note": "normal look_around"
+  },
+  {
+   "kind": "fidget_touch_face",
+   "seat": "R3S2",
+   "start": 172.75,
+   "end": 174.35,
+   "pose": "touch_face",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_fidget",
+   "gt_seat": "R3S2",
+   "note": "normal touch_face"
+  }
+ ],
+ "invigilator": [
+  {
+   "start": 60.37037739972408,
+   "end": 84.86369199773151,
+   "kind": "handover",
+   "path": [
+    [
+     8.3,
+     -1.0,
+     60.37037739972408
+    ],
+    [
+     6.6,
+     -1.0,
+     62.26
+    ],
+    [
+     6.6,
+     0.0,
+     63.37
+    ],
+    [
+     -0.25,
+     0.0,
+     70.98
+    ],
+    [
+     -0.25,
+     0.0,
+     74.2525808866204
+    ],
+    [
+     6.6,
+     0.0,
+     81.86
+    ],
+    [
+     6.6,
+     -1.0,
+     82.97
+    ],
+    [
+     8.3,
+     -1.0,
+     84.86
+    ]
+   ],
+   "seat": "R4S4"
+  },
+  {
+   "start": 89.99619760392108,
+   "end": 124.10730871503219,
+   "kind": "walk",
+   "path": [
+    [
+     8.3,
+     -1.0,
+     89.99619760392108
+    ],
+    [
+     6.6,
+     -1.0,
+     91.89
+    ],
+    [
+     6.6,
+     -4.1,
+     95.33
+    ],
+    [
+     -2.15,
+     -4.1,
+     105.05
+    ],
+    [
+     -2.15,
+     -4.1,
+     109.05175315947663
+    ],
+    [
+     6.6,
+     -4.1,
+     118.77
+    ],
+    [
+     6.6,
+     -1.0,
+     122.22
+    ],
+    [
+     8.3,
+     -1.0,
+     124.11
+    ]
+   ],
+   "seat": null
+  }
+ ],
+ "lights": [
+  {
+   "start": 28.1,
+   "end": 73.1,
+   "level": 0.35
+  }
+ ],
+ "blockages": [
+  {
+   "start": 23.7,
+   "end": 180.0,
+   "x": 2.625,
+   "y": 4.1,
+   "gap": 0
+  }
+ ],
+ "meta": {
+  "category": "mixed",
+  "roles": [
+   {
+    "inc": 1,
+    "role": "phone_once",
+    "seat": "R1S3",
+    "cheater": true
+   },
+   {
+    "inc": 2,
+    "role": "phone_repeat",
+    "seat": "R5S2",
+    "cheater": true
+   },
+   {
+    "inc": 3,
+    "role": "head_repeat",
+    "seat": "R5S3",
+    "cheater": true
+   },
+   {
+    "inc": 4,
+    "role": "paper_pass",
+    "seat": "R2S4",
+    "partner": "R2S5",
+    "cheater": true
+   },
+   {
+    "inc": 5,
+    "role": "peek_repeat",
+    "seat": "R3S4",
+    "cheater": true
+   },
+   {
+    "role": "calculator",
+    "seat": "R4S3",
+    "cheater": false
+   },
+   {
+    "role": "hands_lap",
+    "seat": "R4S5",
+    "cheater": false
+   },
+   {
+    "role": "single_look",
+    "seat": "R3S3",
+    "cheater": false
+   },
+   {
+    "role": "clock",
+    "seat": "R2S3",
+    "cheater": false
+   },
+   {
+    "role": "glance",
+    "seat": "R1S4",
+    "cheater": false
+   },
+   {
+    "role": "handover",
+    "seat": "R4S4",
+    "cheater": false
+   }
+  ],
+  "students": 15
+ }
+}

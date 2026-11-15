@@ -1,0 +1,6 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R2S3,head_turned,59.17,56.93,0.851,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (not confirmed before leaving)
+R2S3,head_turned,61.92,59.94,0.876,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (not confirmed before leaving)
+R2S3,head_turned,73.18,71.20,0.856,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (not confirmed before leaving)
+R2S3,head_turned,76.19,74.21,0.866,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S3 (not confirmed before leaving)
+R3S4,head_turned,168.22,166.24,0.81,1.0,6.500,-2.050,-3.139,walking,OVERVIEW look: R3S4 (not confirmed before leaving)

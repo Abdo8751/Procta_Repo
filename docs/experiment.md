@@ -200,3 +200,24 @@ Results: `results/sim_exp3/summary.md`; handoff metrics: `results/eval/webots_si
 * PROCTA missed 85 cheaters: 42 never detected, 34 detected less than 30 % of the time, 9 detected but not confirmed.
   All 20 paper passes were never detected.
 * Compared with v1 / v2, the harder hall lowers recall (26 % to 15 %); false alerts stay near zero.
+
+## 10. Class size: 15 students instead of 30 (15 Nov 2026)
+
+Same 20 v3 test exams (seeds 201-220), same 5 cheaters per exam, same hall, robot and settings (nothing re-tuned).
+`hall_layout.occupied_seats(15)` seats 3 students per row in all 5 rows (a centred block, so near / far rows and
+side neighbours remain); the other desks stay empty. Look-alike exams get 9 innocent roles instead of 12.
+Run: `python sim/tools/run_batch.py --experiment3 --students 15` -> `results/sim_exp3_n15`; scored with
+`summarize_exp.py`, `confusion_exp.py`, `miss_breakdown.py` and `scripts/evaluate.py`.
+
+| Rule | Cheaters caught 30 -> 15 | False alerts / hour | Innocent look-alikes flagged | Event precision |
+|---|---|---|---|---|
+| Frame-level | 69 -> 77 | 27,543 -> 20,354 | 149/150 -> 136/136 | 0.00 -> 0.00 |
+| Ahmad & Refik | 12 -> 14 | 19 -> 25 | 11/150 -> 20/136 | 0.27 -> 0.25 |
+| Temporal only | 12 -> 16 | 17 -> 21 | 11/150 -> 18/136 | 0.41 -> 0.43 |
+| PROCTA | 15 -> 19 (CI 13-28 %) | 3 -> 3 | 2/150 -> 2/136 | 0.83 -> 0.87 |
+
+PROCTA's misses: never detected 42 -> 38, detected < 30 % 34 -> 32, detected but not confirmed 9 -> 11.
+Reading: the robot sees each student more often, which helps every rule a little and gives the per-frame rules more
+chances to fire on normal movement (frame-level 46 -> 68 false alerts per student per exam); PROCTA's false alerts
+do not change. The recall change is within the confidence interval. Limitation: in easy / hard exams the cheaters
+fill 5 of the 6 seats in their two rows, so the paper-pass partner is sometimes another cheater.

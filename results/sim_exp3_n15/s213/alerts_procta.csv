@@ -1,0 +1,2 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R4S4,head_turned,32.29,22.37,0.605,1.0,6.500,0.000,-3.142,walking,OVERVIEW watching R1S4 (head turned once)

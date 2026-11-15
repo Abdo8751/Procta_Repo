@@ -1,0 +1,8 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R2S4,head_turned,21.86,19.87,0.716,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R2S4 (not confirmed before leaving)
+R2S5,head_turned,102.11,97.70,0.846,1.0,6.500,0.000,-3.139,walking,OVERVIEW look: R2S5 (not confirmed before leaving)
+R4S4,head_turned,114.72,112.74,0.569,1.0,6.500,0.000,-3.139,walking,OVERVIEW watching R2S5 (head turned once)
+R2S5,head_turned,117.54,115.55,0.859,1.0,6.500,0.000,-3.139,walking,OVERVIEW watching R4S4 (head turned once)
+R2S5,head_turned,120.54,118.56,0.846,1.0,6.500,0.000,-3.139,walking,OVERVIEW watching R4S4 (head turned once)
+R5S4,head_turned,131.81,129.82,0.702,1.0,6.500,-0.446,-1.571,W2_4,RE-OBSERVE R2S4 -> W2_4
+R2S3,head_turned,165.79,21.09,0.777,1.0,6.500,-2.050,-3.139,walking,OVERVIEW sweeping the hall from P4
