@@ -419,9 +419,10 @@ class Brain:
             return
         if self.strategy == "multiview" and t - self.view_since >= VIEW_DWELL_S:
             nxt = self._best_view(t, exclude=self.goal if t - self.view_since >= VIEW_MAX_DWELL_S else None)
-            if nxt != self.goal and self._plan(nxt):
-                self.log(t, f"overview: {self.goal} -> {nxt} (students not seen for longest)")
-                self.view_moves.append({"t": round(t, 1), "from": self.goal, "to": nxt})
+            prev = self.goal
+            if nxt != prev and self._plan(nxt):
+                self.log(t, f"overview: {prev} -> {nxt} (new angle on the students not seen for longest)")
+                self.view_moves.append({"t": round(t, 1), "from": prev, "to": nxt})
                 self.g1.turn_torso(0.0)
                 self._set("PATROL", f"-> {nxt} (overview)")
                 return

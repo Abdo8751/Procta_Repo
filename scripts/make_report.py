@@ -205,6 +205,10 @@ student a phone alert in 72 % of all 20-second windows.</p>
 </div>
 <p class="note">All 20 paper passes were never detected (2.5-5 s; a simulation limitation). Compared with the earlier runs, the
 everyday movements and the faster robot rotation make the hall harder to watch: recall fell from 26 % to 15 %, false alerts stayed near zero.</p>
+<h4>Demo exam (video, 240 s)</h4>
+<p>6 cheaters, 7 look-alike students, 151 everyday movements. PROCTA: 3 of 6 caught (two hidden phones after walking beside the
+student, the repeated head turn), <b>0 false alerts</b>, 7 of 7 look-alikes ignored. Frame-level on the same frames: 5 of 6, with 1,786 false
+alerts. Missed: the short peeks (robot saw 2 of 3), the paper pass (never in view), a phone in the dimmed back row.</p>
 <h4>Earlier simulation runs</h4>{earlier}
 
 <h3>3.2 Real classroom (Hussein et al.)</h3>{hus_t}

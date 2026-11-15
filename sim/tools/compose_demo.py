@@ -110,9 +110,14 @@ def how_from_state(state):
     return state.split(" ")[0].lower() or "seen"
 
 
+FIDGETS = {"n": 0}      # everyday movements (v3): counted, not listed one by one
+
+
 def load_run(d):
     d = Path(d)
     gt = list(csv.DictReader(open(next(d.glob("gt_*.csv")), encoding="utf-8")))
+    FIDGETS["n"] = sum(1 for g in gt if g["event_type"] == "lookalike_fidget")
+    gt = [g for g in gt if g["event_type"] != "lookalike_fidget"]       # an alert on one counts as a false alert
     for g in gt:
         g["start"], g["end"] = float(g["start_s"]), float(g["end_s"])
         g["seats"] = seats_of(g["seat"])
@@ -442,8 +447,11 @@ class Composer:
         false = [g for g in lk if g["alert"]] + self.extra
         body = [(f"Caught {len(hit)} of {len(inc)} cheating students,  {len(false)} false alert(s),  "
                  f"{sum(1 for g in lk if not g['alert'])} of {len(lk)} lookalikes ignored,  "
-                 f"walked {self.walked(1e9):.0f} m", WHITE, 0.8), ("", None, 0),
-                ("Picked up well", GREEN, 0.75)]
+                 f"walked {self.walked(1e9):.0f} m", WHITE, 0.8)]
+        if FIDGETS["n"]:
+            body.append((f"All students also made {FIDGETS['n']} everyday movements (stretching, touching the face, "
+                         f"scratching, arranging papers ...); every alert on one is counted as a false alert above.", GREY, 0.62))
+        body += [("", None, 0), ("Picked up well", GREEN, 0.75)]
         for g in hit.values():
             first = min(r["start"] for r in inc[(tuple(sorted(g["seats"])), g["event_type"])])
             body.append((f"   {g['seat']} {WHAT[g['event_type']]}: {g['alert']['how']}, {g['alert']['t'] - first:.0f} s "
