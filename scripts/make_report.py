@@ -145,6 +145,80 @@ def main():
         ["Time and repetition", "count of peeks", "per frame, or a window (OEP)", "confirmation, repeat rules, one alert per student"],
         ["Observer", "static robot, 2-4 students", "fixed camera, often 1 student", "walking robot, 30 students"]])
 
+
+    # ---- results, dataset by dataset
+    def heat(row_labels, cols, val, correct, total=None):
+        """Confusion matrix with cells shaded by their share of the row; correct cells green, wrong ones orange."""
+        head = "".join(f"<th>{c}</th>" for c in ["True \\ reported"] + cols)
+        body = ""
+        for key, lab in row_labels:
+            vals = [val(key, c) for c in cols]
+            n = total(key) if total else sum(vals)
+            cells = ""
+            for c, v in zip(cols, vals):
+                frac = v / n if n else 0
+                ck = correct.get(key)
+                kind = "ok" if (c in ck if isinstance(ck, tuple) else c == ck) else "bad"
+                a = 0.10 + 0.70 * frac if v else 0
+                cells += f'<td class="{kind}" style="--a:{a:.2f}">{v:,}</td>'
+            body += f"<tr><td>{lab}</td>{cells}</tr>"
+        return f'<div class="tw"><table class="cm heat"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+
+    sc = json.loads((ROOT / "results/sim_exp3/confusion.json").read_text(encoding="utf-8"))
+    srows = [(r, r[0].upper() + r[1:]) for r in sc["rows"]]
+    scorr = {"phone": "phone", "head turn": "head turn", "short peeks": "head turn", "paper pass": "exchange",
+             "look-alike: phone": "no alert", "look-alike: head turn": "no alert", "look-alike: exchange": "no alert",
+             "only writing": "no alert"}
+
+    def sim_cm(rule):
+        m = sc["rules"][rule]
+        return heat(srows, sc["cols"], lambda k, c: m.get(f"{k}|{c}", 0), scorr)
+    cm_sim_frame, cm_sim_procta = sim_cm("frame"), sim_cm("procta")
+    cm_sim_ahmad, cm_sim_temporal = sim_cm("ahmad"), sim_cm("temporal")
+
+    hrows = [("phone", "Phone (8)"), ("exchange", "Exchange (4)"), ("looking", "Looking at neighbour (4)"),
+             ("cheat sheet", "Cheat sheet (4)"), ("normal", "Normal (16)")]
+    hcorr = {"phone": "phone", "exchange": "exchange", "looking": "head turn", "cheat sheet": "no alert",
+             "normal": "no alert"}
+
+    def hus_cm(key):
+        m = cm[key]
+        return heat(hrows, cols, lambda k, c: m.get(f"{k}|{c}", 0), hcorr)
+    cm_frame, cm_temp = hus_cm("test/frame"), hus_cm("test/improved_exp")
+
+    mvals = {("turned", "Turned"): 5739, ("turned", "Not turned"): 618, ("not", "Turned"): 0, ("not", "Not turned"): 8691}
+    cm_mend = heat([("turned", "Head turned sideways (6,357)"), ("not", "Facing screen, up or down (8,691)")],
+                   ["Turned", "Not turned"], lambda k, c: mvals[(k, c)], {"turned": "Turned", "not": "Not turned"})
+    cvals = {("t", "Frame-level: alert"): 24, ("t", "Frame-level: none"): 0, ("t", "Temporal: alert"): 19,
+             ("t", "Temporal: none"): 5, ("n", "Frame-level: alert"): 0, ("n", "Frame-level: none"): 36,
+             ("n", "Temporal: alert"): 0, ("n", "Temporal: none"): 36}
+    cm_mend_clip = heat([("t", "Turned clips (24)"), ("n", "Other clips (36)")],
+                        ["Frame-level: alert", "Frame-level: none", "Temporal: alert", "Temporal: none"],
+                        lambda k, c: cvals[(k, c)],
+                        {"t": ("Frame-level: alert", "Temporal: alert"), "n": ("Frame-level: none", "Temporal: none")},
+                        total=lambda k: 24 if k == "t" else 36)
+    mend_t = table(["Measure", "Value"], [["Precision (head turned, per frame)", "1.00"],
+                                          ["Recall (head turned, per frame)", "0.90"], ["Accuracy", "0.96"],
+                                          ["False turns on facing / up / down frames", "0 of 8,691"]], "num")
+    t1_t = table(["Rule", "Alerts", "Per minute"], [["Frame-level (basic detector)", "908", "201"],
+                                                    ["Temporal (3-s rule)", "63", "13.9"],
+                                                    ["<b>PROCTA</b>", "<b>26</b>", "<b>5.8</b>"]], "num", hl_row=2)
+    t1_checks = table(["13 cases checked by eye", "Count"], [
+        ["Correct alerts (phone, head turn, looking down)", "4"],
+        ["Detector errors (pencil cases, a calculator taken for a phone)", "3"],
+        ["Exchange: plausible", "1"], ["Exchange: likely wrong (rows overlap in the image)", "3"],
+        ["2-s phone use, not alerted (by design: too short)", "1"], ["Writing posture, correctly not alerted", "1"]], "num")
+    glance = table(["Dataset", "What it tests", "Headline measure", "Frame-level", "PROCTA"], [
+        ["Simulated exam hall (v3)", "phone, head turn, peeks, paper pass; 150 look-alikes; everyday movements",
+         "false alerts per exam", "1,380", "<b>0.1</b>"],
+        ["", "", "cheaters caught (of 100)", "69", "15"],
+        ["Real classroom (Hussein)", "phone, exchange, looking; cheat sheet and normal clips",
+         "false alerts on clips with nothing to flag", "20", "<b>0</b>"],
+        ["", "", "event recall", "0.86", "0.29"],
+        ["Online head poses (Mendeley)", "the head-direction signal", "precision / recall per frame", "1.00 / 0.90", "same signal"],
+        ["Own recording (Test_1)", "alerts an invigilator would open", "alerts in 4.5 min", "908", "<b>26</b>"]],
+        "num n3")
+
     css = CSS
     html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PROCTA Progress Report</title>
@@ -216,45 +290,58 @@ every rule, so the comparison isolates the rule.</p>
 {say("In the simulation every student fidgets: stretching, touching the face, resting the head on a hand. These are the false-positive causes named in the papers. The robot watches from different angles and walks to a student only when it cannot settle a doubt from where it stands.")}</div>
 </section>
 
-<section><h2>3. Results</h2>
-<h3>3.1 Simulation v3: realistic students, robot changing viewpoints (100 cheaters, 150 innocent students)</h3>
+<section><h2>3. Results, dataset by dataset</h2>
+<p>Every dataset is shown the same way: what was tested, the headline comparison, the full numbers, and a confusion matrix
+(rows = what really happened, columns = what the rule reported; <span class="ok-k">green</span> = correct,
+<span class="bad-k">orange</span> = wrong; darker = more students).</p>
+<h3>At a glance</h3>{glance}
+
+<div class="res"><h3>3.1 Simulated exam hall, experiment v3</h3>
+<p class="meta">20 test exams of 180 s &middot; 30 students each &middot; 100 cheaters (phone in the lap once / 3 times, head turn twice, 3 short peeks, paper pass) &middot; 150 innocent look-alike students &middot; everyone makes everyday movements &middot; all four rules on the same robot frames</p>
 {sim3}
-<p class="note">All four rules saw exactly the same frames. Frame-level "catches" 69 % mostly by chance: it gave an honest, writing
-student a phone alert in 72 % of all 20-second windows.</p>
-{say("On exactly the same frames, frame-level raises 1,380 false alerts per exam and flags 149 of 150 innocent students. The published Ahmad &amp; Refik rule: 1 false alert per exam, 11 innocents. PROCTA: 0.1 false alerts per exam, 2 innocents, precision 0.83. Frame-level's 69 % is mostly chance: it gives an honest student a phone alert in 72 % of all 20-second windows.")}
-<div class="two"><div><h4>Caught per behaviour</h4>{per_role}</div><div><h4>Innocent students flagged</h4>{per_inno}</div></div>
-<h4>False alerts caused by everyday movements</h4>{movements}
-<p class="note">Everyday movements alone gave frame-level about 5,100 false alerts over 20 exams; PROCTA one.</p>
-{say("Everyday movements alone gave frame-level about 5,100 false alerts over 20 exams; PROCTA raised one.")}
-<h4>Why PROCTA missed cheaters (85 of 100)</h4>
+<p class="note">Frame-level "catches" 69 % mostly by chance: it gave an honest, writing student a phone alert in 72 % of all 20-second windows.</p>
+<div class="two"><div><h4>Confusion matrix: frame-level (students)</h4>{cm_sim_frame}</div><div><h4>Confusion matrix: PROCTA (students)</h4>{cm_sim_procta}</div></div>
+<p class="note">Frame-level reports a phone for almost every student, including 313 of 330 who only wrote. PROCTA leaves 329 of 330 alone and
+reports the right event for every student it alerts on, but leaves most cheaters unreported (see the misses below).</p>
+<div class="two"><div><h4>Confusion matrix: Ahmad &amp; Refik rule</h4>{cm_sim_ahmad}</div><div><h4>Confusion matrix: temporal only</h4>{cm_sim_temporal}</div></div>
+{say("On exactly the same frames, frame-level raises 1,380 false alerts per exam and flags 149 of 150 innocent students. The published Ahmad &amp; Refik rule: 1 false alert per exam, 11 innocents. PROCTA: 0.1 false alerts per exam, 2 innocents, precision 0.83.")}
+<div class="two"><div><h4>False alerts from everyday movements</h4>{movements}</div>
+<div><h4>Why PROCTA missed cheaters (85 of 100)</h4>
 <div class="bars">
-<div class="bar"><span>Never detected (robot looking elsewhere; phone hidden)</span><b style="--w:49%">42</b></div>
-<div class="bar"><span>Detected less than 30 % of the time</span><b style="--w:40%">34</b></div>
-<div class="bar"><span>Detected, but not confirmed</span><b style="--w:11%">9</b></div>
+<div class="bar"><span>Never detected (robot elsewhere; phone hidden)</span><b style="--w:100%">42</b></div>
+<div class="bar"><span>Detected less than 30 % of the time</span><b style="--w:81%">34</b></div>
+<div class="bar"><span>Detected, but not confirmed</span><b style="--w:21%">9</b></div>
 </div>
-<p class="note">All 20 paper passes were never detected (2.5-5 s; a simulation limitation). Compared with the earlier runs, the
-everyday movements and the faster robot rotation make the hall harder to watch: recall fell from 26 % to 15 %, false alerts stayed near zero.</p>
-{say("Recall is the weak point: 15 of 100. But 76 of the 85 misses were never or only briefly detected, so the limit is what one robot can see, not the rule.")}
-<h4>Demo exam (video, 240 s)</h4>
-<p>6 cheaters, 7 look-alike students, 151 everyday movements. PROCTA: 3 of 6 caught (two hidden phones after walking beside the
-student, the repeated head turn), <b>0 false alerts</b>, 7 of 7 look-alikes ignored. Frame-level on the same frames: 5 of 6, with 1,786 false
-alerts. Missed: the short peeks (robot saw 2 of 3), the paper pass (never in view), a phone in the dimmed back row.</p>
-<h4>Earlier simulation runs</h4>{earlier}
-
-<h3>3.2 Real classroom (Hussein et al.)</h3>{hus_t}
-<div class="two"><div><h4>Confusion matrix, frame-level (students)</h4>{cm_frame}</div><div><h4>Confusion matrix, temporal rule</h4>{cm_temp}</div></div>
-<p class="note">The temporal rule stops flagging cheat-sheet and normal students (5 wrongly reported &rarr; 1) and keeps 3 of 4 looks,
-but loses most phones: YOLOv8n sees a phone held low at 3 m in too few frames. Clips show one behaviour each, so PROCTA's repeat
-rule cannot fire; 2.9 min of test footage, so the numbers are indicative.</p>
-{say("On real classroom footage the false-alert result holds: 20 false alerts on clips with nothing to flag for frame-level, 0 for the temporal rule, and no duplicates. Recall drops because the phone detector sees a phone held low at 3 m in too few frames, which is a detector problem I can fix without training.")}
-
-<div class="two">
-<div><h3>3.3 Head direction (Mendeley), per frame</h3>{cm_mend}<p class="note">Precision 1.00, recall 0.90, accuracy 0.96. Looking up or down was never taken for a sideways turn.</p>{say("The head-turn signal is sound on independent data: no false turns in 8,691 frames.")}</div>
-<div><h3>3.4 Simulation v3, per student</h3>{cm_sim}<p class="note">Same frames for both rules.</p></div>
+<p class="note">All 20 paper passes were never detected (2.5-5 s; a simulation limitation).</p></div></div>
+{say("Everyday movements gave frame-level about 5,100 false alerts; PROCTA one. Recall is the weak point, 15 of 100, but 76 of the 85 misses were never or only briefly detected: the limit is what one robot can see.")}
+<h4>Earlier runs and the demo exam</h4>{earlier}
+<p class="note">Demo exam (video, 240 s): PROCTA caught 3 of 6 with 0 false alerts and ignored 7 of 7 look-alikes; frame-level caught 5 of 6 with 1,786 false alerts.</p>
 </div>
-<h3>3.5 Test_1 (own recording)</h3>
-<p>Frame-level 908 alerts (201 per minute); PROCTA 26 (5.8 per minute). 13 alerts checked by eye: 4 correct, 3 detector errors
-(pencil cases, a calculator), 3 likely wrong exchanges from overlapping rows. Labels with two annotators are the next step.</p>
+
+<div class="res"><h3>3.2 Real classroom: Hussein et al. (2022)</h3>
+<p class="meta">Published dataset &middot; 18 test clips (students 5-8), 2.9 min &middot; camera ~3 m in front &middot; head-turn threshold tuned on students 1-4 &middot; PROCTA's temporal rule with the robot-experiment settings (the repeat rule needs two behaviours, and each clip shows one)</p>
+{hus_t}
+<div class="two"><div><h4>Confusion matrix: frame-level (students)</h4>{cm_frame}</div><div><h4>Confusion matrix: temporal rule (students)</h4>{cm_temp}</div></div>
+<p class="note">The temporal rule stops flagging cheat-sheet and normal students (5 wrongly reported &rarr; 1) and keeps 3 of 4 looks, but loses
+most phones: YOLOv8n sees a phone held low at 3 m in too few frames. Neither rule recognises an exchange as an exchange; it shows up
+as a head turn. With 2.9 min of test footage the numbers are indicative.</p>
+{say("On real classroom footage the false-alert result holds: 20 false alerts on clips with nothing to flag for frame-level, 0 for the temporal rule, and no duplicates. Recall drops because the phone detector sees a phone held low at 3 m in too few frames, a detector problem I can address without training.")}
+</div>
+
+<div class="res"><h3>3.3 Online exam head poses: Mendeley dataset</h3>
+<p class="meta">Published dataset &middot; 15,048 labelled frames, 60 clips, 3 people &middot; tests the head-direction signal (no phones or exchanges)</p>
+{mend_t}
+<div class="two"><div><h4>Confusion matrix: head-turn signal (frames)</h4>{cm_mend}</div><div><h4>Confusion matrix: per clip, frame-level vs temporal</h4>{cm_mend_clip}</div></div>
+<p class="note">The 5 turned clips without a temporal alert are all shorter than 3 s (7-56 frames): a glance, not alerted by design.
+Each clip holds one pose, so there is nothing for the temporal rule to filter here; this dataset checks the signal, not the false-alert benefit.</p>
+{say("The head-turn signal is sound on independent data: precision 1.00, recall 0.90, and no false turns in 8,691 frames of people looking at the screen, up or down.")}
+</div>
+
+<div class="res"><h3>3.4 Our own recording: Test_1</h3>
+<p class="meta">4.5 min &middot; 6 students &middot; phone camera at the front &middot; not labelled yet, so no precision or recall; alert counts and 13 cases checked by eye</p>
+<div class="two"><div>{t1_t}</div><div>{t1_checks}</div></div>
+{say("On my own recording, temporal analysis cuts the alerts an invigilator would have to open from 908 to 26. Labelling it with two annotators is the next step, to get real precision and recall.")}
+</div>
 </section>
 
 <section><h2>4. What was used from the studies</h2>{studies}
@@ -264,7 +351,7 @@ rule cannot fire; 2.9 min of test footage, so the numbers are indicative.</p>
 Vision systems report frame or clip accuracy and do not handle allowed look-alikes. Cheatomaly and the OEP authors name context as
 the open problem. PROCTA adds temporal and contextual reasoning on a walking robot, measured in what an invigilator experiences:
 alerts per hour, missed events, duplicates and delay.</p>
-{say("Nobody has measured how reliably a robot invigilator detects cheating, or handled the things students are allowed to do. That is my contribution.")}</section>
+{say("None of the studies I read measures how reliably a robot invigilator detects cheating, or handles the things students are allowed to do. That is my contribution.")}</section>
 
 <section><h2>6. Limitations</h2><ul>
 <li><b>Coverage.</b> One robot for 30 students: 76 of 85 PROCTA misses in v3 were never or only briefly detected.</li>
@@ -359,6 +446,14 @@ padding-top:2px;flex:none}
 .script{border-color:var(--say-line);background:var(--say-bg)}
 video{width:100%;display:block;border-radius:6px;border:1px solid var(--line);background:#000}
 .vids{margin-top:14px}
+.res{border-top:1px solid var(--line);padding-top:8px;margin-top:26px}
+.res .meta{margin-bottom:12px}
+table.heat td.ok{background:rgba(31,160,90,var(--a))}
+table.heat td.bad{background:rgba(226,120,20,var(--a))}
+table.heat td{min-width:4.2em}
+.ok-k{background:rgba(31,160,90,.45);padding:0 6px;border-radius:3px}
+.bad-k{background:rgba(226,120,20,.45);padding:0 6px;border-radius:3px}
+table.n3 td:nth-child(2),table.n3 td:nth-child(3),table.n3 th:nth-child(2),table.n3 th:nth-child(3){text-align:left!important;white-space:normal}
 .callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 6px 6px 0;max-width:none;margin-top:16px}
 ul,ol{margin:0;padding-left:22px}li{margin:6px 0;max-width:80ch}
 footer{font-size:12.5px;color:var(--muted);padding:6px 4px}
