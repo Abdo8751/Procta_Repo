@@ -219,6 +219,72 @@ def main():
         ["Own recording (Test_1)", "alerts an invigilator would open", "alerts in 4.5 min", "908", "<b>26</b>"]],
         "num n3")
 
+
+    def dtable(rows):
+        return table(["Design choice", "What we use", "Why", "Backing"], rows, "design")
+
+    d_compare = dtable([
+        ["Paired comparison", "Every rule scores exactly the same camera frames from one robot run",
+         "Differences can only come from the rule, not from what the robot happened to see",
+         "OEP compared its system and three human proctors on the same videos; Cheatomaly compared variants under one fixed protocol"],
+        ["Basic detector (baseline)", "Frame-level: an alert whenever one frame shows the behaviour",
+         "This is how typical published systems decide", "Keerthana et al. 2026 (YOLOv8n phone &ge; 0.45, head yaw &gt; 25&deg;, per frame); Haider et al. 2025 (per-frame head angle)"],
+        ["Published second baseline", "Ahmad &amp; Refik rule: each second of looking = a peek, 3 peeks = alert",
+         "Compare against a rule someone else designed, not only our own", "Ahmad &amp; Refik 2022 (robot invigilator, same peek rule)"],
+        ["Ablation", "Temporal only, then temporal + context (PROCTA)", "Shows what time and what context each contribute",
+         "Thesis brief (B0-B3 configurations); Cheatomaly (ablation of aggregation)"]])
+    d_scenario = dtable([
+        ["Events", "Phone use, passing paper, looking at a neighbour", "The behaviours that dominate real classroom cheating",
+         "Cheatomaly: phone + under-table 64 %, looking 12 %, passing 11 %; Ahmad &amp; Refik: peeking"],
+        ["Phone hidden in the lap", "Phone held below the desk, visible only from beside the student",
+         "Real students hide the phone; a phone on the desk is too easy", "Cheatomaly: under-table material 24 %; OEP: phones held under the desk"],
+        ["Share of cheaters", "5 of 30 students (17 %)", "Matches the rates observed with incentives to cheat",
+         "Ahmad &amp; Refik: 12-19 % attempted; Mubin et al.: copying &le; 17 %"],
+        ["Short peeks", "3 looks of 1-2.5 s, 3-8 s apart", "Real looks at a neighbour are short and repeated",
+         "Ahmad &amp; Refik: peeks counted in 1-s units; Mubin et al.: 0.24 % of the session (~2.6 s per student)"],
+        ["Longer head turns", "2 turns of 5-9 s; a single look is never an alert", "Separates repeated looking from an innocent glance",
+         "Supervisor requirement; Ahmad &amp; Refik warn only after repeated peeks"],
+        ["Cheating durations", "Phone rounds 6-20 s, paper pass 2.5-5 s", "Short rounds are the harder case",
+         "OEP: cheating instances last ~13 s on average, phone use longer"],
+        ["Innocent look-alikes", "Calculator, hands in the lap, single look, clock, glance, hand-in to the invigilator",
+         "These are what make detectors raise false alerts", "Keerthana: calculators 16 % of false positives; Nigam et al.: calculator flagged as phone; supervisor email (calculator, clock, papers)"],
+        ["Everyday movements", "Stretching, fixing clothes, touching the face, scratching, head on hand, posture, papers, looking around (~4 per student per exam)",
+         "Real students are never still; their movements are the main source of false alerts", "Cheatomaly (posture, handling objects, head movements); Keerthana (reading movements 61 %, hands at the face 23 %); Haider (yawning, scratching)"],
+        ["Dimmed light", "Lights at 35 % in half of the exams", "Lighting changes detection", "Cheatomaly: lighting and camera angle cause errors"]])
+    d_rules = dtable([
+        ["Temporal confirmation", "Phone 1.5 s, paper 1 s, head turn 3 s; seen in &ge; 60 % of frames",
+         "A real behaviour lasts; detector glitches do not", "OEP: a 5-s window works best (3-7 s tested); Haider: duration tracking"],
+        ["Repeated looks", "2 confirmed turns in 60 s, or 3 short looks (&ge; 1 s) in 30 s", "One glance is normal; repeated looking is not",
+         "Ahmad &amp; Refik (3 peeks); thesis brief (&ge; 3 deviations of &ge; 1 s in 30 s)"],
+        ["Exam context", "Calculator and desk objects are not phones; clock, board and invigilator hand-in are allowed",
+         "The same movement can be normal or cheating depending on the exam", "Cheatomaly and OEP name context as the open problem; OEP: the definition depends on the exam"],
+        ["One alert per student", "Repeats within 30 s are merged into the open alert", "An invigilator should open one alert per incident",
+         "Supervisor requirement (duplicate reports); OEP: human proctors already produce 20-54 false alarms / h"],
+        ["Human in the loop", "Every alert is evidence for an invigilator; the system never decides", "Detection is never perfect",
+         "Nigam et al. 2021 and Malhotra &amp; Chhabra 2026 reviews; OEP proposes human inspection"]])
+    d_robot = dtable([
+        ["A walking robot", "Watches from viewpoints and walks beside a student to check", "A static robot sees only a few students",
+         "Mubin et al.: a static robot invigilator can monitor only a few students unless it navigates"],
+        ["Different angles", "Front centre and both front corners (P0, P3, P4); changes angle at least every 25 s", "Students hidden from one angle are visible from another",
+         "Cheatomaly: camera angle and occlusion cause misses"],
+        ["Walk only when unsure", "Walks only for hands below the desk; a phone above the desk gets a look", "Walking costs time in which others are not watched",
+         "Measured in our tuning exams (walking for every candidate cost most of the exam)"],
+        ["Distance", "Never closer than 1 m to a student", "Invigilators keep a short, respectful distance", "Mubin et al.: invigilator ~1.5 m from the students"],
+        ["Robot size", "Unitree G1 humanoid (~1.3 m)", "A small robot was not taken seriously", "Mubin et al. and Ahmad &amp; Refik: Nao (58 cm) seen as cute; a taller robot recommended"]])
+    d_eval = dtable([
+        ["Metrics", "Event precision and recall, false alerts per hour, duplicates per event, delay, confusion matrices",
+         "What an invigilator experiences, not frame accuracy", "Supervisor email; OEP: instance-based rate and false alarms per cheat-free minute"],
+        ["Tuning vs testing", "Settings fixed on 4 tuning exams; 20 test exams run once; classroom data split by student",
+         "No tuning on the test data", "Supervisor rule; Malhotra &amp; Chhabra: 30 % of studies cannot be reproduced"],
+        ["Repetitions", "20 test exams per version, 95 % Wilson intervals", "Shows how certain each number is", "Cheatomaly: repeated runs with mean &plusmn; SD"],
+        ["Several datasets", "Simulation, a real classroom set, an online head-pose set, our recording", "Results must hold beyond our own data",
+         "Supervisor email; Malhotra &amp; Chhabra: 40 % of studies test only one model"],
+        ["Labelling our recordings", "Two annotators, agreement reported", "Ground truth must be checkable", "Mubin et al. (second coder, &kappa; 0.6-0.75); Cheatomaly (two annotators)"]])
+    d_assume = table(["Choice", "What we use", "Status"], [
+        ["Room size", "30 students, 5 &times; 6 desks, 1.25 m apart", "assumption: the studies used 2-4 students and call for more"],
+        ["Exam length", "180 s per simulated exam", "limitation: real studies used 5-18 min sessions (Ahmad &amp; Refik 5 min, OEP 17 min, Mubin 18 min)"],
+        ["Detector confusion rates", "Hand at the face read as a phone in 15 % of frames, etc.", "assumption, guided by Keerthana's false-positive shares; to be measured on staged recordings"]])
+
     css = CSS
     html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PROCTA Progress Report</title>
@@ -290,13 +356,24 @@ every rule, so the comparison isolates the rule.</p>
 {say("In the simulation every student fidgets: stretching, touching the face, resting the head on a hand. These are the false-positive causes named in the papers. The robot watches from different angles and walks to a student only when it cannot settle a doubt from where it stands.")}</div>
 </section>
 
-<section><h2>3. Results, dataset by dataset</h2>
+<section><h2>3. Experimental design and its backing</h2>
+<p>Each choice in the experiment, why it was made, and the study it rests on. Choices with no published value are listed as assumptions at the end.</p>
+<h3>Comparison and baselines</h3>{d_compare}
+<h3>The exam: students and behaviours</h3>{d_scenario}
+<h3>The decision rules</h3>{d_rules}
+<h3>The robot</h3>{d_robot}
+<h3>Evaluation</h3>{d_eval}
+<h3>Assumptions and limits of the design</h3>{d_assume}
+{say("Every part of the experiment is backed by a study: the cheating rate by Ahmad &amp; Refik and Mubin, the behaviours and look-alikes by Cheatomaly, Keerthana and Haider, the time window and the false-alerts-per-hour measure by OEP, the walking robot by Mubin, and the published rule as a second baseline. Where no study gives a number, such as the room size, I say it is an assumption.")}
+</section>
+
+<section><h2>4. Results, dataset by dataset</h2>
 <p>Every dataset is shown the same way: what was tested, the headline comparison, the full numbers, and a confusion matrix
 (rows = what really happened, columns = what the rule reported; <span class="ok-k">green</span> = correct,
 <span class="bad-k">orange</span> = wrong; darker = more students).</p>
 <h3>At a glance</h3>{glance}
 
-<div class="res"><h3>3.1 Simulated exam hall, experiment v3</h3>
+<div class="res"><h3>4.1 Simulated exam hall, experiment v3</h3>
 <p class="meta">20 test exams of 180 s &middot; 30 students each &middot; 100 cheaters (phone in the lap once / 3 times, head turn twice, 3 short peeks, paper pass) &middot; 150 innocent look-alike students &middot; everyone makes everyday movements &middot; all four rules on the same robot frames</p>
 {sim3}
 <p class="note">Frame-level "catches" 69 % mostly by chance: it gave an honest, writing student a phone alert in 72 % of all 20-second windows.</p>
@@ -318,7 +395,7 @@ reports the right event for every student it alerts on, but leaves most cheaters
 <p class="note">Demo exam (video, 240 s): PROCTA caught 3 of 6 with 0 false alerts and ignored 7 of 7 look-alikes; frame-level caught 5 of 6 with 1,786 false alerts.</p>
 </div>
 
-<div class="res"><h3>3.2 Real classroom: Hussein et al. (2022)</h3>
+<div class="res"><h3>4.2 Real classroom: Hussein et al. (2022)</h3>
 <p class="meta">Published dataset &middot; 18 test clips (students 5-8), 2.9 min &middot; camera ~3 m in front &middot; head-turn threshold tuned on students 1-4 &middot; PROCTA's temporal rule with the robot-experiment settings (the repeat rule needs two behaviours, and each clip shows one)</p>
 {hus_t}
 <div class="two"><div><h4>Confusion matrix: frame-level (students)</h4>{cm_frame}</div><div><h4>Confusion matrix: temporal rule (students)</h4>{cm_temp}</div></div>
@@ -328,7 +405,7 @@ as a head turn. With 2.9 min of test footage the numbers are indicative.</p>
 {say("On real classroom footage the false-alert result holds: 20 false alerts on clips with nothing to flag for frame-level, 0 for the temporal rule, and no duplicates. Recall drops because the phone detector sees a phone held low at 3 m in too few frames, a detector problem I can address without training.")}
 </div>
 
-<div class="res"><h3>3.3 Online exam head poses: Mendeley dataset</h3>
+<div class="res"><h3>4.3 Online exam head poses: Mendeley dataset</h3>
 <p class="meta">Published dataset &middot; 15,048 labelled frames, 60 clips, 3 people &middot; tests the head-direction signal (no phones or exchanges)</p>
 {mend_t}
 <div class="two"><div><h4>Confusion matrix: head-turn signal (frames)</h4>{cm_mend}</div><div><h4>Confusion matrix: per clip, frame-level vs temporal</h4>{cm_mend_clip}</div></div>
@@ -337,23 +414,23 @@ Each clip holds one pose, so there is nothing for the temporal rule to filter he
 {say("The head-turn signal is sound on independent data: precision 1.00, recall 0.90, and no false turns in 8,691 frames of people looking at the screen, up or down.")}
 </div>
 
-<div class="res"><h3>3.4 Our own recording: Test_1</h3>
+<div class="res"><h3>4.4 Our own recording: Test_1</h3>
 <p class="meta">4.5 min &middot; 6 students &middot; phone camera at the front &middot; not labelled yet, so no precision or recall; alert counts and 13 cases checked by eye</p>
 <div class="two"><div>{t1_t}</div><div>{t1_checks}</div></div>
 {say("On my own recording, temporal analysis cuts the alerts an invigilator would have to open from 908 to 26. Labelling it with two annotators is the next step, to get real precision and recall.")}
 </div>
 </section>
 
-<section><h2>4. What was used from the studies</h2>{studies}
+<section><h2>5. What was used from the studies</h2>{studies}
 {say("Every change to the experiment comes from a study: short peeks from Ahmad &amp; Refik and Mubin, the everyday movements from Cheatomaly, Keerthana and Haider, the time window and false alerts per hour from OEP, and the published rule as a baseline.")}</section>
-<section><h2>5. Closest methods and the gap</h2>{gap}
+<section><h2>6. Closest methods and the gap</h2>{gap}
 <p class="callout"><b>Gap.</b> Robot-invigilator studies ask whether a robot deters cheating, never how reliably it detects it.
 Vision systems report frame or clip accuracy and do not handle allowed look-alikes. Cheatomaly and the OEP authors name context as
 the open problem. PROCTA adds temporal and contextual reasoning on a walking robot, measured in what an invigilator experiences:
 alerts per hour, missed events, duplicates and delay.</p>
 {say("None of the studies I read measures how reliably a robot invigilator detects cheating, or handles the things students are allowed to do. That is my contribution.")}</section>
 
-<section><h2>6. Limitations</h2><ul>
+<section><h2>7. Limitations</h2><ul>
 <li><b>Coverage.</b> One robot for 30 students: 76 of 85 PROCTA misses in v3 were never or only briefly detected.</li>
 <li><b>Simulated detector.</b> The simulation tests the rules and the robot; its detector is a noise model, and the confusion rates of everyday movements are assumptions.</li>
 <li><b>Real data is small.</b> 2.9 min of classroom test footage; Test_1 unlabelled; the phone detector flickers at 3 m.</li>
@@ -361,7 +438,7 @@ alerts per hour, missed events, duplicates and delay.</p>
 <li><b>Exam length.</b> Simulated exams last 3 min; real exams 1-2 h.</li></ul>
 {say("The simulation tests the rules and the robot, not the detector; the real datasets are small. I state both, and the next steps target them directly.")}</section>
 
-<section><h2>7. Direction</h2><ol>
+<section><h2>8. Direction</h2><ol>
 <li><b>Stronger phone detector</b> (YOLO-World + CLIP, better on Test_1) on the classroom clips; same protocol, no training.</li>
 <li><b>Coverage:</b> a second fixed camera or a better patrol plan, since most misses were never seen.</li>
 <li><b>Per-student head calibration</b> (as Ahmad &amp; Refik), so thresholds carry over between rooms.</li>
@@ -454,6 +531,9 @@ table.heat td{min-width:4.2em}
 .ok-k{background:rgba(31,160,90,.45);padding:0 6px;border-radius:3px}
 .bad-k{background:rgba(226,120,20,.45);padding:0 6px;border-radius:3px}
 table.n3 td:nth-child(2),table.n3 td:nth-child(3),table.n3 th:nth-child(2),table.n3 th:nth-child(3){text-align:left!important;white-space:normal}
+table.design td:first-child{font-weight:600;min-width:9em}
+table.design td:nth-child(4){color:var(--muted);font-size:13px}
+table.design td{width:auto}
 .callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 6px 6px 0;max-width:none;margin-top:16px}
 ul,ol{margin:0;padding-left:22px}li{margin:6px 0;max-width:80ch}
 footer{font-size:12.5px;color:var(--muted);padding:6px 4px}
