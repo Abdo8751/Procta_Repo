@@ -1,0 +1,2 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R2S2,head_turned,22.56,19.55,0.691,1.0,6.500,2.050,-3.142,walking,OVERVIEW look: R3S3 (low confidence)

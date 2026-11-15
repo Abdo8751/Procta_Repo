@@ -1,0 +1,88 @@
+{
+ "condition": "P",
+ "strategy": "multiview",
+ "looks": 9,
+ "distance_walked_m": 45.03,
+ "patrol_loops": 0,
+ "observation_seat_seconds_per_row": {
+  "1": 288.6,
+  "2": 339.5,
+  "3": 332.7,
+  "4": 351.9,
+  "5": 308.5
+ },
+ "time_in_state_s": {
+  "PATROL": 46.5,
+  "OVERVIEW": 79.5,
+  "RE-OBSERVE": 40.2,
+  "REJECTED": 3.0,
+  "CONFIRMED": 1.5,
+  "OBSERVE": 9.1
+ },
+ "dwell_extensions": 2,
+ "pauses": 1,
+ "reobservations": [
+  {
+   "seat": "R2S5",
+   "key": [
+    "R2S5",
+    "hands_below_desk"
+   ],
+   "point": "W2_5",
+   "reason": "not confirmed before leaving",
+   "t_start": 15.776,
+   "t_arrived": 27.328,
+   "from": "from the overview",
+   "outcome": "rejected",
+   "t_end": 32.4,
+   "duration": 16.6
+  },
+  {
+   "seat": "R4S2",
+   "key": [
+    "R4S2",
+    "head_turned"
+   ],
+   "point": "P2",
+   "reason": "far seat",
+   "t_start": 76.128,
+   "t_arrived": null,
+   "from": "from the overview",
+   "outcome": "confirmed",
+   "t_end": 84.8,
+   "duration": 8.6
+  },
+  {
+   "seat": "R5S4",
+   "key": [
+    "R5S4",
+    "hands_below_desk"
+   ],
+   "point": "W5_4",
+   "reason": "far seat",
+   "t_start": 122.432,
+   "t_arrived": 132.416,
+   "from": "from the overview",
+   "outcome": "rejected",
+   "t_end": 137.4,
+   "duration": 15.0
+  }
+ ],
+ "reobservations_confirmed": 1,
+ "blocked_aisles": [],
+ "blocked_recoveries": 0,
+ "alerts": 1,
+ "viewpoint_moves": [
+  {
+   "t": 63.9,
+   "from": "P0",
+   "to": "P0"
+  }
+ ],
+ "alerts_per_rule": {
+  "procta": 1,
+  "temporal": 0,
+  "frame": 1426,
+  "ahmad": 1
+ }
+}

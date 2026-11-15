@@ -1,0 +1,7668 @@
+{
+ "seeds": [
+  201,
+  202,
+  203,
+  204,
+  205,
+  206,
+  207,
+  208,
+  209,
+  210,
+  211,
+  212,
+  213,
+  214,
+  215,
+  216,
+  217,
+  218,
+  219,
+  220
+ ],
+ "overall": {
+  "frame": {
+   "exams": 20,
+   "incidents": 100,
+   "caught": 69,
+   "caught_rate": 0.69,
+   "caught_ci95": [
+    0.5937376052204429,
+    0.7722043679386762
+   ],
+   "alerts": 28109,
+   "true_alerts": 502,
+   "false_alerts": 27607,
+   "false_per_exam": 1380.35,
+   "alerts_per_caught_incident": 7.27536231884058,
+   "precision": 0.0178590487032623,
+   "innocents": 150,
+   "innocents_flagged": 149,
+   "bystanders_flagged_per_exam": 16.45,
+   "median_delay_s": 2.75,
+   "chance_hit_rate": 0.7181818181818181,
+   "per_role": {
+    "phone_once": {
+     "caught": 18,
+     "of": 20
+    },
+    "phone_repeat": {
+     "caught": 19,
+     "of": 20
+    },
+    "head_repeat": {
+     "caught": 16,
+     "of": 20
+    },
+    "paper_pass": {
+     "caught": 2,
+     "of": 20
+    },
+    "peek_repeat": {
+     "caught": 14,
+     "of": 20
+    }
+   },
+   "innocent_roles_flagged": {
+    "hands_lap": 25,
+    "glance": 24,
+    "clock": 25,
+    "single_look": 25,
+    "handover": 25,
+    "calculator": 25
+   },
+   "false_causes": {
+    "innocent single_look": 1295,
+    "bystander": 10629,
+    "cheater, wrong type/time": 4863,
+    "innocent handover": 1242,
+    "normal movement: posture_shift": 287,
+    "innocent calculator": 1168,
+    "normal movement: stretch": 775,
+    "normal movement: scratch_head": 236,
+    "innocent clock": 1152,
+    "innocent glance": 811,
+    "normal movement: look_around": 315,
+    "normal movement: arrange_papers": 243,
+    "innocent hands_lap": 1332,
+    "normal movement: touch_face": 834,
+    "normal movement: head_on_hand": 1659,
+    "normal movement: fix_clothes": 766
+   }
+  },
+  "ahmad": {
+   "exams": 20,
+   "incidents": 100,
+   "caught": 12,
+   "caught_rate": 0.12,
+   "caught_ci95": [
+    0.06999337365267776,
+    0.19812268002908368
+   ],
+   "alerts": 44,
+   "true_alerts": 24,
+   "false_alerts": 20,
+   "false_per_exam": 1.0,
+   "alerts_per_caught_incident": 2.0,
+   "precision": 0.5454545454545454,
+   "innocents": 150,
+   "innocents_flagged": 11,
+   "bystanders_flagged_per_exam": 0.1,
+   "median_delay_s": 15.84,
+   "chance_hit_rate": 0.0,
+   "per_role": {
+    "phone_once": {
+     "caught": 0,
+     "of": 20
+    },
+    "phone_repeat": {
+     "caught": 0,
+     "of": 20
+    },
+    "head_repeat": {
+     "caught": 9,
+     "of": 20
+    },
+    "paper_pass": {
+     "caught": 0,
+     "of": 20
+    },
+    "peek_repeat": {
+     "caught": 3,
+     "of": 20
+    }
+   },
+   "innocent_roles_flagged": {
+    "single_look": 5,
+    "handover": 4,
+    "clock": 2
+   },
+   "false_causes": {
+    "cheater, wrong type/time": 5,
+    "innocent single_look": 5,
+    "normal movement: stretch": 3,
+    "innocent handover": 4,
+    "normal movement: look_around": 1,
+    "innocent clock": 2
+   }
+  },
+  "temporal": {
+   "exams": 20,
+   "incidents": 100,
+   "caught": 12,
+   "caught_rate": 0.12,
+   "caught_ci95": [
+    0.06999337365267776,
+    0.19812268002908368
+   ],
+   "alerts": 29,
+   "true_alerts": 12,
+   "false_alerts": 17,
+   "false_per_exam": 0.85,
+   "alerts_per_caught_incident": 1.0,
+   "precision": 0.41379310344827586,
+   "innocents": 150,
+   "innocents_flagged": 11,
+   "bystanders_flagged_per_exam": 0.0,
+   "median_delay_s": 17.66,
+   "chance_hit_rate": 0.0,
+   "per_role": {
+    "phone_once": {
+     "caught": 1,
+     "of": 20
+    },
+    "phone_repeat": {
+     "caught": 2,
+     "of": 20
+    },
+    "head_repeat": {
+     "caught": 9,
+     "of": 20
+    },
+    "paper_pass": {
+     "caught": 0,
+     "of": 20
+    },
+    "peek_repeat": {
+     "caught": 0,
+     "of": 20
+    }
+   },
+   "innocent_roles_flagged": {
+    "clock": 3,
+    "single_look": 5,
+    "handover": 3
+   },
+   "false_causes": {
+    "cheater, wrong type/time": 4,
+    "innocent clock": 3,
+    "innocent single_look": 5,
+    "innocent handover": 5
+   }
+  },
+  "procta": {
+   "exams": 20,
+   "incidents": 100,
+   "caught": 15,
+   "caught_rate": 0.15,
+   "caught_ci95": [
+    0.09305903191162297,
+    0.23283733332157835
+   ],
+   "alerts": 18,
+   "true_alerts": 15,
+   "false_alerts": 3,
+   "false_per_exam": 0.15,
+   "alerts_per_caught_incident": 1.0,
+   "precision": 0.8333333333333334,
+   "innocents": 150,
+   "innocents_flagged": 2,
+   "bystanders_flagged_per_exam": 0.05,
+   "median_delay_s": 15.52,
+   "chance_hit_rate": 0.0,
+   "per_role": {
+    "phone_once": {
+     "caught": 3,
+     "of": 20
+    },
+    "phone_repeat": {
+     "caught": 4,
+     "of": 20
+    },
+    "head_repeat": {
+     "caught": 5,
+     "of": 20
+    },
+    "paper_pass": {
+     "caught": 0,
+     "of": 20
+    },
+    "peek_repeat": {
+     "caught": 3,
+     "of": 20
+    }
+   },
+   "innocent_roles_flagged": {
+    "hands_lap": 1,
+    "glance": 1
+   },
+   "false_causes": {
+    "innocent hands_lap": 1,
+    "normal movement: stretch": 1,
+    "innocent glance": 1
+   }
+  }
+ },
+ "per_category": {
+  "easy": {
+   "frame": {
+    "exams": 5,
+    "incidents": 25,
+    "caught": 16,
+    "caught_rate": 0.64,
+    "caught_ci95": [
+     0.44518154601046633,
+     0.7975234356826436
+    ],
+    "alerts": 6992,
+    "true_alerts": 124,
+    "false_alerts": 6868,
+    "false_per_exam": 1373.6,
+    "alerts_per_caught_incident": 7.75,
+    "precision": 0.017734553775743706,
+    "innocents": 30,
+    "innocents_flagged": 30,
+    "bystanders_flagged_per_exam": 18.0,
+    "median_delay_s": 10.81,
+    "chance_hit_rate": 0.7049382716049383,
+    "per_role": {
+     "phone_once": {
+      "caught": 4,
+      "of": 5
+     },
+     "phone_repeat": {
+      "caught": 5,
+      "of": 5
+     },
+     "head_repeat": {
+      "caught": 4,
+      "of": 5
+     },
+     "paper_pass": {
+      "caught": 0,
+      "of": 5
+     },
+     "peek_repeat": {
+      "caught": 3,
+      "of": 5
+     }
+    },
+    "innocent_roles_flagged": {
+     "hands_lap": 5,
+     "glance": 5,
+     "clock": 5,
+     "single_look": 5,
+     "handover": 5,
+     "calculator": 5
+    },
+    "false_causes": {
+     "innocent single_look": 282,
+     "bystander": 2616,
+     "cheater, wrong type/time": 1687,
+     "innocent handover": 139,
+     "normal movement: posture_shift": 94,
+     "innocent calculator": 325,
+     "normal movement: stretch": 243,
+     "normal movement: scratch_head": 58,
+     "innocent clock": 150,
+     "innocent glance": 150,
+     "normal movement: look_around": 100,
+     "normal movement: arrange_papers": 63,
+     "innocent hands_lap": 160,
+     "normal movement: touch_face": 199,
+     "normal movement: head_on_hand": 370,
+     "normal movement: fix_clothes": 232
+    }
+   },
+   "ahmad": {
+    "exams": 5,
+    "incidents": 25,
+    "caught": 4,
+    "caught_rate": 0.16,
+    "caught_ci95": [
+     0.06403347608577989,
+     0.34654013980238163
+    ],
+    "alerts": 16,
+    "true_alerts": 10,
+    "false_alerts": 6,
+    "false_per_exam": 1.2,
+    "alerts_per_caught_incident": 2.5,
+    "precision": 0.625,
+    "innocents": 30,
+    "innocents_flagged": 3,
+    "bystanders_flagged_per_exam": 0.2,
+    "median_delay_s": 10.92,
+    "chance_hit_rate": 0.0,
+    "per_role": {
+     "phone_once": {
+      "caught": 0,
+      "of": 5
+     },
+     "phone_repeat": {
+      "caught": 0,
+      "of": 5
+     },
+     "head_repeat": {
+      "caught": 3,
+      "of": 5
+     },
+     "paper_pass": {
+      "caught": 0,
+      "of": 5
+     },
+     "peek_repeat": {
+      "caught": 1,
+      "of": 5
+     }
+    },
+    "innocent_roles_flagged": {
+     "single_look": 1,
+     "handover": 2
+    },
+    "false_causes": {
+     "cheater, wrong type/time": 1,
+     "innocent single_look": 1,
+     "normal movement: stretch": 1,
+     "innocent handover": 2,
+     "normal movement: look_around": 1
+    }
+   },
+   "temporal": {
+    "exams": 5,
+    "incidents": 25,
+    "caught": 4,
+    "caught_rate": 0.16,
+    "caught_ci95": [
+     0.06403347608577989,
+     0.34654013980238163
+    ],
+    "alerts": 10,
+    "true_alerts": 4,
+    "false_alerts": 6,
+    "false_per_exam": 1.2,
+    "alerts_per_caught_incident": 1.0,
+    "precision": 0.4,
+    "innocents": 30,
+    "innocents_flagged": 3,
+    "bystanders_flagged_per_exam": 0.0,
+    "median_delay_s": 7.19,
+    "chance_hit_rate": 0.0,
+    "per_role": {
+     "phone_once": {
+      "caught": 0,
+      "of": 5
+     },
+     "phone_repeat": {
+      "caught": 1,
+      "of": 5
+     },
+     "head_repeat": {
+      "caught": 3,
+      "of": 5
+     },
+     "paper_pass": {
+      "caught": 0,
+      "of": 5
+     },
+     "peek_repeat": {
+      "caught": 0,
+      "of": 5
+     }
+    },
+    "innocent_roles_flagged": {
+     "clock": 1,
+     "single_look": 1,
+     "handover": 1
+    },
+    "false_causes": {
+     "cheater, wrong type/time": 2,
+     "innocent clock": 1,
+     "innocent single_look": 1,
+     "innocent handover": 2
+    }
+   },
+   "procta": {
+    "exams": 5,
+    "incidents": 25,
+    "caught": 6,
+    "caught_rate": 0.24,
+    "caught_ci95": [
+     0.11496157730326725,
+     0.43430059955238565
+    ],
+    "alerts": 6,
+    "true_alerts": 6,
+    "false_alerts": 0,
+    "false_per_exam": 0.0,
+    "alerts_per_caught_incident": 1.0,
+    "precision": 1.0,
+    "innocents": 30,
+    "innocents_flagged": 0,
+    "bystanders_flagged_per_exam": 0.0,
+    "median_delay_s": 19.12,
+    "chance_hit_rate": 0.0,
+    "per_role": {
+     "phone_once": {
+      "caught": 1,
+      "of": 5
+     },
+     "phone_repeat": {
+      "caught": 1,
+      "of": 5
+     },
+     "head_repeat": {
+      "caught": 2,
+      "of": 5
+     },
+     "paper_pass": {
+      "caught": 0,
+      "of": 5
+     },
+     "peek_repeat": {
+      "caught": 2,
+      "of": 5
+     }
+    },
+    "innocent_roles_flagged": {},
+    "false_causes": {}
+   }
+  },
+  "lookalikes": {
+   "frame": {
+    "exams": 5,
+    "incidents": 25,
+    "caught": 18,
+    "caught_rate": 0.72,
+    "caught_ci95": [
+     0.5242302810344169,
+     0.8571632616261843
+    ],
+    "alerts": 6992,
+    "true_alerts": 107,
+    "false_alerts": 6885,
+    "false_per_exam": 1377.0,
+    "alerts_per_caught_incident": 5.944444444444445,
+    "precision": 0.01530320366132723,
+    "innocents": 60,
+    "innocents_flagged": 59,
+    "bystanders_flagged_per_exam": 12.0,
+    "median_delay_s": 2.53,
+    "chance_hit_rate": 0.6981481481481482,
+    "per_role": {
+     "phone_once": {
+      "caught": 4,
+      "of": 5
+     },
+     "phone_repeat": {
+      "caught": 5,
+      "of": 5
+     },
+     "head_repeat": {
+      "caught": 4,
+      "of": 5
+     },
+     "paper_pass": {
+      "caught": 1,
+      "of": 5
+     },
+     "peek_repeat": {
+      "caught": 4,
+      "of": 5
+     }
+    },
+    "innocent_roles_flagged": {
+     "single_look": 10,
+     "clock": 10,
+     "glance": 9,
+     "handover": 10,
+     "hands_lap": 10,
+     "calculator": 10
+    },
+    "false_causes": {
+     "bystander": 1908,
+     "innocent calculator": 556,
+     "normal movement: head_on_hand": 344,
+     "cheater, wrong type/time": 1154,
+     "innocent clock": 469,
+     "innocent single_look": 539,
+     "innocent handover": 334,
+     "normal movement: stretch": 126,
+     "normal movement: scratch_head": 70,
+     "innocent hands_lap": 616,
+     "normal movement: arrange_papers": 71,
+     "normal movement: touch_face": 182,
+     "innocent glance": 338,
+     "normal movement: fix_clothes": 85,
+     "normal movement: posture_shift": 54,
+     "normal movement: look_around": 39
+    }
+   },
+   "ahmad": {
+    "exams": 5,
+    "incidents": 25,
+    "caught": 3,
+    "caught_rate": 0.12,
+    "caught_ci95": [
+     0.04166741357068093,
+     0.2995619218337349
+    ],
+    "alerts": 8,
+    "true_alerts": 4,
+    "false_alerts": 4,
+    "false_per_exam": 0.8,
+    "alerts_per_caught_incident": 1.3333333333333333,
+    "precision": 0.5,
+    "innocents": 60,
+    "innocents_flagged": 3,
+    "bystanders_flagged_per_exam": 0.0,
+    "median_delay_s": 18.43,
+    "chance_hit_rate": 0.0,
+    "per_role": {
+     "phone_once": {
+      "caught": 0,
+      "of": 5
+     },
+     "phone_repeat": {
+      "caught": 0,
+      "of": 5
+     },
+     "head_repeat": {
+      "caught": 2,
+      "of": 5
+     },
+     "paper_pass": {
+      "caught": 0,
+      "of": 5
+     },
+     "peek_repeat": {
+      "caught": 1,
+      "of": 5
+     }
+    },
+    "innocent_roles_flagged": {
+     "handover": 1,
+     "clock": 1,
+     "single_look": 1
+    },
+    "false_causes": {
+     "innocent clock": 1,
+     "innocent handover": 1,
+     "innocent single_look": 1,
+     "cheater, wrong type/time": 1
+    }
+   },
+   "temporal": {
+    "exams": 5,
+    "incidents": 25,
+    "caught": 3,
+    "caught_rate": 0.12,
+    "caught_ci95": [
+     0.04166741357068093,
+     0.2995619218337349
+    ],
+    "alerts": 8,
+    "true_alerts": 3,
+    "false_alerts": 5,
+    "false_per_exam": 1.0,
+    "alerts_per_caught_incident": 1.0,
+    "precision": 0.375,
+    "innocents": 60,
+    "innocents_flagged": 3,
+    "bystanders_flagged_per_exam": 0.0,
+    "median_delay_s": 20.41,
+    "chance_hit_rate": 0.0,
+    "per_role": {
+     "phone_once": {
+      "caught": 1,
+      "of": 5
+     },
+     "phone_repeat": {
+      "caught": 0,
+      "of": 5
+     },
+     "head_repeat": {
+      "caught": 2,
+      "of": 5
+     },
+     "paper_pass": {
+      "caught": 0,
+      "of": 5
+     },
+     "peek_repeat": {
+      "caught": 0,
+      "of": 5
+     }
+    },
+    "innocent_roles_flagged": {
+     "handover": 1,
+     "clock": 1,
+     "single_look": 1
+    },
+    "false_causes": {
+     "innocent clock": 1,
+     "innocent handover": 2,
+     "innocent single_look": 1,
+     "cheater, wrong type/time": 1
+    }
+   },
+   "procta": {
+    "exams": 5,
+    "incidents": 25,
+    "caught": 3,
+    "caught_rate": 0.12,
+    "caught_ci95": [
+     0.04166741357068093,
+     0.2995619218337349
+    ],
+    "alerts": 4,
+    "true_alerts": 3,
+    "false_alerts": 1,
+    "false_per_exam": 0.2,
+    "alerts_per_caught_incident": 1.0,
+    "precision": 0.75,
+    "innocents": 60,
+    "innocents_flagged": 1,
+    "bystanders_flagged_per_exam": 0.0,
+    "median_delay_s": 12.29,
+    "chance_hit_rate": 0.0,
+    "per_role": {
+     "phone_once": {
+      "caught": 2,
+      "of": 5
+     },
+     "phone_repeat": {
+      "caught": 1,
+      "of": 5
+     },
+     "head_repeat": {
+      "caught": 0,
+      "of": 5
+     },
+     "paper_pass": {
+      "caught": 0,
+      "of": 5
+     },
+     "peek_repeat": {
+      "caught": 0,
+      "of": 5
+     }
+    },
+    "innocent_roles_flagged": {
+     "hands_lap": 1
+    },
+    "false_causes": {
+     "innocent hands_lap": 1
+    }
+   }
+  },
+  "hard": {
+   "frame": {
+    "exams": 5,
+    "incidents": 25,
+    "caught": 17,
+    "caught_rate": 0.68,
+    "caught_ci95": [
+     0.48409913734576715,
+     0.8279501248310887
+    ],
+    "alerts": 7091,
+    "true_alerts": 142,
+    "false_alerts": 6949,
+    "false_per_exam": 1389.8,
+    "alerts_per_caught_incident": 8.352941176470589,
+    "precision": 0.020025384289945002,
+    "innocents": 30,
+    "innocents_flagged": 30,
+    "bystanders_flagged_per_exam": 17.8,
+    "median_delay_s": 2.29,
+    "chance_hit_rate": 0.7222222222222222,
+    "per_role": {
+     "phone_once": {
+      "caught": 5,
+      "of": 5
+     },
+     "phone_repeat": {
+      "caught": 5,
+      "of": 5
+     },
+     "head_repeat": {
+      "caught": 3,
+      "of": 5
+     },
+     "paper_pass": {
+      "caught": 0,
+      "of": 5
+     },
+     "peek_repeat": {
+      "caught": 4,
+      "of": 5
+     }
+    },
+    "innocent_roles_flagged": {
+     "handover": 5,
+     "clock": 5,
+     "single_look": 5,
+     "glance": 5,
+     "hands_lap": 5,
+     "calculator": 5
+    },
+    "false_causes": {
+     "bystander": 3147,
+     "innocent hands_lap": 333,
+     "normal movement: head_on_hand": 570,
+     "normal movement: posture_shift": 79,
+     "cheater, wrong type/time": 827,
+     "normal movement: scratch_head": 76,
+     "innocent glance": 190,
+     "normal movement: arrange_papers": 39,
+     "normal movement: touch_face": 176,
+     "normal movement: fix_clothes": 238,
+     "normal movement: look_around": 104,
+     "innocent single_look": 267,
+     "innocent clock": 180,
+     "innocent handover": 320,
+     "normal movement: stretch": 253,
+     "innocent calculator": 150
+    }
+   },
+   "ahmad": {
+    "exams": 5,
+    "incidents": 25,
+    "caught": 1,
+    "caught_rate": 0.04,
+    "caught_ci95": [
+     0.007096050386699165,
+     0.19544472405022525
+    ],
+    "alerts": 6,
+    "true_alerts": 1,
+    "false_alerts": 5,
+    "false_per_exam": 1.0,
+    "alerts_per_caught_incident": 1.0,
+    "precision": 0.16666666666666666,
+    "innocents": 30,
+    "innocents_flagged": 3,
+    "bystanders_flagged_per_exam": 0.2,
+    "median_delay_s": 15.84,
+    "chance_hit_rate": 0.0,
+    "per_role": {
+     "phone_once": {
+      "caught": 0,
+      "of": 5
+     },
+     "phone_repeat": {
+      "caught": 0,
+      "of": 5
+     },
+     "head_repeat": {
+      "caught": 0,
+      "of": 5
+     },
+     "paper_pass": {
+      "caught": 0,
+      "of": 5
+     },
+     "peek_repeat": {
+      "caught": 1,
+      "of": 5
+     }
+    },
+    "innocent_roles_flagged": {
+     "single_look": 2,
+     "clock": 1
+    },
+    "false_causes": {
+     "normal movement: stretch": 1,
+     "innocent single_look": 2,
+     "innocent clock": 1,
+     "cheater, wrong type/time": 1
+    }
+   },
+   "temporal": {
+    "exams": 5,
+    "incidents": 25,
+    "caught": 0,
+    "caught_rate": 0.0,
+    "caught_ci95": [
+     0.0,
+     0.13319649395317873
+    ],
+    "alerts": 5,
+    "true_alerts": 0,
+    "false_alerts": 5,
+    "false_per_exam": 1.0,
+    "alerts_per_caught_incident": NaN,
+    "precision": 0.0,
+    "innocents": 30,
+    "innocents_flagged": 4,
+    "bystanders_flagged_per_exam": 0.0,
+    "median_delay_s": NaN,
+    "chance_hit_rate": 0.0,
+    "per_role": {
+     "phone_once": {
+      "caught": 0,
+      "of": 5
+     },
+     "phone_repeat": {
+      "caught": 0,
+      "of": 5
+     },
+     "head_repeat": {
+      "caught": 0,
+      "of": 5
+     },
+     "paper_pass": {
+      "caught": 0,
+      "of": 5
+     },
+     "peek_repeat": {
+      "caught": 0,
+      "of": 5
+     }
+    },
+    "innocent_roles_flagged": {
+     "handover": 1,
+     "single_look": 2,
+     "clock": 1
+    },
+    "false_causes": {
+     "innocent handover": 1,
+     "innocent single_look": 2,
+     "innocent clock": 1,
+     "cheater, wrong type/time": 1
+    }
+   },
+   "procta": {
+    "exams": 5,
+    "incidents": 25,
+    "caught": 2,
+    "caught_rate": 0.08,
+    "caught_ci95": [
+     0.02221993369109193,
+     0.24966512122957818
+    ],
+    "alerts": 4,
+    "true_alerts": 2,
+    "false_alerts": 2,
+    "false_per_exam": 0.4,
+    "alerts_per_caught_incident": 1.0,
+    "precision": 0.5,
+    "innocents": 30,
+    "innocents_flagged": 1,
+    "bystanders_flagged_per_exam": 0.2,
+    "median_delay_s": 36.22,
+    "chance_hit_rate": 0.0,
+    "per_role": {
+     "phone_once": {
+      "caught": 0,
+      "of": 5
+     },
+     "phone_repeat": {
+      "caught": 1,
+      "of": 5
+     },
+     "head_repeat": {
+      "caught": 0,
+      "of": 5
+     },
+     "paper_pass": {
+      "caught": 0,
+      "of": 5
+     },
+     "peek_repeat": {
+      "caught": 1,
+      "of": 5
+     }
+    },
+    "innocent_roles_flagged": {
+     "glance": 1
+    },
+    "false_causes": {
+     "normal movement: stretch": 1,
+     "innocent glance": 1
+    }
+   }
+  },
+  "mixed": {
+   "frame": {
+    "exams": 5,
+    "incidents": 25,
+    "caught": 18,
+    "caught_rate": 0.72,
+    "caught_ci95": [
+     0.5242302810344169,
+     0.8571632616261843
+    ],
+    "alerts": 7034,
+    "true_alerts": 129,
+    "false_alerts": 6905,
+    "false_per_exam": 1381.0,
+    "alerts_per_caught_incident": 7.166666666666667,
+    "precision": 0.01833949388683537,
+    "innocents": 30,
+    "innocents_flagged": 30,
+    "bystanders_flagged_per_exam": 18.0,
+    "median_delay_s": 3.89,
+    "chance_hit_rate": 0.7407407407407407,
+    "per_role": {
+     "phone_once": {
+      "caught": 5,
+      "of": 5
+     },
+     "phone_repeat": {
+      "caught": 4,
+      "of": 5
+     },
+     "head_repeat": {
+      "caught": 5,
+      "of": 5
+     },
+     "paper_pass": {
+      "caught": 1,
+      "of": 5
+     },
+     "peek_repeat": {
+      "caught": 3,
+      "of": 5
+     }
+    },
+    "innocent_roles_flagged": {
+     "clock": 5,
+     "handover": 5,
+     "glance": 5,
+     "calculator": 5,
+     "single_look": 5,
+     "hands_lap": 5
+    },
+    "false_causes": {
+     "innocent handover": 449,
+     "innocent clock": 353,
+     "bystander": 2958,
+     "cheater, wrong type/time": 1195,
+     "normal movement: touch_face": 277,
+     "normal movement: arrange_papers": 70,
+     "normal movement: fix_clothes": 211,
+     "innocent single_look": 207,
+     "innocent glance": 133,
+     "innocent calculator": 137,
+     "normal movement: head_on_hand": 375,
+     "normal movement: posture_shift": 60,
+     "normal movement: look_around": 72,
+     "innocent hands_lap": 223,
+     "normal movement: stretch": 153,
+     "normal movement: scratch_head": 32
+    }
+   },
+   "ahmad": {
+    "exams": 5,
+    "incidents": 25,
+    "caught": 4,
+    "caught_rate": 0.16,
+    "caught_ci95": [
+     0.06403347608577989,
+     0.34654013980238163
+    ],
+    "alerts": 14,
+    "true_alerts": 9,
+    "false_alerts": 5,
+    "false_per_exam": 1.0,
+    "alerts_per_caught_incident": 2.25,
+    "precision": 0.6428571428571429,
+    "innocents": 30,
+    "innocents_flagged": 2,
+    "bystanders_flagged_per_exam": 0.0,
+    "median_delay_s": 19.77,
+    "chance_hit_rate": 0.0,
+    "per_role": {
+     "phone_once": {
+      "caught": 0,
+      "of": 5
+     },
+     "phone_repeat": {
+      "caught": 0,
+      "of": 5
+     },
+     "head_repeat": {
+      "caught": 4,
+      "of": 5
+     },
+     "paper_pass": {
+      "caught": 0,
+      "of": 5
+     },
+     "peek_repeat": {
+      "caught": 0,
+      "of": 5
+     }
+    },
+    "innocent_roles_flagged": {
+     "handover": 1,
+     "single_look": 1
+    },
+    "false_causes": {
+     "innocent handover": 1,
+     "cheater, wrong type/time": 2,
+     "innocent single_look": 1,
+     "normal movement: stretch": 1
+    }
+   },
+   "temporal": {
+    "exams": 5,
+    "incidents": 25,
+    "caught": 5,
+    "caught_rate": 0.2,
+    "caught_ci95": [
+     0.08860454100652487,
+     0.3913133553653824
+    ],
+    "alerts": 6,
+    "true_alerts": 5,
+    "false_alerts": 1,
+    "false_per_exam": 0.2,
+    "alerts_per_caught_incident": 1.0,
+    "precision": 0.8333333333333334,
+    "innocents": 30,
+    "innocents_flagged": 1,
+    "bystanders_flagged_per_exam": 0.0,
+    "median_delay_s": 19.94,
+    "chance_hit_rate": 0.0,
+    "per_role": {
+     "phone_once": {
+      "caught": 0,
+      "of": 5
+     },
+     "phone_repeat": {
+      "caught": 1,
+      "of": 5
+     },
+     "head_repeat": {
+      "caught": 4,
+      "of": 5
+     },
+     "paper_pass": {
+      "caught": 0,
+      "of": 5
+     },
+     "peek_repeat": {
+      "caught": 0,
+      "of": 5
+     }
+    },
+    "innocent_roles_flagged": {
+     "single_look": 1
+    },
+    "false_causes": {
+     "innocent single_look": 1
+    }
+   },
+   "procta": {
+    "exams": 5,
+    "incidents": 25,
+    "caught": 4,
+    "caught_rate": 0.16,
+    "caught_ci95": [
+     0.06403347608577989,
+     0.34654013980238163
+    ],
+    "alerts": 4,
+    "true_alerts": 4,
+    "false_alerts": 0,
+    "false_per_exam": 0.0,
+    "alerts_per_caught_incident": 1.0,
+    "precision": 1.0,
+    "innocents": 30,
+    "innocents_flagged": 0,
+    "bystanders_flagged_per_exam": 0.0,
+    "median_delay_s": 18.25,
+    "chance_hit_rate": 0.0,
+    "per_role": {
+     "phone_once": {
+      "caught": 0,
+      "of": 5
+     },
+     "phone_repeat": {
+      "caught": 1,
+      "of": 5
+     },
+     "head_repeat": {
+      "caught": 3,
+      "of": 5
+     },
+     "paper_pass": {
+      "caught": 0,
+      "of": 5
+     },
+     "peek_repeat": {
+      "caught": 0,
+      "of": 5
+     }
+    },
+    "innocent_roles_flagged": {},
+    "false_causes": {}
+   }
+  }
+ },
+ "robot": {
+  "distance_m": 34.4545,
+  "walks": 34,
+  "confirmed": 10,
+  "rejected": 24,
+  "looks": 136,
+  "blocked": 1,
+  "rerouted": 1
+ },
+ "per_exam": [
+  {
+   "seed": 201,
+   "category": "easy",
+   "frame": {
+    "caught": 3,
+    "incidents": 5,
+    "false": 1350,
+    "alerts": 1377
+   },
+   "ahmad": {
+    "caught": 1,
+    "incidents": 5,
+    "false": 1,
+    "alerts": 2
+   },
+   "temporal": {
+    "caught": 0,
+    "incidents": 5,
+    "false": 1,
+    "alerts": 1
+   },
+   "procta": {
+    "caught": 2,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 2
+   }
+  },
+  {
+   "seed": 202,
+   "category": "easy",
+   "frame": {
+    "caught": 4,
+    "incidents": 5,
+    "false": 1430,
+    "alerts": 1473
+   },
+   "ahmad": {
+    "caught": 1,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 3
+   },
+   "temporal": {
+    "caught": 1,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 1
+   },
+   "procta": {
+    "caught": 2,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 2
+   }
+  },
+  {
+   "seed": 203,
+   "category": "easy",
+   "frame": {
+    "caught": 2,
+    "incidents": 5,
+    "false": 1350,
+    "alerts": 1354
+   },
+   "ahmad": {
+    "caught": 0,
+    "incidents": 5,
+    "false": 3,
+    "alerts": 3
+   },
+   "temporal": {
+    "caught": 0,
+    "incidents": 5,
+    "false": 2,
+    "alerts": 2
+   },
+   "procta": {
+    "caught": 0,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 0
+   }
+  },
+  {
+   "seed": 204,
+   "category": "easy",
+   "frame": {
+    "caught": 4,
+    "incidents": 5,
+    "false": 1296,
+    "alerts": 1312
+   },
+   "ahmad": {
+    "caught": 1,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 2
+   },
+   "temporal": {
+    "caught": 1,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 1
+   },
+   "procta": {
+    "caught": 1,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 1
+   }
+  },
+  {
+   "seed": 205,
+   "category": "easy",
+   "frame": {
+    "caught": 3,
+    "incidents": 5,
+    "false": 1442,
+    "alerts": 1476
+   },
+   "ahmad": {
+    "caught": 1,
+    "incidents": 5,
+    "false": 2,
+    "alerts": 6
+   },
+   "temporal": {
+    "caught": 2,
+    "incidents": 5,
+    "false": 3,
+    "alerts": 5
+   },
+   "procta": {
+    "caught": 1,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 1
+   }
+  },
+  {
+   "seed": 206,
+   "category": "lookalikes",
+   "frame": {
+    "caught": 5,
+    "incidents": 5,
+    "false": 1304,
+    "alerts": 1347
+   },
+   "ahmad": {
+    "caught": 1,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 1
+   },
+   "temporal": {
+    "caught": 1,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 1
+   },
+   "procta": {
+    "caught": 0,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 0
+   }
+  },
+  {
+   "seed": 207,
+   "category": "lookalikes",
+   "frame": {
+    "caught": 3,
+    "incidents": 5,
+    "false": 1472,
+    "alerts": 1497
+   },
+   "ahmad": {
+    "caught": 2,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 3
+   },
+   "temporal": {
+    "caught": 1,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 1
+   },
+   "procta": {
+    "caught": 0,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 0
+   }
+  },
+  {
+   "seed": 208,
+   "category": "lookalikes",
+   "frame": {
+    "caught": 4,
+    "incidents": 5,
+    "false": 1390,
+    "alerts": 1405
+   },
+   "ahmad": {
+    "caught": 0,
+    "incidents": 5,
+    "false": 2,
+    "alerts": 2
+   },
+   "temporal": {
+    "caught": 0,
+    "incidents": 5,
+    "false": 3,
+    "alerts": 3
+   },
+   "procta": {
+    "caught": 2,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 2
+   }
+  },
+  {
+   "seed": 209,
+   "category": "lookalikes",
+   "frame": {
+    "caught": 2,
+    "incidents": 5,
+    "false": 1513,
+    "alerts": 1523
+   },
+   "ahmad": {
+    "caught": 0,
+    "incidents": 5,
+    "false": 1,
+    "alerts": 1
+   },
+   "temporal": {
+    "caught": 1,
+    "incidents": 5,
+    "false": 1,
+    "alerts": 2
+   },
+   "procta": {
+    "caught": 1,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 1
+   }
+  },
+  {
+   "seed": 210,
+   "category": "lookalikes",
+   "frame": {
+    "caught": 4,
+    "incidents": 5,
+    "false": 1206,
+    "alerts": 1220
+   },
+   "ahmad": {
+    "caught": 0,
+    "incidents": 5,
+    "false": 1,
+    "alerts": 1
+   },
+   "temporal": {
+    "caught": 0,
+    "incidents": 5,
+    "false": 1,
+    "alerts": 1
+   },
+   "procta": {
+    "caught": 0,
+    "incidents": 5,
+    "false": 1,
+    "alerts": 1
+   }
+  },
+  {
+   "seed": 211,
+   "category": "hard",
+   "frame": {
+    "caught": 3,
+    "incidents": 5,
+    "false": 1291,
+    "alerts": 1327
+   },
+   "ahmad": {
+    "caught": 0,
+    "incidents": 5,
+    "false": 1,
+    "alerts": 1
+   },
+   "temporal": {
+    "caught": 0,
+    "incidents": 5,
+    "false": 1,
+    "alerts": 1
+   },
+   "procta": {
+    "caught": 1,
+    "incidents": 5,
+    "false": 2,
+    "alerts": 3
+   }
+  },
+  {
+   "seed": 212,
+   "category": "hard",
+   "frame": {
+    "caught": 4,
+    "incidents": 5,
+    "false": 1609,
+    "alerts": 1636
+   },
+   "ahmad": {
+    "caught": 0,
+    "incidents": 5,
+    "false": 3,
+    "alerts": 3
+   },
+   "temporal": {
+    "caught": 0,
+    "incidents": 5,
+    "false": 3,
+    "alerts": 3
+   },
+   "procta": {
+    "caught": 0,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 0
+   }
+  },
+  {
+   "seed": 213,
+   "category": "hard",
+   "frame": {
+    "caught": 4,
+    "incidents": 5,
+    "false": 1404,
+    "alerts": 1426
+   },
+   "ahmad": {
+    "caught": 1,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 1
+   },
+   "temporal": {
+    "caught": 0,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 0
+   },
+   "procta": {
+    "caught": 1,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 1
+   }
+  },
+  {
+   "seed": 214,
+   "category": "hard",
+   "frame": {
+    "caught": 4,
+    "incidents": 5,
+    "false": 1372,
+    "alerts": 1396
+   },
+   "ahmad": {
+    "caught": 0,
+    "incidents": 5,
+    "false": 1,
+    "alerts": 1
+   },
+   "temporal": {
+    "caught": 0,
+    "incidents": 5,
+    "false": 1,
+    "alerts": 1
+   },
+   "procta": {
+    "caught": 0,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 0
+   }
+  },
+  {
+   "seed": 215,
+   "category": "hard",
+   "frame": {
+    "caught": 2,
+    "incidents": 5,
+    "false": 1273,
+    "alerts": 1306
+   },
+   "ahmad": {
+    "caught": 0,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 0
+   },
+   "temporal": {
+    "caught": 0,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 0
+   },
+   "procta": {
+    "caught": 0,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 0
+   }
+  },
+  {
+   "seed": 216,
+   "category": "mixed",
+   "frame": {
+    "caught": 4,
+    "incidents": 5,
+    "false": 1419,
+    "alerts": 1431
+   },
+   "ahmad": {
+    "caught": 0,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 0
+   },
+   "temporal": {
+    "caught": 0,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 0
+   },
+   "procta": {
+    "caught": 1,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 1
+   }
+  },
+  {
+   "seed": 217,
+   "category": "mixed",
+   "frame": {
+    "caught": 5,
+    "incidents": 5,
+    "false": 1362,
+    "alerts": 1399
+   },
+   "ahmad": {
+    "caught": 1,
+    "incidents": 5,
+    "false": 2,
+    "alerts": 3
+   },
+   "temporal": {
+    "caught": 1,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 1
+   },
+   "procta": {
+    "caught": 0,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 0
+   }
+  },
+  {
+   "seed": 218,
+   "category": "mixed",
+   "frame": {
+    "caught": 3,
+    "incidents": 5,
+    "false": 1300,
+    "alerts": 1319
+   },
+   "ahmad": {
+    "caught": 1,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 4
+   },
+   "temporal": {
+    "caught": 1,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 1
+   },
+   "procta": {
+    "caught": 1,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 1
+   }
+  },
+  {
+   "seed": 219,
+   "category": "mixed",
+   "frame": {
+    "caught": 2,
+    "incidents": 5,
+    "false": 1249,
+    "alerts": 1256
+   },
+   "ahmad": {
+    "caught": 1,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 2
+   },
+   "temporal": {
+    "caught": 1,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 1
+   },
+   "procta": {
+    "caught": 0,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 0
+   }
+  },
+  {
+   "seed": 220,
+   "category": "mixed",
+   "frame": {
+    "caught": 4,
+    "incidents": 5,
+    "false": 1575,
+    "alerts": 1629
+   },
+   "ahmad": {
+    "caught": 1,
+    "incidents": 5,
+    "false": 3,
+    "alerts": 5
+   },
+   "temporal": {
+    "caught": 2,
+    "incidents": 5,
+    "false": 1,
+    "alerts": 3
+   },
+   "procta": {
+    "caught": 2,
+    "incidents": 5,
+    "false": 0,
+    "alerts": 2
+   }
+  }
+ ],
+ "detail": {
+  "201": {
+   "frame": {
+    "chance_windows": 162,
+    "chance_hits": 117,
+    "alerts": 1377,
+    "true": 27,
+    "false": 1350,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R1S3",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R2S4",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 20,
+      "delay": 0.08
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R1S5",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 2,
+      "delay": 27.97
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R2S1",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R2S5",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 5,
+      "delay": 0.24
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [
+     "R1S2",
+     "R2S3",
+     "R3S5",
+     "R4S4",
+     "R5S5",
+     "R5S6"
+    ],
+    "innocent_roles_flagged": [
+     "hands_lap",
+     "glance",
+     "clock",
+     "single_look",
+     "handover",
+     "calculator"
+    ],
+    "bystanders_flagged": [
+     "R1S1",
+     "R1S4",
+     "R1S6",
+     "R2S6",
+     "R3S1",
+     "R3S2",
+     "R3S3",
+     "R3S4",
+     "R3S6",
+     "R4S1",
+     "R4S2",
+     "R4S3",
+     "R4S5",
+     "R4S6",
+     "R5S1",
+     "R5S2",
+     "R5S3",
+     "R5S4"
+    ],
+    "false_causes": {
+     "innocent single_look": 62,
+     "bystander": 481,
+     "cheater, wrong type/time": 316,
+     "innocent handover": 30,
+     "normal movement: posture_shift": 35,
+     "innocent calculator": 33,
+     "normal movement: stretch": 24,
+     "normal movement: scratch_head": 9,
+     "innocent clock": 51,
+     "innocent glance": 54,
+     "normal movement: look_around": 31,
+     "normal movement: arrange_papers": 12,
+     "innocent hands_lap": 53,
+     "normal movement: touch_face": 51,
+     "normal movement: head_on_hand": 57,
+     "normal movement: fix_clothes": 51
+    }
+   },
+   "ahmad": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 2,
+    "true": 1,
+    "false": 1,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R1S3",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R2S4",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R1S5",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R2S1",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R2S5",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 1,
+      "delay": 10.92
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {
+     "cheater, wrong type/time": 1
+    }
+   },
+   "temporal": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 1,
+    "true": 0,
+    "false": 1,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R1S3",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R2S4",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R1S5",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R2S1",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R2S5",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {
+     "cheater, wrong type/time": 1
+    }
+   },
+   "procta": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 2,
+    "true": 2,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R1S3",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R2S4",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 1,
+      "delay": 6.22
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R1S5",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R2S1",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R2S5",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 1,
+      "delay": 19.12
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   }
+  },
+  "202": {
+   "frame": {
+    "chance_windows": 162,
+    "chance_hits": 118,
+    "alerts": 1473,
+    "true": 43,
+    "false": 1430,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R1S6",
+      "rounds": 1,
+      "caught": true,
+      "alerts": 27,
+      "delay": 0.38
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R2S2",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 5,
+      "delay": 21.42
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R1S1",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 9,
+      "delay": 0.26
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R2S3",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R1S2",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 2,
+      "delay": 16.05
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [
+     "R1S5",
+     "R2S1",
+     "R2S6",
+     "R3S2",
+     "R3S4",
+     "R5S4"
+    ],
+    "innocent_roles_flagged": [
+     "calculator",
+     "glance",
+     "single_look",
+     "handover",
+     "hands_lap",
+     "clock"
+    ],
+    "bystanders_flagged": [
+     "R1S3",
+     "R1S4",
+     "R2S5",
+     "R3S1",
+     "R3S3",
+     "R3S5",
+     "R3S6",
+     "R4S1",
+     "R4S2",
+     "R4S3",
+     "R4S4",
+     "R4S5",
+     "R4S6",
+     "R5S1",
+     "R5S2",
+     "R5S3",
+     "R5S5",
+     "R5S6"
+    ],
+    "false_causes": {
+     "cheater, wrong type/time": 358,
+     "bystander": 490,
+     "innocent hands_lap": 73,
+     "normal movement: touch_face": 43,
+     "innocent calculator": 158,
+     "innocent single_look": 43,
+     "normal movement: stretch": 40,
+     "normal movement: look_around": 18,
+     "innocent handover": 26,
+     "normal movement: fix_clothes": 52,
+     "normal movement: head_on_hand": 27,
+     "innocent clock": 26,
+     "normal movement: scratch_head": 3,
+     "normal movement: arrange_papers": 20,
+     "innocent glance": 47,
+     "normal movement: posture_shift": 6
+    }
+   },
+   "ahmad": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 3,
+    "true": 3,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R1S6",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R2S2",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R1S1",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 3,
+      "delay": 3.27
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R2S3",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R1S2",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   },
+   "temporal": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 1,
+    "true": 1,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R1S6",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R2S2",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R1S1",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 1,
+      "delay": 3.27
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R2S3",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R1S2",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   },
+   "procta": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 2,
+    "true": 2,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R1S6",
+      "rounds": 1,
+      "caught": true,
+      "alerts": 1,
+      "delay": 11.51
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R2S2",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R1S1",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 1,
+      "delay": 19.14
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R2S3",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R1S2",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   }
+  },
+  "203": {
+   "frame": {
+    "chance_windows": 162,
+    "chance_hits": 112,
+    "alerts": 1354,
+    "true": 4,
+    "false": 1350,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R1S4",
+      "rounds": 1,
+      "caught": true,
+      "alerts": 2,
+      "delay": 16.42
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R2S6",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 2,
+      "delay": 33.07
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R1S1",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R2S2",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R2S1",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [
+     "R3S1",
+     "R3S3",
+     "R4S1",
+     "R4S3",
+     "R4S6",
+     "R5S3"
+    ],
+    "innocent_roles_flagged": [
+     "glance",
+     "clock",
+     "hands_lap",
+     "single_look",
+     "handover",
+     "calculator"
+    ],
+    "bystanders_flagged": [
+     "R1S2",
+     "R1S3",
+     "R1S5",
+     "R1S6",
+     "R2S4",
+     "R2S5",
+     "R3S2",
+     "R3S4",
+     "R3S5",
+     "R3S6",
+     "R4S2",
+     "R4S4",
+     "R4S5",
+     "R5S1",
+     "R5S2",
+     "R5S4",
+     "R5S5",
+     "R5S6"
+    ],
+    "false_causes": {
+     "bystander": 563,
+     "normal movement: look_around": 8,
+     "normal movement: arrange_papers": 18,
+     "cheater, wrong type/time": 233,
+     "normal movement: head_on_hand": 132,
+     "innocent handover": 51,
+     "innocent clock": 49,
+     "innocent calculator": 43,
+     "innocent single_look": 49,
+     "normal movement: stretch": 84,
+     "innocent hands_lap": 16,
+     "normal movement: touch_face": 27,
+     "normal movement: scratch_head": 12,
+     "normal movement: posture_shift": 26,
+     "normal movement: fix_clothes": 34,
+     "innocent glance": 5
+    }
+   },
+   "ahmad": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 3,
+    "true": 0,
+    "false": 3,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R1S4",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R2S6",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R1S1",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R2S2",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R2S1",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [
+     "R4S3",
+     "R4S6"
+    ],
+    "innocent_roles_flagged": [
+     "single_look",
+     "handover"
+    ],
+    "bystanders_flagged": [],
+    "false_causes": {
+     "innocent single_look": 1,
+     "normal movement: stretch": 1,
+     "innocent handover": 1
+    }
+   },
+   "temporal": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 2,
+    "true": 0,
+    "false": 2,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R1S4",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R2S6",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R1S1",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R2S2",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R2S1",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [
+     "R3S3",
+     "R4S3"
+    ],
+    "innocent_roles_flagged": [
+     "clock",
+     "single_look"
+    ],
+    "bystanders_flagged": [],
+    "false_causes": {
+     "innocent clock": 1,
+     "innocent single_look": 1
+    }
+   },
+   "procta": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 0,
+    "true": 0,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R1S4",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R2S6",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R1S1",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R2S2",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R2S1",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   }
+  },
+  "204": {
+   "frame": {
+    "chance_windows": 162,
+    "chance_hits": 123,
+    "alerts": 1312,
+    "true": 16,
+    "false": 1296,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R2S1",
+      "rounds": 1,
+      "caught": true,
+      "alerts": 5,
+      "delay": 15.04
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R1S3",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 5,
+      "delay": 16.15
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R2S4",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 3,
+      "delay": 0.51
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R1S5",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R2S3",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 3,
+      "delay": 0.25
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [
+     "R1S1",
+     "R3S6",
+     "R4S2",
+     "R4S5",
+     "R5S1",
+     "R5S2"
+    ],
+    "innocent_roles_flagged": [
+     "hands_lap",
+     "single_look",
+     "glance",
+     "calculator",
+     "handover",
+     "clock"
+    ],
+    "bystanders_flagged": [
+     "R1S2",
+     "R1S6",
+     "R2S2",
+     "R2S5",
+     "R2S6",
+     "R3S1",
+     "R3S2",
+     "R3S3",
+     "R3S4",
+     "R3S5",
+     "R4S1",
+     "R4S3",
+     "R4S4",
+     "R4S6",
+     "R5S3",
+     "R5S4",
+     "R5S5",
+     "R5S6"
+    ],
+    "false_causes": {
+     "bystander": 552,
+     "cheater, wrong type/time": 404,
+     "innocent single_look": 26,
+     "normal movement: scratch_head": 22,
+     "normal movement: look_around": 19,
+     "innocent calculator": 32,
+     "normal movement: touch_face": 44,
+     "normal movement: head_on_hand": 40,
+     "normal movement: fix_clothes": 16,
+     "innocent glance": 16,
+     "innocent handover": 16,
+     "innocent hands_lap": 6,
+     "normal movement: posture_shift": 18,
+     "normal movement: stretch": 62,
+     "normal movement: arrange_papers": 11,
+     "innocent clock": 12
+    }
+   },
+   "ahmad": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 2,
+    "true": 2,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R2S1",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R1S3",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R2S4",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 2,
+      "delay": 17.66
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R1S5",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R2S3",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   },
+   "temporal": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 1,
+    "true": 1,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R2S1",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R1S3",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R2S4",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 1,
+      "delay": 17.66
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R1S5",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R2S3",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   },
+   "procta": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 1,
+    "true": 1,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R2S1",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R1S3",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R2S4",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R1S5",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R2S3",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 1,
+      "delay": 13.24
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   }
+  },
+  "205": {
+   "frame": {
+    "chance_windows": 162,
+    "chance_hits": 101,
+    "alerts": 1476,
+    "true": 34,
+    "false": 1442,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R1S6",
+      "rounds": 1,
+      "caught": true,
+      "alerts": 6,
+      "delay": 10.81
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R1S4",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 24,
+      "delay": 5.65
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R1S2",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 4,
+      "delay": 0.31
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R2S5",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R1S3",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [
+     "R2S2",
+     "R3S1",
+     "R3S3",
+     "R3S4",
+     "R4S3",
+     "R5S3"
+    ],
+    "innocent_roles_flagged": [
+     "single_look",
+     "handover",
+     "hands_lap",
+     "calculator",
+     "glance",
+     "clock"
+    ],
+    "bystanders_flagged": [
+     "R1S1",
+     "R1S5",
+     "R2S1",
+     "R2S3",
+     "R2S6",
+     "R3S2",
+     "R3S5",
+     "R3S6",
+     "R4S1",
+     "R4S2",
+     "R4S4",
+     "R4S5",
+     "R4S6",
+     "R5S1",
+     "R5S2",
+     "R5S4",
+     "R5S5",
+     "R5S6"
+    ],
+    "false_causes": {
+     "innocent clock": 12,
+     "bystander": 530,
+     "cheater, wrong type/time": 376,
+     "innocent glance": 28,
+     "normal movement: fix_clothes": 79,
+     "innocent calculator": 59,
+     "normal movement: posture_shift": 9,
+     "normal movement: head_on_hand": 114,
+     "innocent single_look": 102,
+     "normal movement: look_around": 24,
+     "normal movement: touch_face": 34,
+     "normal movement: scratch_head": 12,
+     "normal movement: arrange_papers": 2,
+     "normal movement: stretch": 33,
+     "innocent handover": 16,
+     "innocent hands_lap": 12
+    }
+   },
+   "ahmad": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 6,
+    "true": 4,
+    "false": 2,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R1S6",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R1S4",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R1S2",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 4,
+      "delay": 3.32
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R2S5",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R1S3",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [
+     "R3S1"
+    ],
+    "innocent_roles_flagged": [
+     "handover"
+    ],
+    "bystanders_flagged": [
+     "R1S5"
+    ],
+    "false_causes": {
+     "innocent handover": 1,
+     "normal movement: look_around": 1
+    }
+   },
+   "temporal": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 5,
+    "true": 2,
+    "false": 3,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R1S6",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R1S4",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 1,
+      "delay": 7.19
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R1S2",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 1,
+      "delay": 3.32
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R2S5",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R1S3",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [
+     "R3S1"
+    ],
+    "innocent_roles_flagged": [
+     "handover"
+    ],
+    "bystanders_flagged": [],
+    "false_causes": {
+     "cheater, wrong type/time": 1,
+     "innocent handover": 2
+    }
+   },
+   "procta": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 1,
+    "true": 1,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R1S6",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R1S4",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R1S2",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 1,
+      "delay": 21.24
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R2S5",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R1S3",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   }
+  },
+  "206": {
+   "frame": {
+    "chance_windows": 108,
+    "chance_hits": 72,
+    "alerts": 1347,
+    "true": 43,
+    "false": 1304,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R3S2",
+      "rounds": 1,
+      "caught": true,
+      "alerts": 19,
+      "delay": 0.07
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R1S3",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 14,
+      "delay": 0.21
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R4S3",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 3,
+      "delay": 2.33
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R2S4",
+      "rounds": 1,
+      "caught": true,
+      "alerts": 4,
+      "delay": 0.23
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R3S3",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 3,
+      "delay": 0.37
+     }
+    ],
+    "innocents": 12,
+    "innocents_flagged": [
+     "R1S4",
+     "R1S6",
+     "R2S2",
+     "R2S3",
+     "R3S1",
+     "R3S5",
+     "R3S6",
+     "R4S1",
+     "R4S5",
+     "R5S1",
+     "R5S3",
+     "R5S6"
+    ],
+    "innocent_roles_flagged": [
+     "single_look",
+     "clock",
+     "single_look",
+     "glance",
+     "clock",
+     "handover",
+     "hands_lap",
+     "glance",
+     "calculator",
+     "calculator",
+     "hands_lap",
+     "handover"
+    ],
+    "bystanders_flagged": [
+     "R1S1",
+     "R1S2",
+     "R1S5",
+     "R2S1",
+     "R2S6",
+     "R3S4",
+     "R4S2",
+     "R4S4",
+     "R4S6",
+     "R5S2",
+     "R5S4",
+     "R5S5"
+    ],
+    "false_causes": {
+     "bystander": 345,
+     "innocent calculator": 69,
+     "normal movement: head_on_hand": 86,
+     "cheater, wrong type/time": 234,
+     "innocent clock": 89,
+     "innocent single_look": 169,
+     "innocent handover": 46,
+     "normal movement: stretch": 33,
+     "normal movement: scratch_head": 31,
+     "innocent hands_lap": 62,
+     "normal movement: arrange_papers": 5,
+     "normal movement: touch_face": 33,
+     "innocent glance": 78,
+     "normal movement: fix_clothes": 17,
+     "normal movement: posture_shift": 4,
+     "normal movement: look_around": 3
+    }
+   },
+   "ahmad": {
+    "chance_windows": 108,
+    "chance_hits": 0,
+    "alerts": 1,
+    "true": 1,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R3S2",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R1S3",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R4S3",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 1,
+      "delay": 28.0
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R2S4",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R3S3",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 12,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   },
+   "temporal": {
+    "chance_windows": 108,
+    "chance_hits": 0,
+    "alerts": 1,
+    "true": 1,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R3S2",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R1S3",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R4S3",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 1,
+      "delay": 28.0
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R2S4",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R3S3",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 12,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   },
+   "procta": {
+    "chance_windows": 108,
+    "chance_hits": 0,
+    "alerts": 0,
+    "true": 0,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R3S2",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R1S3",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R4S3",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R2S4",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R3S3",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 12,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   }
+  },
+  "207": {
+   "frame": {
+    "chance_windows": 108,
+    "chance_hits": 72,
+    "alerts": 1497,
+    "true": 25,
+    "false": 1472,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R1S5",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R2S1",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 13,
+      "delay": 0.93
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R3S5",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 6,
+      "delay": 3.45
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R3S1",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R2S6",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 6,
+      "delay": 0.42
+     }
+    ],
+    "innocents": 12,
+    "innocents_flagged": [
+     "R1S1",
+     "R1S2",
+     "R1S4",
+     "R2S2",
+     "R2S5",
+     "R3S4",
+     "R4S3",
+     "R4S4",
+     "R4S6",
+     "R5S2",
+     "R5S4",
+     "R5S5"
+    ],
+    "innocent_roles_flagged": [
+     "glance",
+     "calculator",
+     "clock",
+     "calculator",
+     "single_look",
+     "glance",
+     "hands_lap",
+     "hands_lap",
+     "handover",
+     "handover",
+     "clock",
+     "single_look"
+    ],
+    "bystanders_flagged": [
+     "R1S3",
+     "R1S6",
+     "R2S3",
+     "R2S4",
+     "R3S3",
+     "R3S6",
+     "R4S1",
+     "R4S2",
+     "R4S5",
+     "R5S1",
+     "R5S3",
+     "R5S6"
+    ],
+    "false_causes": {
+     "bystander": 457,
+     "innocent clock": 86,
+     "innocent single_look": 76,
+     "innocent hands_lap": 163,
+     "innocent glance": 76,
+     "cheater, wrong type/time": 199,
+     "innocent handover": 90,
+     "normal movement: scratch_head": 6,
+     "normal movement: head_on_hand": 48,
+     "innocent calculator": 183,
+     "normal movement: arrange_papers": 23,
+     "normal movement: posture_shift": 4,
+     "normal movement: stretch": 11,
+     "normal movement: fix_clothes": 22,
+     "normal movement: look_around": 12,
+     "normal movement: touch_face": 16
+    }
+   },
+   "ahmad": {
+    "chance_windows": 108,
+    "chance_hits": 0,
+    "alerts": 3,
+    "true": 3,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R1S5",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R2S1",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R3S5",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 2,
+      "delay": 18.43
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R3S1",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R2S6",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 1,
+      "delay": 8.1
+     }
+    ],
+    "innocents": 12,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   },
+   "temporal": {
+    "chance_windows": 108,
+    "chance_hits": 0,
+    "alerts": 1,
+    "true": 1,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R1S5",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R2S1",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R3S5",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 1,
+      "delay": 20.41
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R3S1",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R2S6",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 12,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   },
+   "procta": {
+    "chance_windows": 108,
+    "chance_hits": 0,
+    "alerts": 0,
+    "true": 0,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R1S5",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R2S1",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R3S5",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R3S1",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R2S6",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 12,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   }
+  },
+  "208": {
+   "frame": {
+    "chance_windows": 108,
+    "chance_hits": 88,
+    "alerts": 1405,
+    "true": 15,
+    "false": 1390,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R4S2",
+      "rounds": 1,
+      "caught": true,
+      "alerts": 9,
+      "delay": 2.53
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R5S2",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 4,
+      "delay": 14.73
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R3S4",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 1,
+      "delay": 5.06
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R4S5",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R4S1",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 1,
+      "delay": 0.99
+     }
+    ],
+    "innocents": 12,
+    "innocents_flagged": [
+     "R2S3",
+     "R2S6",
+     "R3S2",
+     "R3S3",
+     "R3S6",
+     "R4S3",
+     "R4S6",
+     "R5S1",
+     "R5S3",
+     "R5S5",
+     "R5S6"
+    ],
+    "innocent_roles_flagged": [
+     "hands_lap",
+     "handover",
+     "glance",
+     "handover",
+     "single_look",
+     "clock",
+     "calculator",
+     "hands_lap",
+     "clock",
+     "single_look",
+     "calculator"
+    ],
+    "bystanders_flagged": [
+     "R1S1",
+     "R1S2",
+     "R1S3",
+     "R1S4",
+     "R1S5",
+     "R1S6",
+     "R2S1",
+     "R2S2",
+     "R2S4",
+     "R2S5",
+     "R3S5",
+     "R5S4"
+    ],
+    "false_causes": {
+     "innocent hands_lap": 79,
+     "cheater, wrong type/time": 232,
+     "innocent glance": 33,
+     "bystander": 445,
+     "innocent clock": 134,
+     "normal movement: fix_clothes": 6,
+     "innocent calculator": 81,
+     "innocent single_look": 48,
+     "innocent handover": 102,
+     "normal movement: scratch_head": 18,
+     "normal movement: stretch": 27,
+     "normal movement: head_on_hand": 50,
+     "normal movement: look_around": 7,
+     "normal movement: arrange_papers": 17,
+     "normal movement: posture_shift": 30,
+     "normal movement: touch_face": 81
+    }
+   },
+   "ahmad": {
+    "chance_windows": 108,
+    "chance_hits": 0,
+    "alerts": 2,
+    "true": 0,
+    "false": 2,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R4S2",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R5S2",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R3S4",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R4S5",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R4S1",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 12,
+    "innocents_flagged": [
+     "R3S3",
+     "R4S3"
+    ],
+    "innocent_roles_flagged": [
+     "handover",
+     "clock"
+    ],
+    "bystanders_flagged": [],
+    "false_causes": {
+     "innocent clock": 1,
+     "innocent handover": 1
+    }
+   },
+   "temporal": {
+    "chance_windows": 108,
+    "chance_hits": 0,
+    "alerts": 3,
+    "true": 0,
+    "false": 3,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R4S2",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R5S2",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R3S4",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R4S5",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R4S1",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 12,
+    "innocents_flagged": [
+     "R3S3",
+     "R4S3"
+    ],
+    "innocent_roles_flagged": [
+     "handover",
+     "clock"
+    ],
+    "bystanders_flagged": [],
+    "false_causes": {
+     "innocent clock": 1,
+     "innocent handover": 2
+    }
+   },
+   "procta": {
+    "chance_windows": 108,
+    "chance_hits": 0,
+    "alerts": 2,
+    "true": 2,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R4S2",
+      "rounds": 1,
+      "caught": true,
+      "alerts": 1,
+      "delay": 10.02
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R5S2",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 1,
+      "delay": 17.8
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R3S4",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R4S5",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R4S1",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 12,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   }
+  },
+  "209": {
+   "frame": {
+    "chance_windows": 108,
+    "chance_hits": 84,
+    "alerts": 1523,
+    "true": 10,
+    "false": 1513,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R2S3",
+      "rounds": 1,
+      "caught": true,
+      "alerts": 8,
+      "delay": 3.59
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R5S5",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 2,
+      "delay": 24.91
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R3S6",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R2S5",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R5S1",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 12,
+    "innocents_flagged": [
+     "R1S1",
+     "R1S2",
+     "R1S3",
+     "R1S4",
+     "R1S5",
+     "R1S6",
+     "R2S1",
+     "R2S2",
+     "R3S1",
+     "R3S2",
+     "R4S2",
+     "R5S3"
+    ],
+    "innocent_roles_flagged": [
+     "handover",
+     "glance",
+     "calculator",
+     "single_look",
+     "hands_lap",
+     "clock",
+     "calculator",
+     "single_look",
+     "hands_lap",
+     "clock",
+     "glance",
+     "handover"
+    ],
+    "bystanders_flagged": [
+     "R2S4",
+     "R3S3",
+     "R3S4",
+     "R3S5",
+     "R4S1",
+     "R4S3",
+     "R4S4",
+     "R4S5",
+     "R4S6",
+     "R5S2",
+     "R5S4",
+     "R5S6"
+    ],
+    "false_causes": {
+     "innocent clock": 124,
+     "bystander": 406,
+     "innocent handover": 33,
+     "cheater, wrong type/time": 172,
+     "innocent glance": 85,
+     "innocent single_look": 171,
+     "innocent hands_lap": 138,
+     "normal movement: arrange_papers": 8,
+     "normal movement: touch_face": 40,
+     "normal movement: head_on_hand": 143,
+     "innocent calculator": 137,
+     "normal movement: posture_shift": 6,
+     "normal movement: scratch_head": 10,
+     "normal movement: look_around": 8,
+     "normal movement: fix_clothes": 9,
+     "normal movement: stretch": 23
+    }
+   },
+   "ahmad": {
+    "chance_windows": 108,
+    "chance_hits": 0,
+    "alerts": 1,
+    "true": 0,
+    "false": 1,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R2S3",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R5S5",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R3S6",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R2S5",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R5S1",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 12,
+    "innocents_flagged": [
+     "R2S2"
+    ],
+    "innocent_roles_flagged": [
+     "single_look"
+    ],
+    "bystanders_flagged": [],
+    "false_causes": {
+     "innocent single_look": 1
+    }
+   },
+   "temporal": {
+    "chance_windows": 108,
+    "chance_hits": 0,
+    "alerts": 2,
+    "true": 1,
+    "false": 1,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R2S3",
+      "rounds": 1,
+      "caught": true,
+      "alerts": 1,
+      "delay": 12.29
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R5S5",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R3S6",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R2S5",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R5S1",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 12,
+    "innocents_flagged": [
+     "R2S2"
+    ],
+    "innocent_roles_flagged": [
+     "single_look"
+    ],
+    "bystanders_flagged": [],
+    "false_causes": {
+     "innocent single_look": 1
+    }
+   },
+   "procta": {
+    "chance_windows": 108,
+    "chance_hits": 0,
+    "alerts": 1,
+    "true": 1,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R2S3",
+      "rounds": 1,
+      "caught": true,
+      "alerts": 1,
+      "delay": 12.29
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R5S5",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R3S6",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R2S5",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R5S1",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 12,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   }
+  },
+  "210": {
+   "frame": {
+    "chance_windows": 108,
+    "chance_hits": 61,
+    "alerts": 1220,
+    "true": 14,
+    "false": 1206,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R5S3",
+      "rounds": 1,
+      "caught": true,
+      "alerts": 4,
+      "delay": 4.85
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R1S1",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 1,
+      "delay": 17.3
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R2S2",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 3,
+      "delay": 8.36
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R1S6",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R4S4",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 6,
+      "delay": 0.59
+     }
+    ],
+    "innocents": 12,
+    "innocents_flagged": [
+     "R1S4",
+     "R2S4",
+     "R2S5",
+     "R3S5",
+     "R4S1",
+     "R4S2",
+     "R4S3",
+     "R4S5",
+     "R4S6",
+     "R5S2",
+     "R5S4",
+     "R5S5"
+    ],
+    "innocent_roles_flagged": [
+     "calculator",
+     "hands_lap",
+     "single_look",
+     "hands_lap",
+     "calculator",
+     "handover",
+     "glance",
+     "handover",
+     "single_look",
+     "clock",
+     "clock",
+     "glance"
+    ],
+    "bystanders_flagged": [
+     "R1S2",
+     "R1S3",
+     "R2S1",
+     "R2S3",
+     "R2S6",
+     "R3S1",
+     "R3S2",
+     "R3S3",
+     "R3S4",
+     "R3S6",
+     "R5S1",
+     "R5S6"
+    ],
+    "false_causes": {
+     "innocent hands_lap": 174,
+     "bystander": 255,
+     "innocent handover": 63,
+     "innocent single_look": 75,
+     "cheater, wrong type/time": 317,
+     "innocent clock": 36,
+     "innocent calculator": 86,
+     "innocent glance": 66,
+     "normal movement: posture_shift": 10,
+     "normal movement: stretch": 32,
+     "normal movement: head_on_hand": 17,
+     "normal movement: arrange_papers": 18,
+     "normal movement: touch_face": 12,
+     "normal movement: fix_clothes": 31,
+     "normal movement: scratch_head": 5,
+     "normal movement: look_around": 9
+    }
+   },
+   "ahmad": {
+    "chance_windows": 108,
+    "chance_hits": 0,
+    "alerts": 1,
+    "true": 0,
+    "false": 1,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R5S3",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R1S1",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R2S2",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R1S6",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R4S4",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 12,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {
+     "cheater, wrong type/time": 1
+    }
+   },
+   "temporal": {
+    "chance_windows": 108,
+    "chance_hits": 0,
+    "alerts": 1,
+    "true": 0,
+    "false": 1,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R5S3",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R1S1",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R2S2",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R1S6",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R4S4",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 12,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {
+     "cheater, wrong type/time": 1
+    }
+   },
+   "procta": {
+    "chance_windows": 108,
+    "chance_hits": 0,
+    "alerts": 1,
+    "true": 0,
+    "false": 1,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R5S3",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R1S1",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R2S2",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R1S6",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R4S4",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 12,
+    "innocents_flagged": [
+     "R3S5"
+    ],
+    "innocent_roles_flagged": [
+     "hands_lap"
+    ],
+    "bystanders_flagged": [],
+    "false_causes": {
+     "innocent hands_lap": 1
+    }
+   }
+  },
+  "211": {
+   "frame": {
+    "chance_windows": 162,
+    "chance_hits": 119,
+    "alerts": 1327,
+    "true": 36,
+    "false": 1291,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R4S6",
+      "rounds": 1,
+      "caught": true,
+      "alerts": 17,
+      "delay": 7.58
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R5S3",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 17,
+      "delay": 14.84
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R5S5",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R4S3",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R5S2",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 2,
+      "delay": 16.46
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [
+     "R1S2",
+     "R2S1",
+     "R3S1",
+     "R3S5",
+     "R5S1",
+     "R5S6"
+    ],
+    "innocent_roles_flagged": [
+     "handover",
+     "clock",
+     "single_look",
+     "glance",
+     "hands_lap",
+     "calculator"
+    ],
+    "bystanders_flagged": [
+     "R1S1",
+     "R1S3",
+     "R1S4",
+     "R1S5",
+     "R1S6",
+     "R2S2",
+     "R2S3",
+     "R2S4",
+     "R2S5",
+     "R2S6",
+     "R3S2",
+     "R3S3",
+     "R3S4",
+     "R3S6",
+     "R4S1",
+     "R4S4",
+     "R4S5",
+     "R5S4"
+    ],
+    "false_causes": {
+     "bystander": 653,
+     "innocent hands_lap": 33,
+     "normal movement: head_on_hand": 115,
+     "normal movement: posture_shift": 14,
+     "cheater, wrong type/time": 135,
+     "normal movement: scratch_head": 14,
+     "innocent glance": 44,
+     "normal movement: arrange_papers": 19,
+     "normal movement: touch_face": 56,
+     "normal movement: fix_clothes": 41,
+     "normal movement: look_around": 20,
+     "innocent single_look": 2,
+     "innocent clock": 36,
+     "innocent handover": 40,
+     "normal movement: stretch": 61,
+     "innocent calculator": 8
+    }
+   },
+   "ahmad": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 1,
+    "true": 0,
+    "false": 1,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R4S6",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R5S3",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R5S5",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R4S3",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R5S2",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [
+     "R1S3"
+    ],
+    "false_causes": {
+     "normal movement: stretch": 1
+    }
+   },
+   "temporal": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 1,
+    "true": 0,
+    "false": 1,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R4S6",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R5S3",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R5S5",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R4S3",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R5S2",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [
+     "R1S2"
+    ],
+    "innocent_roles_flagged": [
+     "handover"
+    ],
+    "bystanders_flagged": [],
+    "false_causes": {
+     "innocent handover": 1
+    }
+   },
+   "procta": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 3,
+    "true": 1,
+    "false": 2,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R4S6",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R5S3",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 1,
+      "delay": 36.22
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R5S5",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R4S3",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R5S2",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [
+     "R3S5"
+    ],
+    "innocent_roles_flagged": [
+     "glance"
+    ],
+    "bystanders_flagged": [
+     "R1S3"
+    ],
+    "false_causes": {
+     "normal movement: stretch": 1,
+     "innocent glance": 1
+    }
+   }
+  },
+  "212": {
+   "frame": {
+    "chance_windows": 162,
+    "chance_hits": 113,
+    "alerts": 1636,
+    "true": 27,
+    "false": 1609,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R4S2",
+      "rounds": 1,
+      "caught": true,
+      "alerts": 6,
+      "delay": 12.38
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R5S6",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 1,
+      "delay": 0.15
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R5S1",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 12,
+      "delay": 2.75
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R4S4",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R4S5",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 8,
+      "delay": 0.63
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [
+     "R1S3",
+     "R1S4",
+     "R2S4",
+     "R3S4",
+     "R4S6",
+     "R5S2"
+    ],
+    "innocent_roles_flagged": [
+     "calculator",
+     "single_look",
+     "handover",
+     "hands_lap",
+     "clock",
+     "glance"
+    ],
+    "bystanders_flagged": [
+     "R1S2",
+     "R1S5",
+     "R1S6",
+     "R2S1",
+     "R2S2",
+     "R2S3",
+     "R2S5",
+     "R2S6",
+     "R3S1",
+     "R3S2",
+     "R3S3",
+     "R3S5",
+     "R3S6",
+     "R4S1",
+     "R5S3",
+     "R5S4",
+     "R5S5"
+    ],
+    "false_causes": {
+     "cheater, wrong type/time": 199,
+     "innocent handover": 177,
+     "bystander": 606,
+     "innocent hands_lap": 99,
+     "innocent single_look": 122,
+     "innocent clock": 56,
+     "normal movement: look_around": 19,
+     "normal movement: stretch": 53,
+     "normal movement: fix_clothes": 64,
+     "normal movement: posture_shift": 20,
+     "innocent calculator": 38,
+     "normal movement: scratch_head": 3,
+     "innocent glance": 16,
+     "normal movement: arrange_papers": 6,
+     "normal movement: head_on_hand": 103,
+     "normal movement: touch_face": 28
+    }
+   },
+   "ahmad": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 3,
+    "true": 0,
+    "false": 3,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R4S2",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R5S6",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R5S1",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R4S4",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R4S5",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [
+     "R1S4",
+     "R4S6"
+    ],
+    "innocent_roles_flagged": [
+     "single_look",
+     "clock"
+    ],
+    "bystanders_flagged": [],
+    "false_causes": {
+     "innocent single_look": 1,
+     "innocent clock": 1,
+     "cheater, wrong type/time": 1
+    }
+   },
+   "temporal": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 3,
+    "true": 0,
+    "false": 3,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R4S2",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R5S6",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R5S1",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R4S4",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R4S5",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [
+     "R1S4",
+     "R4S6"
+    ],
+    "innocent_roles_flagged": [
+     "single_look",
+     "clock"
+    ],
+    "bystanders_flagged": [],
+    "false_causes": {
+     "innocent single_look": 1,
+     "innocent clock": 1,
+     "cheater, wrong type/time": 1
+    }
+   },
+   "procta": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 0,
+    "true": 0,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R4S2",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R5S6",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R5S1",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R4S4",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R4S5",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   }
+  },
+  "213": {
+   "frame": {
+    "chance_windows": 162,
+    "chance_hits": 125,
+    "alerts": 1426,
+    "true": 22,
+    "false": 1404,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R4S1",
+      "rounds": 1,
+      "caught": true,
+      "alerts": 1,
+      "delay": 18.47
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R5S4",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 10,
+      "delay": 1.74
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R5S1",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 7,
+      "delay": 1.53
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R4S4",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R4S2",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 4,
+      "delay": 0.29
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [
+     "R1S1",
+     "R2S2",
+     "R2S5",
+     "R3S2",
+     "R4S5",
+     "R5S5"
+    ],
+    "innocent_roles_flagged": [
+     "handover",
+     "single_look",
+     "hands_lap",
+     "calculator",
+     "clock",
+     "glance"
+    ],
+    "bystanders_flagged": [
+     "R1S2",
+     "R1S3",
+     "R1S4",
+     "R1S5",
+     "R1S6",
+     "R2S1",
+     "R2S3",
+     "R2S4",
+     "R2S6",
+     "R3S1",
+     "R3S3",
+     "R3S4",
+     "R3S5",
+     "R3S6",
+     "R4S6",
+     "R5S2",
+     "R5S3",
+     "R5S6"
+    ],
+    "false_causes": {
+     "cheater, wrong type/time": 182,
+     "bystander": 644,
+     "normal movement: head_on_hand": 134,
+     "innocent clock": 45,
+     "innocent hands_lap": 55,
+     "normal movement: stretch": 70,
+     "innocent glance": 33,
+     "normal movement: look_around": 37,
+     "innocent calculator": 25,
+     "normal movement: posture_shift": 21,
+     "innocent single_look": 55,
+     "normal movement: arrange_papers": 7,
+     "normal movement: touch_face": 25,
+     "normal movement: scratch_head": 13,
+     "normal movement: fix_clothes": 55,
+     "innocent handover": 3
+    }
+   },
+   "ahmad": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 1,
+    "true": 1,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R4S1",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R5S4",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R5S1",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R4S4",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R4S2",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 1,
+      "delay": 15.84
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   },
+   "temporal": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 0,
+    "true": 0,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R4S1",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R5S4",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R5S1",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R4S4",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R4S2",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   },
+   "procta": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 1,
+    "true": 1,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R4S1",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R5S4",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R5S1",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R4S4",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R4S2",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 1,
+      "delay": 15.52
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   }
+  },
+  "214": {
+   "frame": {
+    "chance_windows": 162,
+    "chance_hits": 125,
+    "alerts": 1396,
+    "true": 24,
+    "false": 1372,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R4S2",
+      "rounds": 1,
+      "caught": true,
+      "alerts": 9,
+      "delay": 0.07
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R5S2",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 1,
+      "delay": 17.16
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R4S1",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 9,
+      "delay": 2.29
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R5S6",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R5S3",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 5,
+      "delay": 0.42
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [
+     "R1S5",
+     "R1S6",
+     "R2S3",
+     "R2S6",
+     "R3S3",
+     "R3S6"
+    ],
+    "innocent_roles_flagged": [
+     "single_look",
+     "hands_lap",
+     "calculator",
+     "clock",
+     "handover",
+     "glance"
+    ],
+    "bystanders_flagged": [
+     "R1S1",
+     "R1S2",
+     "R1S3",
+     "R1S4",
+     "R2S1",
+     "R2S2",
+     "R2S4",
+     "R2S5",
+     "R3S1",
+     "R3S2",
+     "R3S4",
+     "R3S5",
+     "R4S3",
+     "R4S4",
+     "R4S5",
+     "R4S6",
+     "R5S1",
+     "R5S4"
+    ],
+    "false_causes": {
+     "normal movement: fix_clothes": 43,
+     "bystander": 708,
+     "innocent calculator": 48,
+     "normal movement: stretch": 37,
+     "innocent clock": 27,
+     "normal movement: head_on_hand": 107,
+     "innocent single_look": 82,
+     "innocent hands_lap": 51,
+     "normal movement: posture_shift": 16,
+     "normal movement: look_around": 20,
+     "innocent handover": 54,
+     "normal movement: touch_face": 20,
+     "cheater, wrong type/time": 115,
+     "innocent glance": 20,
+     "normal movement: arrange_papers": 6,
+     "normal movement: scratch_head": 18
+    }
+   },
+   "ahmad": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 1,
+    "true": 0,
+    "false": 1,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R4S2",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R5S2",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R4S1",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R5S6",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R5S3",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [
+     "R1S5"
+    ],
+    "innocent_roles_flagged": [
+     "single_look"
+    ],
+    "bystanders_flagged": [],
+    "false_causes": {
+     "innocent single_look": 1
+    }
+   },
+   "temporal": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 1,
+    "true": 0,
+    "false": 1,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R4S2",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R5S2",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R4S1",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R5S6",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R5S3",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [
+     "R1S5"
+    ],
+    "innocent_roles_flagged": [
+     "single_look"
+    ],
+    "bystanders_flagged": [],
+    "false_causes": {
+     "innocent single_look": 1
+    }
+   },
+   "procta": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 0,
+    "true": 0,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R4S2",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R5S2",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R4S1",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R5S6",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R5S3",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   }
+  },
+  "215": {
+   "frame": {
+    "chance_windows": 162,
+    "chance_hits": 103,
+    "alerts": 1306,
+    "true": 33,
+    "false": 1273,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R5S5",
+      "rounds": 1,
+      "caught": true,
+      "alerts": 2,
+      "delay": 14.78
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R4S6",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 31,
+      "delay": 0.08
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R4S3",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R4S5",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R5S4",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [
+     "R1S5",
+     "R1S6",
+     "R2S1",
+     "R2S2",
+     "R3S2",
+     "R5S1"
+    ],
+    "innocent_roles_flagged": [
+     "glance",
+     "handover",
+     "calculator",
+     "hands_lap",
+     "clock",
+     "single_look"
+    ],
+    "bystanders_flagged": [
+     "R1S1",
+     "R1S2",
+     "R1S3",
+     "R1S4",
+     "R2S3",
+     "R2S4",
+     "R2S5",
+     "R2S6",
+     "R3S1",
+     "R3S3",
+     "R3S4",
+     "R3S5",
+     "R3S6",
+     "R4S1",
+     "R4S2",
+     "R5S2",
+     "R5S3",
+     "R5S6"
+    ],
+    "false_causes": {
+     "bystander": 536,
+     "cheater, wrong type/time": 196,
+     "innocent glance": 77,
+     "innocent handover": 46,
+     "normal movement: touch_face": 47,
+     "normal movement: stretch": 32,
+     "innocent clock": 16,
+     "innocent hands_lap": 95,
+     "normal movement: head_on_hand": 111,
+     "innocent calculator": 31,
+     "normal movement: scratch_head": 28,
+     "innocent single_look": 6,
+     "normal movement: posture_shift": 8,
+     "normal movement: look_around": 8,
+     "normal movement: arrange_papers": 1,
+     "normal movement: fix_clothes": 35
+    }
+   },
+   "ahmad": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 0,
+    "true": 0,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R5S5",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R4S6",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R4S3",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R4S5",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R5S4",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   },
+   "temporal": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 0,
+    "true": 0,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R5S5",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R4S6",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R4S3",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R4S5",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R5S4",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   },
+   "procta": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 0,
+    "true": 0,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R5S5",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R4S6",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R4S3",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R4S5",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R5S4",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   }
+  },
+  "216": {
+   "frame": {
+    "chance_windows": 162,
+    "chance_hits": 119,
+    "alerts": 1431,
+    "true": 12,
+    "false": 1419,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R3S1",
+      "rounds": 1,
+      "caught": true,
+      "alerts": 1,
+      "delay": 11.53
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R2S6",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 6,
+      "delay": 19.82
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R5S5",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 2,
+      "delay": 3.8
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R1S2",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R1S6",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 3,
+      "delay": 0.29
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [
+     "R2S3",
+     "R2S4",
+     "R3S3",
+     "R4S1",
+     "R4S4",
+     "R5S6"
+    ],
+    "innocent_roles_flagged": [
+     "clock",
+     "handover",
+     "glance",
+     "calculator",
+     "single_look",
+     "hands_lap"
+    ],
+    "bystanders_flagged": [
+     "R1S1",
+     "R1S4",
+     "R1S5",
+     "R2S1",
+     "R2S2",
+     "R2S5",
+     "R3S2",
+     "R3S4",
+     "R3S5",
+     "R3S6",
+     "R4S2",
+     "R4S3",
+     "R4S5",
+     "R4S6",
+     "R5S1",
+     "R5S2",
+     "R5S3",
+     "R5S4"
+    ],
+    "false_causes": {
+     "innocent handover": 150,
+     "innocent clock": 36,
+     "bystander": 622,
+     "cheater, wrong type/time": 248,
+     "normal movement: touch_face": 67,
+     "normal movement: arrange_papers": 8,
+     "normal movement: fix_clothes": 65,
+     "innocent single_look": 60,
+     "innocent glance": 27,
+     "innocent calculator": 11,
+     "normal movement: head_on_hand": 50,
+     "normal movement: posture_shift": 25,
+     "normal movement: look_around": 17,
+     "innocent hands_lap": 7,
+     "normal movement: stretch": 24,
+     "normal movement: scratch_head": 2
+    }
+   },
+   "ahmad": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 0,
+    "true": 0,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R3S1",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R2S6",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R5S5",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R1S2",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R1S6",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   },
+   "temporal": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 0,
+    "true": 0,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R3S1",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R2S6",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R5S5",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R1S2",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R1S6",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   },
+   "procta": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 1,
+    "true": 1,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R3S1",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R2S6",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R5S5",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 1,
+      "delay": 4.5
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R1S2",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R1S6",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   }
+  },
+  "217": {
+   "frame": {
+    "chance_windows": 162,
+    "chance_hits": 118,
+    "alerts": 1399,
+    "true": 37,
+    "false": 1362,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R1S3",
+      "rounds": 1,
+      "caught": true,
+      "alerts": 5,
+      "delay": 0.11
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R4S5",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 11,
+      "delay": 0.38
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R3S6",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 4,
+      "delay": 24.58
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R4S1",
+      "rounds": 1,
+      "caught": true,
+      "alerts": 9,
+      "delay": 0.93
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R5S1",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 8,
+      "delay": 7.63
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [
+     "R1S1",
+     "R1S2",
+     "R1S6",
+     "R2S3",
+     "R3S4",
+     "R3S5"
+    ],
+    "innocent_roles_flagged": [
+     "single_look",
+     "clock",
+     "hands_lap",
+     "glance",
+     "calculator",
+     "handover"
+    ],
+    "bystanders_flagged": [
+     "R1S4",
+     "R1S5",
+     "R2S1",
+     "R2S2",
+     "R2S4",
+     "R2S5",
+     "R2S6",
+     "R3S1",
+     "R3S2",
+     "R3S3",
+     "R4S3",
+     "R4S4",
+     "R4S6",
+     "R5S2",
+     "R5S3",
+     "R5S4",
+     "R5S5",
+     "R5S6"
+    ],
+    "false_causes": {
+     "innocent glance": 36,
+     "bystander": 632,
+     "normal movement: look_around": 6,
+     "innocent handover": 51,
+     "cheater, wrong type/time": 123,
+     "innocent calculator": 46,
+     "normal movement: fix_clothes": 36,
+     "normal movement: stretch": 22,
+     "normal movement: head_on_hand": 123,
+     "innocent clock": 90,
+     "innocent single_look": 28,
+     "normal movement: touch_face": 49,
+     "normal movement: arrange_papers": 11,
+     "innocent hands_lap": 103,
+     "normal movement: posture_shift": 2,
+     "normal movement: scratch_head": 4
+    }
+   },
+   "ahmad": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 3,
+    "true": 1,
+    "false": 2,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R1S3",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R4S5",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R3S6",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 1,
+      "delay": 27.59
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R4S1",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R5S1",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [
+     "R3S5"
+    ],
+    "innocent_roles_flagged": [
+     "handover"
+    ],
+    "bystanders_flagged": [],
+    "false_causes": {
+     "innocent handover": 1,
+     "cheater, wrong type/time": 1
+    }
+   },
+   "temporal": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 1,
+    "true": 1,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R1S3",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R4S5",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R3S6",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 1,
+      "delay": 27.59
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R4S1",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R5S1",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   },
+   "procta": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 0,
+    "true": 0,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R1S3",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R4S5",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R3S6",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R4S1",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R5S1",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   }
+  },
+  "218": {
+   "frame": {
+    "chance_windows": 162,
+    "chance_hits": 120,
+    "alerts": 1319,
+    "true": 19,
+    "false": 1300,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R3S5",
+      "rounds": 1,
+      "caught": true,
+      "alerts": 6,
+      "delay": 4.13
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R3S3",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 8,
+      "delay": 17.06
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R1S4",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 5,
+      "delay": 0.26
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R5S4",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R2S5",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [
+     "R1S3",
+     "R1S5",
+     "R3S1",
+     "R3S2",
+     "R4S6",
+     "R5S2"
+    ],
+    "innocent_roles_flagged": [
+     "clock",
+     "handover",
+     "glance",
+     "single_look",
+     "calculator",
+     "hands_lap"
+    ],
+    "bystanders_flagged": [
+     "R1S1",
+     "R1S2",
+     "R1S6",
+     "R2S1",
+     "R2S2",
+     "R2S3",
+     "R2S4",
+     "R2S6",
+     "R3S4",
+     "R3S6",
+     "R4S1",
+     "R4S2",
+     "R4S3",
+     "R4S4",
+     "R4S5",
+     "R5S1",
+     "R5S3",
+     "R5S6"
+    ],
+    "false_causes": {
+     "bystander": 613,
+     "cheater, wrong type/time": 182,
+     "normal movement: arrange_papers": 11,
+     "innocent handover": 132,
+     "normal movement: scratch_head": 4,
+     "normal movement: stretch": 18,
+     "normal movement: look_around": 8,
+     "normal movement: touch_face": 40,
+     "innocent clock": 68,
+     "innocent calculator": 55,
+     "normal movement: head_on_hand": 89,
+     "normal movement: fix_clothes": 30,
+     "normal movement: posture_shift": 13,
+     "innocent glance": 4,
+     "innocent single_look": 16,
+     "innocent hands_lap": 17
+    }
+   },
+   "ahmad": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 4,
+    "true": 4,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R3S5",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R3S3",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R1S4",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 4,
+      "delay": 3.27
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R5S4",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R2S5",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   },
+   "temporal": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 1,
+    "true": 1,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R3S5",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R3S3",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R1S4",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 1,
+      "delay": 3.27
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R5S4",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R2S5",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   },
+   "procta": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 1,
+    "true": 1,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R3S5",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R3S3",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R1S4",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 1,
+      "delay": 18.25
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R5S4",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R2S5",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   }
+  },
+  "219": {
+   "frame": {
+    "chance_windows": 162,
+    "chance_hits": 119,
+    "alerts": 1256,
+    "true": 7,
+    "false": 1249,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R1S1",
+      "rounds": 1,
+      "caught": true,
+      "alerts": 4,
+      "delay": 6.91
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R4S2",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R1S5",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 3,
+      "delay": 3.89
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R4S3",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R5S6",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [
+     "R2S5",
+     "R3S3",
+     "R4S5",
+     "R4S6",
+     "R5S2",
+     "R5S4"
+    ],
+    "innocent_roles_flagged": [
+     "handover",
+     "hands_lap",
+     "clock",
+     "glance",
+     "single_look",
+     "calculator"
+    ],
+    "bystanders_flagged": [
+     "R1S2",
+     "R1S3",
+     "R1S4",
+     "R1S6",
+     "R2S1",
+     "R2S2",
+     "R2S3",
+     "R2S4",
+     "R2S6",
+     "R3S1",
+     "R3S2",
+     "R3S4",
+     "R3S5",
+     "R3S6",
+     "R4S1",
+     "R5S1",
+     "R5S3",
+     "R5S5"
+    ],
+    "false_causes": {
+     "bystander": 568,
+     "cheater, wrong type/time": 228,
+     "innocent clock": 49,
+     "innocent glance": 49,
+     "innocent handover": 76,
+     "normal movement: fix_clothes": 24,
+     "normal movement: look_around": 25,
+     "normal movement: scratch_head": 13,
+     "innocent calculator": 15,
+     "normal movement: head_on_hand": 20,
+     "normal movement: posture_shift": 3,
+     "normal movement: touch_face": 96,
+     "normal movement: stretch": 27,
+     "innocent single_look": 13,
+     "normal movement: arrange_papers": 13,
+     "innocent hands_lap": 30
+    }
+   },
+   "ahmad": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 2,
+    "true": 2,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R1S1",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R4S2",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R1S5",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 2,
+      "delay": 19.77
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R4S3",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R5S6",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   },
+   "temporal": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 1,
+    "true": 1,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R1S1",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R4S2",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R1S5",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 1,
+      "delay": 21.75
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R4S3",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R5S6",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   },
+   "procta": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 0,
+    "true": 0,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R1S1",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R4S2",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R1S5",
+      "rounds": 2,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R4S3",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R5S6",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   }
+  },
+  "220": {
+   "frame": {
+    "chance_windows": 162,
+    "chance_hits": 124,
+    "alerts": 1629,
+    "true": 54,
+    "false": 1575,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R2S2",
+      "rounds": 1,
+      "caught": true,
+      "alerts": 28,
+      "delay": 4.28
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R3S4",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 12,
+      "delay": 2.08
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R2S4",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 11,
+      "delay": 1.34
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R5S3",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R4S4",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 3,
+      "delay": 0.19
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [
+     "R1S2",
+     "R1S5",
+     "R2S3",
+     "R3S1",
+     "R3S3",
+     "R3S6"
+    ],
+    "innocent_roles_flagged": [
+     "handover",
+     "hands_lap",
+     "clock",
+     "calculator",
+     "single_look",
+     "glance"
+    ],
+    "bystanders_flagged": [
+     "R1S1",
+     "R1S3",
+     "R1S4",
+     "R1S6",
+     "R2S1",
+     "R2S5",
+     "R2S6",
+     "R3S2",
+     "R3S5",
+     "R4S1",
+     "R4S2",
+     "R4S3",
+     "R4S5",
+     "R4S6",
+     "R5S1",
+     "R5S4",
+     "R5S5",
+     "R5S6"
+    ],
+    "false_causes": {
+     "cheater, wrong type/time": 414,
+     "innocent single_look": 90,
+     "bystander": 523,
+     "innocent hands_lap": 66,
+     "innocent glance": 17,
+     "normal movement: fix_clothes": 56,
+     "innocent clock": 110,
+     "normal movement: head_on_hand": 93,
+     "normal movement: arrange_papers": 27,
+     "innocent calculator": 10,
+     "innocent handover": 40,
+     "normal movement: posture_shift": 17,
+     "normal movement: stretch": 62,
+     "normal movement: look_around": 16,
+     "normal movement: scratch_head": 9,
+     "normal movement: touch_face": 25
+    }
+   },
+   "ahmad": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 5,
+    "true": 2,
+    "false": 3,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R2S2",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R3S4",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R2S4",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 2,
+      "delay": 7.68
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R5S3",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R4S4",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [
+     "R3S3"
+    ],
+    "innocent_roles_flagged": [
+     "single_look"
+    ],
+    "bystanders_flagged": [],
+    "false_causes": {
+     "innocent single_look": 1,
+     "normal movement: stretch": 1,
+     "cheater, wrong type/time": 1
+    }
+   },
+   "temporal": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 3,
+    "true": 2,
+    "false": 1,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R2S2",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R3S4",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 1,
+      "delay": 19.94
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R2S4",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 1,
+      "delay": 4.35
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R5S3",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R4S4",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [
+     "R3S3"
+    ],
+    "innocent_roles_flagged": [
+     "single_look"
+    ],
+    "bystanders_flagged": [],
+    "false_causes": {
+     "innocent single_look": 1
+    }
+   },
+   "procta": {
+    "chance_windows": 162,
+    "chance_hits": 0,
+    "alerts": 2,
+    "true": 2,
+    "false": 0,
+    "incidents": [
+     {
+      "inc": 1,
+      "role": "phone_once",
+      "seat": "R2S2",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 2,
+      "role": "phone_repeat",
+      "seat": "R3S4",
+      "rounds": 3,
+      "caught": true,
+      "alerts": 1,
+      "delay": 19.94
+     },
+     {
+      "inc": 3,
+      "role": "head_repeat",
+      "seat": "R2S4",
+      "rounds": 2,
+      "caught": true,
+      "alerts": 1,
+      "delay": 7.36
+     },
+     {
+      "inc": 4,
+      "role": "paper_pass",
+      "seat": "R5S3",
+      "rounds": 1,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     },
+     {
+      "inc": 5,
+      "role": "peek_repeat",
+      "seat": "R4S4",
+      "rounds": 3,
+      "caught": false,
+      "alerts": 0,
+      "delay": null
+     }
+    ],
+    "innocents": 6,
+    "innocents_flagged": [],
+    "innocent_roles_flagged": [],
+    "bystanders_flagged": [],
+    "false_causes": {}
+   }
+  }
+ }
+}

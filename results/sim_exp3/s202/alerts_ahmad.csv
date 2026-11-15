@@ -1,0 +1,4 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R1S1,head_turned,55.07,53.09,0.75,1.0,6.500,-1.692,1.571,P3,OBSERVE pause: R1S2 (not confirmed before leaving)
+R1S1,head_turned,71.26,56.10,0.787,1.0,6.500,2.050,-3.142,walking,OVERVIEW look: R1S1 (not confirmed before leaving)
+R1S1,head_turned,74.27,72.29,0.877,1.0,6.500,2.050,-3.142,walking,OVERVIEW look: R1S1 (not confirmed before leaving)

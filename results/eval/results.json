@@ -222,5 +222,156 @@
     ]
    }
   }
+ },
+ "webots_sim_exp3": {
+  "B0 frame-level": {
+   "alerts": 28109,
+   "matched": 69,
+   "duplicates": 497,
+   "false": 27543,
+   "events": 100,
+   "detected": 69,
+   "lookalikes": 4844,
+   "lookalikes_flagged": 2009,
+   "precision": 0.002454729801842826,
+   "recall": 0.69,
+   "false_per_hour": 27543.0,
+   "duplicates_per_match": 7.202898550724638,
+   "delay_median_s": 1.5300000000000011,
+   "delay_p90_s": 17.080000000000002,
+   "false_by_tag": {
+    "other": 19488,
+    "everyday movement": 7639,
+    "hands in lap": 91,
+    "invigilator hand-over": 22,
+    "clock": 35,
+    "calculator": 236,
+    "single look": 22,
+    "short glance": 10
+   },
+   "hours": 1.0,
+   "ci95": {
+    "precision": [
+     0.0021897720002701333,
+     0.002742639602356466
+    ],
+    "recall": [
+     0.61,
+     0.77
+    ],
+    "false_per_hour": [
+     26652.975,
+     28502.075
+    ]
+   }
+  },
+  "Ahmad & Refik peek rule (published)": {
+   "alerts": 44,
+   "matched": 12,
+   "duplicates": 13,
+   "false": 19,
+   "events": 100,
+   "detected": 12,
+   "lookalikes": 4844,
+   "lookalikes_flagged": 15,
+   "precision": 0.2727272727272727,
+   "recall": 0.12,
+   "false_per_hour": 19.0,
+   "duplicates_per_match": 1.0833333333333333,
+   "delay_median_s": 13.380000000000003,
+   "delay_p90_s": 26.808000000000007,
+   "false_by_tag": {
+    "other": 8,
+    "single look": 5,
+    "everyday movement": 4,
+    "clock": 2
+   },
+   "hours": 1.0,
+   "ci95": {
+    "precision": [
+     0.17542763157894736,
+     0.3939393939393939
+    ],
+    "recall": [
+     0.07,
+     0.17
+    ],
+    "false_per_hour": [
+     11.0,
+     28.0
+    ]
+   }
+  },
+  "B1+B3 temporal + consolidation": {
+   "alerts": 29,
+   "matched": 12,
+   "duplicates": 0,
+   "false": 17,
+   "events": 100,
+   "detected": 12,
+   "lookalikes": 4844,
+   "lookalikes_flagged": 11,
+   "precision": 0.41379310344827586,
+   "recall": 0.12,
+   "false_per_hour": 17.0,
+   "duplicates_per_match": 0.0,
+   "delay_median_s": 14.974999999999994,
+   "delay_p90_s": 27.006000000000007,
+   "false_by_tag": {
+    "other": 6,
+    "clock": 3,
+    "single look": 5,
+    "invigilator hand-over": 3
+   },
+   "hours": 1.0,
+   "ci95": {
+    "precision": [
+     0.23809523809523808,
+     0.625
+    ],
+    "recall": [
+     0.06,
+     0.18
+    ],
+    "false_per_hour": [
+     8.0,
+     27.0
+    ]
+   }
+  },
+  "B3 full PROCTA (+ context)": {
+   "alerts": 18,
+   "matched": 15,
+   "duplicates": 0,
+   "false": 3,
+   "events": 100,
+   "detected": 15,
+   "lookalikes": 4844,
+   "lookalikes_flagged": 4,
+   "precision": 0.8333333333333334,
+   "recall": 0.15,
+   "false_per_hour": 3.0,
+   "duplicates_per_match": 0.0,
+   "delay_median_s": 15.519999999999996,
+   "delay_p90_s": 20.720000000000006,
+   "false_by_tag": {
+    "everyday movement": 3
+   },
+   "hours": 1.0,
+   "ci95": {
+    "precision": [
+     0.6153846153846154,
+     1.0
+    ],
+    "recall": [
+     0.08,
+     0.22
+    ],
+    "false_per_hour": [
+     0.0,
+     8.0
+    ]
+   }
+  }
  }
 }

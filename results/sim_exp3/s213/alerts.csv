@@ -1,0 +1,2 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R4S2,head_turned,84.77,70.24,0.734,1.0,4.404,2.050,-3.142,P2,RE-OBSERVE R4S2 -> P2

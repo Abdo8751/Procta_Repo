@@ -1,0 +1,77 @@
+{
+ "condition": "P",
+ "strategy": "multiview",
+ "looks": 7,
+ "distance_walked_m": 24.28,
+ "patrol_loops": 0,
+ "observation_seat_seconds_per_row": {
+  "1": 384.4,
+  "2": 370.3,
+  "3": 324.7,
+  "4": 289.3,
+  "5": 224.1
+ },
+ "time_in_state_s": {
+  "PATROL": 41.3,
+  "OVERVIEW": 92.9,
+  "OBSERVE": 34.0,
+  "RE-OBSERVE": 10.2,
+  "CONFIRMED": 1.5
+ },
+ "dwell_extensions": 2,
+ "pauses": 6,
+ "reobservations": [
+  {
+   "seat": "R1S6",
+   "key": [
+    "R1S6",
+    "hands_below_desk"
+   ],
+   "point": "W1_6",
+   "reason": "not confirmed before leaving",
+   "t_start": 154.656,
+   "t_arrived": null,
+   "from": "from the overview",
+   "outcome": "confirmed",
+   "t_end": 164.8,
+   "duration": 10.2
+  }
+ ],
+ "reobservations_confirmed": 1,
+ "blocked_aisles": [],
+ "blocked_recoveries": 0,
+ "alerts": 2,
+ "viewpoint_moves": [
+  {
+   "t": 18.3,
+   "from": "P4",
+   "to": "P4"
+  },
+  {
+   "t": 50.6,
+   "from": "P3",
+   "to": "P3"
+  },
+  {
+   "t": 82.6,
+   "from": "P4",
+   "to": "P4"
+  },
+  {
+   "t": 107.6,
+   "from": "P0",
+   "to": "P0"
+  },
+  {
+   "t": 130.6,
+   "from": "P4",
+   "to": "P4"
+  }
+ ],
+ "alerts_per_rule": {
+  "procta": 2,
+  "temporal": 1,
+  "frame": 1473,
+  "ahmad": 3
+ }
+}

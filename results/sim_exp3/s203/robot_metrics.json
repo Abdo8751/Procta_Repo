@@ -1,0 +1,82 @@
+{
+ "condition": "P",
+ "strategy": "multiview",
+ "looks": 9,
+ "distance_walked_m": 40.59,
+ "patrol_loops": 0,
+ "observation_seat_seconds_per_row": {
+  "1": 314.3,
+  "2": 349.2,
+  "3": 339.5,
+  "4": 311.9,
+  "5": 283.3
+ },
+ "time_in_state_s": {
+  "PATROL": 37.7,
+  "OVERVIEW": 84.4,
+  "RE-OBSERVE": 39.6,
+  "REJECTED": 3.0,
+  "OBSERVE": 15.1
+ },
+ "dwell_extensions": 0,
+ "pauses": 3,
+ "reobservations": [
+  {
+   "seat": "R4S1",
+   "key": [
+    "R4S1",
+    "hands_below_desk"
+   ],
+   "point": "W4_1",
+   "reason": "far seat",
+   "t_start": 105.824,
+   "t_arrived": 119.072,
+   "from": "from the overview",
+   "outcome": "rejected",
+   "t_end": 124.1,
+   "duration": 18.3
+  },
+  {
+   "seat": "R2S6",
+   "key": [
+    "R2S6",
+    "hands_below_desk"
+   ],
+   "point": "W2_6",
+   "reason": "far seat",
+   "t_start": 149.568,
+   "t_arrived": 165.92000000000002,
+   "from": "P0",
+   "outcome": "rejected",
+   "t_end": 170.9,
+   "duration": 21.4
+  }
+ ],
+ "reobservations_confirmed": 0,
+ "blocked_aisles": [],
+ "blocked_recoveries": 0,
+ "alerts": 0,
+ "viewpoint_moves": [
+  {
+   "t": 12.5,
+   "from": "P3",
+   "to": "P3"
+  },
+  {
+   "t": 62.5,
+   "from": "P4",
+   "to": "P4"
+  },
+  {
+   "t": 87.5,
+   "from": "P3",
+   "to": "P3"
+  }
+ ],
+ "alerts_per_rule": {
+  "procta": 0,
+  "temporal": 2,
+  "frame": 1354,
+  "ahmad": 3
+ }
+}

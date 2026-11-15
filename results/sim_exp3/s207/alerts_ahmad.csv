@@ -1,0 +1,4 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R3S5,head_turned,37.54,24.93,0.809,1.0,6.500,-2.050,-3.142,walking,OVERVIEW sweeping the hall from P4
+R3S5,head_turned,40.54,38.56,0.813,1.0,6.500,-2.050,-3.142,walking,OVERVIEW look: R3S5 (not confirmed before leaving)
+R2S6,head_turned,53.02,46.37,0.829,1.0,6.500,-2.050,-3.142,walking,OVERVIEW watching R3S5 (head turned once)

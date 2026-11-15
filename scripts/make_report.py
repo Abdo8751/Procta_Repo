@@ -1,0 +1,323 @@
+"""Progress report for the supervisor: one self-contained HTML file with every result, the datasets (with images),
+what was taken from the studies, the gap, the limits and the direction.
+
+  python scripts/make_report.py        ->  results/report/PROCTA_report.html
+
+Images of the datasets are read from results/report/img/ (extracted once from the datasets) and embedded; the
+report shows real people from the public datasets and our own recording, so it stays local (results/ is not in git).
+"""
+
+import base64
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "results/report"
+IMG = OUT / "img"
+
+
+def img(name, alt, w=None):
+    p = IMG / name
+    if not p.exists():
+        return ""
+    b = base64.b64encode(p.read_bytes()).decode()
+    style = f' style="max-width:{w}px"' if w else ""
+    return f'<img src="data:image/jpeg;base64,{b}" alt="{alt}"{style}>'
+
+
+def fig(name, cap, alt=None):
+    return f'<figure>{img(name, alt or cap)}<figcaption>{cap}</figcaption></figure>'
+
+
+def table(head, rows, cls="", hl=None, hl_row=None):
+    """hl: index of the column to highlight (PROCTA); hl_row: index of the row to highlight."""
+    th = "".join(f'<th{" class=hl" if i == hl else ""}>{h}</th>' for i, h in enumerate(head))
+    trs = "".join(f'<tr{" class=hl" if j == hl_row else ""}>' + "".join(
+        f'<td{" class=hl" if i == hl else ""}>{c}</td>' for i, c in enumerate(r)) + "</tr>" for j, r in enumerate(rows))
+    return f'<div class="tw"><table class="{cls}"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
+
+
+def pct(a, b):
+    return f"{a}/{b} ({100 * a / b:.0f} %)"
+
+
+def main():
+    s3 = json.loads((ROOT / "results/sim_exp3/summary.json").read_text(encoding="utf-8"))
+    o3 = s3["overall"]
+    ev = json.loads((ROOT / "results/eval/results.json").read_text(encoding="utf-8"))
+    e3 = ev["webots_sim_exp3"]
+    e1, e2 = ev["webots_sim_exp"], ev["webots_sim_exp_v2"]
+    hus = ev.get("hussein_test") or json.loads((ROOT / "results/eval/hussein/results.json").read_text())["hussein_test"]
+    rules = [("frame", "Frame-level (basic detector)"), ("ahmad", "Ahmad &amp; Refik rule (published)"),
+             ("temporal", "Temporal only"), ("procta", "<b>PROCTA</b>")]
+    ekey = {"frame": "B0 frame-level", "ahmad": "Ahmad & Refik peek rule (published)",
+            "temporal": "B1+B3 temporal + consolidation", "procta": "B3 full PROCTA (+ context)"}
+
+    def r3(rule):
+        a, e = o3[rule], e3[ekey[rule]]
+        return [dict(rules)[rule], pct(a["caught"], a["incidents"]), f'{a["caught_ci95"][0] * 100:.0f}-{a["caught_ci95"][1] * 100:.0f} %',
+                f'{a["false_per_exam"]:,.1f}', f'{e["false_per_hour"]:,.0f}', f'{a["innocents_flagged"]}/{a["innocents"]}',
+                f'{e["precision"]:.2f}', f'{e["duplicates_per_match"]:.2f}', f'{e["delay_median_s"]:.1f} s']
+
+    sim3 = table(["Rule", "Cheaters caught", "95 % CI", "False alerts / exam", "False alerts / hour",
+                  "Innocent look-alike students flagged", "Event precision", "Duplicates per caught event",
+                  "Median delay"], [r3(r) for r, _ in rules], "num", hl_row=3)
+    roles = [("phone_once", "Phone in the lap, once"), ("phone_repeat", "Phone in the lap, 3 times"),
+             ("head_repeat", "Head turn, 2 times (5-9 s)"), ("peek_repeat", "Short peeks, 3 times (1-2.5 s)"),
+             ("paper_pass", "Paper pass")]
+    per_role = table(["Cheating behaviour (20 each)"] + [n for _, n in rules],
+                     [[n] + [f'{o3[r]["per_role"][k]["caught"]}' for r, _ in rules] for k, n in roles], "num", hl=4)
+    inno = [("calculator", "Calculator"), ("hands_lap", "Hands in the lap"), ("single_look", "One look at a neighbour"),
+            ("clock", "Looking at the clock"), ("glance", "Short glance"), ("handover", "Hand-in to the invigilator")]
+    per_inno = table(["Innocent behaviour (25 students each)"] + [n for _, n in rules],
+                     [[n] + [str(o3[r]["innocent_roles_flagged"].get(k, 0)) for r, _ in rules] for k, n in inno], "num", hl=4)
+    mv = ["arrange_papers", "fix_clothes", "head_on_hand", "look_around", "posture_shift", "scratch_head", "stretch",
+          "touch_face"]
+    mv_rows = [[k.replace("_", " ")] + [f'{o3[r]["false_causes"].get("normal movement: " + k, 0):,}' for r, _ in rules]
+               for k in mv]
+    movements = table(["Everyday movement"] + [n for _, n in rules], mv_rows, "num", hl=4)
+    earlier = table(["Simulation run", "Rule", "Cheaters caught", "False alerts / hour", "Event precision"], [
+        ["v1: 20 exams, 120 s, desks with front panels", "Frame-level", "61/80 (76 %)", f'{e1["B0 frame-level"]["false_per_hour"]:,.0f}', "0.00"],
+        ["", "<b>PROCTA</b>", "21/80 (26 %)", f'{e1["B3 full PROCTA (+ context)"]["false_per_hour"]:.1f}', "1.00"],
+        ["v2: same exams, open desks", "Frame-level", "61/80 (76 %)", f'{e2["B0 frame-level"]["false_per_hour"]:,.0f}', "0.00"],
+        ["", "<b>PROCTA</b>", "19/80 (24 %)", f'{e2["B3 full PROCTA (+ context)"]["false_per_hour"]:.1f}', "0.95"]], "num n2")
+
+    # Hussein (real classroom)
+    hb, hp = hus["B0 frame-level"], hus["temporal, robot-experiment settings"]
+    hus_t = table(["Rule (test students 5-8, 18 clips)", "Alerts", "Correct", "Duplicates", "False",
+                   "False on clips with nothing to flag", "Event precision", "Event recall"], [
+        ["Frame-level (basic detector)", hb["alerts"], hb["matched"], hb["duplicates"], hb["false"], "20",
+         f'{hb["precision"]:.2f}', f'{hb["recall"]:.2f} ({hb["detected"]}/{hb["events"]})'],
+        ["<b>Temporal rule</b> (robot settings)", hp["alerts"], hp["matched"], hp["duplicates"], hp["false"], "<b>0</b>",
+         f'<b>{hp["precision"]:.2f}</b>', f'{hp["recall"]:.2f} ({hp["detected"]}/{hp["events"]})']], "num", hl_row=1)
+    cm = json.loads((ROOT / "results/eval/hussein/confusion.json").read_text(encoding="utf-8"))
+    cols = ["phone", "exchange", "head turn", "no alert"]
+    tr = [("phone", "Phone (8)"), ("exchange", "Exchange (4)"), ("looking", "Looking at neighbour (4)"),
+          ("cheat sheet", "Cheat sheet (4)"), ("normal", "Normal (16)")]
+
+    def cmat(key):
+        m = cm[key]
+        return table(["True \\ reported"] + cols, [[lab] + [str(m.get(f"{t}|{c}", 0)) for c in cols] for t, lab in tr],
+                     "num cm")
+    cm_frame, cm_temp = cmat("test/frame"), cmat("test/improved_exp")
+    cm_mend = table(["True \\ reported", "Turned", "Not turned"], [
+        ["Head turned sideways (6,357 frames)", "5,739", "618"],
+        ["Facing the screen, up or down (8,691)", "0", "8,691"]], "num cm")
+    f3, p3 = o3["frame"], o3["procta"]
+    cm_sim = table(["True \\ reported", "Frame-level: alert", "Frame-level: none", "PROCTA: alert", "PROCTA: none"], [
+        ["Cheater (100)", f3["caught"], 100 - f3["caught"], p3["caught"], 100 - p3["caught"]],
+        ["Innocent look-alike (150)", f3["innocents_flagged"], 150 - f3["innocents_flagged"], p3["innocents_flagged"],
+         150 - p3["innocents_flagged"]],
+        ["Only writing + everyday movements (per exam)", f'{f3["bystanders_flagged_per_exam"]:.1f}', "-",
+         f'{p3["bystanders_flagged_per_exam"]:.1f}', "-"]], "num cm")
+
+    studies = table(["Study", "What it gave us", "What we used or changed"], [
+        ["Ahmad &amp; Refik 2022 (Nao robot invigilator)", "3 peeks of 1 s before a warning; 12-19 % of students tried to cheat; 3 wrong warnings in 26 sessions",
+         "Short-peek cheater added; their rule scored as a published baseline; 13-17 % cheating students kept; per-student head calibration planned"],
+        ["Mubin et al. 2020 (passive Nao, 4 students)", "Looking at a neighbour: 0.24 % of the time (~2.6 s); copying &le; 17 %; a static robot can watch only a few students",
+         "Peeks made short; walking robot justified; two-annotator labelling adopted for our own recordings"],
+        ["Atoum et al. (OEP, online exams)", "5 s time window works best; 12 false alarms / h at 80 % instance recall; human proctors 20-54 / h; cheating instances ~13 s",
+         "Temporal confirmation supported; false alerts per hour as the main metric; published reference point"],
+        ["Cheatomaly 2026 (real classrooms)", "Phones and under-table material are 64 % of cases; errors from posture changes, handling objects, lighting; context is the open problem",
+         "Phone hidden in the lap kept as main case; everyday-movement look-alikes added; dim-light condition kept"],
+        ["Keerthana et al. 2026 (online)", "Per-frame YOLOv8n phone + head-angle rule; false positives from reading movements (61 %) and calculators (16 %)",
+         "Our frame-level baseline = this published design; calculator and desk-object look-alikes kept"],
+        ["Haider et al. 2025 (exam hall)", "YOLOv8n-pose head direction + duration; false positives from yawning, scratching, glancing",
+         "Same head-direction approach supported; scratching and face-touching added as movements"],
+        ["Systematic reviews (Nigam 2021; Malhotra &amp; Chhabra 2026)", "Human in the loop; 20 % of studies report no standard metrics, 30 % not reproducible",
+         "Human reviews every alert; fixed tuning / test split, event metrics, scripts in the repository"],
+        ["Hussein et al. 2022 dataset", "Real classroom clips: phone, exchange, looking, cheat sheet, normal", "Tested PROCTA; head-turn threshold must be set per viewpoint"],
+        ["Mendeley online-exam dataset", "15,048 labelled frames of head poses", "Tested the head-direction signal (precision 1.00, recall 0.90)"]])
+
+    gap = table(["", "Robot studies (Ahmad, Mubin)", "Vision systems (OEP, Cheatomaly, Keerthana, Haider)", "PROCTA"], [
+        ["Detects behaviour automatically", "partly / no", "yes", "yes"],
+        ["Measures detection accuracy", "no", "frame or clip accuracy", "event precision, recall, false alerts per hour, duplicates, delay"],
+        ["Handles allowed look-alikes", "no", "no (named as the main error source)", "yes: calculator, desk objects, clock, invigilator, single look"],
+        ["Time and repetition", "count of peeks", "per frame, or a window (OEP)", "confirmation, repeat rules, one alert per student"],
+        ["Observer", "static robot, 2-4 students", "fixed camera, often 1 student", "walking robot, 30 students"]])
+
+    css = CSS
+    html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROCTA Progress Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>{css}</style></head><body><main>
+
+<header class="top">
+<p class="eyebrow">Bachelor thesis &middot; supervisor: Prof. Slim Abdennadher &middot; November 2026</p>
+<h1>PROCTA: reliable alerts from a robot invigilator</h1>
+<p class="lead">Temporal and contextual analysis removes almost all false alerts on every dataset tested, from real classroom
+video to 100 simulated cheaters among realistic, fidgeting students. Recall is the open problem, and the measurements show why:
+most missed cheaters were never or only briefly seen.</p>
+</header>
+
+<section class="tiles">
+<div class="tile"><span class="k">False alerts per simulated exam</span><span class="v">1,380 <i>&rarr;</i> 0.1</span><span class="s">frame-level vs PROCTA, 20 exams</span></div>
+<div class="tile"><span class="k">Innocent look-alike students flagged</span><span class="v">149 <i>&rarr;</i> 2</span><span class="s">of 150, same frames</span></div>
+<div class="tile"><span class="k">False alerts on real classroom clips with nothing to flag</span><span class="v">20 <i>&rarr;</i> 0</span><span class="s">Hussein dataset, test students</span></div>
+<div class="tile"><span class="k">Alerts on our own exam recording</span><span class="v">908 <i>&rarr;</i> 26</span><span class="s">Test_1, 4.5 min, 6 students</span></div>
+</section>
+
+<section><h2>1. Question and contribution</h2>
+<p><b>Research question.</b> Can temporal and contextual analysis improve the reliable detection of predefined exam-room events
+(phone use, passing material, looking at a neighbour) compared with simple frame-level detection?</p>
+<p><b>Contribution.</b> Not a new detector: a verification layer on top of a standard detector (YOLOv8 + pose), on a walking
+humanoid robot. It turns noisy frame detections into few alerts that a human invigilator reviews. The same frames always go to
+every rule, so the comparison isolates the rule.</p>
+<div class="rules">
+<div><h3>Frame-level (basic detector)</h3><p>An alert whenever one frame shows the behaviour. This is what published systems do.</p></div>
+<div><h3>Ahmad &amp; Refik rule</h3><p>Published robot-invigilator rule: every second of looking at a neighbour is a peek; 3 peeks give a warning.</p></div>
+<div><h3>Temporal only</h3><p>The behaviour must last (phone 1.5 s, paper 1 s, head turn 3 s, seen in &ge; 60 % of frames); one alert per student.</p></div>
+<div class="pc"><h3>PROCTA</h3><p>Temporal + exam context (calculator, desk objects, clock, invigilator hand-in are allowed); a head turn alerts when repeated (2 turns in 60 s, or 3 short looks in 30 s).</p></div>
+</div></section>
+
+<section><h2>2. Datasets tested</h2>
+<div class="ds"><h3>Real classroom: Hussein et al. (2022)</h3>
+<p class="meta">37 clips, 5-14 s, 1080p, camera ~3 m in front of two students &middot; classes: phone, passing papers, looking at a neighbour, cheat sheet, normal &middot; split by student: tuned on 1-4, tested on 5-8</p>
+<div class="grid g5">{fig("h_phone.jpg", "Phone")}{fig("h_exchange.jpg", "Passing papers")}{fig("h_looking.jpg", "Looking at a neighbour")}{fig("h_sheet.jpg", "Cheat sheet")}{fig("h_normal.jpg", "Normal")}</div>
+<div class="wide">{fig("h_explainer.jpg", "PROCTA on clip v_c3_s7: pose, head angle, and per student the label, the raw signal, frame-level alerts (orange, 4) and the temporal alert (blue, 1).")}</div></div>
+
+<div class="ds"><h3>Online exam head poses: Mendeley Cheating Scenario dataset</h3>
+<p class="meta">60 clips, 15,048 labelled frames, 3 people &middot; 5 head directions &middot; tests the head-direction signal only</p>
+<div class="grid g5">{fig("m_screen.jpg", "Facing the screen")}{fig("m_up.jpg", "Head up")}{fig("m_down.jpg", "Head down")}{fig("m_side_a.jpg", "Turned (side A)")}{fig("m_side_b.jpg", "Turned (side B)")}</div></div>
+
+<div class="ds"><h3>Our own recording: Test_1</h3>
+<p class="meta">4.5 min, 6 students, phone camera at the front, calculators and pencil cases on the desks &middot; not labelled yet</p>
+<div class="one">{fig("t1.jpg", "Test_1")}</div></div>
+
+<div class="ds"><h3>Simulated exam hall (Webots), experiment v3</h3>
+<p class="meta">20 test exams of 180 s, 30 students &middot; per exam 5 cheaters and 6 innocent look-alike students &middot; every student also makes everyday movements (~4 per exam each) &middot; settings fixed on 4 separate tuning exams</p>
+<div class="grid g2">{fig("sim_movements.jpg", "Everyday movements: resting the head on a hand, touching the face, arranging papers, stretching, a short peek, a glance")}{fig("sim_demo.jpg", "Demo exam: robot camera with PROCTA's decisions, the 3D view, the map and every scripted event")}</div></div>
+</section>
+
+<section><h2>3. Results</h2>
+<h3>3.1 Simulation v3: realistic students, robot changing viewpoints (100 cheaters, 150 innocent students)</h3>
+{sim3}
+<p class="note">All four rules saw exactly the same frames. Frame-level "catches" 69 % mostly by chance: it gave an honest, writing
+student a phone alert in 72 % of all 20-second windows.</p>
+<div class="two"><div><h4>Caught per behaviour</h4>{per_role}</div><div><h4>Innocent students flagged</h4>{per_inno}</div></div>
+<h4>False alerts caused by everyday movements</h4>{movements}
+<p class="note">Everyday movements alone gave frame-level about 5,100 false alerts over 20 exams; PROCTA one.</p>
+<h4>Why PROCTA missed cheaters (85 of 100)</h4>
+<div class="bars">
+<div class="bar"><span>Never detected (robot looking elsewhere; phone hidden)</span><b style="--w:49%">42</b></div>
+<div class="bar"><span>Detected less than 30 % of the time</span><b style="--w:40%">34</b></div>
+<div class="bar"><span>Detected, but not confirmed</span><b style="--w:11%">9</b></div>
+</div>
+<p class="note">All 20 paper passes were never detected (2.5-5 s; a simulation limitation). Compared with the earlier runs, the
+everyday movements and the faster robot rotation make the hall harder to watch: recall fell from 26 % to 15 %, false alerts stayed near zero.</p>
+<h4>Earlier simulation runs</h4>{earlier}
+
+<h3>3.2 Real classroom (Hussein et al.)</h3>{hus_t}
+<div class="two"><div><h4>Confusion matrix, frame-level (students)</h4>{cm_frame}</div><div><h4>Confusion matrix, temporal rule</h4>{cm_temp}</div></div>
+<p class="note">The temporal rule stops flagging cheat-sheet and normal students (5 wrongly reported &rarr; 1) and keeps 3 of 4 looks,
+but loses most phones: YOLOv8n sees a phone held low at 3 m in too few frames. Clips show one behaviour each, so PROCTA's repeat
+rule cannot fire; 2.9 min of test footage, so the numbers are indicative.</p>
+
+<div class="two">
+<div><h3>3.3 Head direction (Mendeley), per frame</h3>{cm_mend}<p class="note">Precision 1.00, recall 0.90, accuracy 0.96. Looking up or down was never taken for a sideways turn.</p></div>
+<div><h3>3.4 Simulation v3, per student</h3>{cm_sim}<p class="note">Same frames for both rules.</p></div>
+</div>
+<h3>3.5 Test_1 (own recording)</h3>
+<p>Frame-level 908 alerts (201 per minute); PROCTA 26 (5.8 per minute). 13 alerts checked by eye: 4 correct, 3 detector errors
+(pencil cases, a calculator), 3 likely wrong exchanges from overlapping rows. Labels with two annotators are the next step.</p>
+</section>
+
+<section><h2>4. What was used from the studies</h2>{studies}</section>
+<section><h2>5. Closest methods and the gap</h2>{gap}
+<p class="callout"><b>Gap.</b> Robot-invigilator studies ask whether a robot deters cheating, never how reliably it detects it.
+Vision systems report frame or clip accuracy and do not handle allowed look-alikes. Cheatomaly and the OEP authors name context as
+the open problem. PROCTA adds temporal and contextual reasoning on a walking robot, measured in what an invigilator experiences:
+alerts per hour, missed events, duplicates and delay.</p></section>
+
+<section><h2>6. Limitations</h2><ul>
+<li><b>Coverage.</b> One robot for 30 students: 76 of 85 PROCTA misses in v3 were never or only briefly detected.</li>
+<li><b>Simulated detector.</b> The simulation tests the rules and the robot; its detector is a noise model, and the confusion rates of everyday movements are assumptions.</li>
+<li><b>Real data is small.</b> 2.9 min of classroom test footage; Test_1 unlabelled; the phone detector flickers at 3 m.</li>
+<li><b>Not covered.</b> Talking (no audio), cheat sheets, and paper passes in the simulation (never seen).</li>
+<li><b>Exam length.</b> Simulated exams last 3 min; real exams 1-2 h.</li></ul></section>
+
+<section><h2>7. Direction</h2><ol>
+<li><b>Stronger phone detector</b> (YOLO-World + CLIP, better on Test_1) on the classroom clips; same protocol, no training.</li>
+<li><b>Coverage:</b> a second fixed camera or a better patrol plan, since most misses were never seen.</li>
+<li><b>Per-student head calibration</b> (as Ahmad &amp; Refik), so thresholds carry over between rooms.</li>
+<li><b>Label Test_1</b> with two annotators and report agreement (Cohen's &kappa;).</li>
+<li><b>External data:</b> OEP (public) for false alerts per hour on long sessions; Cheatomaly requested.</li>
+<li><b>Staged mock exams:</b> 4-6 students, 30-40 min, scripted cheating and look-alikes, &ge; 2 h of normal footage.</li></ol></section>
+
+<footer><p>Sources: Ahmad &amp; Refik (2022) Front. Robot. AI 9:908013 &middot; Mubin et al. (2020) AI &amp; Society 35:981-989 &middot;
+Atoum et al., Automated Online Exam Proctoring, IEEE Trans. Multimedia &middot; Alaoui Mrani et al. (2026) Front. Big Data 9:1817120 &middot;
+Keerthana et al. (2026) IJCOPE 2(4) &middot; Haider et al. (2025) Automation 6:82 &middot; Nigam et al. (2021) Educ. Inf. Technol. 26 &middot;
+Malhotra &amp; Chhabra (2026) Discover Education 5:207 &middot; Hussein et al. (2022) Data 7:122 &middot; Cheating Scenario Dataset in Online Exam (Mendeley Data).
+Full tables: docs/external_evidence.md, docs/experiment.md, results/sim_exp3/summary.md.</p></footer>
+</main></body></html>"""
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "PROCTA_report.html").write_text(html, encoding="utf-8")
+    print(f"-> {OUT / 'PROCTA_report.html'} ({(OUT / 'PROCTA_report.html').stat().st_size / 1e6:.1f} MB)")
+
+
+CSS = """
+:root{--bg:#f6f7f9;--paper:#ffffff;--ink:#17202b;--muted:#5b6675;--line:#e1e5ea;--accent:#1d5fa8;--accent-soft:#e8f0fa;
+--good:#1f7a45;--warn:#b25b00;--font:'Inter',system-ui,'Segoe UI',sans-serif;--head:'Space Grotesk','Inter',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#11151b;--paper:#181e26;--ink:#e6eaf0;--muted:#9aa5b4;--line:#2a323d;
+--accent:#7fb2ee;--accent-soft:#1d2a3a;--good:#5cc98a;--warn:#f0a35a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--font)}
+main{max-width:1060px;margin:0 auto;padding:40px max(20px,4vw) 64px}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.25;text-wrap:balance;margin:0}
+h1{font-size:34px;font-weight:600;margin:6px 0 14px}
+h2{font-size:23px;font-weight:600;margin:0 0 18px;padding-top:6px}
+h3{font-size:17px;font-weight:600;margin:28px 0 10px}
+h4{font-size:14px;font-weight:600;margin:22px 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+p{margin:0 0 12px;max-width:78ch}
+section{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:28px 30px;margin:22px 0}
+.top{padding:8px 2px 4px}
+.eyebrow{color:var(--muted);font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.lead{font-size:17px;color:var(--ink);max-width:72ch}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;background:none;border:0;padding:0}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.tile .k{font-size:12.5px;color:var(--muted);line-height:1.35}
+.tile .v{font-family:var(--head);font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--accent)}
+.tile .v i{font-style:normal;color:var(--muted);font-size:20px;padding:0 2px}
+.tile .s{font-size:12px;color:var(--muted)}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.rules>div{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.rules h3{margin:0 0 6px;font-size:15px}
+.rules p{font-size:13.5px;color:var(--muted);margin:0}
+.rules .pc{border-color:var(--accent);background:var(--accent-soft)}
+.ds{padding:6px 0 18px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.ds:last-child{border-bottom:0}
+.ds h3{margin-top:14px}
+.meta{font-size:13.5px;color:var(--muted)}
+.grid{display:grid;gap:12px;margin-top:10px}
+.g5{grid-template-columns:repeat(5,1fr)}.g2{grid-template-columns:1fr 1fr}
+figure{margin:0}
+figure img{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--line)}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.4}
+.wide{margin-top:14px}.one{max-width:620px;margin-top:10px}
+.tw{overflow-x:auto;margin:6px 0 4px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600;background:var(--bg)}
+table.num td{font-variant-numeric:tabular-nums;white-space:nowrap}
+table.num td:first-child{white-space:normal;min-width:10em}
+table.n2 td:nth-child(2),table.n2 th:nth-child(2){text-align:left!important}
+tr.hl td{background:var(--accent-soft);font-weight:600}
+table.num td:not(:first-child),table.num th:not(:first-child){text-align:right}
+table.cm td:not(:first-child){text-align:center}table.cm th:not(:first-child){text-align:center}
+tbody tr:last-child td{border-bottom:0}
+td.hl,th.hl{background:var(--accent-soft)}
+.note{font-size:13.5px;color:var(--muted);margin-top:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.two>div{min-width:0}
+.bars{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:12px;align-items:center;font-size:13.5px}
+.bar b{display:block;width:var(--w);min-width:28px;background:var(--accent);color:#fff;border-radius:4px;padding:3px 8px;font-variant-numeric:tabular-nums}
+.callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 6px 6px 0;max-width:none;margin-top:16px}
+ul,ol{margin:0;padding-left:22px}li{margin:6px 0;max-width:80ch}
+footer{font-size:12.5px;color:var(--muted);padding:6px 4px}
+@media (max-width:820px){.tiles,.rules{grid-template-columns:1fr 1fr}.g5{grid-template-columns:repeat(3,1fr)}.two,.g2{grid-template-columns:1fr}.bar{grid-template-columns:1fr}}
+@media print{body{background:#fff}section{break-inside:avoid-page}}
+"""
+
+if __name__ == "__main__":
+    main()

@@ -38,7 +38,10 @@ def webots_manifest(exp_dir, out):
         scn = next(d.glob("scenario_*.json"), None)
         dur = json.loads(scn.read_text(encoding="utf-8")).get("duration", 120) if scn else 120
         lab = write_labels(out / "labels" / name / f"{d.name}.csv", procta_gt.read(gts[0]))
-        for rule, cfg in WEBOTS_CONFIGS.items():
+        rules = dict(WEBOTS_CONFIGS)
+        if (d / "alerts_ahmad.csv").exists():
+            rules = {"frame": rules["frame"], "ahmad": "Ahmad & Refik peek rule (published)", **{k: v for k, v in rules.items() if k != "frame"}}
+        for rule, cfg in rules.items():
             rows.append({"dataset": name, "session": d.name, "config": cfg, "labels": str(lab),
                          "alerts": str(d / f"alerts_{rule}.csv"), "duration_s": dur})
     return rows

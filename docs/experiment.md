@@ -171,3 +171,32 @@ would mix tuning and testing.
 * The robot walks kinematically at 0.9 m/s. A real G1 would add walking dynamics and localisation error.
 * 20 exams with 80 cheaters give wide intervals (± about 10 percentage points).
 * Settings were frozen on only 4 tuning exams.
+
+## 9. Experiment v3: realistic students, robot changing viewpoints, a published baseline (Nov 2026)
+
+What changed, each grounded in the literature review (docs/external_evidence.md):
+
+| Change | Why |
+|---|---|
+| 180 s exams | longer than v1/v2, still fast to run |
+| Every student moves: small continuous head and body motion, plus about 4 everyday movements per exam (stretching, fixing clothes, touching the face, scratching the head, resting the head on a hand, shifting posture, arranging papers, looking around) | students were "too robotic"; these are the false-positive sources named by Cheatomaly, Keerthana et al. and Haider et al. |
+| The detector is confused by them: a hand at the face is sometimes reported as a phone (15 % of frames) or a turned head (10 %); an arm over the head disturbs the head direction (20 %) | real detectors behave like this (Keerthana et al.: 23 % of false positives from hands at the face; Hussein clips: head on a hand read as turned) |
+| A fifth cheater: three short peeks (1-2.5 s, 3-8 s apart) | Ahmad & Refik count peeks in 1-s units; Mubin et al. measured ~2.6 s of looking per session |
+| A fourth rule on the same frames: Ahmad & Refik's published rule (each second of looking = a peek; 3 peeks = alert) | a published baseline next to frame-level |
+| PROCTA also alerts on 3 separate looks of >= 0.7 s detected within 30 s | short repeated peeks; a single look still never alerts |
+| Robot strategy "multiview": overview from P0, P3, P4, R1 or R3, moving to the viewpoint that sees the longest-unseen students well, changing angle at least every 25 s; walking to a student only for hands below the desk; a "phone" above the desk gets a look | the robot should only go when unsure, and see the hall from different angles |
+
+Settings fixed on the 4 v3 tuning exams (seeds 1-4); the 20 test exams (201-220) were run once.
+Results: `results/sim_exp3/summary.md`; handoff metrics: `results/eval/webots_sim_exp3.md`.
+
+| Rule | Cheaters caught (of 100) | 95 % CI | False alerts per exam | False alerts per hour | Innocents flagged (of 150) | Event precision |
+|---|---|---|---|---|---|---|
+| Frame-level | 69 | 59-77 % | 1,380 | 27,543 | 149 | 0.00 |
+| Ahmad & Refik rule | 12 | 7-20 % | 1.0 | 19 | 11 | 0.27 |
+| Temporal only | 12 | 7-20 % | 0.8 | 17 | 11 | 0.41 |
+| **PROCTA** | **15** | 9-23 % | **0.1** | **3** | **2** | **0.83** |
+
+* Everyday movements gave frame-level about 5,100 false alerts over the 20 exams; PROCTA 1.
+* PROCTA missed 85 cheaters: 42 never detected, 34 detected less than 30 % of the time, 9 detected but not confirmed.
+  All 20 paper passes were never detected.
+* Compared with v1 / v2, the harder hall lowers recall (26 % to 15 %); false alerts stay near zero.

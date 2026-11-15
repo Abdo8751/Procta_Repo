@@ -28,6 +28,11 @@ def convert(gt_rows):
             ev, tag = REAL[t], ""
         elif t in LOOKALIKES:
             ev, tag = LOOKALIKES[t]
+        elif t == "lookalike_fidget":                  # an everyday movement can look like a phone or a head turn
+            for ev in ("E1", "E3"):
+                out.append({"student_id": seat, "event": ev, "start_s": float(r["start_s"]),
+                            "end_s": float(r["end_s"]), "lookalike_tag": "everyday movement", "incident": ""})
+            continue
         else:
             continue
         out.append({"student_id": seat, "event": ev, "start_s": float(r["start_s"]), "end_s": float(r["end_s"]),

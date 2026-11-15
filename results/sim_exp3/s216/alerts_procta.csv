@@ -1,0 +1,2 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R5S5,head_turned,94.30,71.26,0.481,1.0,3.000,-6.763,-3.142,walking,REJECTED R2S6 hands_below_desk
