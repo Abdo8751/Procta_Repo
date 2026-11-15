@@ -280,8 +280,38 @@ def main():
         ["Several datasets", "Simulation, a real classroom set, an online head-pose set, our recording", "Results must hold beyond our own data",
          "Supervisor email; Malhotra &amp; Chhabra: 40 % of studies test only one model"],
         ["Labelling our recordings", "Two annotators, agreement reported", "Ground truth must be checkable", "Mubin et al. (second coder, &kappa; 0.6-0.75); Cheatomaly (two annotators)"]])
+    d_env = dtable([
+        ["Students in the hall", "30 students, one robot", "One robot takes the load of one human invigilator; earlier robot studies watched only 2-4 students",
+         "JCQ ICE 12.8(2): at least one invigilator for each group of 30 candidates or fewer; Mubin et al. and Ahmad &amp; Refik: 2-4 students"],
+        ["Desk spacing", "Single desks, 1.25 m clear gap: 2.05 m between chair centres sideways, 1.75 m front to back",
+         "Exam halls must stop students seeing each other's work; we meet the minimum with room to spare, so the robot can walk the aisles",
+         "JCQ ICE 11.10: at least 1.25 m centre to centre of candidates' chairs, in all directions"],
+        ["Layout", "5 rows &times; 6 desks, everyone facing the front; every seat has an ID (R1S1 ... R5S6)",
+         "A head turn sideways means the same thing for every student; alerts name a seat, like a seating plan",
+         "JCQ ICE 11.11: candidates should face the same direction; 11.14: a seating plan with each candidate's position"],
+        ["Clock and board", "Wall clock on the side wall, board and invigilator desk at the front",
+         "Looking at the clock, the board or handing in to the invigilator are allowed head turns that a detector must not flag",
+         "JCQ ICE 11.8: a clock visible to each candidate; 11.9: a board visible to all; supervisor email (looking at a clock)"],
+        ["Hall size", "18 &times; 16 m, ceiling 3.6 m", "Follows from 30 desks, the aisles and a space at the back where the robot starts",
+         "Derived from the layout above (not taken from a study)"],
+        ["Lighting", "Normal light; in half of the exams (hard and mixed) the lights dim to 35 % for 45 s",
+         "Halls are not always evenly lit; dimming tests the detector below normal light", "Classroom lighting norm EN 12464-1: about 300-500 lx (lighting-maker summaries); Cheatomaly: lighting causes errors. The 35 % level is an assumption"],
+        ["Invigilator walking", "In half of the exams a human invigilator walks down an aisle and can block the robot's view",
+         "Real halls have people moving in them; occlusion is a known failure", "Cheatomaly: occlusion and camera angle cause misses"],
+        ["Robot speed", "At most 0.9 m/s, turning 0.9 rad/s", "A slow, quiet walk among seated students; the same speed as the simulated invigilator, so walking costs the same time",
+         "Below a person's comfortable walk of 1.27-1.46 m/s (Bohannon 1997) and below the G1's listed top speed of about 2 m/s. The exact value is our choice"],
+        ["Changing viewpoint", "5 viewpoints (front centre, both front corners, two side gaps); stays 12 s, moves after at most 25 s to the angle that has seen the students least recently",
+         "From one place some students are always hidden or far away; a human invigilator must be able to see every student",
+         "JCQ ICE 12.9: invigilators must always be able to see each candidate; Cheatomaly: camera angle and occlusion cause misses. The 12 s / 25 s values were set on tuning exams"],
+        ["Walking to a student", "Only for hands below the desk, never closer than 1 m",
+         "That is the one doubt a front view cannot settle; every walk leaves the rest of the hall less watched", "Mubin et al.: invigilator ~1.5 m from students; our tuning exams"],
+        ["Camera", "Head camera, 69&deg; horizontal view, about 1.26 m high, 7&deg; down, 960 &times; 540 at about 15 frames/s",
+         "Matches the real robot's head camera, so what the simulated robot sees is what the real one could see",
+         "Unitree G1 documentation: head D435i camera, height 1.32 m; Intel D435i: colour view 69&deg; &times; 42&deg;. Frame rate is our choice"]])
     d_assume = table(["Choice", "What we use", "Status"], [
-        ["Room size", "30 students, 5 &times; 6 desks, 1.25 m apart", "assumption: the studies used 2-4 students and call for more"],
+        ["Room size", "30 students, 5 &times; 6 desks", "backed by exam rules (JCQ), not by a robot study: the robot studies used 2-4 students and call for more"],
+        ["Robot timing", "12 s per viewpoint, 25 s at most, 0.9 m/s", "our choice, fixed on the 4 tuning exams before testing"],
+        ["Dimmed light level", "35 % for 45 s", "assumption; real lux not measured"],
         ["Exam length", "180 s per simulated exam", "limitation: real studies used 5-18 min sessions (Ahmad &amp; Refik 5 min, OEP 17 min, Mubin 18 min)"],
         ["Detector confusion rates", "Hand at the face read as a phone in 15 % of frames, etc.", "assumption, guided by Keerthana's false-positive shares; to be measured on staged recordings"]])
 
@@ -361,6 +391,9 @@ every rule, so the comparison isolates the rule.</p>
 <h3>Comparison and baselines</h3>{d_compare}
 <h3>The exam: students and behaviours</h3>{d_scenario}
 <h3>The decision rules</h3>{d_rules}
+<h3>The hall, the students and how the robot moves</h3>
+<p>The hall follows the UK exam rules (JCQ Instructions for Conducting Examinations, 2026-27), because the robot studies give no numbers for a full hall.</p>{d_env}
+{say("The hall is built to real exam rules: 30 students because one invigilator is required for every 30, desks at least 1.25 m apart, everyone facing the front, and a clock everyone can see. So one robot does one invigilator's job. It walks slower than a person, at most 0.9 m/s, changes angle so every student is seen, because an invigilator must always see every candidate, and has the same camera as the real G1.")}
 <h3>The robot</h3>{d_robot}
 <h3>Evaluation</h3>{d_eval}
 <h3>Assumptions and limits of the design</h3>{d_assume}
@@ -449,7 +482,9 @@ alerts per hour, missed events, duplicates and delay.</p>
 <footer><p>Sources: Ahmad &amp; Refik (2022) Front. Robot. AI 9:908013 &middot; Mubin et al. (2020) AI &amp; Society 35:981-989 &middot;
 Atoum et al., Automated Online Exam Proctoring, IEEE Trans. Multimedia &middot; Alaoui Mrani et al. (2026) Front. Big Data 9:1817120 &middot;
 Keerthana et al. (2026) IJCOPE 2(4) &middot; Haider et al. (2025) Automation 6:82 &middot; Nigam et al. (2021) Educ. Inf. Technol. 26 &middot;
-Malhotra &amp; Chhabra (2026) Discover Education 5:207 &middot; Hussein et al. (2022) Data 7:122 &middot; Cheating Scenario Dataset in Online Exam (Mendeley Data).
+Malhotra &amp; Chhabra (2026) Discover Education 5:207 &middot; Hussein et al. (2022) Data 7:122 &middot; Cheating Scenario Dataset in Online Exam (Mendeley Data) &middot;
+JCQ, Instructions for Conducting Examinations 2026-27 (sections 11-12) &middot; Bohannon (1997) Age and Ageing 26:15-19 &middot;
+Unitree G1 developer documentation &middot; Intel RealSense D435i specifications &middot; EN 12464-1 (via lighting-maker summaries).
 Full tables: docs/external_evidence.md, docs/experiment.md, results/sim_exp3/summary.md.</p></footer>
 </main></body></html>"""
     OUT.mkdir(parents=True, exist_ok=True)
