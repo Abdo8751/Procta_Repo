@@ -1,6 +1,6 @@
 """Scenario editor + live runner for the Webots exam hall (point and click).
 
-  python sim/editor.py            (or double-click sim_editor.bat in the repo root)
+  python sim/editor.py [scenario.json]    (or double-click sim_editor.bat in the repo root)
 
 1. Click a student in the hall plan, pick what they do (phone, calculator, look left / right,
    pass paper, look at the clock, ...), start and duration, "Add".
@@ -77,7 +77,7 @@ def label_of(e):
 
 
 class Editor(tk.Tk):
-    def __init__(self):
+    def __init__(self, start_file=None):
         super().__init__()
         self.title("PROCTA - exam scenario editor")
         self.geometry("1560x830")
@@ -87,8 +87,11 @@ class Editor(tk.Tk):
         self.events = []
         self.seat_btn = {}
         self._build()
-        self.load(SIM / "scenarios/demo_exam.json" if (SIM / "scenarios/demo_exam.json").exists()
-                  else SIM / "scenarios/example.json")
+        start = Path(start_file) if start_file else None
+        if start and not start.is_absolute() and not start.exists():
+            start = SIM / "scenarios" / start.name
+        self.load(start if start and start.exists() else SIM / "scenarios/demo_exam.json"
+                  if (SIM / "scenarios/demo_exam.json").exists() else SIM / "scenarios/example.json")
         self.after(2000, self._tick)
 
     # ------------------------------------------------------------ layout
@@ -179,6 +182,9 @@ class Editor(tk.Tk):
         ttk.Entry(ex, textvariable=self.dim_t, width=4).grid(row=1, column=1)
         ttk.Label(ex, text="for (s)").grid(row=1, column=2)
         ttk.Entry(ex, textvariable=self.dim_d, width=6).grid(row=1, column=3)
+        self.fidget_on = tk.BooleanVar(value=True)
+        ttk.Checkbutton(ex, text="everyday movements for every student (stretching, touching the face, ...)",
+                        variable=self.fidget_on).grid(row=3, column=0, columnspan=4, sticky="w")
         self.blk_on, self.blk_aisle, self.blk_row = tk.BooleanVar(), tk.StringVar(value="1"), tk.StringVar(value="2")
         ttk.Checkbutton(ex, text="bag blocks aisle", variable=self.blk_on).grid(row=2, column=0, sticky="w")
         ttk.Entry(ex, textvariable=self.blk_aisle, width=4).grid(row=2, column=1)
@@ -225,6 +231,7 @@ class Editor(tk.Tk):
         self.name.set(Path(path).stem if Path(path).stem not in ("showcase", "showcase_exp", "demo_exam", "example", "demo") else "my_exam")
         self.duration.set(str(int(d.get("duration", 180))))
         self.students.set(str(d.get("students", len(H.all_seat_ids()))))
+        self.fidget_on.set(bool(d.get("everyday_movements", False)))
         self.events = [dict(e) for e in d.get("events", [])]
         w = (d.get("invigilator_walks") or [None])[0]
         self.inv_on.set(bool(w))
@@ -263,6 +270,8 @@ class Editor(tk.Tk):
              "invigilator_walks": [], "dim_lights": [], "blocked_aisles": []}
         if self.n_students() < len(H.all_seat_ids()):
             d["students"] = self.n_students()
+        if self.fidget_on.get():
+            d["everyday_movements"] = True
         if self.inv_on.get():
             d["invigilator_walks"].append({"start": float(self.inv_t.get()), "aisle": int(self.inv_aisle.get())})
         if self.dim_on.get():
@@ -466,4 +475,4 @@ class Editor(tk.Tk):
 
 
 if __name__ == "__main__":
-    Editor().mainloop()
+    Editor(sys.argv[1] if len(sys.argv) > 1 else None).mainloop()

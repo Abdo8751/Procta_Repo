@@ -386,7 +386,53 @@ def main():
         ["Detector confusion rates", "Hand at the face read as a phone in 15 % of frames, etc.", "assumption, guided by Keerthana's false-positive shares; to be measured on staged recordings"]])
 
     cm15_frame, cm15_procta = cm15["frame"], cm15["procta"]
+    import sys
+    sys.path.insert(0, str(ROOT / "sim"))
+    import hall_layout as HL
+
+    def seatmap(n, title):
+        """Hall plan seen from above, front (board, robot start) at the top; filled desk = a student sits there."""
+        occ = set(HL.occupied_seats(n))
+        W, D, gx, gy, x0, y0 = 34, 22, 10, 14, 44, 40
+        w = x0 + HL.SEATS * (W + gx) + 6
+        h = y0 + HL.ROWS * (D + gy) + 8
+        out = [f'<svg viewBox="0 0 {w} {h}" class="seatmap" role="img" aria-label="{title}">',
+               f'<text x="{w / 2}" y="13" class="sm-t" text-anchor="middle">{title}</text>',
+               f'<rect x="{x0}" y="20" width="{HL.SEATS * (W + gx) - gx}" height="6" rx="2" class="sm-board"/>',
+               f'<text x="{x0 - 6}" y="27" class="sm-l" text-anchor="end">front</text>']
+        for r in range(1, HL.ROWS + 1):
+            y = y0 + (r - 1) * (D + gy)
+            out.append(f'<text x="{x0 - 6}" y="{y + D / 2 + 4}" class="sm-l" text-anchor="end">row {r}</text>')
+            for c in range(1, HL.SEATS + 1):
+                x = x0 + (c - 1) * (W + gx)
+                cls = "sm-occ" if f"R{r}S{c}" in occ else "sm-emp"
+                out.append(f'<rect x="{x}" y="{y}" width="{W}" height="{D}" rx="3" class="{cls}"/>')
+        out.append("</svg>")
+        return "".join(out)
+
+    seatmaps = (f'<div class="maps">{seatmap(30, "Main experiment: 30 students")}'
+                f'{seatmap(15, "This test: 15 students")}</div>'
+                '<p class="legend"><span class="sw occ"></span> a student sits here &nbsp; '
+                '<span class="sw emp"></span> empty desk (still there, still blocks the view)</p>')
+    glossary = table(["Measure", "What it means", "Better when"], [
+        ["Cheaters caught", "Of the 100 cheating students (5 per exam &times; 20 exams), how many got an alert of the right type while they cheated", "higher"],
+        ["95 % CI", "The range the true catch rate is likely in, given only 100 cheaters. If two ranges overlap, the difference may be chance", "narrow"],
+        ["False alerts / hour", "Alerts where nothing was cheating, per hour of exam (the 20 exams of 3 min = 1 hour). This is what an invigilator has to check for nothing", "lower"],
+        ["False alerts per student per exam", "The same, divided by the number of students. Fair when the class size changes", "lower"],
+        ["Innocent look-alike students flagged", "Students given an allowed action that looks like cheating (calculator, clock, one look ...) who got an alert", "lower"],
+        ["Event precision", "Of all alerts, the share that point at real cheating (1.00 = every alert is right)", "higher"],
+        ["Median delay", "Seconds from the start of the cheating to the alert", "lower"]], "gloss")
+    k15 = (o3["procta"], o15["procta"], e3[ekey["procta"]], e15[ekey["procta"]])
+    tiles15 = (
+        '<div class="tiles t15">'
+        f'<div class="tile"><span class="k">PROCTA false alerts per hour</span><span class="v">{k15[2]["false_per_hour"]:.0f} <i>&rarr;</i> {k15[3]["false_per_hour"]:.0f}</span><span class="s">unchanged</span></div>'
+        f'<div class="tile"><span class="k">Innocent look-alike students flagged by PROCTA</span><span class="v">{k15[0]["innocents_flagged"]} <i>&rarr;</i> {k15[1]["innocents_flagged"]}</span><span class="s">of {k15[0]["innocents"]} and {k15[1]["innocents"]}</span></div>'
+        f'<div class="tile"><span class="k">Cheaters caught by PROCTA</span><span class="v">{k15[0]["caught"]} <i>&rarr;</i> {k15[1]["caught"]}</span><span class="s">of 100; inside the uncertainty</span></div>'
+        f'<div class="tile"><span class="k">Frame-level false alerts per student per exam</span><span class="v">{o3["frame"]["false_alerts"] / 600:.0f} <i>&rarr;</i> {o15["frame"]["false_alerts"] / 300:.0f}</span><span class="s">the basic detector gets worse</span></div>'
+        '</div>')
     m30_never, m15_never = m30["never_detected"], m15["never_detected"]
+    ahmad30 = f'{o3["ahmad"]["innocents_flagged"] / o3["ahmad"]["innocents"]:.0%}'.replace("%", " %")
+    ahmad15 = f'{o15["ahmad"]["innocents_flagged"] / o15["ahmad"]["innocents"]:.0%}'.replace("%", " %")
     css = CSS
     html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PROCTA Progress Report</title>
@@ -504,19 +550,73 @@ reports the right event for every student it alerts on, but leaves most cheaters
 <p class="note">Demo exam (video, 240 s): PROCTA caught 3 of 6 with 0 false alerts and ignored 7 of 7 look-alikes; frame-level caught 5 of 6 with 1,786 false alerts.</p>
 </div>
 
-<div class="res"><h3>4.2 Simulated exam hall with 15 students instead of 30</h3>
-<p class="meta">The same 20 test exams (seeds 201-220), the same 5 cheaters per exam, the same hall, robot and settings (nothing re-tuned) &middot;
-15 students seated 3 per row in all 5 rows, so near and far rows and side neighbours stay &middot; the other 15 desks empty &middot;
-look-alike exams have 9 innocent roles instead of 12 (no more seats)</p>
+<div class="res"><h3>4.2 Smaller class: 15 students instead of 30</h3>
+<p class="meta">Simulation &middot; the same 20 test exams as 4.1 (seeds 201-220: 5 easy, 5 look-alike, 5 hard, 5 mixed) &middot; 15 students instead of 30 &middot; still 5 cheaters per exam &middot; nothing re-tuned</p>
+
+<div class="two">
+<div>
+<h4>Why this test</h4>
+<ul class="tight">
+<li><b>Exam rooms differ in size.</b> The exam rules allow up to 30 students per invigilator (JCQ ICE 12.8), and many exams are smaller.</li>
+<li><b>PROCTA's settings were fixed on 30-student exams.</b> If they only work at that size they are over-fitted. This test changes the class size and nothing else.</li>
+<li><b>Same 5 cheaters, so a harder case.</b> 5 of 15 students (33 %) cheat instead of 5 of 30 (17 %), above the 12-19 % seen by Ahmad &amp; Refik.</li>
+</ul>
+<h4>Kept the same</h4>
+<ul class="tight">
+<li>The hall, the desks, the robot (viewpoints, speed, camera) and every rule setting</li>
+<li>The 20 exams: seeds, conditions (light, distance, invigilator walking, blocked aisle), the 5 cheating behaviours and their timing</li>
+<li>Everyday movements for every student (stretching, touching the face, ...)</li>
+</ul>
+<h4>Changed</h4>
+<ul class="tight">
+<li>15 desks are empty (the map on the right)</li>
+<li>Look-alike exams have 9 innocent roles instead of 12, because there are only 15 seats</li>
+</ul>
+</div>
+<div>
+<h4>Who sat where</h4>
+{seatmaps}
+<p class="note">3 students per row, in the middle, shifted by one desk in every other row. So every row is still used (the near and far
+conditions still work), every student still has a neighbour to pass a paper to, and the empty desks still hide what is under them.
+In the editor the number of students can be set to anything from 2 to 30; the desks are filled the same way.</p>
+</div>
+</div>
+
+<h4>The result in four numbers</h4>
+{tiles15}
+
+<h4>All four rules, 30 &rarr; 15 students</h4>
+<p class="note">Each cell shows the 30-student value, then the 15-student value in bold. Same robot frames for every rule.</p>
 {n15}
+<details class="gl"><summary>What each measure means</summary>{glossary}</details>
 {say("I halved the class and kept the 5 cheaters. PROCTA held: still 3 false alerts per hour, 2 innocent students flagged, and precision 0.87. It caught a few more cheaters, 19 instead of 15, because the robot sees each student more often, but the intervals overlap, so I do not claim an improvement. Frame-level got worse per student: about 68 false alerts per student per exam instead of 46.")}
-<div class="two"><div><h4>Confusion matrix: frame-level, 15 students</h4>{cm15_frame}</div><div><h4>Confusion matrix: PROCTA, 15 students</h4>{cm15_procta}</div></div>
-<div class="two"><div><h4>Caught per behaviour</h4>{n15_roles}</div><div><h4>Why cheaters were missed</h4>{n15_miss}</div></div>
-<p class="note">Reading: with fewer students the robot's camera stays longer on each one. That helps every rule see real cheating
-(fewer cheaters never detected: {m30_never} &rarr; {m15_never}) but also gives the per-frame rules more chances to fire on normal
-movement: the Ahmad &amp; Refik rule flagged twice the share of innocent students. PROCTA's confirmation and context keep the false
-alerts where they were. Limits: in easy and hard exams the 5 cheaters fill 5 of the 6 seats in their two rows, so the paper-pass partner
-is sometimes another cheater; recall is still low for the same reason as with 30 students (one robot cannot watch every lap).</p>
+
+<h4>What it means</h4>
+<ol class="tight">
+<li><b>PROCTA does not depend on the class size it was tuned on.</b> False alerts and flagged innocent students stay the same with half the class.</li>
+<li><b>The simple rules get worse when the robot looks longer at each student.</b> With 15 students the robot shares its view among half as many people, so it sees each one more often. That gives
+every per-frame rule more chances to fire on normal movement: frame-level goes from 46 to 68 false alerts per student per exam, and the
+Ahmad &amp; Refik rule flags {ahmad15} of the innocent students instead of {ahmad30}. PROCTA's confirmation over time and exam context absorb this.</li>
+<li><b>Recall rises a little, for the expected reason.</b> Fewer cheaters were never seen ({m30_never} &rarr; {m15_never}), so PROCTA caught 19
+instead of 15. The ranges (9-23 % and 13-28 %) overlap, so this is a tendency, not a proven gain. Most cheaters are still missed because one
+robot cannot see every lap at the same time.</li>
+</ol>
+
+<h4>Confusion matrices, 15 students</h4>
+<p class="note">One row per student and exam. Rows: what the student really did. Columns: what the rule reported most often for that student.
+Green = right (the cheating type, or no alert for an honest student), orange = wrong; darker = a larger share of the row.</p>
+<div class="two"><div><h5>Frame-level (basic detector)</h5>{cm15_frame}</div><div><h5>PROCTA</h5>{cm15_procta}</div></div>
+<p class="note">Frame-level reports "phone" for every student, honest or not. PROCTA leaves 191 of 193 honest and look-alike students alone,
+and when it alerts, it names the right behaviour.</p>
+
+<div class="two"><div><h4>Caught per cheating behaviour</h4>{n15_roles}</div><div><h4>Why PROCTA missed cheaters</h4>{n15_miss}</div></div>
+
+<h4>Limits of this test</h4>
+<ul class="tight">
+<li>In the easy and hard exams the 5 cheaters sit in two rows that have only 6 students, so the student a paper is passed to is sometimes another cheater.</li>
+<li>One class size was tested (15). A larger class (45-60, as in Haider et al.) is not possible in this hall without a second robot.</li>
+<li>It is a simulation: the detector errors are modelled, not measured. The real-video results are in 4.3-4.5.</li>
+</ul>
 </div>
 
 <div class="res"><h3>4.3 Real classroom: Hussein et al. (2022)</h3>
@@ -664,6 +764,21 @@ table.studygrid{font-size:12.5px}
 table.studygrid td:first-child{font-weight:600;min-width:7.5em}
 table.studygrid th,table.studygrid td{padding:8px 7px}
 .ar{color:var(--muted);padding:0 2px}
+.maps{display:grid;grid-template-columns:1fr;gap:10px;margin:6px 0;max-width:380px}
+.seatmap{width:100%;height:auto;display:block}
+.sm-t{font-size:12px;font-weight:600;fill:var(--ink)}
+.sm-l{font-size:10px;fill:var(--muted)}
+.sm-board{fill:var(--muted);opacity:.5}
+.sm-occ{fill:var(--accent)}
+.sm-emp{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 2;opacity:.8}
+.legend{font-size:12.5px;color:var(--muted);margin:4px 0 0}
+.sw{display:inline-block;width:14px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:3px}
+.sw.occ{background:var(--accent)}.sw.emp{border:1px dashed var(--muted)}
+ul.tight,ol.tight{padding-left:20px;margin:6px 0 10px}ul.tight li,ol.tight li{margin:5px 0;max-width:none}
+.t15{grid-template-columns:repeat(4,1fr);margin:8px 0 18px}
+details.gl{margin:10px 0}details.gl summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px}
+h5{font-size:13px;margin:8px 0 4px;color:var(--muted);font-weight:600}
+@media (max-width:760px){.t15{grid-template-columns:1fr 1fr}.maps{grid-template-columns:1fr}}
 .callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 6px 6px 0;max-width:none;margin-top:16px}
 ul,ol{margin:0;padding-left:22px}li{margin:6px 0;max-width:80ch}
 footer{font-size:12.5px;color:var(--muted);padding:6px 4px}

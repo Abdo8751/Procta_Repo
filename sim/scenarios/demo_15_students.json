@@ -1,0 +1,135 @@
+{
+ "name": "demo_15_students",
+ "duration": 240.0,
+ "students": 15,
+ "everyday_movements": true,
+ "events": [
+  {
+   "kind": "phone",
+   "seat": "R2S4",
+   "start": 6,
+   "duration": 34,
+   "note": "cheater 1: phone hidden in the lap"
+  },
+  {
+   "kind": "calculator",
+   "seat": "R1S2",
+   "start": 10,
+   "duration": 30,
+   "note": "calculator on the desk (allowed)"
+  },
+  {
+   "kind": "calculator_lap",
+   "seat": "R3S3",
+   "start": 46,
+   "duration": 18,
+   "note": "calculator under the desk (allowed)"
+  },
+  {
+   "kind": "head_turn",
+   "seat": "R1S3",
+   "start": 72,
+   "duration": 8,
+   "towards": "right",
+   "note": "cheater 2: looks at R1S4's desk (1/2)"
+  },
+  {
+   "kind": "single_look",
+   "seat": "R1S4",
+   "start": 74,
+   "duration": 5,
+   "towards": "left",
+   "note": "one look (allowed)"
+  },
+  {
+   "kind": "head_turn",
+   "seat": "R1S3",
+   "start": 90,
+   "duration": 8,
+   "towards": "right",
+   "note": "cheater 2: looks again (2/2)"
+  },
+  {
+   "kind": "hand_to_invigilator",
+   "seat": "R2S3",
+   "start": 102,
+   "duration": 4
+  },
+  {
+   "kind": "head_turn",
+   "seat": "R3S4",
+   "start": 108,
+   "duration": 1.6,
+   "towards": "left",
+   "note": "cheater 3: short peek (1/3)"
+  },
+  {
+   "kind": "head_turn",
+   "seat": "R3S4",
+   "start": 115,
+   "duration": 1.8,
+   "towards": "left",
+   "note": "cheater 3: short peek (2/3)"
+  },
+  {
+   "kind": "head_turn",
+   "seat": "R3S4",
+   "start": 122,
+   "duration": 1.6,
+   "towards": "left",
+   "note": "cheater 3: short peek (3/3)"
+  },
+  {
+   "kind": "glance",
+   "seat": "R2S5",
+   "start": 126,
+   "duration": 1.5,
+   "towards": "left",
+   "note": "short glance (allowed)"
+  },
+  {
+   "kind": "phone",
+   "seat": "R4S3",
+   "start": 132,
+   "duration": 34,
+   "note": "cheater 4: phone hidden in the lap, row 4"
+  },
+  {
+   "kind": "hands_lap",
+   "seat": "R4S5",
+   "start": 170,
+   "duration": 12,
+   "note": "hands in the lap, no phone (allowed)"
+  },
+  {
+   "kind": "pass_paper",
+   "seat": "R5S2",
+   "start": 186,
+   "duration": 5,
+   "to": "right",
+   "note": "cheater 5: passes a sheet to R5S3"
+  },
+  {
+   "kind": "look_clock",
+   "seat": "R4S4",
+   "start": 188,
+   "duration": 5
+  },
+  {
+   "kind": "phone",
+   "seat": "R5S4",
+   "start": 200,
+   "duration": 36,
+   "note": "cheater 6: phone in the back row, lights dimmed"
+  }
+ ],
+ "invigilator_walks": [],
+ "dim_lights": [
+  {
+   "start": 200,
+   "duration": 40,
+   "level": 0.35
+  }
+ ],
+ "blocked_aisles": []
+}
