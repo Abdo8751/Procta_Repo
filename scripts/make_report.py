@@ -29,6 +29,15 @@ def fig(name, cap, alt=None):
     return f'<figure>{img(name, alt or cap)}<figcaption>{cap}</figcaption></figure>'
 
 
+def video(src, cap):
+    return (f'<figure class="vid"><video src="{src}" controls muted playsinline preload="metadata"></video>'
+            f'<figcaption>{cap}</figcaption></figure>')
+
+
+def say(text):
+    return f'<div class="say"><span>Say</span><p>{text}</p></div>'
+
+
 def table(head, rows, cls="", hl=None, hl_row=None):
     """hl: index of the column to highlight (PROCTA); hl_row: index of the row to highlight."""
     th = "".join(f'<th{" class=hl" if i == hl else ""}>{h}</th>' for i, h in enumerate(head))
@@ -157,6 +166,18 @@ most missed cheaters were never or only briefly seen.</p>
 <div class="tile"><span class="k">Alerts on our own exam recording</span><span class="v">908 <i>&rarr;</i> 26</span><span class="s">Test_1, 4.5 min, 6 students</span></div>
 </section>
 
+<section class="script"><h2>What to say (about 2 minutes)</h2><ol>
+<li><b>Question.</b> "Can temporal and contextual analysis make exam-room alerts reliable, compared with a basic detector that alerts on every frame?"</li>
+<li><b>What I built.</b> "Not a new detector: a verification layer on top of YOLOv8 and pose, on a walking robot. It turns noisy frame detections into a few alerts that a human invigilator reviews."</li>
+<li><b>How I tested it.</b> "On five datasets: two published ones (a real classroom set and an online head-pose set), my own recording, and a simulated exam hall with 100 cheaters among students who fidget like real people."</li>
+<li><b>Main result.</b> "False alerts drop on every dataset: from 1,380 to 0.1 per simulated exam; innocent look-alike students flagged from 149 to 2 of 150; on real classroom clips with nothing to flag from 20 to 0; on my recording from 908 alerts to 26."</li>
+<li><b>Against a published rule.</b> "The Ahmad &amp; Refik robot-invigilator rule on the same frames catches 12 of 100 with 1 false alert per exam and flags 11 innocent students. PROCTA catches 15 with 0.1 false alerts and flags 2."</li>
+<li><b>Head direction on public data.</b> "On 15,048 labelled frames, my head-turn signal has precision 1.00 and recall 0.90, and never confuses looking down with looking sideways."</li>
+<li><b>Weak point, said openly.</b> "Recall is low: 15 %. 76 of the 85 misses were never or only briefly seen by the single robot, and on real video the phone detector flickers at 3 m. So the next problem is coverage and the detector, not the decision rule."</li>
+<li><b>Gap.</b> "Robot-invigilator studies never measure detection accuracy; vision papers report frame accuracy and ignore allowed look-alikes. Two of them name context as the open problem. That is what PROCTA adds, measured in false alerts per hour."</li>
+<li><b>Next.</b> "A stronger phone detector, better coverage, per-student head calibration, labelling my recording with two annotators, and staged mock exams."</li>
+</ol></section>
+
 <section><h2>1. Question and contribution</h2>
 <p><b>Research question.</b> Can temporal and contextual analysis improve the reliable detection of predefined exam-room events
 (phone use, passing material, looking at a neighbour) compared with simple frame-level detection?</p>
@@ -174,11 +195,15 @@ every rule, so the comparison isolates the rule.</p>
 <div class="ds"><h3>Real classroom: Hussein et al. (2022)</h3>
 <p class="meta">37 clips, 5-14 s, 1080p, camera ~3 m in front of two students &middot; classes: phone, passing papers, looking at a neighbour, cheat sheet, normal &middot; split by student: tuned on 1-4, tested on 5-8</p>
 <div class="grid g5">{fig("h_phone.jpg", "Phone")}{fig("h_exchange.jpg", "Passing papers")}{fig("h_looking.jpg", "Looking at a neighbour")}{fig("h_sheet.jpg", "Cheat sheet")}{fig("h_normal.jpg", "Normal")}</div>
-<div class="wide">{fig("h_explainer.jpg", "PROCTA on clip v_c3_s7: pose, head angle, and per student the label, the raw signal, frame-level alerts (orange, 4) and the temporal alert (blue, 1).")}</div></div>
+<div class="grid g2 vids">{video("clips/hussein_classes.mp4", "Video: 4 s of each class, as recorded in the dataset (20 s)")}{video("clips/hussein_explained.mp4", "Video: PROCTA on clip v_c3_s7, half speed. Frame-level: 4 alerts for one look; temporal: 1, once the look has lasted")}</div>
+<div class="wide">{fig("h_explainer.jpg", "Still from the second video: pose, head angle, and per student the label, the raw signal, frame-level alerts (orange) and the temporal alert (blue).")}</div>
+{say("We tested on a published classroom dataset from Hashemite University: two students filmed from 3 m, like the robot's view, doing phone use, passing papers, looking at a neighbour, a cheat sheet, or nothing. We tuned on students 1-4 and tested once on 5-8.")}</div>
 
 <div class="ds"><h3>Online exam head poses: Mendeley Cheating Scenario dataset</h3>
 <p class="meta">60 clips, 15,048 labelled frames, 3 people &middot; 5 head directions &middot; tests the head-direction signal only</p>
-<div class="grid g5">{fig("m_screen.jpg", "Facing the screen")}{fig("m_up.jpg", "Head up")}{fig("m_down.jpg", "Head down")}{fig("m_side_a.jpg", "Turned (side A)")}{fig("m_side_b.jpg", "Turned (side B)")}</div></div>
+<div class="grid g5">{fig("m_screen.jpg", "Facing the screen")}{fig("m_up.jpg", "Head up")}{fig("m_down.jpg", "Head down")}{fig("m_side_a.jpg", "Turned (side A)")}{fig("m_side_b.jpg", "Turned (side B)")}</div>
+<div class="one">{video("clips/mendeley_poses.mp4", "Video: the five head poses as recorded in the dataset (15 s)")}</div>
+{say("The second public dataset is an online-exam set with every frame labelled by head pose. It only covers head direction, so I used it to check the head-turn signal PROCTA is built on.")}</div>
 
 <div class="ds"><h3>Our own recording: Test_1</h3>
 <p class="meta">4.5 min, 6 students, phone camera at the front, calculators and pencil cases on the desks &middot; not labelled yet</p>
@@ -186,7 +211,9 @@ every rule, so the comparison isolates the rule.</p>
 
 <div class="ds"><h3>Simulated exam hall (Webots), experiment v3</h3>
 <p class="meta">20 test exams of 180 s, 30 students &middot; per exam 5 cheaters and 6 innocent look-alike students &middot; every student also makes everyday movements (~4 per exam each) &middot; settings fixed on 4 separate tuning exams</p>
-<div class="grid g2">{fig("sim_movements.jpg", "Everyday movements: resting the head on a hand, touching the face, arranging papers, stretching, a short peek, a glance")}{fig("sim_demo.jpg", "Demo exam: robot camera with PROCTA's decisions, the 3D view, the map and every scripted event")}</div></div>
+<div class="grid g2">{fig("sim_movements.jpg", "Everyday movements: resting the head on a hand, touching the face, arranging papers, stretching, a short peek, a glance")}{fig("sim_demo.jpg", "Demo exam: robot camera with PROCTA's decisions, the 3D view, the map and every scripted event")}</div>
+<div class="wide">{video("../sim_demo_v4/procta_demo_final.mp4", "Video: the demo exam (4.5 min). 6 cheaters, 7 look-alike students, 151 everyday movements; the robot changes viewpoint and walks beside a student only for hands below the desk")}</div>
+{say("In the simulation every student fidgets: stretching, touching the face, resting the head on a hand. These are the false-positive causes named in the papers. The robot watches from different angles and walks to a student only when it cannot settle a doubt from where it stands.")}</div>
 </section>
 
 <section><h2>3. Results</h2>
@@ -194,9 +221,11 @@ every rule, so the comparison isolates the rule.</p>
 {sim3}
 <p class="note">All four rules saw exactly the same frames. Frame-level "catches" 69 % mostly by chance: it gave an honest, writing
 student a phone alert in 72 % of all 20-second windows.</p>
+{say("On exactly the same frames, frame-level raises 1,380 false alerts per exam and flags 149 of 150 innocent students. The published Ahmad &amp; Refik rule: 1 false alert per exam, 11 innocents. PROCTA: 0.1 false alerts per exam, 2 innocents, precision 0.83. Frame-level's 69 % is mostly chance: it gives an honest student a phone alert in 72 % of all 20-second windows.")}
 <div class="two"><div><h4>Caught per behaviour</h4>{per_role}</div><div><h4>Innocent students flagged</h4>{per_inno}</div></div>
 <h4>False alerts caused by everyday movements</h4>{movements}
 <p class="note">Everyday movements alone gave frame-level about 5,100 false alerts over 20 exams; PROCTA one.</p>
+{say("Everyday movements alone gave frame-level about 5,100 false alerts over 20 exams; PROCTA raised one.")}
 <h4>Why PROCTA missed cheaters (85 of 100)</h4>
 <div class="bars">
 <div class="bar"><span>Never detected (robot looking elsewhere; phone hidden)</span><b style="--w:49%">42</b></div>
@@ -205,6 +234,7 @@ student a phone alert in 72 % of all 20-second windows.</p>
 </div>
 <p class="note">All 20 paper passes were never detected (2.5-5 s; a simulation limitation). Compared with the earlier runs, the
 everyday movements and the faster robot rotation make the hall harder to watch: recall fell from 26 % to 15 %, false alerts stayed near zero.</p>
+{say("Recall is the weak point: 15 of 100. But 76 of the 85 misses were never or only briefly detected, so the limit is what one robot can see, not the rule.")}
 <h4>Demo exam (video, 240 s)</h4>
 <p>6 cheaters, 7 look-alike students, 151 everyday movements. PROCTA: 3 of 6 caught (two hidden phones after walking beside the
 student, the repeated head turn), <b>0 false alerts</b>, 7 of 7 look-alikes ignored. Frame-level on the same frames: 5 of 6, with 1,786 false
@@ -216,9 +246,10 @@ alerts. Missed: the short peeks (robot saw 2 of 3), the paper pass (never in vie
 <p class="note">The temporal rule stops flagging cheat-sheet and normal students (5 wrongly reported &rarr; 1) and keeps 3 of 4 looks,
 but loses most phones: YOLOv8n sees a phone held low at 3 m in too few frames. Clips show one behaviour each, so PROCTA's repeat
 rule cannot fire; 2.9 min of test footage, so the numbers are indicative.</p>
+{say("On real classroom footage the false-alert result holds: 20 false alerts on clips with nothing to flag for frame-level, 0 for the temporal rule, and no duplicates. Recall drops because the phone detector sees a phone held low at 3 m in too few frames, which is a detector problem I can fix without training.")}
 
 <div class="two">
-<div><h3>3.3 Head direction (Mendeley), per frame</h3>{cm_mend}<p class="note">Precision 1.00, recall 0.90, accuracy 0.96. Looking up or down was never taken for a sideways turn.</p></div>
+<div><h3>3.3 Head direction (Mendeley), per frame</h3>{cm_mend}<p class="note">Precision 1.00, recall 0.90, accuracy 0.96. Looking up or down was never taken for a sideways turn.</p>{say("The head-turn signal is sound on independent data: no false turns in 8,691 frames.")}</div>
 <div><h3>3.4 Simulation v3, per student</h3>{cm_sim}<p class="note">Same frames for both rules.</p></div>
 </div>
 <h3>3.5 Test_1 (own recording)</h3>
@@ -226,19 +257,22 @@ rule cannot fire; 2.9 min of test footage, so the numbers are indicative.</p>
 (pencil cases, a calculator), 3 likely wrong exchanges from overlapping rows. Labels with two annotators are the next step.</p>
 </section>
 
-<section><h2>4. What was used from the studies</h2>{studies}</section>
+<section><h2>4. What was used from the studies</h2>{studies}
+{say("Every change to the experiment comes from a study: short peeks from Ahmad &amp; Refik and Mubin, the everyday movements from Cheatomaly, Keerthana and Haider, the time window and false alerts per hour from OEP, and the published rule as a baseline.")}</section>
 <section><h2>5. Closest methods and the gap</h2>{gap}
 <p class="callout"><b>Gap.</b> Robot-invigilator studies ask whether a robot deters cheating, never how reliably it detects it.
 Vision systems report frame or clip accuracy and do not handle allowed look-alikes. Cheatomaly and the OEP authors name context as
 the open problem. PROCTA adds temporal and contextual reasoning on a walking robot, measured in what an invigilator experiences:
-alerts per hour, missed events, duplicates and delay.</p></section>
+alerts per hour, missed events, duplicates and delay.</p>
+{say("Nobody has measured how reliably a robot invigilator detects cheating, or handled the things students are allowed to do. That is my contribution.")}</section>
 
 <section><h2>6. Limitations</h2><ul>
 <li><b>Coverage.</b> One robot for 30 students: 76 of 85 PROCTA misses in v3 were never or only briefly detected.</li>
 <li><b>Simulated detector.</b> The simulation tests the rules and the robot; its detector is a noise model, and the confusion rates of everyday movements are assumptions.</li>
 <li><b>Real data is small.</b> 2.9 min of classroom test footage; Test_1 unlabelled; the phone detector flickers at 3 m.</li>
 <li><b>Not covered.</b> Talking (no audio), cheat sheets, and paper passes in the simulation (never seen).</li>
-<li><b>Exam length.</b> Simulated exams last 3 min; real exams 1-2 h.</li></ul></section>
+<li><b>Exam length.</b> Simulated exams last 3 min; real exams 1-2 h.</li></ul>
+{say("The simulation tests the rules and the robot, not the detector; the real datasets are small. I state both, and the next steps target them directly.")}</section>
 
 <section><h2>7. Direction</h2><ol>
 <li><b>Stronger phone detector</b> (YOLO-World + CLIP, better on Test_1) on the classroom clips; same protocol, no training.</li>
@@ -260,10 +294,10 @@ Full tables: docs/external_evidence.md, docs/experiment.md, results/sim_exp3/sum
 
 
 CSS = """
-:root{--bg:#f6f7f9;--paper:#ffffff;--ink:#17202b;--muted:#5b6675;--line:#e1e5ea;--accent:#1d5fa8;--accent-soft:#e8f0fa;
+:root{--say:#1f7a45;--say-bg:#eef7f1;--say-line:#cfe6d7;--bg:#f6f7f9;--paper:#ffffff;--ink:#17202b;--muted:#5b6675;--line:#e1e5ea;--accent:#1d5fa8;--accent-soft:#e8f0fa;
 --good:#1f7a45;--warn:#b25b00;--font:'Inter',system-ui,'Segoe UI',sans-serif;--head:'Space Grotesk','Inter',system-ui,sans-serif}
 @media (prefers-color-scheme:dark){:root{--bg:#11151b;--paper:#181e26;--ink:#e6eaf0;--muted:#9aa5b4;--line:#2a323d;
---accent:#7fb2ee;--accent-soft:#1d2a3a;--good:#5cc98a;--warn:#f0a35a;color-scheme:dark}}
+--accent:#7fb2ee;--accent-soft:#1d2a3a;--say:#6fd39a;--say-bg:#16241d;--say-line:#24402f;--good:#5cc98a;--warn:#f0a35a;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--font)}
 main{max-width:1060px;margin:0 auto;padding:40px max(20px,4vw) 64px}
@@ -316,6 +350,15 @@ td.hl,th.hl{background:var(--accent-soft)}
 .bars{display:flex;flex-direction:column;gap:8px;margin:8px 0}
 .bar{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:12px;align-items:center;font-size:13.5px}
 .bar b{display:block;width:var(--w);min-width:28px;background:var(--accent);color:#fff;border-radius:4px;padding:3px 8px;font-variant-numeric:tabular-nums}
+.say{display:flex;gap:12px;align-items:flex-start;margin:16px 0 4px;padding:12px 16px;border-radius:8px;
+background:var(--say-bg);border:1px solid var(--say-line)}
+.say span{font-family:var(--head);font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--say);
+padding-top:2px;flex:none}
+.say p{margin:0;font-size:14.5px;max-width:none}
+.script ol{padding-left:22px}.script li{margin:9px 0;max-width:none}
+.script{border-color:var(--say-line);background:var(--say-bg)}
+video{width:100%;display:block;border-radius:6px;border:1px solid var(--line);background:#000}
+.vids{margin-top:14px}
 .callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 6px 6px 0;max-width:none;margin-top:16px}
 ul,ol{margin:0;padding-left:22px}li{margin:6px 0;max-width:80ch}
 footer{font-size:12.5px;color:var(--muted);padding:6px 4px}
