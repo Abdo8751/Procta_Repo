@@ -163,10 +163,8 @@ PAGE = r"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PROCTA Alerts</title>
 <style>
-:root{--bg:#f4f5f7;--card:#fff;--text:#1d2430;--muted:#667085;--line:#e3e6ea;--accent:#1f4e8c;
+:root{color-scheme:light;--bg:#ffffff;--card:#fff;--text:#1d2430;--muted:#667085;--line:#e3e6ea;--accent:#1f4e8c;
  --high:#1e7b3a;--med:#b26a00;--low:#b42318;--ok:#1e7b3a;--no:#6b7280}
-@media (prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b2129;--text:#e6e9ee;--muted:#98a2b3;
- --line:#2c3440;--accent:#7fb0f0;--high:#4cc274;--med:#f0a640;--low:#f07167;--ok:#4cc274;--no:#98a2b3}}
 *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,Segoe UI,sans-serif}
 header{padding:14px 20px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 header h1{font-size:18px;margin:0 12px 0 0} header .note{color:var(--muted);font-size:12px;flex-basis:100%}
@@ -175,7 +173,7 @@ main{padding:16px 20px;max-width:1300px;margin:0 auto}
 .live{display:inline-flex;align-items:center;gap:6px;color:var(--muted)} .dot{width:9px;height:9px;border-radius:50%;background:var(--muted)}
 .dot.on{background:var(--low);animation:p 1.2s infinite} @keyframes p{50%{opacity:.3}}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
 .card .k{color:var(--muted);font-size:12px} .card .v{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
 h2{font-size:15px;margin:18px 0 8px}
 .wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}
