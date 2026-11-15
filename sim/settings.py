@@ -70,6 +70,9 @@ SENSOR = {                     # sim/perception.py NoiseModel
     "object_memory_s": 5.0,    # context: a "phone" where a known object was recognised in the last 5 s ...
     "object_memory_m": 0.12,   # ... within 12 cm is that object, not a phone
     "hand_conf": 0.75,         # confidence of the "hands below the desk" cue (pose: wrists under the desk edge)
+    "face_as_phone": 0.15,     # v3: hand at the face -> per-frame phone false positive
+    "face_head_turn": 0.10,    # v3: hand at the face -> head-direction error
+    "arm_up_head_turn": 0.20,  # v3: arm over the head -> head-direction error
 }
 
 

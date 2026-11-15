@@ -32,6 +32,7 @@ FEASIBILITY_POSES = {
     "R1S5": ("head_right", None),
 }
 JOINT_SPEED = 3.5               # rad/s, how fast students move into a pose
+LIVELY = True                  # writing students move a little all the time (head drift, sway)
 PHOTOS = {                      # name: (eye, target)
     "overview_back": ((-8.5, -7.3, 3.3), (2.5, 0.5, 0.4)),
     "overview_front": ((8.5, 7.2, 3.2), (-2.0, -1.0, 0.4)),
@@ -69,19 +70,32 @@ class Students:
         if instant:
             self._move(seat, 10.0)
 
-    def _move(self, seat, dt, wobble=0.0):
+    def _move(self, seat, dt, wobble=0.0, offsets=None):
         lim, cur = JOINT_SPEED * dt, self.cur[seat]
         for k, a in self.target[seat].items():
             if k == "rightElbow":
                 a += wobble
+            if offsets:
+                a += offsets.get(k, 0.0)
             d = a - cur[k]
             if abs(d) > 1e-3:
                 cur[k] += max(-lim, min(lim, d))
                 self._f(seat, k).setSFFloat(cur[k])
 
+    @staticmethod
+    def alive(t, k):
+        """Small continuous movements of a writing student (head drifts, looks up from the paper, sways):
+        smooth, different per student, well below the head-turn threshold."""
+        return {"headYaw": 0.10 * math.sin(0.37 * t + 1.3 * k) + 0.05 * math.sin(1.27 * t + 2.1 * k),
+                "headPitch": 0.07 * math.sin(0.51 * t + 1.7 * k) - 0.06 * max(0.0, math.sin(0.11 * t + k)),
+                "torsoLean": 0.035 * math.sin(0.23 * t + 0.9 * k)}
+
     def step(self, dt, t, idle=()):
         for k, seat in enumerate(self.target):
-            self._move(seat, dt, 0.08 * math.sin(2.1 * t + k) if seat in idle else 0.0)   # writing hand
+            if seat in idle:
+                self._move(seat, dt, 0.08 * math.sin(2.1 * t + k), self.alive(t, k) if LIVELY else None)
+            else:
+                self._move(seat, dt)
 
 
 class Invigilator:

@@ -65,7 +65,18 @@ def main():
     ap.add_argument("--experiment", action="store_true",
                     help="the experiment (sim/experiment.py): condition P, seeds 201-220 (--tuning: 1-4), "
                          "out results/sim_exp/s<seed>")
+    ap.add_argument("--experiment3", action="store_true",
+                    help="experiment v3: 180 s exams, everyday movements, peek cheater, multiview robot strategy, "
+                         "Ahmad & Refik baseline; out results/sim_exp3/s<seed> (--tuning: results/sim_exp3_tune)")
     args = ap.parse_args()
+    if args.experiment3:
+        import experiment as E
+        seeds = args.seeds or list(E.TUNING_SEEDS if args.tuning else E.TEST_SEEDS)
+        out = args.out if args.out != "results/sim_eval" else ("results/sim_exp3_tune" if args.tuning else "results/sim_exp3")
+        print(f"experiment v3: seeds {seeds} -> {out}")
+        failed = [s for s in seeds if not run_one(s, "P", f"{out}/s{s}", args.timeout, "multiview", "experiment3")]
+        print(f"finished; failed: {failed or 'none'}")
+        return
     if args.experiment:
         import experiment as E
         seeds = args.seeds or list(E.TUNING_SEEDS if args.tuning else E.TEST_SEEDS)

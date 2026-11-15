@@ -33,7 +33,9 @@ sys.path.insert(0, str(ROOT / "sim"))
 import experiment as E  # noqa: E402
 
 RULES = ("frame", "temporal", "procta")
-NAMES = {"frame": "Frame-level (baseline)", "temporal": "Temporal only", "procta": "PROCTA (temporal + context)"}
+NAMES = {"frame": "Frame-level (baseline)", "temporal": "Temporal only", "procta": "PROCTA (temporal + context)",
+         "ahmad": "Ahmad & Refik peek rule"}
+RULES_V3 = ("frame", "ahmad", "temporal", "procta")
 TARGETS = ("phone_in_hand", "head_turned", "material_exchange")
 TOL_S = 1.0
 
@@ -62,6 +64,8 @@ def load_run(d):
     meta = json.loads((d / f"scenario_{seed}.json").read_text(encoding="utf-8")).get("meta", {})
     alerts = {r: list(csv.DictReader(open(d / f"alerts_{r}.csv", encoding="utf-8"))) for r in RULES}
     robot = json.loads((d / "robot_metrics.json").read_text(encoding="utf-8"))
+    dur = json.loads((d / f"scenario_{seed}.json").read_text(encoding="utf-8")).get("duration", E.DURATION_S)
+    meta = {**meta, "duration": dur}
     return seed, gt, meta, alerts, robot
 
 
@@ -75,6 +79,9 @@ def score_run(seed, gt, meta, alerts):
     incidents = {r["inc"]: r for r in roles if r.get("cheater")}
     innocent_seats = {r["seat"]: r["role"] for r in roles if not r.get("cheater")}
     role_seats = {r["seat"] for r in roles} | {r.get("partner") for r in roles if r.get("partner")}
+    fidgets = [{**g, "start": float(g["start_s"]), "end": float(g["end_s"])} for g in gt
+               if g["event_type"] == "lookalike_fidget"]
+    dur = meta.get("duration", E.DURATION_S)
     out = {}
     for rule in RULES:
         true_by_inc, false, first = defaultdict(int), [], {}
@@ -93,7 +100,10 @@ def score_run(seed, gt, meta, alerts):
         for a in false:
             ss = seats_of(a["track_id"])
             inn = [innocent_seats[s] for s in ss if s in innocent_seats]
-            causes["innocent " + inn[0] if inn else "cheater, wrong type/time" if ss & role_seats else "bystander"] += 1
+            t = float(a["t_alert"])
+            fid = next((f for f in fidgets if f["seat"] in ss and f["start"] - 1 <= t <= f["end"] + TOL_S), None)
+            causes["innocent " + inn[0] if inn else "normal movement: " + fid["note"].split()[-1] if fid
+                   else "cheater, wrong type/time" if ss & role_seats else "bystander"] += 1
         inc_rows = []
         for inc, r in incidents.items():
             rr = [x for x in rounds if x["inc"] == inc]
@@ -107,7 +117,7 @@ def score_run(seed, gt, meta, alerts):
             if seat in role_seats:
                 continue
             ts = [float(a["t_alert"]) for a in alerts[rule] if a["event_type"] == "phone_in_hand" and seat in seats_of(a["track_id"])]
-            for k in range(int(E.DURATION_S // 20)):
+            for k in range(int(dur // 20)):
                 win += 1
                 hits += any(20 * k <= t < 20 * k + 20 for t in ts)
         out[rule] = {"chance_windows": win, "chance_hits": hits, "alerts": len(alerts[rule]), "true": sum(true_by_inc.values()), "false": len(false),
@@ -161,7 +171,7 @@ def fmt(x, nd=2):
 
 def markdown(overall, per_cat, robot, seeds, title):
     L = [f"# {title}", "",
-         f"Exams: {len(seeds)} (seeds {seeds[0]}-{seeds[-1]}), 120 s each, 4 cheaters + 6 (lookalikes: 12) innocent "
+         f"Exams: {len(seeds)} (seeds {seeds[0]}-{seeds[-1]}) (cast and exam length: docs/experiment.md) "
          "students per exam. The robot ran each exam ONCE; all three rules scored the same camera frames.", "",
          "## Overall", "",
          "| rule | cheaters caught | 95% CI | false alerts / exam | alerts per caught cheater | innocents flagged | "
@@ -189,7 +199,7 @@ def markdown(overall, per_cat, robot, seeds, title):
         L.append(f"| {cat} | " + " | ".join(cells) + " |")
     L += ["", "## Per cheating behaviour (caught / incidents)", "",
           "| behaviour | " + " | ".join(NAMES[r] for r in RULES) + " |", "|---|" + "---|" * len(RULES)]
-    for role in E.CHEATERS:
+    for role in (E.CHEATERS_V3 if RULES == RULES_V3 else E.CHEATERS):
         L.append(f"| {role} | " + " | ".join(f"{overall[r]['per_role'].get(role, {}).get('caught', 0)}/"
                                             f"{overall[r]['per_role'].get(role, {}).get('of', 0)}" for r in RULES) + " |")
     L += ["", "## Innocent students flagged, by what they did", "",
@@ -209,10 +219,13 @@ def markdown(overall, per_cat, robot, seeds, title):
 
 
 def main():
+    global RULES
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", default="results/sim_exp")
     args = ap.parse_args()
     base = ROOT / args.dir
+    if any(base.glob("s*/alerts_ahmad.csv")):          # experiment v3: the published peek rule as a 4th rule
+        RULES = RULES_V3
     runs, robots, per_exam = [], [], []
     for d in sorted(base.glob("s*"), key=lambda p: int(p.name[1:]) if p.name[1:].isdigit() else 0):
         if not (d / "robot_metrics.json").exists() or not d.name[1:].isdigit():

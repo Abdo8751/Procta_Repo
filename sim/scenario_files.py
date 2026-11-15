@@ -26,6 +26,8 @@ Event kinds (seat = R<row>S<seat>, start / duration in seconds):
   single_look         lookalike one look at a neighbour's desk ("towards"); PROCTA alerts only a repeated one
   hand_to_invigilator lookalike the invigilator walks to the seat and takes the sheet
   raise_hand          -         no ground truth
+  fidget_<movement>   lookalike everyday movement: stretch, fix_clothes, touch_face, scratch_head, head_on_hand,
+                                posture_shift, arrange_papers
 Aisles are the gaps between desk columns, numbered 0.. from the students' left (0 = between S1
 and S2). Each seat does one thing at a time; the loader reports every problem at once.
 """
@@ -51,12 +53,15 @@ KINDS = {                  # kind -> (pose, held item, ground-truth type)
     "single_look": (None, None, "lookalike_single_look"),
     "hand_to_invigilator": (None, "paper", "lookalike_authorised_exchange"),
     "raise_hand": ("raise_hand", None, ""),
+    # everyday movements (experiment v3): normal behaviour; an alert on one is a false alert
+    **{f"fidget_{k}": (k, None, "lookalike_fidget") for k in ("stretch", "fix_clothes", "touch_face", "scratch_head",
+                                                            "head_on_hand", "posture_shift", "arrange_papers")},
 }
 _FROM_GENERATOR = {"phone_once": "phone", "phone_repeat": "phone", "head_repeat": "head_turn",
                    "paper_pass": "pass_paper", "single_look": "single_look", "clock": "look_clock",
                    "handover": "hand_to_invigilator", "phone_in_hand": "phone", "head_turned": "head_turn", "material_exchange": "pass_paper",
                    "calculator": "calculator", "clock": "look_clock", "glance": "glance",
-                   "handover": "hand_to_invigilator"}
+                   "handover": "hand_to_invigilator", "fidget_look_around": "glance"}
 
 
 def _walk(route):
@@ -151,8 +156,17 @@ def load(path):
             problems.append(f"{e.kind} {e.seat}: ends at {e.end:.0f} s, after the scenario ({duration:.0f} s)")
     if problems:
         raise ValueError(f"{path.name}:\n  " + "\n  ".join(problems))
+    if d.get("everyday_movements"):                  # v3: every student also stretches, touches the face, ...
+        from experiment import fidget_events
+        partners = {e.partner: [(e.start, e.end)] for e in events if e.partner}
+        taken = {s: [(a, b) for a, b, _ in v] + partners.get(s, []) for s, v in busy.items()}
+        for s, v in partners.items():
+            taken.setdefault(s, v)
+        events += fidget_events(duration, taken, d.get("name", path.stem))
     events.sort(key=lambda e: e.start)
-    return Scenario(d.get("name", path.stem), duration, events, invig, lights, blocks)
+    scn = Scenario(d.get("name", path.stem), duration, events, invig, lights, blocks)
+    scn.meta = {"everyday_movements": bool(d.get("everyday_movements"))}
+    return scn
 
 
 def save(scn, path):

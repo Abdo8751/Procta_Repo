@@ -105,6 +105,10 @@ class NoiseModel:
     object_memory_s: float = 5.0        # context: remembered desk objects (see SimSensor._object)
     object_memory_m: float = 0.12
     hand_conf: float = 0.75
+    # everyday movements confuse a real detector (experiment v3; sources in docs/external_evidence.md):
+    face_as_phone: float = 0.15         # hand at the face (rubbing eyes, chin on hand): per-frame phone false positive
+    face_head_turn: float = 0.10        # ... and a head-direction error (head resting on a hand, Hussein clips)
+    arm_up_head_turn: float = 0.20      # arm raised over the head (stretching, scratching): head keypoints disturbed
 
 
 def default_noise():
@@ -195,9 +199,10 @@ class SimSensor:
                                      "conf": self._conf(d, 0.8)})
         invig = [s for s in seen if s.model == "invigilator"]
 
-        hands = {}
+        hands, heads = {}, {}
         for s in seen:
             if s.model == "head":
+                heads[nearest_seat(s.pos[:2], 0.6)] = s.pos
                 self._head(s, students, cam_pos, res)
             elif s.model == "hand":
                 seat = nearest_seat(s.pos[:2], 0.8)
@@ -212,6 +217,23 @@ class SimSensor:
             low = [h for h in hs if h.pos[2] < H.DESK_H - 0.03]
             if low and len(low) == len(hs) and not self._missed(("hands", seat), self.p_person_miss(students[seat])):
                 res.cues[(seat, "hands_below_desk")] = self._conf(students[seat], n.hand_conf)
+
+        # everyday movements: a hand at the face or above the head confuses the detector (never the truth)
+        for seat, hs in hands.items():
+            hp = heads.get(seat)
+            if hp is None:
+                continue
+            for h in hs:
+                conf = self._conf(students[seat], 0.45)
+                if math.dist(h.pos, hp) < 0.3 and h.pos[2] < hp[2] + 0.05:
+                    if rng.random() < n.face_as_phone:
+                        self._sig(res, (seat, "phone_in_hand"), round(conf * rng.uniform(0.7, 1.0), 3))
+                        res.dets.append({"seat": seat, "label": "phone?", "uv": h.uv, "size_px": h.size_px,
+                                         "conf": conf})
+                    if rng.random() < n.face_head_turn:
+                        self._sig(res, (seat, "head_turned"), round(conf * rng.uniform(0.8, 1.1), 3))
+                elif h.pos[2] > hp[2] + 0.08 and rng.random() < n.arm_up_head_turn:
+                    self._sig(res, (seat, "head_turned"), round(conf * rng.uniform(0.8, 1.1), 3))
 
         # false-positive bursts on students that are in view
         p_start = n.fp_rate_per_min / 60.0 * self.dt

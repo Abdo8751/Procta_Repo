@@ -34,18 +34,28 @@ PAUSE_EVERY_S = _R["pause_every_s"]
 SWEEP = _R["patrol_sweep_rad"]                    # torso sweep (rad) while dwelling
 LAP_PITCH = 0.5                 # camera pitch (rad) while checking a lap from beside the desk
 SHOW_S = 1.5                    # how long CONFIRMED / REJECTED / BLOCKED stay on the display
+# strategy "multiview" (experiment v3): watch from several points, each facing the students, and move to the one
+# that sees the students not seen for longest; walk to a student only to settle an uncertainty (sim/active.py)
+VIEWPOINTS = ("P0", "P3", "P4", "R1", "R3")
+VIEW_DWELL_S = 12.0             # minimum time at a viewpoint before moving on
+VIEW_MAX_M = 9.0                # seats farther than this count as unseen from a viewpoint
+VIEW_STALE_CAP_S = 40.0         # staleness counted up to this (a long-unseen seat does not dominate forever)
+VIEW_MAX_DWELL_S = 25.0         # after this long at one viewpoint, change the angle (the best OTHER viewpoint)
 
 
 class Brain:
     def __init__(self, g1, cond, out, seed, results_dir, hud=None, minimap=None, perception="sim_sensor",
-                 evidence=True, clips=True, snapshots_s=0.0, start_point=None, strategy=None):
+                 evidence=True, clips=True, snapshots_s=0.0, start_point=None, strategy=None, v3=False):
         self.g1, self.cond = g1, cond
         self.cam = g1.cam
         self.period = self.cam.getSamplingPeriod() / 1000
         self.cam.recognitionEnable(self.cam.getSamplingPeriod())
         self.graph = N.AisleGraph()
         # experiment (P): phones are hidden in laps, so a phone or "hands below the desk" is checked from beside
-        self.active = (ActiveObserver(self.graph, beside=("hands_below_desk", "phone_in_hand")) if cond == "P"
+        # multiview (v3): a "phone" seen above the desk (often a hand at the face) gets a look; only hands below the
+        # desk need the walk to the student's side (tuned on the v3 tuning exams 1-4)
+        beside = ("hands_below_desk",) if (strategy or _R["strategy"]) == "multiview" else ("hands_below_desk", "phone_in_hand")
+        self.active = (ActiveObserver(self.graph, beside=beside) if cond == "P"
                        else ActiveObserver(self.graph) if cond == "C" else None)
         if perception == "yolo":
             from perception import YoloPerception
@@ -61,7 +71,7 @@ class Brain:
         else:
             self.yolo = None
             self.sensor = SimSensor(mode="context", seed=seed, dt=self.period)
-        self.pipe = Pipeline(cond, out, seed, results_dir, evidence=evidence, clips=clips)
+        self.pipe = Pipeline(cond, out, seed, results_dir, evidence=evidence, clips=clips, peeks=v3)
         self.hud, self.minimap = hud, minimap
         self.out, self.snapshots_s, self.last_snap = Path(out), snapshots_s, -1e9
         # navigation / state
@@ -77,7 +87,9 @@ class Brain:
         self.goal = H.PATROL_ORDER[self.order_i]
         self.strategy = strategy or _R["strategy"]
         start_point = start_point or _R["start_point"]
-        if self.strategy == "overview":              # watch the whole hall from the front first
+        self.views = [v for v in VIEWPOINTS if v in H.PERMITTED_POINTS] if self.strategy == "multiview" else ["P0"]
+        self.view_since, self.view_moves, self.last_view = 0.0, [], {}
+        if self.strategy in ("overview", "multiview"):  # watch the whole hall from the front first
             self.goal = "P0"
             if start_point == "P0":
                 g1.teleport(*H.OVERVIEW_POINT)
@@ -161,7 +173,7 @@ class Brain:
             self.until = self.t() + hold
 
     def _next_patrol(self):
-        if self.strategy == "overview":              # next candidate, else back to the overview point
+        if self.strategy in ("overview", "multiview"):  # next candidate, else back to an overview point
             if self.active:
                 self.active.new_loop()                 # walk budget per investigation
                 t = self.t()
@@ -170,8 +182,9 @@ class Brain:
                     _, seat, point, reason, key = act
                     self._start_reobs(t, seat, point, reason, key, "after an investigation")
                     return
-            if self._plan("P0"):
-                self._set("PATROL", "-> P0 (overview)")
+            goal = self._best_view(self.t()) if self.strategy == "multiview" else "P0"
+            if self._plan(goal):
+                self._set("PATROL", f"-> {goal} (overview)")
             else:
                 self._set("BLOCKED", "overview point not reachable", hold=5.0)
             return
@@ -199,6 +212,7 @@ class Brain:
             perc = self.sensor(seen, pos, t)
         for seat in perc.present:
             self.row_seat_s[H.parse(seat)[0]] += self.period
+            self.last_view[seat] = t
         if self.active:
             self.active.update_seen({**perc.signals, **perc.cues}, t)
         alerted = {r[1] for r in self.pipe.records}
@@ -355,10 +369,10 @@ class Brain:
                 return
         if self._advance():
             self.pause_kind = "point"
-            if self.strategy == "overview" and self.goal == "P0":
-                self.sweep_t0, self.look_until = t, -1.0
+            if self.strategy in ("overview", "multiview") and self.goal in self.views:
+                self.sweep_t0, self.look_until, self.view_since = t, -1.0, t
                 self._set("OVERVIEW", "sweeping the hall")
-                self.pipe.observe(t, "P0", "arrive", "overview from the front")
+                self.pipe.observe(t, self.goal, "arrive", f"overview from {self.goal}")
                 return
             self._set("OBSERVE", f"at {self.goal}", hold=DWELL_S)
             self.t_arrived, self.extended, self.torso_goal = t, 0.0, -SWEEP
@@ -378,7 +392,7 @@ class Brain:
         watched = self._watched(t)
         if watched is not None:                       # only a walk (phone suspicion) interrupts the watch
             cands = [c for c in cands if c.key[1] in self.active.beside or c.seat == watched]
-        act = self.active.decide(cands, self.pose(), t, "P0", 0.0, leaving=True)
+        act = self.active.decide(cands, self.pose(), t, self.goal, 0.0, leaving=True)
         if act[0] == "extend" and watched is not None and act[1] != watched:
             act = ("none",)
         if act[0] == "extend":
@@ -388,7 +402,7 @@ class Brain:
             self.looks += 1
             self.detail = f"look: {seat} ({reason})"
             self.log(t, f"{seat}: {reason} -> look ({PAUSE_S:.1f} s)")
-            self.pipe.observe(t, "P0", "look", f"{seat}: {reason}")
+            self.pipe.observe(t, self.goal, "look", f"{seat}: {reason}")
             return
         if act[0] == "goto":
             _, seat, point, reason, key = act
@@ -403,8 +417,45 @@ class Brain:
             self.g1.turn_torso(torso_yaw_to(self.pose(), seat))
             self.detail = f"watching {seat} (head turned once)"
             return
+        if self.strategy == "multiview" and t - self.view_since >= VIEW_DWELL_S:
+            nxt = self._best_view(t, exclude=self.goal if t - self.view_since >= VIEW_MAX_DWELL_S else None)
+            if nxt != self.goal and self._plan(nxt):
+                self.log(t, f"overview: {self.goal} -> {nxt} (students not seen for longest)")
+                self.view_moves.append({"t": round(t, 1), "from": self.goal, "to": nxt})
+                self.g1.turn_torso(0.0)
+                self._set("PATROL", f"-> {nxt} (overview)")
+                return
         self.g1.turn_torso(_R["overview_sweep_rad"] * math.sin(ph))
-        self.detail = "sweeping the hall"
+        self.detail = f"sweeping the hall from {self.goal}"
+
+    def _view_value(self, vp, t):
+        """How much new information a viewpoint gives: the students it sees well (in front of it, within
+        VIEW_MAX_M), each weighted by how long ago it was last seen and by the quality of the view (close,
+        facing the student, few students in between: navigation.view_score)."""
+        x, y, _ = H.PERMITTED_POINTS[vp]
+        v = 0.0
+        for seat in H.seat_ids():
+            sx, sy = H.student_xy(seat)
+            d = math.dist((x, y), (sx, sy))
+            if sx > x - 0.3 or d > VIEW_MAX_M:          # behind the camera, or too far
+                continue
+            stale = 2.0 + min(t - self.last_view.get(seat, -1e9), VIEW_STALE_CAP_S)
+            v += stale * math.exp(0.35 * N.view_score((x, y), seat))
+        return v
+
+    def _best_view(self, t, exclude=None):
+        here = self.graph.nearest(*self.pose()[:2])
+        best, best_v = self.goal if self.goal in self.views else "P0", -1e9
+        for vp in self.views:
+            if vp == exclude:
+                continue
+            path = self.graph.shortest_path(here, vp)
+            if path is None:
+                continue
+            v = self._view_value(vp, t) - 6.0 * self.graph.length(path)    # walking costs time unseen
+            if v > best_v:
+                best, best_v = vp, v
+        return best
 
     def _start_reobs(self, t, seat, point, reason, key, origin):
         self.reobs = {"seat": seat, "key": key, "point": point, "reason": reason, "t_start": t,
@@ -524,7 +575,8 @@ class Brain:
                 "dwell_extensions": self.extends, "pauses": self.pauses, "reobservations": self.reobservations,
                 "reobservations_confirmed": sum(r["outcome"] == "confirmed" for r in self.reobservations),
                 "blocked_aisles": self.blocks,
-                "blocked_recoveries": sum(b["rerouted"] for b in self.blocks), "alerts": self.pipe.n_alerts}
+                "blocked_recoveries": sum(b["rerouted"] for b in self.blocks), "alerts": self.pipe.n_alerts,
+                "viewpoint_moves": self.view_moves}
 
     def close(self):
         self.trace.close()

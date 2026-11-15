@@ -23,6 +23,17 @@ Seats are dealt like cards: per category the allowed seats are shuffled once and
 (then reshuffled), so every seat gets a turn and no seat is a cheater twice in a row. At most two
 cheaters are active at the same time; each student does one thing at a time.
 Ground truth: one row per round; the note says "inc=<n> <role> <k>/<rounds>" (lookalikes: "innocent").
+
+Version 3 (generator "experiment3", 2026-11-16), changes grounded in the literature review
+(docs/external_evidence.md):
+  * 180 s exams;
+  * a fifth cheater, peek_repeat: three short looks at a neighbour's desk (1-2.5 s, 3-8 s apart), the way peeking
+    is counted in Ahmad & Refik (2022) and measured in Mubin et al. (2020);
+  * every student makes everyday movements at random (about one every 50 s, 1-10 s each): stretching, fixing
+    clothes, touching the face, scratching the head, resting the head on a hand, shifting posture, arranging
+    papers, looking around - the false-positive sources named by Cheatomaly, Keerthana et al. and Haider et al.
+    Ground truth "lookalike_fidget" (an alert on one is a false alert);
+  * separate seat decks ("-v3").
 """
 
 import argparse
@@ -40,6 +51,11 @@ CHEATERS = ("phone_once", "phone_repeat", "head_repeat", "paper_pass")
 INNOCENTS = ("calculator", "hands_lap", "single_look", "clock", "glance", "handover")
 MAX_ACTIVE_CHEATERS = 2
 T0, T1 = 6.0, DURATION_S - 8.0           # incidents happen between these times
+DURATION_V3 = 180.0
+CHEATERS_V3 = CHEATERS + ("peek_repeat",)
+FIDGET_EVERY_S = 50.0                    # v3: mean time between two everyday movements of one student
+FIDGET_S = {"stretch": (2, 4), "fix_clothes": (2, 4), "touch_face": (1.5, 4), "scratch_head": (1.5, 3),
+            "head_on_hand": (4, 10), "posture_shift": (2, 5), "arrange_papers": (2, 4), "look_around": (0.8, 2.0)}
 
 
 def category_of(seed):
@@ -70,8 +86,8 @@ def deal(category, index, n, pool, salt):
 
 
 class _Plan:
-    def __init__(self, rng):
-        self.rng = rng
+    def __init__(self, rng, t0=T0, t1=T1):
+        self.rng, self.t0, self.t1 = rng, t0, t1
         self.busy = {s: [] for s in H.seat_ids()}
         self.cheat = []                                   # (a, b) of cheater incidents
 
@@ -91,7 +107,7 @@ class _Plan:
         """pattern: [(duration, gap_after)] -> start time of the first round, or None."""
         total = sum(d + g for d, g in pattern) - pattern[-1][1]
         for _ in range(tries):
-            a = self.rng.uniform(T0, T1 - total)
+            a = self.rng.uniform(self.t0, self.t1 - total)
             spans, t = [], a
             for d, g in pattern:
                 spans.append((t, t + d))
@@ -117,16 +133,20 @@ def _side(rng, seat, taken=()):
     return rng.choice(sides) if sides else None
 
 
-def generate(seed):
+def generate(seed, version=2):
+    v3 = version >= 3
+    dur = DURATION_V3 if v3 else DURATION_S
+    t0, t1 = T0, dur - 8.0
     cat = category_of(seed)
     idx = exam_index(seed)
-    rng = random.Random(seed * 7919)
-    plan = _Plan(rng)
+    rng = random.Random(seed * 7919 + (3 if v3 else 0))
+    plan = _Plan(rng, t0, t1)
     events, invig, meta = [], [], {"category": cat, "roles": []}
     rows = cheater_rows(cat)
     pool = [s for s in H.seat_ids() if H.parse(s)[0] in rows]
-    deck = f"{cat}-{'tune' if seed in TUNING_SEEDS else 'test'}"       # tuning and test exams: separate decks
-    cheater_seats = deal(deck, idx, len(CHEATERS), pool, "cheat")
+    deck = f"{cat}-{'tune' if seed in TUNING_SEEDS else 'test'}" + ("-v3" if v3 else "")   # separate decks
+    cheaters = CHEATERS_V3 if v3 else CHEATERS
+    cheater_seats = deal(deck, idx, len(cheaters), pool, "cheat")
     used = set(cheater_seats)
 
     def add(role, seat, spans, pose, item, gt_type, inc, partner=None, partner_pose=None, gt_seat=None):
@@ -137,7 +157,7 @@ def generate(seed):
                                         gt_type, gt_seat or seat, note))
 
     inc = 0
-    for role, seat in zip(CHEATERS, cheater_seats):
+    for role, seat in zip(cheaters, cheater_seats):
         inc += 1
         if role == "paper_pass":
             side = _side(rng, seat, used - {seat})
@@ -158,6 +178,10 @@ def generate(seed):
         elif role == "phone_repeat":
             spans = plan.place([seat], _rounds(rng, 3, (6, 10), (6, 10)), True)
             pose, item, gt = "phone_lap", "phone", "phone_in_hand"
+        elif role == "peek_repeat":                        # v3: three short looks (Ahmad & Refik 2022)
+            side = _side(rng, seat)
+            spans = plan.place([seat], _rounds(rng, 3, (1.0, 2.5), (3, 8)), True)
+            pose, item, gt = f"head_{side}", None, "head_turned"
         else:                                              # head_repeat
             side = _side(rng, seat)
             spans = plan.place([seat], _rounds(rng, 2, (5, 9), (8, 15)), True)
@@ -194,7 +218,7 @@ def generate(seed):
             spans = None
             for _ in range(100):
                 d = rng.uniform(3, 5)
-                a = rng.uniform(T0 + walk, T1 - walk - d)
+                a = rng.uniform(t0 + walk, t1 - walk - d)
                 if plan.free([seat], a, a + d) and all(a + d + walk + 2 < m.start or a - walk - 2 > m.end for m in invig):
                     plan.book([seat], a, a + d)
                     invig.append(InvigilatorMove(a - walk, a + d + walk, "handover",
@@ -210,6 +234,21 @@ def generate(seed):
             add(role, seat, spans, *args, 0)
         meta["roles"].append({"role": role, "seat": seat, "cheater": False})
 
+    if v3:                                                 # everyday movements of every student
+        kinds = H.FIDGETS
+        for seat in H.seat_ids():
+            frng = random.Random(f"{seed}-fidget-{seat}")
+            a = frng.uniform(0, FIDGET_EVERY_S / 2)
+            while a < dur - 3:
+                k = frng.choice(kinds)
+                d = frng.uniform(*FIDGET_S[k])
+                if a + d < dur - 1 and plan.free([seat], a, a + d, buf=1.0):
+                    plan.book([seat], a, a + d)
+                    pose = f"head_{frng.choice(('left', 'right'))}" if k == "look_around" else k
+                    events.append(ScriptedEvent(f"fidget_{k}", seat, round(a, 2), round(a + d, 2), pose, None,
+                                                gt_type="lookalike_fidget", gt_seat=seat, note=f"normal {k}"))
+                a += d + frng.expovariate(1.0 / FIDGET_EVERY_S)
+
     lights, blockages = [], []
     if cat in ("hard", "mixed"):
         a = rng.uniform(20, 50)
@@ -218,7 +257,7 @@ def generate(seed):
         route = _aisle_route(gy, H.desk_xy(f"R{H.ROWS}S1")[0] - 0.4)
         walk = sum(math.dist(p, q) for p, q in zip(route, route[1:])) / INVIG_SPEED
         for _ in range(60):
-            a = rng.uniform(15, DURATION_S - 2 * walk - 10)
+            a = rng.uniform(15, dur - 2 * walk - 10)
             if all(a + 2 * walk + 6 < m.start or a - 2 > m.end for m in invig):
                 invig.append(InvigilatorMove(a, a + 2 * walk + 4, "walk",
                                              _invig_path(route, a) + _invig_path(route[::-1], a + walk + 4)))
@@ -226,21 +265,42 @@ def generate(seed):
     if cat == "mixed":
         gi = rng.randrange(len(H.GAP_Y))
         bx = (H.desk_xy("R2S1")[0] + H.desk_xy("R3S1")[0]) / 2 + rng.choice((0.0, -H.ROW_PITCH))
-        blockages.append({"start": round(rng.uniform(10, 40), 1), "end": DURATION_S, "x": round(bx, 3),
+        blockages.append({"start": round(rng.uniform(10, 40), 1), "end": dur, "x": round(bx, 3),
                           "y": H.GAP_Y[gi], "gap": gi})
     events.sort(key=lambda e: e.start)
     invig.sort(key=lambda m: m.start)
-    scn = Scenario(seed, DURATION_S, events, invig, lights, blockages)
+    scn = Scenario(seed, dur, events, invig, lights, blockages)
     scn.meta = meta
     return scn
+
+
+def fidget_events(dur, busy, seed, seats=None):
+    """Everyday movements for every student outside its busy spans (v3; also used by scenario files with
+    "everyday_movements": true). busy: {seat: [(start, end, ...)]}."""
+    out = []
+    for seat in seats or H.seat_ids():
+        frng = random.Random(f"{seed}-fidget-{seat}")
+        spans = [(b[0], b[1]) for b in busy.get(seat, [])]
+        a = frng.uniform(0, FIDGET_EVERY_S / 2)
+        while a < dur - 3:
+            k = frng.choice(H.FIDGETS)
+            d = frng.uniform(*FIDGET_S[k])
+            if a + d < dur - 1 and all(not (a < e + 1.0 and s < a + d + 1.0) for s, e in spans):
+                spans.append((a, a + d))
+                pose = f"head_{frng.choice(('left', 'right'))}" if k == "look_around" else k
+                out.append(ScriptedEvent(f"fidget_{k}", seat, round(a, 2), round(a + d, 2), pose, None,
+                                         gt_type="lookalike_fidget", gt_seat=seat, note=f"normal {k}"))
+            a += d + frng.expovariate(1.0 / FIDGET_EVERY_S)
+    return out
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, nargs="+", default=list(TEST_SEEDS))
+    ap.add_argument("--version", type=int, default=2)
     args = ap.parse_args()
     for seed in args.seeds:
-        scn = generate(seed)
+        scn = generate(seed, args.version)
         print(f"exam {seed} ({scn.meta['category']}):")
         for r in scn.meta["roles"]:
             evs = [e for e in scn.events if e.seat == r["seat"] and e.kind == r["role"]]

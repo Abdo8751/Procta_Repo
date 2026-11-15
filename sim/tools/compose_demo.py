@@ -42,25 +42,28 @@ GRACE_S = 4.0            # an alert counts for an event until this long after it
 WHAT = {"phone_in_hand": "phone", "head_turned": "head turn", "material_exchange": "pass paper",
         "lookalike_calculator": "calculator", "lookalike_clock": "looks at clock", "lookalike_glance": "short glance",
         "lookalike_authorised_exchange": "paper to invigilator", "lookalike_hands_lap": "hands in lap",
-        "lookalike_calculator_lap": "calculator under desk",
+        "lookalike_calculator_lap": "calculator under desk", "lookalike_fidget": "normal movement",
         "lookalike_single_look": "single look"}
 ALERT_TYPES = {"phone_in_hand": {"phone_in_hand"}, "head_turned": {"head_turned"},
                "material_exchange": {"material_exchange"}, "lookalike_calculator": {"phone_in_hand"},
                "lookalike_clock": {"head_turned"}, "lookalike_glance": {"head_turned"},
                "lookalike_authorised_exchange": {"material_exchange", "head_turned"},
                "lookalike_hands_lap": {"phone_in_hand"}, "lookalike_calculator_lap": {"phone_in_hand"},
+               "lookalike_fidget": {"phone_in_hand", "head_turned"},
                "lookalike_single_look": {"head_turned"}}
 FALSE_WHY = {"lookalike_calculator": "calculator taken for a phone", "lookalike_clock": "clock glance judged a head turn",
              "lookalike_glance": "short glance judged a head turn",
              "lookalike_authorised_exchange": "hand-over to the invigilator flagged",
              "lookalike_hands_lap": "hands in the lap taken for a phone",
-             "lookalike_calculator_lap": "calculator under the desk taken for a phone", "lookalike_single_look": "one look judged cheating"}
+             "lookalike_calculator_lap": "calculator under the desk taken for a phone",
+             "lookalike_fidget": "everyday movement taken for cheating", "lookalike_single_look": "one look judged cheating"}
 LAP_CHECKS = {"lookalike_hands_lap", "lookalike_calculator_lap"}   # "checked from the side" only if it walked there
 IGNORED_WHY = {"lookalike_calculator": "calculator is permitted", "lookalike_clock": "context: looking at the clock",
                "lookalike_glance": "shorter than the 3 s confirmation",
                "lookalike_authorised_exchange": "context: invigilator takes the sheet",
                "lookalike_hands_lap": "robot checked from the side: no phone",
-               "lookalike_calculator_lap": "robot checked from the side: a calculator, permitted", "lookalike_single_look":
+               "lookalike_calculator_lap": "robot checked from the side: a calculator, permitted",
+               "lookalike_fidget": "everyday movement, too brief or too inconsistent to confirm", "lookalike_single_look":
                    "context: a head turn counts only when repeated"}
 
 

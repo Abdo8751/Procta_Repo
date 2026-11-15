@@ -147,7 +147,7 @@ def run_scenario(g1, cfg, out):
                   perception=cfg.get("perception", "sim_sensor"),
                   evidence=cfg.get("evidence", True), clips=cfg.get("clips", True),
                   snapshots_s=float(cfg.get("snapshots_s", 0)), start_point=cfg.get("start_point"),
-                  strategy=cfg.get("strategy"))
+                  strategy=cfg.get("strategy"), v3=cfg.get("v3", cfg.get("generator") == "experiment3"))
     duration = S.resolve(cfg).duration
     try:
         while brain.step() and brain.t() < duration - 0.2:

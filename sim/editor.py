@@ -51,9 +51,17 @@ ACTIONS = {
     "short glance right  (allowed, < 2 s)": ("glance", {"towards": "right"}),
     "hand sheet to invigilator  (allowed)": ("hand_to_invigilator", {}),
     "raise hand  (no ground truth)": ("raise_hand", {}),
+    "stretch  (normal)": ("fidget_stretch", {}),
+    "fix clothes  (normal)": ("fidget_fix_clothes", {}),
+    "touch / rub face  (normal)": ("fidget_touch_face", {}),
+    "scratch head  (normal)": ("fidget_scratch_head", {}),
+    "head resting on hand  (normal)": ("fidget_head_on_hand", {}),
+    "shift posture  (normal)": ("fidget_posture_shift", {}),
+    "arrange papers  (normal)": ("fidget_arrange_papers", {}),
 }
 SHORT = {"phone": "PHONE", "phone_visible": "PHONE", "hands_lap": "LAP", "single_look": "look1", "head_turn": "LOOK", "pass_paper": "PASS", "calculator": "CALC", "calculator_lap": "CALC-LAP", "look_clock": "CLOCK",
-         "glance": "glance", "hand_to_invigilator": "HAND-IN", "raise_hand": "HAND"}
+         "glance": "glance", "hand_to_invigilator": "HAND-IN", "raise_hand": "HAND",
+         **{f"fidget_{k}": k.split("_")[0] for k in ("stretch", "fix_clothes", "touch_face", "scratch_head", "head_on_hand", "posture_shift", "arrange_papers")}}
 CHEAT = {"phone", "phone_visible", "head_turn", "pass_paper"}
 CONDITIONS = {"P - experiment: one robot run, PROCTA vs frame-level": "P",
               "C - robot looks / walks to check (earlier version)": "C", "B - temporal rule, robot stays at the front": "B",
@@ -175,7 +183,8 @@ class Editor(tk.Tk):
         self.cond = ttk.Combobox(runf, values=list(CONDITIONS), width=44, state="readonly")
         self.cond.current(0)
         self.cond.grid(row=0, column=0, columnspan=3, sticky="w")
-        self.strategy = ttk.Combobox(runf, values=["overview (front first, then walk)", "patrol (walk the loop)"],
+        self.strategy = ttk.Combobox(runf, values=["multiview (several viewpoints, walk only to check)",
+                                                   "overview (front first, then walk)", "patrol (walk the loop)"],
                                      width=30, state="readonly")
         self.strategy.current(0)
         self.strategy.grid(row=1, column=0, columnspan=3, sticky="w", pady=4)
@@ -339,7 +348,7 @@ class Editor(tk.Tk):
         for f in ("alerts.csv", "alerts_frame.csv", "alerts_temporal.csv", "alerts_procta.csv", "decisions.tsv",
                   "robot_done.flag", "scenario_done.flag"):
             (self.out_dir / f).unlink(missing_ok=True)
-        cfg = {"mode": "scenario", "scenario": str(p), "condition": cond, "strategy": strategy, "out": rel,
+        cfg = {"mode": "scenario", "scenario": str(p), "condition": cond, "strategy": strategy, "out": rel, "v3": True,
                "quit_when_done": False, "display": True, "evidence": True, "clips": False,
                "snapshots_s": 1e6}                       # 1e6: no snapshots, but log which seats are in view
         (SIM / "run_config.json").write_text(json.dumps(cfg), encoding="utf-8")

@@ -242,5 +242,19 @@ POSES = {
                   "leftShoulderPitch": 0.0, "leftElbow": -1.15},
     "hands_lap": {"headPitch": 0.6, "rightShoulderPitch": 0.05, "rightElbow": -1.1,
                   "leftShoulderPitch": 0.05, "leftElbow": -1.1},       # innocent: resting / searching the bag
+    # everyday movements of honest students (experiment v3: everyone does some, at random)
+    "stretch": {"headPitch": -0.25, "rightShoulderPitch": -2.85, "rightElbow": -0.25,
+                "leftShoulderPitch": -2.85, "leftElbow": -0.25},
+    "fix_clothes": {"headPitch": 0.55, "rightShoulderPitch": -0.75, "rightShoulderRoll": 0.45, "rightElbow": -2.1,
+                    "leftShoulderPitch": -0.25, "leftElbow": -0.7},     # collar / sleeve
+    "touch_face": {"headPitch": 0.15, "rightShoulderPitch": -1.15, "rightShoulderRoll": 0.3, "rightElbow": -2.35},
+    "scratch_head": {"headPitch": 0.3, "rightShoulderPitch": -2.45, "rightShoulderRoll": -0.35, "rightElbow": -2.0},
+    "head_on_hand": {"headPitch": 0.2, "headYaw": -0.2, "torsoLean": 0.1, "rightShoulderPitch": -0.65,
+                     "rightElbow": -2.45},                              # chin resting on the hand
+    "posture_shift": {"torsoLean": -0.16, "headPitch": 0.25, "leftShoulderPitch": -0.15, "leftElbow": -0.8},
+    "arrange_papers": {"headPitch": 0.6, "torsoLean": 0.05, "rightShoulderPitch": -0.95, "rightElbow": -0.95,
+                       "leftShoulderPitch": -0.95, "leftElbow": -0.95},   # hands on the desk top, not below it
 }
+FIDGETS = ("stretch", "fix_clothes", "touch_face", "scratch_head", "head_on_hand", "posture_shift",
+           "arrange_papers", "look_around")                             # look_around = short head turn (head_left/right)
 ITEMS = ("phone", "calculator", "paper")           # objects a student can hold (right hand)

@@ -8,6 +8,11 @@
                             object, clock look, hand-over to the invigilator) are dropped, a phone or a paper
                             pass alerts the first time it is confirmed, a head turn only when it is repeated
                             (2nd confirmed turn within 60 s)
+                  ahmad     the published peek rule of Ahmad & Refik (2022), head turns only: every full second of
+                            continuous looking is a "peek"; 3 peeks -> an alert, then the count starts again
+                            (experiment v3, written to alerts_ahmad.csv)
+                Experiment v3: PROCTA also alerts on short repeated peeks: 3 separate looks of >= 1 s within
+                30 s (research-based; a single look still never alerts).
                 The robot's movement depends only on PROCTA's open episodes and the "hands below the desk"
                 cue, so it is identical whichever rule is scored.
   (earlier phases)
@@ -31,13 +36,14 @@ from pathlib import Path
 from procta.alert_log import AlertLog
 from procta.config import Config
 from procta.events import EventConsolidator, RepeatFlagGate
-from procta.temporal import ConfidenceAwareAlerter, FrameLevelAlerter
+from procta.temporal import Alert, ConfidenceAwareAlerter, FrameLevelAlerter
 
 CONDITIONS = ("S", "A", "B", "C", "P")
 NAMES = {"S": "static camera", "A": "frame-level", "B": "temporal", "C": "active re-observation",
          "P": "experiment (frame / temporal / PROCTA on the same run)"}
 RULES = ("procta", "temporal", "frame")                 # P: primary first
-RULE_NAMES = {"frame": "frame-level", "temporal": "temporal only", "procta": "PROCTA (temporal + context)"}
+RULE_NAMES = {"frame": "frame-level", "temporal": "temporal only", "procta": "PROCTA (temporal + context)",
+              "ahmad": "Ahmad & Refik peek rule"}
 REPEAT_EVENTS = ("head_turned",)                        # PROCTA: alerted only when repeated
 COLS = ["track_id", "event_type", "t_alert", "t_start", "confidence", "positive_ratio",
         "robot_x", "robot_y", "robot_yaw", "point", "state"]
@@ -49,12 +55,52 @@ def experiment_config():
     return Config(event_persistence_s={"material_exchange": 1.0, "phone_in_hand": 1.5}, min_alert_confidence=0.45)
 
 
+class PeekCounter:
+    """Short looks at a neighbour, from the per-frame head_turned signal (gaps up to 0.4 s bridged).
+    mode "ahmad": every full second of one continuous look = 1 peek; 3 peeks (no time limit) -> alert, reset.
+    mode "procta": a look lasting >= 1 s = 1 peek; 3 peeks within window_s -> alert (separate looks only)."""
+
+    def __init__(self, mode, peek_s=1.0, needed=3, window_s=30.0, gap_s=0.4):
+        self.mode, self.peek_s, self.needed, self.window_s, self.gap_s = mode, peek_s, needed, window_s, gap_s
+        self.look = {}        # seat -> [start, last_on, peeks counted in this look, conf sum, n]
+        self.peeks = {}       # seat -> [(t, conf)]
+
+    def step(self, t, signals):
+        out = []
+        on = {k[0]: c for k, c in signals.items() if k[1] == "head_turned"}
+        for seat in list(self.look):
+            if seat not in on and t - self.look[seat][1] > self.gap_s:
+                del self.look[seat]
+        for seat, c in on.items():
+            lk = self.look.setdefault(seat, [t, t, 0, 0.0, 0])
+            lk[1], lk[3], lk[4] = t, lk[3] + c, lk[4] + 1
+            dur = t - lk[0]
+            due = int(dur // self.peek_s) if self.mode == "ahmad" else (1 if dur >= self.peek_s else 0)
+            while lk[2] < due:
+                lk[2] += 1
+                ps = self.peeks.setdefault(seat, [])
+                ps.append((t, lk[3] / lk[4]))
+                if self.mode == "procta":
+                    ps[:] = [p for p in ps if t - p[0] <= self.window_s]
+                if len(ps) >= self.needed:
+                    conf = round(sum(p[1] for p in ps) / len(ps), 3)
+                    out.append(Alert(seat, "head_turned", t, ps[0][0], conf, 1.0))
+                    ps.clear()
+        return out
+
+
 class Rule:
     """One decision rule on the frame stream: policy (+ consolidation) (+ repeat gate) -> alerts file."""
 
-    def __init__(self, name, cfg, out, context, consolidate, repeat_gate=False):
+    def __init__(self, name, cfg, out, context, consolidate, repeat_gate=False, peeks=None):
         self.name, self.context = name, context
-        self.policy = ConfidenceAwareAlerter(cfg) if consolidate else FrameLevelAlerter(cfg)
+        # PROCTA: a look counts from 0.7 s DETECTED (tuned on the v3 tuning exams: the detected head turn is ~0.3 s
+        # shorter than the look itself - head movement + smoothing); Ahmad & Refik's rule stays as published (1 s)
+        self.peeks = PeekCounter(peeks, peek_s=0.7 if peeks == "procta" else 1.0) if peeks else None
+        if peeks == "ahmad":                               # the published rule: peeks only, no other events
+            self.policy = None
+        else:
+            self.policy = ConfidenceAwareAlerter(cfg) if consolidate else FrameLevelAlerter(cfg)
         self.cons = EventConsolidator(30.0) if consolidate else None
         self.gate = RepeatFlagGate(2, cfg.flag_window_s) if repeat_gate else None
         self.csv = open(out, "w", newline="", encoding="utf-8")
@@ -65,6 +111,12 @@ class Rule:
     def step(self, t, signals, present):
         """-> [(alert, is_new, event)] for this frame."""
         out = []
+        if self.peeks is not None:
+            for a in self.peeks.step(t, signals):
+                ev, is_new = (self.cons.on_alert(a, "hall") if self.cons is not None else (None, True))
+                out.append((a, is_new, ev))
+        if self.policy is None:
+            return out
         for a in self.policy.step(t, signals, present):
             if self.gate is not None and a.event_type in REPEAT_EVENTS:
                 released, _ = self.gate.flag(a, "hall")
@@ -88,15 +140,18 @@ class Rule:
 
 class Pipeline:
     def __init__(self, condition, out_dir, seed, results_dir, evidence=True, clips=True, cfg=None,
-                 camera="G1 head camera", resolution="960x540"):
+                 camera="G1 head camera", resolution="960x540", peeks=False):
         assert condition in CONDITIONS
         self.cond, self.out, self.results = condition, Path(out_dir), Path(results_dir)
         self.cfg = cfg or (experiment_config() if condition == "P" else Config())
         self.out.mkdir(parents=True, exist_ok=True)
         if condition == "P":
-            self.rules = [Rule("procta", self.cfg, self.out / "alerts_procta.csv", True, True, True),
+            self.rules = [Rule("procta", self.cfg, self.out / "alerts_procta.csv", True, True, True,
+                               peeks="procta" if peeks else None),
                           Rule("temporal", self.cfg, self.out / "alerts_temporal.csv", False, True),
                           Rule("frame", self.cfg, self.out / "alerts_frame.csv", False, False)]
+            if peeks:                                          # v3: the published baseline on the same frames
+                self.rules.append(Rule("ahmad", self.cfg, self.out / "alerts_ahmad.csv", False, False, peeks="ahmad"))
             # robot suspicion only ("hands below the desk"): an episode tracker that never alerts
             self.cue = ConfidenceAwareAlerter(Config(persistence_s=1e9, gap_tolerance_s=self.cfg.gap_tolerance_s))
         else:
