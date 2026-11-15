@@ -134,3 +134,28 @@ def test_scoring_counts_incidents_false_alerts_and_innocents(tmp_path):
     agg = Z.aggregate([(1, "easy", sc)])
     assert agg["procta"]["caught"] == 1 and agg["procta"]["precision"] == 1.0
     assert agg["frame"]["alerts_per_caught_incident"] == 2.0
+
+
+def test_fewer_students_keep_every_cheater_and_use_only_occupied_desks(tmp_path):
+    seats = H.occupied_seats(15)
+    assert len(seats) == 15 and {H.parse(s)[0] for s in seats} == set(range(1, H.ROWS + 1))
+    try:
+        for seed in (201, 206, 211, 216):
+            scn = E.generate(seed, version=3, students=15)
+            present = set(H.seat_ids())
+            assert present == set(seats) and scn.meta["students"] == 15
+            assert sum(r["cheater"] for r in scn.meta["roles"]) == len(E.CHEATERS_V3)
+            assert all(e.seat in present and (e.partner is None or e.partner in present) for e in scn.events)
+            assert {e.seat for e in scn.events if e.kind.startswith("fidget_")} == present
+        import scenario_files as F
+        p = tmp_path / "n15.json"
+        p.write_text(json.dumps({"students": 15, "duration": 60,
+                                 "events": [{"kind": "phone", "seat": "R1S1", "start": 5, "duration": 8}]}), encoding="utf-8")
+        try:
+            F.load(p)
+            assert False, "an event on an empty desk must be rejected"
+        except ValueError as e:
+            assert "empty desk" in str(e)
+    finally:
+        H.set_students(None)
+    assert len(H.seat_ids()) == H.ROWS * H.SEATS

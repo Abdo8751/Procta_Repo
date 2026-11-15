@@ -133,7 +133,10 @@ def _side(rng, seat, taken=()):
     return rng.choice(sides) if sides else None
 
 
-def generate(seed, version=2):
+def generate(seed, version=2, students=None):
+    """students: seat only that many (H.occupied_seats); None keeps what H.set_students() chose (default all)."""
+    if students is not None:
+        H.set_students(students)
     v3 = version >= 3
     dur = DURATION_V3 if v3 else DURATION_S
     t0, t1 = T0, dur - 8.0
@@ -142,9 +145,12 @@ def generate(seed, version=2):
     rng = random.Random(seed * 7919 + (3 if v3 else 0))
     plan = _Plan(rng, t0, t1)
     events, invig, meta = [], [], {"category": cat, "roles": []}
+    meta["students"] = H.n_students()
     rows = cheater_rows(cat)
     pool = [s for s in H.seat_ids() if H.parse(s)[0] in rows]
     deck = f"{cat}-{'tune' if seed in TUNING_SEEDS else 'test'}" + ("-v3" if v3 else "")   # separate decks
+    if H.n_students() < len(H.all_seat_ids()):
+        deck += f"-n{H.n_students()}"                     # fewer students: their own seat decks
     cheaters = CHEATERS_V3 if v3 else CHEATERS
     cheater_seats = deal(deck, idx, len(cheaters), pool, "cheat")
     used = set(cheater_seats)
@@ -163,6 +169,9 @@ def generate(seed, version=2):
             side = _side(rng, seat, used - {seat})
             if side is None:
                 side = _side(rng, seat)
+            if side is None:                               # nobody beside this student (very small exams)
+                meta["roles"].append({"inc": inc, "role": role, "seat": seat, "cheater": True})
+                continue
             other = H.neighbour(seat, side)
             used.add(other)
             spans = plan.place([seat, other], _rounds(rng, 1, (2.5, 5.0), (0, 0)), True)
@@ -192,6 +201,7 @@ def generate(seed, version=2):
 
     innocents = [r for r in INNOCENTS for _ in range(2 if cat == "lookalikes" else 1)]
     free_seats = [s for s in H.seat_ids() if s not in used]
+    innocents = innocents[:len(free_seats)]               # small exams: as many look-alikes as there are seats
     inno_seats = deal(deck, idx, len(innocents), free_seats, "innocent")
     for role, seat in zip(innocents, inno_seats):
         if role == "calculator":
@@ -298,9 +308,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, nargs="+", default=list(TEST_SEEDS))
     ap.add_argument("--version", type=int, default=2)
+    ap.add_argument("--students", type=int, default=None)
     args = ap.parse_args()
     for seed in args.seeds:
-        scn = generate(seed, args.version)
+        scn = generate(seed, args.version, args.students)
         print(f"exam {seed} ({scn.meta['category']}):")
         for r in scn.meta["roles"]:
             evs = [e for e in scn.events if e.seat == r["seat"] and e.kind == r["role"]]

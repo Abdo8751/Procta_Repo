@@ -101,7 +101,7 @@ DESK_COLOURS = {"pencil_case": (0.15, 0.3, 0.7), "ruler": (0.85, 0.85, 0.6), "er
 def furniture(rng, rigid):
     out = []
     items = H.desk_items()                     # objects on the desks (the sensor may mistake them for a phone)
-    for seat in H.seat_ids():
+    for seat in H.all_seat_ids():
         dx, dy = H.desk_xy(seat)
         sx, sy = H.student_xy(seat)
         out.append(f'Table {{ translation {v(dx, dy, 0)} name "desk {seat}" size {v(H.DESK_D, H.DESK_W, H.DESK_H)} '

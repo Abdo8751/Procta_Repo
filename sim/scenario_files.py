@@ -72,12 +72,16 @@ def load(path):
     """Scenario file -> Scenario. Raises ValueError listing every problem."""
     path = Path(path)
     d = json.loads(path.read_text(encoding="utf-8"))
+    H.set_students(d.get("students"))                # "students": n seats only n of the desks (H.occupied_seats)
     seats = set(H.seat_ids())
     events, invig, problems, busy = [], [], [], {}
 
     def occupy(seat, a, b, what):
         if seat not in seats:
-            problems.append(f"{what}: unknown seat {seat} (R1S1..R{H.ROWS}S{H.SEATS})")
+            if seat in H.all_seat_ids():
+                problems.append(f"{what}: {seat} is an empty desk with {H.n_students()} students")
+            else:
+                problems.append(f"{what}: unknown seat {seat} (R1S1..R{H.ROWS}S{H.SEATS})")
             return False
         for a0, b0, w0 in busy.get(seat, []):
             if a < b0 and a0 < b:
@@ -165,7 +169,7 @@ def load(path):
         events += fidget_events(duration, taken, d.get("name", path.stem))
     events.sort(key=lambda e: e.start)
     scn = Scenario(d.get("name", path.stem), duration, events, invig, lights, blocks)
-    scn.meta = {"everyday_movements": bool(d.get("everyday_movements"))}
+    scn.meta = {"everyday_movements": bool(d.get("everyday_movements")), "students": H.n_students()}
     return scn
 
 

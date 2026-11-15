@@ -142,13 +142,13 @@ def run_scenario(g1, cfg, out):
     seed = cfg.get("seed", 1)
     # batch runs ("dashboard": false) keep their alert log in their own folder, off the live dashboard
     log_dir = simcfg.ROOT / "results" if cfg.get("dashboard", True) else Path(out)
+    duration = S.resolve(cfg).duration                   # first: also seats the students (run_config "students")
     brain = Brain(g1, cond, out, seed if isinstance(seed, int) else 1, log_dir,
                   hud=robot.getDevice("hud") if show else None, minimap=robot.getDevice("map") if show else None,
                   perception=cfg.get("perception", "sim_sensor"),
                   evidence=cfg.get("evidence", True), clips=cfg.get("clips", True),
                   snapshots_s=float(cfg.get("snapshots_s", 0)), start_point=cfg.get("start_point"),
                   strategy=cfg.get("strategy"), v3=cfg.get("v3", cfg.get("generator") == "experiment3"))
-    duration = S.resolve(cfg).duration
     try:
         while brain.step() and brain.t() < duration - 0.2:
             pass

@@ -34,8 +34,41 @@ SEAT_BACK = 0.50                                     # student pelvis is this fa
 SEAT_H = 0.46                                        # chair seat height
 
 
-def seat_ids():
+def all_seat_ids():
+    """Every desk in the hall (the world always has a student model at each; absent ones are removed)."""
     return [f"R{r}S{s}" for r in range(1, ROWS + 1) for s in range(1, SEATS + 1)]
+
+
+_PRESENT = None                                      # None = every desk has a student
+
+
+def occupied_seats(n):
+    """The desks used when only n students sit the exam: spread over every row (front rows first if n does not
+    divide evenly), a contiguous block in each row so that every student keeps a side neighbour, centred, with
+    alternate rows shifted by one when the block cannot be exactly centred."""
+    n = max(0, min(int(n), ROWS * SEATS))
+    out = []
+    for r in range(1, ROWS + 1):
+        k = min(SEATS, n // ROWS + (1 if r <= n % ROWS else 0))
+        free = SEATS - k
+        start = free // 2 + 1 + ((r + 1) % 2 if free % 2 else 0)
+        out += [f"R{r}S{s}" for s in range(start, start + k)]
+    return out
+
+
+def set_students(n=None):
+    """Seat n students (None or a full hall: everyone). Every module that asks seat_ids() then sees only them."""
+    global _PRESENT
+    _PRESENT = None if n is None or int(n) >= ROWS * SEATS else set(occupied_seats(n))
+
+
+def n_students():
+    return ROWS * SEATS if _PRESENT is None else len(_PRESENT)
+
+
+def seat_ids():
+    """Seats with a student (all desks unless set_students() seated fewer)."""
+    return [s for s in all_seat_ids() if _PRESENT is None or s in _PRESENT]
 
 
 def parse(seat):
@@ -62,7 +95,8 @@ def neighbour(seat, side="right"):
     """Seat directly to the student's right (smaller y, S+1) or left (S-1), or None at the edge."""
     r, s = parse(seat)
     n = s + 1 if side == "right" else s - 1
-    return f"R{r}S{n}" if 1 <= n <= SEATS else None
+    seat = f"R{r}S{n}"
+    return seat if 1 <= n <= SEATS and (_PRESENT is None or seat in _PRESENT) else None
 
 
 def side_neighbours(seat):
@@ -163,11 +197,11 @@ def desk_blocks_view(cam, obj, margin=0.0):
     if cam[2] > top:                                   # through a desk top
         f = (cam[2] - top) / (cam[2] - obj[2])
         x, y = cam[0] + f * (obj[0] - cam[0]), cam[1] + f * (obj[1] - cam[1])
-        for seat in seat_ids():
+        for seat in all_seat_ids():                    # empty desks block the view too
             dx, dy = desk_xy(seat)
             if abs(x - dx) <= DESK_D / 2 + margin and abs(y - dy) <= DESK_W / 2 + margin:
                 return True
-    for seat in (seat_ids() if FRONT_PANELS else ()):  # through a front panel (plane x = desk front edge)
+    for seat in (all_seat_ids() if FRONT_PANELS else ()):  # through a front panel (plane x = desk front edge)
         dx, dy = desk_xy(seat)
         px = dx + DESK_D / 2
         if (cam[0] - px) * (obj[0] - px) >= 0:
@@ -206,7 +240,7 @@ def desk_items(seed=None):
     import random
     rng = random.Random(_C["seed_for_clothes"] if seed is None else seed)
     out = {}
-    for seat in seat_ids():
+    for seat in all_seat_ids():
         k = rng.choice((1, 2, 2, 3))
         models = rng.sample(["pencil_case", "ruler", "eraser", "bottle", "calculator", "pencil_case"], k)
         spots = rng.sample([(-0.12, 0.28), (0.1, 0.3), (-0.12, -0.28), (0.12, -0.3), (0.15, 0.0)], k)

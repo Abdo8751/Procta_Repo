@@ -46,7 +46,7 @@ class Students:
     """Pose targets per seat; joints move towards them at JOINT_SPEED; only changed fields are written."""
 
     def __init__(self, sup):
-        self.nodes = {s: sup.getFromDef(f"S_{s}") for s in H.seat_ids()}
+        self.nodes = {s: sup.getFromDef(f"S_{s}") for s in H.all_seat_ids()}
         self.nodes = {s: n for s, n in self.nodes.items() if n is not None}
         self.fields, self.cur, self.target, self.item = {}, {}, {}, {}
         for seat in self.nodes:
@@ -212,6 +212,12 @@ def main():
     elif cfg["mode"] == "scenario":
         import scenario as S
         scn = S.resolve(cfg)
+        absent = [s for s in students.nodes if s not in H.seat_ids()]
+        for i, s in enumerate(absent):                    # fewer students: their desks stay, empty; the model is
+            node = students.nodes.pop(s)                  # parked far outside the hall (beyond the camera's 14 m)
+            node.getField("translation").setSFVec3f([200.0 + 2 * i, 200.0, 0.0])
+        if absent:
+            print(f"[director] {len(students.nodes)} students seated, {len(absent)} desks empty")
         scn.write(out)
         print(f"[director] scenario seed {scn.seed}: {len(scn.events)} events, {scn.duration:.0f} s")
         if cfg.get("photos"):

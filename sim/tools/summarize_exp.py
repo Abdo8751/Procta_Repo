@@ -113,6 +113,7 @@ def score_run(seed, gt, meta, alerts):
                              "delay": round(first[inc] - t0, 2) if inc in first else None})
         # control: 20 s windows on students who only write; does the rule raise a phone alert there anyway?
         win, hits = 0, 0
+        E.H.set_students(meta.get("students"))
         for seat in E.H.seat_ids():
             if seat in role_seats:
                 continue

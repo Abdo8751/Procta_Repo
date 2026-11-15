@@ -43,6 +43,7 @@ def main():
             if r.get("partner"):
                 truth[r["partner"]] = TRUTH[r["role"]]
         import hall_layout as H                          # noqa: E402 (sim on the path below)
+        H.set_students(meta.get("students"))
         for rule in rules:
             per = {}
             for row in csv.DictReader(open(d / f"alerts_{rule}.csv", encoding="utf-8")):

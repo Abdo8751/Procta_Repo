@@ -4,7 +4,8 @@
 
 1. Click a student in the hall plan, pick what they do (phone, calculator, look left / right,
    pass paper, look at the clock, ...), start and duration, "Add".
-2. Optional: invigilator walk, dimmed lights, blocked aisle; exam length.
+2. Optional: invigilator walk, dimmed lights, blocked aisle; exam length; number of students (fewer than 30
+   leaves desks empty: grey in the hall plan, see hall_layout.occupied_seats).
 3. "Run live" saves the scenario (sim/scenarios/<name>.json), checks it, closes the Webots window
    this editor started before, and opens Webots in real time with the robot (condition P by default: the
    experiment, PROCTA and frame-level scored on the same robot run).
@@ -105,6 +106,12 @@ class Editor(tk.Tk):
         ttk.Label(top, text=".json   exam length (s):").pack(side="left")
         self.duration = tk.StringVar(value="180")
         ttk.Entry(top, textvariable=self.duration, width=6).pack(side="left")
+        ttk.Label(top, text="   students:").pack(side="left")
+        self.students = tk.StringVar(value=str(len(H.all_seat_ids())))
+        sb = ttk.Spinbox(top, from_=2, to=len(H.all_seat_ids()), textvariable=self.students, width=4,
+                         command=self.refresh)
+        sb.pack(side="left")
+        sb.bind("<KeyRelease>", lambda e: self.refresh())
 
         body = ttk.Frame(self, padding=6)
         body.pack(fill="both", expand=True)
@@ -217,6 +224,7 @@ class Editor(tk.Tk):
         self.files.set(Path(path).name)
         self.name.set(Path(path).stem if Path(path).stem not in ("showcase", "showcase_exp", "demo_exam", "example", "demo") else "my_exam")
         self.duration.set(str(int(d.get("duration", 180))))
+        self.students.set(str(d.get("students", len(H.all_seat_ids()))))
         self.events = [dict(e) for e in d.get("events", [])]
         w = (d.get("invigilator_walks") or [None])[0]
         self.inv_on.set(bool(w))
@@ -235,6 +243,12 @@ class Editor(tk.Tk):
             self.blk_row.set(str(b.get("between_rows", [2, 3])[0]))
         self.refresh()
 
+    def n_students(self):
+        try:
+            return max(2, min(len(H.all_seat_ids()), int(self.students.get())))
+        except ValueError:
+            return len(H.all_seat_ids())
+
     def new(self):
         self.events = []
         self.inv_on.set(False)
@@ -247,6 +261,8 @@ class Editor(tk.Tk):
         d = {"name": self.name.get().strip() or "my_exam", "duration": float(self.duration.get()),
              "events": sorted(self.events, key=lambda e: e["start"]),
              "invigilator_walks": [], "dim_lights": [], "blocked_aisles": []}
+        if self.n_students() < len(H.all_seat_ids()):
+            d["students"] = self.n_students()
         if self.inv_on.get():
             d["invigilator_walks"].append({"start": float(self.inv_t.get()), "aisle": int(self.inv_aisle.get())})
         if self.dim_on.get():
@@ -260,7 +276,13 @@ class Editor(tk.Tk):
         self.tree.delete(*self.tree.get_children())
         for i, e in enumerate(sorted(self.events, key=lambda e: e["start"])):
             self.tree.insert("", "end", iid=str(id(e)), values=(e["seat"], label_of(e), e["start"], e.get("duration", "")))
+        present = set(H.occupied_seats(self.n_students()))
         for seat, b in self.seat_btn.items():
+            if seat not in present:
+                bad = any(e["seat"] == seat for e in self.events)
+                b.configure(text=f"{seat}\n(empty desk)", bg="#f4a3a3" if bad else "#cfcfcf", state="disabled")
+                continue
+            b.configure(state="normal")
             evs = sorted((e for e in self.events if e["seat"] == seat), key=lambda e: e["start"])
             txt = seat + "".join(f"\n{SHORT[e['kind']]} {e['start']:g}s" for e in evs[:2])
             col = "#ffd84d" if seat == self.selected else "#f4a3a3" if any(e["kind"] in CHEAT for e in evs) \
@@ -268,6 +290,8 @@ class Editor(tk.Tk):
             b.configure(text=txt, bg=col)
 
     def select(self, seat):
+        if seat not in H.occupied_seats(self.n_students()):
+            return
         self.selected = seat
         self.sel_lbl.configure(text=f"student {seat}  (row {seat[1]}, seat {seat[3:]})")
         self.refresh()

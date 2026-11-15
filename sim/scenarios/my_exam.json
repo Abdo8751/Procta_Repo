@@ -1,92 +1,132 @@
 {
  "name": "my_exam",
- "duration": 180.0,
+ "duration": 240.0,
  "events": [
   {
    "kind": "phone",
-   "seat": "R1S4",
+   "seat": "R2S5",
    "start": 6,
-   "duration": 20
+   "duration": 34,
+   "note": "cheater 1: phone hidden in the lap"
   },
   {
    "kind": "calculator",
-   "seat": "R2S2",
+   "seat": "R1S2",
    "start": 10,
-   "duration": 45
+   "duration": 30,
+   "note": "calculator on the desk (allowed)"
   },
   {
-   "kind": "phone",
-   "seat": "R1S1",
-   "start": 10.0,
-   "duration": 15.0
-  },
-  {
-   "kind": "calculator",
-   "seat": "R1S3",
-   "start": 15.0,
-   "duration": 10.0
-  },
-  {
-   "kind": "look_clock",
-   "seat": "R3S5",
-   "start": 18,
-   "duration": 5
-  },
-  {
-   "kind": "phone",
-   "seat": "R5S5",
-   "start": 30,
-   "duration": 40
+   "kind": "calculator_lap",
+   "seat": "R3S3",
+   "start": 46,
+   "duration": 18,
+   "note": "calculator under the desk (allowed)"
   },
   {
    "kind": "head_turn",
-   "seat": "R3S2",
-   "start": 42,
-   "duration": 12,
-   "towards": "right"
+   "seat": "R1S3",
+   "start": 72,
+   "duration": 8,
+   "towards": "right",
+   "note": "cheater 2: looks at R1S4's desk (1/2)"
+  },
+  {
+   "kind": "single_look",
+   "seat": "R1S5",
+   "start": 74,
+   "duration": 5,
+   "towards": "left",
+   "note": "one look (allowed)"
+  },
+  {
+   "kind": "head_turn",
+   "seat": "R1S3",
+   "start": 90,
+   "duration": 8,
+   "towards": "right",
+   "note": "cheater 2: looks again (2/2)"
+  },
+  {
+   "kind": "hand_to_invigilator",
+   "seat": "R2S3",
+   "start": 102,
+   "duration": 4
+  },
+  {
+   "kind": "phone",
+   "seat": "R4S2",
+   "start": 110,
+   "duration": 35,
+   "note": "cheater 3: phone hidden in the lap, row 4"
   },
   {
    "kind": "glance",
    "seat": "R2S6",
-   "start": 60,
+   "start": 120,
    "duration": 1.5,
-   "towards": "left"
+   "towards": "left",
+   "note": "short glance (allowed)"
+  },
+  {
+   "kind": "head_turn",
+   "seat": "R3S1",
+   "start": 150,
+   "duration": 7,
+   "towards": "right",
+   "note": "cheater 4: looks at R3S2's desk (1/2)"
+  },
+  {
+   "kind": "head_turn",
+   "seat": "R3S1",
+   "start": 164,
+   "duration": 7,
+   "towards": "right",
+   "note": "cheater 4: looks again (2/2)"
   },
   {
    "kind": "pass_paper",
+   "seat": "R2S2",
+   "start": 176,
+   "duration": 5,
+   "to": "right",
+   "note": "cheater 5: passes a sheet to R2S3"
+  },
+  {
+   "kind": "look_clock",
    "seat": "R4S1",
-   "start": 78,
-   "duration": 4,
-   "to": "right"
+   "start": 178,
+   "duration": 5
   },
   {
-   "kind": "hand_to_invigilator",
-   "seat": "R2S4",
-   "start": 88,
-   "duration": 4
-  },
-  {
-   "kind": "head_turn",
+   "kind": "hands_lap",
    "seat": "R4S4",
-   "start": 104,
-   "duration": 18,
-   "towards": "left"
-  },
-  {
-   "kind": "head_turn",
-   "seat": "R1S2",
-   "start": 128,
-   "duration": 16,
-   "towards": "right"
+   "start": 186,
+   "duration": 12,
+   "note": "hands in the lap, no phone (allowed)"
   },
   {
    "kind": "phone",
-   "seat": "R5S1",
-   "start": 150,
-   "duration": 20
+   "seat": "R5S5",
+   "start": 200,
+   "duration": 36,
+   "note": "cheater 6: phone in the back row, lights dimmed"
+  },
+  {
+   "kind": "calculator",
+   "seat": "R3S6",
+   "start": 205,
+   "duration": 25,
+   "note": "calculator on the desk (allowed)"
   }
  ],
  "invigilator_walks": [],
- "dim_lights": [],
+ "dim_lights": [
+  {
+   "start": 200.0,
+   "duration": 40.0,
+   "level": 0.35
+  }
+ ],
  "blocked_aisles": []
 }
