@@ -1,4 +1,4 @@
-"""Report section 5.1: experiment v4 (realistic students). Used by scripts/make_report.py."""
+"""Report section 9.1: experiment v4 (realistic students). Used by scripts/make_report.py."""
 
 import json
 from pathlib import Path
@@ -84,7 +84,7 @@ def section(table, say, o3, run_dir="results/sim_exp4", tune_dir="results/sim_ex
         ["Scripted events", "About 136 per exam", "About 368 per exam; every student is busy"],
         ["Detector", "Phone, head turn, exchange", "+ head bowed down at the lap"]], "")
     return f"""
-<div class="res"><h3>5.1 Main experiment: realistic students (v4)</h3>
+<div class="res"><h3>9.1 Main experiment: realistic students (v4)</h3>
 <p class="meta">Simulation &middot; {n_ex} new test exams of 240 s (seeds 201-220: 5 easy, 5 look-alike, 5 hard, 5 mixed) &middot; 30 students, every one of them busy &middot; 5 subtle cheaters and 16-24 honest look-alikes per exam &middot; head-down setting chosen on 4 separate tuning exams &middot; all four rules on the same robot frames</p>
 <div class="two"><div>
 <h4>Why this test</h4>

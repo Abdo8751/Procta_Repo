@@ -249,9 +249,10 @@ def main():
         ["Exchange: plausible", "1"], ["Exchange: likely wrong (rows overlap in the image)", "3"],
         ["2-s phone use, not alerted (by design: too short)", "1"], ["Writing posture, correctly not alerted", "1"]], "num")
     glance = table(["Dataset", "What it tests", "Headline measure", "Frame-level", "PROCTA"], [
-        ["Simulated exam hall (v3)", "phone, head turn, peeks, paper pass; 150 look-alikes; everyday movements",
-         "false alerts per exam", "1,380", "<b>0.1</b>"],
-        ["", "", "cheaters caught (of 100)", "69", "15"],
+        ["Simulated exam hall, v4 (main)", "subtle cheating; every student busy; 360 look-alikes in 20 exams",
+         "false alerts per minute", "639", "<b>0.35</b>"],
+        ["", "", "innocent look-alikes flagged", "360 / 360", "<b>26 / 360</b>"],
+        ["", "", "cheaters caught (of 100)", "83 (mostly by chance)", "34"],
         ["Real classroom (Hussein)", "phone, exchange, looking; cheat sheet and normal clips",
          "false alerts on clips with nothing to flag", "20", "<b>0</b>"],
         ["", "", "event recall", "0.86", "0.29"],
@@ -438,92 +439,7 @@ def main():
     v4 = report_v4.section(table, say, o3, "results/sim_exp4")
     import report_meeting
     mp = report_meeting.parts(table, say, video)
-    css = CSS + report_meeting.CSS
-    html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PROCTA Thesis Report</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
-<style>{css}</style></head><body><main>
-
-<header class="top">
-<p class="eyebrow">Bachelor thesis &middot; supervisor: Prof. Slim Abdennadher &middot; November 2026</p>
-<h1>PROCTA: reliable alerts from a robot invigilator</h1>
-<p class="lead">The system is finished and the experiments are designed and run. On 20 realistic simulated exams, where every
-student is busy and the cheating is subtle, PROCTA cuts false alerts from hundreds per minute to about one every three minutes,
-and on every real-video dataset false alerts drop too. Recall is the open problem: short, quiet cheating (cheat sheets) is
-still missed, and restless honest students cause most of PROCTA's false alerts.</p>
-</header>
-
-{mp['checklist']}
-{mp['tiles']}
-{mp['script']}
-{mp['impl']}
-
-<section id="design"><h2>2. Experimental design</h2>
-{mp['design_core']}
-<h3>Baselines: four decision rules on the same frames</h3>
-<p><b>Contribution.</b> Not a new detector: a verification layer on top of a standard detector (YOLOv8 + pose), on a walking
-humanoid robot. It turns noisy frame detections into few alerts that a human invigilator reviews. The same frames always go to
-every rule, so the comparison isolates the rule.</p>
-<div class="rules">
-<div><h3>Frame-level (basic detector)</h3><p>An alert whenever one frame shows the behaviour. This is what published systems do.</p></div>
-<div><h3>Ahmad &amp; Refik rule</h3><p>Published robot-invigilator rule: every second of looking at a neighbour is a peek; 3 peeks give a warning.</p></div>
-<div><h3>Temporal only</h3><p>The behaviour must last (phone 1.5 s, paper 1 s, head turn 3 s, seen in &ge; 60 % of frames); one alert per student.</p></div>
-<div class="pc"><h3>PROCTA</h3><p>Temporal + exam context (calculator, desk objects, clock, invigilator hand-in are allowed); a head turn alerts when repeated (2 turns in 60 s, or 3 short looks in 30 s).</p></div>
-</div></section>
-
-<section><h2>The datasets, in pictures</h2>
-<div class="ds"><h3>Real classroom: Hussein et al. (2022)</h3>
-<p class="meta">37 clips, 5-14 s, 1080p, camera ~3 m in front of two students &middot; classes: phone, passing papers, looking at a neighbour, cheat sheet, normal &middot; split by student: tuned on 1-4, tested on 5-8</p>
-<div class="grid g5">{fig("h_phone.jpg", "Phone")}{fig("h_exchange.jpg", "Passing papers")}{fig("h_looking.jpg", "Looking at a neighbour")}{fig("h_sheet.jpg", "Cheat sheet")}{fig("h_normal.jpg", "Normal")}</div>
-<div class="grid g2 vids">{video("clips/hussein_classes.mp4", "Video: 4 s of each class, as recorded in the dataset (20 s)")}{video("clips/hussein_explained.mp4", "Video: PROCTA on clip v_c3_s7, half speed. Frame-level: 4 alerts for one look; temporal: 1, once the look has lasted")}</div>
-<div class="wide">{fig("h_explainer.jpg", "Still from the second video: pose, head angle, and per student the label, the raw signal, frame-level alerts (orange) and the temporal alert (blue).")}</div>
-{say("We tested on a published classroom dataset from Hashemite University: two students filmed from 3 m, like the robot's view, doing phone use, passing papers, looking at a neighbour, a cheat sheet, or nothing. We tuned on students 1-4 and tested once on 5-8.")}</div>
-
-<div class="ds"><h3>Online exam head poses: Mendeley Cheating Scenario dataset</h3>
-<p class="meta">60 clips, 15,048 labelled frames, 3 people &middot; 5 head directions &middot; tests the head-direction signal only</p>
-<div class="grid g5">{fig("m_screen.jpg", "Facing the screen")}{fig("m_up.jpg", "Head up")}{fig("m_down.jpg", "Head down")}{fig("m_side_a.jpg", "Turned (side A)")}{fig("m_side_b.jpg", "Turned (side B)")}</div>
-<div class="one">{video("clips/mendeley_poses.mp4", "Video: the five head poses as recorded in the dataset (15 s)")}</div>
-{say("The second public dataset is an online-exam set with every frame labelled by head pose. It only covers head direction, so I used it to check the head-turn signal PROCTA is built on.")}</div>
-
-<div class="ds"><h3>Our own recording: Test_1</h3>
-<p class="meta">4.5 min, 6 students, phone camera at the front, calculators and pencil cases on the desks &middot; not labelled yet</p>
-<div class="one">{fig("t1.jpg", "Test_1")}</div></div>
-
-<div class="ds"><h3>Simulated exam hall (Webots), experiment v3 (pilot; the v4 main experiment is the video in section 1)</h3>
-<p class="meta">20 test exams of 180 s, 30 students &middot; per exam 5 cheaters and 6 innocent look-alike students &middot; every student also makes everyday movements (~4 per exam each) &middot; settings fixed on 4 separate tuning exams</p>
-<div class="grid g2">{fig("sim_movements.jpg", "Everyday movements: resting the head on a hand, touching the face, arranging papers, stretching, a short peek, a glance")}{fig("sim_demo.jpg", "Demo exam: robot camera with PROCTA's decisions, the 3D view, the map and every scripted event")}</div>
-<div class="wide">{video("../sim_demo_v4/procta_demo_final.mp4", "Video: the demo exam (4.5 min). 6 cheaters, 7 look-alike students, 151 everyday movements; the robot changes viewpoint and walks beside a student only for hands below the desk")}</div>
-{say("In the simulation every student fidgets: stretching, touching the face, resting the head on a hand. These are the false-positive causes named in the papers. The robot watches from different angles and walks to a student only when it cannot settle a doubt from where it stands.")}</div>
-</section>
-
-<section><h2>3. Design choices and the studies behind them</h2>
-<p>Each choice in the experiment, why it was made, and the study it rests on. Choices with no published value are listed as assumptions at the end.</p>
-<h3>Comparison and baselines</h3>{d_compare}
-<h3>What the studies used, next to ours</h3>
-<p>Each column is a study or dataset we used. The last column is our experiment. The robot studies watched 2-4 students for a few minutes in one condition; we take their rates of cheating and their behaviours, and scale up the hall.</p>{d_grid}
-<h3>The exam: student count, cheaters and conditions</h3>{d_scenario}
-{say("Every number in the exam comes from a study. 30 students, because the robot studies used only 2 to 4 and Mubin says a robot must move to watch more. 5 cheaters, 17 %, the top of what Ahmad &amp; Refik and Mubin observed. Two of them use a phone, because Cheatomaly found phone and under-desk use is two thirds of real cases. Looks are short and repeated, as Mubin and Ahmad &amp; Refik measured. The look-alikes and everyday movements are the false-positive causes Keerthana, Cheatomaly and Haider report. And the four conditions, light, distance and occlusion, are the failure causes Cheatomaly and Haider name.")}
-<h3>The decision rules</h3>{d_rules}
-<h3>The hall, the students and how the robot moves</h3>
-<p>The hall follows the UK exam rules (JCQ Instructions for Conducting Examinations, 2026-27), because the robot studies give no numbers for a full hall.</p>{d_env}
-{say("The hall is built to real exam rules: 30 students because one invigilator is required for every 30, desks at least 1.25 m apart, everyone facing the front, and a clock everyone can see. So one robot does one invigilator's job. It walks slower than a person, at most 0.9 m/s, changes angle so every student is seen, because an invigilator must always see every candidate, and has the same camera as the real G1.")}
-<h3>The robot</h3>{d_robot}
-<h3>Evaluation</h3>{d_eval}
-<h3>Assumptions and limits of the design</h3>{d_assume}
-{say("Every part of the experiment is backed by a study: the cheating rate by Ahmad &amp; Refik and Mubin, the behaviours and look-alikes by Cheatomaly, Keerthana and Haider, the time window and the false-alerts-per-hour measure by OEP, the walking robot by Mubin, and the published rule as a second baseline. Where no study gives a number, such as the room size, I say it is an assumption.")}
-</section>
-
-{mp['pilots']}
-
-<section id="results"><h2>5. Results, dataset by dataset</h2>
-<p>Every dataset is shown the same way: what was tested, the headline comparison, the full numbers, and a confusion matrix
-(rows = what really happened, columns = what the rule reported; <span class="ok-k">green</span> = correct,
-<span class="bad-k">orange</span> = wrong; darker = more students).</p>
-<h3>At a glance</h3>{glance}
-
-{v4}
-
-<div class="res"><h3>5.2 Pilot: simulated exam hall, experiment v3</h3>
+    v3_block = f"""<div class="res"><h3>Experiment v3: simulated exam hall, 30 students</h3>
 <p class="meta">20 test exams of 180 s &middot; 30 students each &middot; 100 cheaters (phone in the lap once / 3 times, head turn twice, 3 short peeks, paper pass) &middot; 150 innocent look-alike students &middot; everyone makes everyday movements &middot; all four rules on the same robot frames</p>
 {sim3}
 <p class="note">Frame-level "catches" 69 % mostly by chance: it gave an honest, writing student a phone alert in 72 % of all 20-second windows.</p>
@@ -545,8 +461,9 @@ reports the right event for every student it alerts on, but leaves most cheaters
 <p class="note">Demo exam (video, 240 s): PROCTA caught 3 of 6 with 0 false alerts and ignored 7 of 7 look-alikes; frame-level caught 5 of 6 with 1,786 false alerts.</p>
 </div>
 
-<div class="res"><h3>5.3 Pilot: smaller class, 15 students instead of 30</h3>
-<p class="meta">Simulation &middot; the same 20 test exams as 5.2 (seeds 201-220: 5 easy, 5 look-alike, 5 hard, 5 mixed) &middot; 15 students instead of 30 &middot; still 5 cheaters per exam &middot; nothing re-tuned</p>
+"""
+    n15_block = f"""<div class="res"><h3>15 students instead of 30</h3>
+<p class="meta">Simulation &middot; the same 20 test exams as experiment v3 (seeds 201-220: 5 easy, 5 look-alike, 5 hard, 5 mixed) &middot; 15 students instead of 30 &middot; still 5 cheaters per exam &middot; nothing re-tuned</p>
 
 <div class="two">
 <div>
@@ -610,11 +527,114 @@ and when it alerts, it names the right behaviour.</p>
 <ul class="tight">
 <li>In the easy and hard exams the 5 cheaters sit in two rows that have only 6 students, so the student a paper is passed to is sometimes another cheater.</li>
 <li>One class size was tested (15). A larger class (45-60, as in Haider et al.) is not possible in this hall without a second robot.</li>
-<li>It is a simulation: the detector errors are modelled, not measured. The real-video results are in 5.4-5.6.</li>
+<li>It is a simulation: the detector errors are modelled, not measured. The real-video results are in 9.2-9.4.</li>
 </ul>
 </div>
 
-<div class="res"><h3>5.4 Real classroom: Hussein et al. (2022)</h3>
+"""
+    import report_timeline
+    tl = report_timeline.section(table, v3_block, n15_block)
+    css = CSS + report_meeting.CSS + report_timeline.CSS
+    html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROCTA Thesis Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>{css}</style></head><body><main>
+
+<header class="top">
+<p class="eyebrow">Bachelor thesis &middot; supervisor: Prof. Slim Abdennadher &middot; November 2026</p>
+<h1>PROCTA: reliable alerts from a robot invigilator</h1>
+<p class="lead">The system is finished and the experiments are designed and run. On 20 realistic simulated exams, where every
+student is busy and the cheating is subtle, PROCTA cuts false alerts from hundreds per minute to about one every three minutes,
+and on every real-video dataset false alerts drop too. Recall is the open problem: short, quiet cheating (cheat sheets) is
+still missed, and restless honest students cause most of PROCTA's false alerts.</p>
+</header>
+
+<nav class="toc"><a href="#weeks">1 Work by week</a><a href="#impl">2 The system today</a><a href="#design">3 Experimental design</a>
+<a href="#backing">4-6 Backing and gap</a><a href="#pilots">7 Pilots</a><a href="#plan">8 Plan</a><a href="#results">9 Final results</a><a href="#limits">10 Limitations</a></nav>
+
+{mp['checklist']}
+{mp['tiles']}
+{mp['script']}
+{tl}
+{mp['impl']}
+
+<section id="design"><h2>3. Final experimental design</h2>
+{mp['design_core']}
+<h3>Baselines: four decision rules on the same frames</h3>
+<p><b>Contribution.</b> Not a new detector: a verification layer on top of a standard detector (YOLOv8 + pose), on a walking
+humanoid robot. It turns noisy frame detections into few alerts that a human invigilator reviews. The same frames always go to
+every rule, so the comparison isolates the rule.</p>
+<div class="rules">
+<div><h3>Frame-level (basic detector)</h3><p>An alert whenever one frame shows the behaviour. This is what published systems do.</p></div>
+<div><h3>Ahmad &amp; Refik rule</h3><p>Published robot-invigilator rule: every second of looking at a neighbour is a peek; 3 peeks give a warning.</p></div>
+<div><h3>Temporal only</h3><p>The behaviour must last (phone 1.5 s, paper 1 s, head turn 3 s, seen in &ge; 60 % of frames); one alert per student.</p></div>
+<div class="pc"><h3>PROCTA</h3><p>Temporal + exam context (calculator, desk objects, clock, invigilator hand-in are allowed); a head turn alerts when repeated (2 turns in 60 s, or 3 short looks in 30 s).</p></div>
+</div></section>
+
+<section><details class="more"><summary>The datasets, in pictures (clips and examples)</summary>
+<div class="ds"><h3>Real classroom: Hussein et al. (2022)</h3>
+<p class="meta">37 clips, 5-14 s, 1080p, camera ~3 m in front of two students &middot; classes: phone, passing papers, looking at a neighbour, cheat sheet, normal &middot; split by student: tuned on 1-4, tested on 5-8</p>
+<div class="grid g5">{fig("h_phone.jpg", "Phone")}{fig("h_exchange.jpg", "Passing papers")}{fig("h_looking.jpg", "Looking at a neighbour")}{fig("h_sheet.jpg", "Cheat sheet")}{fig("h_normal.jpg", "Normal")}</div>
+<div class="grid g2 vids">{video("clips/hussein_classes.mp4", "Video: 4 s of each class, as recorded in the dataset (20 s)")}{video("clips/hussein_explained.mp4", "Video: PROCTA on clip v_c3_s7, half speed. Frame-level: 4 alerts for one look; temporal: 1, once the look has lasted")}</div>
+<div class="wide">{fig("h_explainer.jpg", "Still from the second video: pose, head angle, and per student the label, the raw signal, frame-level alerts (orange) and the temporal alert (blue).")}</div>
+{say("We tested on a published classroom dataset from Hashemite University: two students filmed from 3 m, like the robot's view, doing phone use, passing papers, looking at a neighbour, a cheat sheet, or nothing. We tuned on students 1-4 and tested once on 5-8.")}</div>
+
+<div class="ds"><h3>Online exam head poses: Mendeley Cheating Scenario dataset</h3>
+<p class="meta">60 clips, 15,048 labelled frames, 3 people &middot; 5 head directions &middot; tests the head-direction signal only</p>
+<div class="grid g5">{fig("m_screen.jpg", "Facing the screen")}{fig("m_up.jpg", "Head up")}{fig("m_down.jpg", "Head down")}{fig("m_side_a.jpg", "Turned (side A)")}{fig("m_side_b.jpg", "Turned (side B)")}</div>
+<div class="one">{video("clips/mendeley_poses.mp4", "Video: the five head poses as recorded in the dataset (15 s)")}</div>
+{say("The second public dataset is an online-exam set with every frame labelled by head pose. It only covers head direction, so I used it to check the head-turn signal PROCTA is built on.")}</div>
+
+<div class="ds"><h3>Our own recording: Test_1</h3>
+<p class="meta">4.5 min, 6 students, phone camera at the front, calculators and pencil cases on the desks &middot; not labelled yet</p>
+<div class="one">{fig("t1.jpg", "Test_1")}</div></div>
+
+<div class="ds"><h3>Simulated exam hall (Webots), experiment v3 (pilot; the v4 main experiment and its video are in sections 2 and 9.1)</h3>
+<p class="meta">20 test exams of 180 s, 30 students &middot; per exam 5 cheaters and 6 innocent look-alike students &middot; every student also makes everyday movements (~4 per exam each) &middot; settings fixed on 4 separate tuning exams</p>
+<div class="grid g2">{fig("sim_movements.jpg", "Everyday movements: resting the head on a hand, touching the face, arranging papers, stretching, a short peek, a glance")}{fig("sim_demo.jpg", "Demo exam: robot camera with PROCTA's decisions, the 3D view, the map and every scripted event")}</div>
+<div class="wide">{video("../sim_demo_v4/procta_demo_final.mp4", "Video: the demo exam (4.5 min). 6 cheaters, 7 look-alike students, 151 everyday movements; the robot changes viewpoint and walks beside a student only for hands below the desk")}</div>
+{say("In the simulation every student fidgets: stretching, touching the face, resting the head on a hand. These are the false-positive causes named in the papers. The robot watches from different angles and walks to a student only when it cannot settle a doubt from where it stands.")}</div>
+</details></section>
+
+<section id="backing"><h2>4. Design choices and the studies behind them</h2>
+<p>Each choice in the experiment, why it was made, and the study it rests on. Choices with no published value are listed as assumptions at the end.</p>
+<h3>Comparison and baselines</h3>{d_compare}
+<h3>What the studies used, next to ours</h3>
+<p>Each column is a study or dataset we used. The last column is our experiment. The robot studies watched 2-4 students for a few minutes in one condition; we take their rates of cheating and their behaviours, and scale up the hall.</p>{d_grid}
+<h3>The exam: student count, cheaters and conditions</h3>{d_scenario}
+{say("Every number in the exam comes from a study. 30 students, because the robot studies used only 2 to 4 and Mubin says a robot must move to watch more. 5 cheaters, 17 %, the top of what Ahmad &amp; Refik and Mubin observed. Two of them use a phone, because Cheatomaly found phone and under-desk use is two thirds of real cases. Looks are short and repeated, as Mubin and Ahmad &amp; Refik measured. The look-alikes and everyday movements are the false-positive causes Keerthana, Cheatomaly and Haider report. And the four conditions, light, distance and occlusion, are the failure causes Cheatomaly and Haider name.")}
+<h3>The decision rules</h3>{d_rules}
+<h3>The hall, the students and how the robot moves</h3>
+<p>The hall follows the UK exam rules (JCQ Instructions for Conducting Examinations, 2026-27), because the robot studies give no numbers for a full hall.</p>{d_env}
+{say("The hall is built to real exam rules: 30 students because one invigilator is required for every 30, desks at least 1.25 m apart, everyone facing the front, and a clock everyone can see. So one robot does one invigilator's job. It walks slower than a person, at most 0.9 m/s, changes angle so every student is seen, because an invigilator must always see every candidate, and has the same camera as the real G1.")}
+<h3>The robot</h3>{d_robot}
+<h3>Evaluation</h3>{d_eval}
+<h3>Assumptions and limits of the design</h3>{d_assume}
+{say("Every part of the experiment is backed by a study: the cheating rate by Ahmad &amp; Refik and Mubin, the behaviours and look-alikes by Cheatomaly, Keerthana and Haider, the time window and the false-alerts-per-hour measure by OEP, the walking robot by Mubin, and the published rule as a second baseline. Where no study gives a number, such as the room size, I say it is an assumption.")}
+</section>
+
+<section><h2>5. What was used from the studies</h2>{studies}
+{say("Every change to the experiment comes from a study: short peeks from Ahmad &amp; Refik and Mubin, the everyday movements from Cheatomaly, Keerthana and Haider, the time window and false alerts per hour from OEP, and the published rule as a baseline.")}</section>
+<section><h2>6. Closest methods and the gap</h2>{gap}
+<p class="callout"><b>Gap.</b> Robot-invigilator studies ask whether a robot deters cheating, never how reliably it detects it.
+Vision systems report frame or clip accuracy and do not handle allowed look-alikes. Cheatomaly and the OEP authors name context as
+the open problem. PROCTA adds temporal and contextual reasoning on a walking robot, measured in what an invigilator experiences:
+alerts per hour, missed events, duplicates and delay.</p>
+{say("None of the studies I read measures how reliably a robot invigilator detects cheating, or handles the things students are allowed to do. That is my contribution.")}</section>
+
+{mp['pilots']}
+
+{mp['plan']}
+
+<section id="results"><h2>9. Final results</h2>
+<p>The main experiment first, then the three real-video datasets. Every dataset is shown the same way: what was tested, the headline comparison, the full numbers, and a confusion matrix
+(rows = what really happened, columns = what the rule reported; <span class="ok-k">green</span> = correct,
+<span class="bad-k">orange</span> = wrong; darker = more students).</p>
+<h3>At a glance</h3>{glance}
+
+{v4}
+
+<div class="res"><h3>9.2 Real classroom: Hussein et al. (2022)</h3>
 <p class="meta">Published dataset &middot; 18 test clips (students 5-8), 2.9 min &middot; camera ~3 m in front &middot; head-turn threshold tuned on students 1-4 &middot; PROCTA's temporal rule with the robot-experiment settings (the repeat rule needs two behaviours, and each clip shows one)</p>
 {hus_t}
 <div class="two"><div><h4>Confusion matrix: frame-level (students)</h4>{cm_frame}</div><div><h4>Confusion matrix: temporal rule (students)</h4>{cm_temp}</div></div>
@@ -624,7 +644,7 @@ as a head turn. With 2.9 min of test footage the numbers are indicative.</p>
 {say("On real classroom footage the false-alert result holds: 20 false alerts on clips with nothing to flag for frame-level, 0 for the temporal rule, and no duplicates. Recall drops because the phone detector sees a phone held low at 3 m in too few frames, a detector problem I can address without training.")}
 </div>
 
-<div class="res"><h3>5.5 Online exam head poses: Mendeley dataset</h3>
+<div class="res"><h3>9.3 Online exam head poses: Mendeley dataset</h3>
 <p class="meta">Published dataset &middot; 15,048 labelled frames, 60 clips, 3 people &middot; tests the head-direction signal (no phones or exchanges)</p>
 {mend_t}
 <div class="two"><div><h4>Confusion matrix: head-turn signal (frames)</h4>{cm_mend}</div><div><h4>Confusion matrix: per clip, frame-level vs temporal</h4>{cm_mend_clip}</div></div>
@@ -633,25 +653,15 @@ Each clip holds one pose, so there is nothing for the temporal rule to filter he
 {say("The head-turn signal is sound on independent data: precision 1.00, recall 0.90, and no false turns in 8,691 frames of people looking at the screen, up or down.")}
 </div>
 
-<div class="res"><h3>5.6 Our own recording: Test_1</h3>
+<div class="res"><h3>9.4 Our own recording: Test_1</h3>
 <p class="meta">4.5 min &middot; 6 students &middot; phone camera at the front &middot; not labelled yet, so no precision or recall; alert counts and 13 cases checked by eye</p>
 <div class="two"><div>{t1_t}</div><div>{t1_checks}</div></div>
 {say("On my own recording, temporal analysis cuts the alerts an invigilator would have to open from 908 to 26. Labelling it with two annotators is the next step, to get real precision and recall.")}
 </div>
 </section>
 
-{mp['plan']}
 
-<section><h2>7. What was used from the studies</h2>{studies}
-{say("Every change to the experiment comes from a study: short peeks from Ahmad &amp; Refik and Mubin, the everyday movements from Cheatomaly, Keerthana and Haider, the time window and false alerts per hour from OEP, and the published rule as a baseline.")}</section>
-<section><h2>8. Closest methods and the gap</h2>{gap}
-<p class="callout"><b>Gap.</b> Robot-invigilator studies ask whether a robot deters cheating, never how reliably it detects it.
-Vision systems report frame or clip accuracy and do not handle allowed look-alikes. Cheatomaly and the OEP authors name context as
-the open problem. PROCTA adds temporal and contextual reasoning on a walking robot, measured in what an invigilator experiences:
-alerts per hour, missed events, duplicates and delay.</p>
-{say("None of the studies I read measures how reliably a robot invigilator detects cheating, or handles the things students are allowed to do. That is my contribution.")}</section>
-
-<section><h2>9. Limitations</h2><ul>
+<section id="limits"><h2>10. Limitations</h2><ul>
 <li><b>Coverage.</b> One robot for 30 students: 76 of 85 PROCTA misses in v3 were never or only briefly detected.</li>
 <li><b>Restless honest students.</b> In v4, 22 of 60 students who look around a lot were flagged: from head direction alone, looking around resembles peeking.</li>
 <li><b>Simulated detector.</b> The simulation tests the rules and the robot; its detector is a noise model, and the confusion rates of everyday movements are assumptions.</li>

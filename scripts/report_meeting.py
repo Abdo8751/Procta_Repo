@@ -18,17 +18,17 @@ def parts(table, say, video):
 <section class="check" id="checklist"><h2>For this meeting: the four points</h2>
 <div class="cards4">
 <a class="ck" href="#impl"><span class="n">1</span><b>Completed implementation, working demo</b>
-<span>Full pipeline on a Unitree G1 in Webots, phone dashboard for the invigilator, 106 automated tests. Demo video below, live demo on request.</span><i>Done &rarr; section 1</i></a>
+<span>Full pipeline on a Unitree G1 in Webots, phone dashboard for the invigilator, 106 automated tests. Demo video and live demo in section 2.</span><i>Done &rarr; section 2</i></a>
 <a class="ck" href="#design"><span class="n">2</span><b>Final experimental design</b>
-<span>Research questions, 4 decision rules on the same frames, 20 realistic test exams + 3 real-video datasets, 7 metrics.</span><i>Done &rarr; sections 2-3</i></a>
-<a class="ck" href="#pilots"><span class="n">3</span><b>Pilot studies, preliminary results, adjustments</b>
-<span>6 pilots, each changed the design. Main simulation run: PROCTA {pr['caught']}/100 cheaters at {pr['false_per_min']:.2f} false alerts per minute; frame-level {fr['false_per_min']:,.0f}.</span><i>Done &rarr; sections 4-5</i></a>
+<span>Research questions, 4 decision rules on the same frames, 20 realistic test exams + 3 real-video datasets, 7 metrics.</span><i>Done &rarr; sections 3-6</i></a>
+<a class="ck" href="#weeks"><span class="n">3</span><b>Pilot studies, preliminary results, adjustments</b>
+<span>6 pilots, each changed the design. Main simulation run: PROCTA {pr['caught']}/100 cheaters at {pr['false_per_min']:.2f} false alerts per minute; frame-level {fr['false_per_min']:,.0f}.</span><i>Done &rarr; sections 1, 7, 9</i></a>
 <a class="ck" href="#plan"><span class="n">4</span><b>Plan for the remaining weeks</b>
-<span>6 weeks: real-video ground truth and a review study by week 3, full draft in week 5, submission in week 6.</span><i>&rarr; section 6</i></a>
+<span>6 weeks: real-video ground truth and a review study by week 3, full draft in week 5, submission in week 6.</span><i>&rarr; section 8</i></a>
 </div></section>"""
 
     impl = f"""
-<section id="impl"><h2>1. Completed implementation and working demo</h2>
+<section id="impl"><h2>2. The system today: implementation and working demo</h2>
 <p><b>What PROCTA is.</b> Not a new detector: a verification layer on top of a standard detector (YOLOv8 objects + pose), running on a
 walking humanoid robot. It decides which detections become an alert, and every alert carries evidence an invigilator can check.</p>
 <h3>From camera frame to the invigilator's decision</h3>
@@ -102,8 +102,8 @@ Seeds 1-4 for tuning, 201-220 for testing.</p>
     tune_rows = [[f'{r["hold_s"]:.1f} s', "yes" if r["repeat"] else "no", f'{r["caught"]} of {r["incidents"]}', r["false"]]
                  for r in tune["table"] if r["hold_s"] in (1.0, 2.0, 3.0, 5.0)]
     pilots = f"""
-<section id="pilots"><h2>4. Pilot studies and the adjustments they caused</h2>
-<p>Each pilot answered one question and changed the design before the main experiment. The main experiment (section 5.1) was then run
+<section id="pilots"><h2>7. Pilot studies and the adjustments they caused</h2>
+<p>Each pilot answered one question and changed the design before the main experiment. The main experiment (section 9.1) was then run
 once, with every setting frozen.</p>
 {table(["Pilot", "Question", "What it showed", "Adjustment made"], [
         ["Webcam sessions", "Does the pipeline run end to end?", "Yes, live on a laptop", "3 s persistence rule as the first baseline"],
@@ -123,13 +123,13 @@ runs' alerts exactly.</p></div>
 <li>Settings frozen on tuning exams (seeds 1-4); test exams (201-220) run once, with their own seat decks.</li>
 <li>Paper 1 s, head turn 3 s, minimum confidence 0.45 (v3 tuning); head down 3 s and phone 0.5 s (v4 tuning: any phone hold of 0.25-1.5 s gave the same result, 8 of 20 caught and 3 false alerts; a single frame gave 125 false alerts).</li>
 <li>Scoring fixed in advance: a head-down alert counts for a phone or cheat-sheet cheater; further alerts on a student who is still cheating are not false alerts.</li>
-<li>The weakness found in testing (restless honest students, section 5.1) is reported, not tuned away on the test exams.</li>
+<li>The weakness found in testing (restless honest students, section 9.1) is reported, not tuned away on the test exams.</li>
 </ul></div></div>
 {say("Every pilot changed something. The real recording gave the repeat rule; the robot pilots gave the walk beside the student and the context rules; your feedback that the cheating was too obvious gave the realistic students and the head-down cue, which I tuned on separate exams before running the test exams once.")}
 </section>"""
 
     plan = f"""
-<section id="plan"><h2>6. Plan for the remaining six weeks</h2>
+<section id="plan"><h2>8. Plan for the remaining six weeks</h2>
 <p>The simulation experiment is complete. What remains: ground truth for the real videos, the review-effort study for RQ2, analysis and writing.
 Submission assumed about 6 weeks from now.</p>
 {table(["Week", "Experiments and analysis", "Writing", "Milestone"], [
@@ -153,7 +153,7 @@ Submission assumed about 6 weeks from now.</p>
 </ul></section>"""
 
     script = f"""
-<section class="script"><h2>What to say (about 3 minutes)</h2><ol>
+<section class="script"><details class="talk"><summary>What to say (about 3 minutes)</summary><ol>
 <li><b>Question.</b> "Can temporal and contextual analysis make exam-room alerts reliable, compared with a basic detector that alerts on every frame?"</li>
 <li><b>Implementation.</b> "It is finished: a verification layer on YOLOv8 and pose, on a walking robot in Webots, with a phone app for the invigilator. Here is a realistic exam with every decision captioned."</li>
 <li><b>Design.</b> "Four rules see exactly the same robot frames: frame-level, the published Ahmad &amp; Refik rule, temporal only, and PROCTA. The main experiment is 20 realistic exams with 30 busy students, 5 subtle cheaters and up to 24 honest look-alikes; three real-video datasets back it up."</li>
@@ -162,7 +162,7 @@ Submission assumed about 6 weeks from now.</p>
 <li><b>What PROCTA saw.</b> "The robot noticed {c4['n'] / c4['minutes']:.0f} candidates a minute; PROCTA passed on 0.4 %. Context and duration explain 96 % of the dismissals."</li>
 <li><b>Weak points, said openly.</b> "Cheat sheets are missed, because each look lasts 1-3 s. Restless honest students cause most of PROCTA's false alerts: looking around looks like peeking."</li>
 <li><b>Plan.</b> "Real-video ground truth and a review study on the phone by week 3, full draft in week 5, submission in week 6."</li>
-</ol></section>"""
+</ol></details></section>"""
 
     tiles = f"""
 <section class="tiles">
