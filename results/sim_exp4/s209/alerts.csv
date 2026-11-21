@@ -1,0 +1,8 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R5S1,head_turned,32.54,9.38,0.503,1.0,6.500,-2.050,-3.142,walking,OVERVIEW look: R4S4 (far seat)
+R4S4,head_turned,38.18,28.06,0.616,1.0,2.309,-2.050,-3.142,P5,RE-OBSERVE R5S4 -> P5
+R2S2,looking_down,92.32,89.31,0.544,0.766,6.500,0.000,-3.142,P0,RE-OBSERVE watching R1S3
+R1S5,looking_down,103.84,100.83,0.678,0.915,6.500,-0.703,-1.571,P4,OBSERVE extend: R1S5 (not confirmed before leaving)
+R1S5,phone_in_hand,116.83,115.30,0.652,0.75,4.750,-4.100,-3.142,W1_5,RE-OBSERVE watching R1S5
+R2S4,head_turned,177.63,167.07,0.702,1.0,6.500,-2.050,0.058,R1,RE-OBSERVE R3S2 -> R1
+R4S3,head_turned,196.51,167.46,0.684,1.0,2.375,4.100,-3.142,R1,RE-OBSERVE watching R3S2

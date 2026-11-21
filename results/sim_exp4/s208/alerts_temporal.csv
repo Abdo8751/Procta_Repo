@@ -1,0 +1,2 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R4S2,head_turned,186.08,183.07,0.455,0.681,6.500,-2.050,3.126,P4,OBSERVE extend: R1S4 (low confidence)

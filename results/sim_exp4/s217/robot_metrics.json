@@ -1,0 +1,132 @@
+{
+ "condition": "P",
+ "strategy": "multiview",
+ "looks": 4,
+ "distance_walked_m": 81.12,
+ "patrol_loops": 0,
+ "observation_seat_seconds_per_row": {
+  "1": 366.1,
+  "2": 422.2,
+  "3": 423.6,
+  "4": 397.6,
+  "5": 355.5
+ },
+ "time_in_state_s": {
+  "PATROL": 44.5,
+  "OVERVIEW": 32.0,
+  "RE-OBSERVE": 116.0,
+  "REJECTED": 7.5,
+  "OBSERVE": 38.2,
+  "BLOCKED": 1.5
+ },
+ "dwell_extensions": 4,
+ "pauses": 6,
+ "reobservations": [
+  {
+   "seat": "R3S5",
+   "key": [
+    "R3S5",
+    "hands_below_desk"
+   ],
+   "point": "W3_5",
+   "reason": "not confirmed before leaving",
+   "t_start": 11.296,
+   "t_arrived": 24.864,
+   "from": "from the overview",
+   "outcome": "rejected",
+   "t_end": 29.9,
+   "duration": 18.6
+  },
+  {
+   "seat": "R2S2",
+   "key": [
+    "R2S2",
+    "looking_down"
+   ],
+   "point": "P1",
+   "reason": "occluded",
+   "t_start": 40.704,
+   "t_arrived": 58.176,
+   "from": "P4",
+   "outcome": "rejected",
+   "t_end": 63.2,
+   "duration": 22.5
+  },
+  {
+   "seat": "R4S1",
+   "key": [
+    "R4S1",
+    "looking_down"
+   ],
+   "point": "R1",
+   "reason": "occluded",
+   "t_start": 64.70400000000001,
+   "t_arrived": 80.608,
+   "from": "after an investigation",
+   "outcome": "rejected",
+   "t_end": 85.6,
+   "duration": 20.9
+  },
+  {
+   "seat": "R1S6",
+   "key": [
+    "R1S6",
+    "looking_down"
+   ],
+   "point": "P4",
+   "reason": "low confidence",
+   "t_start": 105.408,
+   "t_arrived": 114.304,
+   "from": "P4",
+   "outcome": "rejected",
+   "t_end": 119.3,
+   "duration": 13.9
+  },
+  {
+   "seat": "R5S4",
+   "key": [
+    "R5S4",
+    "looking_down"
+   ],
+   "point": "P5",
+   "reason": "occluded",
+   "t_start": 126.272,
+   "t_arrived": 162.848,
+   "from": "P3",
+   "outcome": "rejected",
+   "t_end": 167.9,
+   "duration": 41.6
+  }
+ ],
+ "reobservations_confirmed": 0,
+ "blocked_aisles": [
+  {
+   "t": 127.9,
+   "at": [
+    2.59,
+    -2.05
+   ],
+   "edge": [
+    "W2_4",
+    "W3_4"
+   ],
+   "goal": "P5",
+   "rerouted": true
+  }
+ ],
+ "blocked_recoveries": 1,
+ "alerts": 2,
+ "viewpoint_moves": [
+  {
+   "t": 220.6,
+   "from": "P0",
+   "to": "P4"
+  }
+ ],
+ "alerts_per_rule": {
+  "procta": 2,
+  "temporal": 1,
+  "frame": 2344,
+  "ahmad": 2
+ }
+}

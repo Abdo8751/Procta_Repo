@@ -1,0 +1,6 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R1S2+R1S3,material_exchange,16.10,15.07,0.854,1.0,6.500,0.000,2.479,W2_2,RE-OBSERVE R2S2 -> W2_2
+R2S3,looking_down,85.41,82.40,0.677,0.894,6.500,0.675,1.571,R1,RE-OBSERVE R4S1 -> R1
+R2S6,head_turned,131.42,122.27,0.513,1.0,6.500,-2.050,-2.521,walking,PATROL -> P4
+R1S1,head_turned,202.02,180.90,0.521,1.0,5.969,-4.100,0.000,walking,PATROL -> P4
+R2S1,head_turned,211.49,183.01,0.52,1.0,6.500,-4.100,0.490,P4,OBSERVE pause: R1S2 (far seat)

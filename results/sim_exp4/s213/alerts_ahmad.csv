@@ -1,0 +1,2 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R1S2,head_turned,157.15,155.17,0.701,1.0,5.470,4.100,0.000,P3,OBSERVE extend: R3S6 (far seat)

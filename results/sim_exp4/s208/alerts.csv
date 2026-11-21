@@ -1,0 +1,3 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R4S1,head_turned,72.16,45.09,0.696,1.0,-0.922,0.000,0.000,walking,PATROL -> P0
+R2S2,head_turned,139.68,129.38,0.787,1.0,6.500,3.983,-1.440,P4,OBSERVE pause: R3S4 (far seat)

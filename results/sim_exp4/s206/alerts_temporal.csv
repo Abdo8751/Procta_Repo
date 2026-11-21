@@ -1,0 +1,4 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R2S4+R2S5,material_exchange,167.65,166.62,0.539,0.625,6.500,-2.050,2.406,P5,RE-OBSERVE R4S4 -> P5
+R2S4,head_turned,169.76,166.75,0.634,0.872,5.105,-2.050,-3.142,P5,RE-OBSERVE R4S4 -> P5
+R3S3,looking_down,203.68,200.67,0.662,0.957,6.500,2.050,2.665,P1,RE-OBSERVE R2S2 -> P1

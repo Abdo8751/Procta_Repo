@@ -1,0 +1,5 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R4S6,head_turned,37.28,16.86,0.662,1.0,2.375,-4.100,-3.142,walking,REJECTED R4S6 head_turned
+R3S5,head_turned,122.40,92.45,0.781,1.0,3.713,-6.763,-3.142,W3_6,RE-OBSERVE R3S6 -> W3_6
+R2S4+R2S5,material_exchange,167.65,166.62,0.539,0.625,6.500,-2.050,2.406,P5,RE-OBSERVE R4S4 -> P5
+R3S3,looking_down,203.68,200.67,0.662,0.957,6.500,2.050,2.665,P1,RE-OBSERVE R2S2 -> P1

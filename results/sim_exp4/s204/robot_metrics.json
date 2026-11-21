@@ -1,0 +1,111 @@
+{
+ "condition": "P",
+ "strategy": "multiview",
+ "looks": 3,
+ "distance_walked_m": 59.59,
+ "patrol_loops": 0,
+ "observation_seat_seconds_per_row": {
+  "1": 387.2,
+  "2": 375.2,
+  "3": 303.9,
+  "4": 267.4,
+  "5": 222.7
+ },
+ "time_in_state_s": {
+  "PATROL": 60.1,
+  "OVERVIEW": 24.6,
+  "RE-OBSERVE": 74.9,
+  "REJECTED": 7.5,
+  "OBSERVE": 72.7
+ },
+ "dwell_extensions": 7,
+ "pauses": 12,
+ "reobservations": [
+  {
+   "seat": "R2S2",
+   "key": [
+    "R2S2",
+    "hands_below_desk"
+   ],
+   "point": "W2_2",
+   "reason": "not confirmed before leaving",
+   "t_start": 11.936,
+   "t_arrived": 21.216,
+   "from": "from the overview",
+   "outcome": "rejected",
+   "t_end": 29.2,
+   "duration": 17.3
+  },
+  {
+   "seat": "R4S5",
+   "key": [
+    "R4S5",
+    "looking_down"
+   ],
+   "point": "P5",
+   "reason": "occluded",
+   "t_start": 68.608,
+   "t_arrived": 75.328,
+   "from": "from the overview",
+   "outcome": "rejected",
+   "t_end": 83.4,
+   "duration": 14.8
+  },
+  {
+   "seat": "R3S1",
+   "key": [
+    "R3S1",
+    "looking_down"
+   ],
+   "point": "R1",
+   "reason": "occluded",
+   "t_start": 111.488,
+   "t_arrived": 121.248,
+   "from": "P3",
+   "outcome": "rejected",
+   "t_end": 126.3,
+   "duration": 14.8
+  },
+  {
+   "seat": "R2S5",
+   "key": [
+    "R2S5",
+    "looking_down"
+   ],
+   "point": "P6",
+   "reason": "occluded",
+   "t_start": 168.96,
+   "t_arrived": 178.208,
+   "from": "P4",
+   "outcome": "rejected",
+   "t_end": 184.4,
+   "duration": 15.4
+  },
+  {
+   "seat": "R1S1",
+   "key": [
+    "R1S1",
+    "hands_below_desk"
+   ],
+   "point": "W1_1",
+   "reason": "not confirmed before leaving",
+   "t_start": 206.08,
+   "t_arrived": 213.728,
+   "from": "P3",
+   "outcome": "rejected",
+   "t_end": 218.8,
+   "duration": 12.7
+  }
+ ],
+ "reobservations_confirmed": 0,
+ "blocked_aisles": [],
+ "blocked_recoveries": 0,
+ "alerts": 3,
+ "viewpoint_moves": [],
+ "alerts_per_rule": {
+  "procta": 3,
+  "temporal": 1,
+  "frame": 2131,
+  "ahmad": 4
+ }
+}

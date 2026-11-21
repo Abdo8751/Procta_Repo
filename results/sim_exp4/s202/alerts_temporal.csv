@@ -1,0 +1,4 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R1S3,looking_down,170.34,167.33,0.759,1.0,5.060,0.000,-3.142,walking,CONFIRMED R1S3 hands_below_desk
+R2S5,head_turned,205.60,202.59,0.688,0.809,6.500,-2.050,-3.135,walking,OVERVIEW look: R3S5 (low confidence)
+R5S5,head_turned,206.94,203.94,0.607,0.894,6.500,-2.050,-3.135,walking,OVERVIEW look: R3S5 (low confidence)

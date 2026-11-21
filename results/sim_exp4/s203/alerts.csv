@@ -1,0 +1,6 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R1S4,phone_in_hand,98.78,97.25,0.622,0.833,4.750,-6.763,-3.142,W1_6,RE-OBSERVE watching R1S6
+R1S4,looking_down,114.53,111.52,0.593,0.957,6.049,-6.763,0.000,P4,OBSERVE extend: R1S3 (low confidence)
+R2S5,looking_down,137.25,134.18,0.464,0.688,6.113,-6.384,1.403,W2_5,RE-OBSERVE R2S5 -> W2_5
+R2S4+R2S5,material_exchange,150.37,149.34,0.857,1.0,3.000,-4.100,-3.142,W2_5,RE-OBSERVE watching R2S5
+R2S1,head_turned,200.16,172.51,0.716,1.0,6.500,2.050,-3.142,P3,RE-OBSERVE watching R1S1

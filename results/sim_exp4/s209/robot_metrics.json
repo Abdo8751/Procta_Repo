@@ -1,0 +1,133 @@
+{
+ "condition": "P",
+ "strategy": "multiview",
+ "looks": 4,
+ "distance_walked_m": 65.98,
+ "patrol_loops": 0,
+ "observation_seat_seconds_per_row": {
+  "1": 415.0,
+  "2": 451.6,
+  "3": 467.3,
+  "4": 423.5,
+  "5": 374.3
+ },
+ "time_in_state_s": {
+  "PATROL": 45.8,
+  "OVERVIEW": 27.8,
+  "RE-OBSERVE": 100.5,
+  "REJECTED": 7.5,
+  "OBSERVE": 56.7,
+  "CONFIRMED": 1.5
+ },
+ "dwell_extensions": 5,
+ "pauses": 10,
+ "reobservations": [
+  {
+   "seat": "R5S4",
+   "key": [
+    "R5S4",
+    "looking_down"
+   ],
+   "point": "P5",
+   "reason": "occluded",
+   "t_start": 33.408,
+   "t_arrived": 40.128,
+   "from": "from the overview",
+   "outcome": "rejected",
+   "t_end": 48.2,
+   "duration": 14.8
+  },
+  {
+   "seat": "R1S3",
+   "key": [
+    "R1S3",
+    "head_turned"
+   ],
+   "point": "P0",
+   "reason": "low confidence",
+   "t_start": 80.608,
+   "t_arrived": 89.21600000000001,
+   "from": "P3",
+   "outcome": "rejected",
+   "t_end": 94.2,
+   "duration": 13.6
+  },
+  {
+   "seat": "R1S5",
+   "key": [
+    "R1S5",
+    "hands_below_desk"
+   ],
+   "point": "W1_5",
+   "reason": "not confirmed before leaving",
+   "t_start": 105.056,
+   "t_arrived": 112.352,
+   "from": "P4",
+   "outcome": "confirmed",
+   "t_end": 116.8,
+   "duration": 11.8
+  },
+  {
+   "seat": "R5S4",
+   "key": [
+    "R5S4",
+    "hands_below_desk"
+   ],
+   "point": "W5_4",
+   "reason": "far seat",
+   "t_start": 135.616,
+   "t_arrived": 148.832,
+   "from": "P4",
+   "outcome": "rejected",
+   "t_end": 153.9,
+   "duration": 18.2
+  },
+  {
+   "seat": "R3S2",
+   "key": [
+    "R3S2",
+    "looking_down"
+   ],
+   "point": "R1",
+   "reason": "occluded",
+   "t_start": 173.12,
+   "t_arrived": 192.16,
+   "from": "P4",
+   "outcome": "rejected",
+   "t_end": 197.2,
+   "duration": 24.1
+  },
+  {
+   "seat": "R1S3",
+   "key": [
+    "R1S3",
+    "hands_below_desk"
+   ],
+   "point": "W1_3",
+   "reason": "not confirmed before leaving",
+   "t_start": 211.45600000000002,
+   "t_arrived": 224.448,
+   "from": "P4",
+   "outcome": "rejected",
+   "t_end": 229.5,
+   "duration": 18.0
+  }
+ ],
+ "reobservations_confirmed": 1,
+ "blocked_aisles": [],
+ "blocked_recoveries": 0,
+ "alerts": 7,
+ "viewpoint_moves": [
+  {
+   "t": 14.7,
+   "from": "P0",
+   "to": "P4"
+  }
+ ],
+ "alerts_per_rule": {
+  "procta": 7,
+  "temporal": 2,
+  "frame": 2609,
+  "ahmad": 3
+ }
+}

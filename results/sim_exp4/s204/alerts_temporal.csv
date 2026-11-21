@@ -1,0 +1,2 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R1S3,looking_down,41.76,38.75,0.733,0.957,6.500,1.779,-1.571,P4,OBSERVE pause: R1S3 (not confirmed before leaving)

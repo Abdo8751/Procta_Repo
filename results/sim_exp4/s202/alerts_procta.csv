@@ -1,0 +1,3 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R1S3,phone_in_hand,170.08,168.54,0.55,0.667,5.060,0.000,-3.142,W1_3,RE-OBSERVE R1S3 -> W1_3
+R1S3,looking_down,170.34,167.33,0.759,1.0,5.060,0.000,-3.142,walking,CONFIRMED R1S3 hands_below_desk

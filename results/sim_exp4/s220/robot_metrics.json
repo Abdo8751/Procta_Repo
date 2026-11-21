@@ -1,0 +1,77 @@
+{
+ "condition": "P",
+ "strategy": "multiview",
+ "looks": 14,
+ "distance_walked_m": 48.59,
+ "patrol_loops": 0,
+ "observation_seat_seconds_per_row": {
+  "1": 388.2,
+  "2": 466.1,
+  "3": 459.5,
+  "4": 449.3,
+  "5": 423.4
+ },
+ "time_in_state_s": {
+  "PATROL": 38.4,
+  "OVERVIEW": 106.7,
+  "OBSERVE": 42.2,
+  "RE-OBSERVE": 49.4,
+  "BLOCKED": 1.5,
+  "REJECTED": 1.5
+ },
+ "dwell_extensions": 6,
+ "pauses": 6,
+ "reobservations": [
+  {
+   "seat": "R5S4",
+   "key": [
+    "R5S4",
+    "head_turned"
+   ],
+   "point": "P5",
+   "reason": "occluded",
+   "t_start": 138.496,
+   "t_arrived": 178.94400000000002,
+   "from": "from the overview",
+   "outcome": "rejected",
+   "t_end": 184.0,
+   "duration": 45.5
+  }
+ ],
+ "reobservations_confirmed": 0,
+ "blocked_aisles": [
+  {
+   "t": 142.0,
+   "at": [
+    0.84,
+    -2.05
+   ],
+   "edge": [
+    "P5",
+    "W3_4"
+   ],
+   "goal": "P5",
+   "rerouted": true
+  }
+ ],
+ "blocked_recoveries": 1,
+ "alerts": 5,
+ "viewpoint_moves": [
+  {
+   "t": 18.2,
+   "from": "P0",
+   "to": "P3"
+  },
+  {
+   "t": 51.9,
+   "from": "P3",
+   "to": "P4"
+  }
+ ],
+ "alerts_per_rule": {
+  "procta": 5,
+  "temporal": 3,
+  "frame": 2680,
+  "ahmad": 5
+ }
+}
