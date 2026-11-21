@@ -109,6 +109,9 @@ class NoiseModel:
     face_as_phone: float = 0.15         # hand at the face (rubbing eyes, chin on hand): per-frame phone false positive
     face_head_turn: float = 0.10        # ... and a head-direction error (head resting on a hand, Hussein clips)
     arm_up_head_turn: float = 0.20      # arm raised over the head (stretching, scratching): head keypoints disturbed
+    look_down_cue: bool = False         # v4: report a head bowed well below the writing posture ("looking_down")
+    look_down_thr: float = 0.70         # v4: head pitch (rad) above which the head counts as bowed (writing ~0.42)
+    pen_as_exchange: float = 0.5        # v4: a pen held out between two desks read as a material exchange
 
 
 def default_noise():
@@ -208,7 +211,7 @@ class SimSensor:
                 seat = nearest_seat(s.pos[:2], 0.8)
                 if seat in students:
                     hands.setdefault(seat, []).append(s)
-            elif (s.model in ("phone", "calculator", "paper") or s.model in self.n.as_phone) and max(s.size) > 0.02:
+            elif (s.model in ("phone", "calculator", "paper", "pen") or s.model in self.n.as_phone) and max(s.size) > 0.02:
                 if not H.lap_visible(cam_pos, s.pos):          # in the lap: only visible from beside the student
                     continue
                 self._object(s, students, invig, cam_pos, res)
@@ -266,6 +269,12 @@ class SimSensor:
             a = self.n.head_smoothing
             yaw = a * yaw + (1 - a) * prev[0]
         self.head_track[seat] = (yaw, self._t)
+        if self.n.look_down_cue and abs(yaw) < 0.6:          # v4: head bowed over the lap / a slip on the desk
+            pitch = math.asin(max(-1.0, min(1.0, -s.fwd[2]))) + self.rng.gauss(0, sigma)
+            if pitch > self.n.look_down_thr:
+                c = self._conf(d, 0.5 + min(0.3, pitch - self.n.look_down_thr))
+                self._sig(res, (seat, "looking_down"), c)
+                res.dets.append({"seat": seat, "label": "head down", "uv": s.uv, "size_px": s.size_px, "conf": c})
         if abs(yaw) < self.n.head_turn_thr:
             return
         gaze_to_clock = self._angle(s.fwd, [c - p for c, p in zip(CLOCK_XYZ, s.pos)])
@@ -301,6 +310,13 @@ class SimSensor:
                 res.dets.append({**det, "label": name, "conf": conf})
                 if s.model == "calculator" and s.pos[2] > H.DESK_H + 0.05:
                     res.notes.append((owner, "permitted_device", "calculator in hand (permitted)"))
+        elif s.model == "pen":                          # v4: a pen passed across the gap can look like an exchange
+            dy = s.pos[1] - H.student_xy(owner)[1]
+            other = H.neighbour(owner, "left" if dy > 0 else "right") if abs(dy) >= self.n.exchange_reach_m else None
+            if other is not None and self.rng.random() < self.n.pen_as_exchange:
+                k = (pair_id(owner, other), "material_exchange")
+                self._sig(res, k, round(conf * 0.8, 3))
+                res.dets.append({**det, "seat": k[0], "label": "exchange?", "conf": conf})
         elif s.model == "paper":
             dy = s.pos[1] - H.student_xy(owner)[1]
             if any(math.dist(s.pos[:2], v.pos[:2]) < 0.9 for v in invig):

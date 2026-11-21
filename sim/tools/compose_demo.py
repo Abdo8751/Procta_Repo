@@ -43,8 +43,12 @@ WHAT = {"phone_in_hand": "phone", "head_turned": "head turn", "material_exchange
         "lookalike_calculator": "calculator", "lookalike_clock": "looks at clock", "lookalike_glance": "short glance",
         "lookalike_authorised_exchange": "paper to invigilator", "lookalike_hands_lap": "hands in lap",
         "lookalike_calculator_lap": "calculator under desk", "lookalike_fidget": "normal movement",
-        "lookalike_single_look": "single look"}
-ALERT_TYPES = {"phone_in_hand": {"phone_in_hand"}, "head_turned": {"head_turned"},
+        "lookalike_single_look": "single look", "cheat_sheet": "cheat sheet",
+        "lookalike_looking_around": "looks around a lot", "lookalike_borrow": "borrows a pen"}
+ALERT_TYPES = {"phone_in_hand": {"phone_in_hand", "looking_down"}, "head_turned": {"head_turned"},
+               "cheat_sheet": {"looking_down", "head_turned", "phone_in_hand"},
+               "lookalike_looking_around": {"head_turned", "looking_down"},
+               "lookalike_borrow": {"material_exchange"},
                "material_exchange": {"material_exchange"}, "lookalike_calculator": {"phone_in_hand"},
                "lookalike_clock": {"head_turned"}, "lookalike_glance": {"head_turned"},
                "lookalike_authorised_exchange": {"material_exchange", "head_turned"},
@@ -56,7 +60,9 @@ FALSE_WHY = {"lookalike_calculator": "calculator taken for a phone", "lookalike_
              "lookalike_authorised_exchange": "hand-over to the invigilator flagged",
              "lookalike_hands_lap": "hands in the lap taken for a phone",
              "lookalike_calculator_lap": "calculator under the desk taken for a phone",
-             "lookalike_fidget": "everyday movement taken for cheating", "lookalike_single_look": "one look judged cheating"}
+             "lookalike_fidget": "everyday movement taken for cheating", "lookalike_single_look": "one look judged cheating",
+             "lookalike_looking_around": "restless looking around judged suspicious",
+             "lookalike_borrow": "borrowing a pen taken for an exchange"}
 LAP_CHECKS = {"lookalike_hands_lap", "lookalike_calculator_lap"}   # "checked from the side" only if it walked there
 IGNORED_WHY = {"lookalike_calculator": "calculator is permitted", "lookalike_clock": "context: looking at the clock",
                "lookalike_glance": "shorter than the 3 s confirmation",
@@ -64,7 +70,9 @@ IGNORED_WHY = {"lookalike_calculator": "calculator is permitted", "lookalike_clo
                "lookalike_hands_lap": "robot checked from the side: no phone",
                "lookalike_calculator_lap": "robot checked from the side: a calculator, permitted",
                "lookalike_fidget": "everyday movement, too brief or too inconsistent to confirm", "lookalike_single_look":
-                   "context: a head turn counts only when repeated"}
+                   "context: a head turn counts only when repeated",
+               "lookalike_looking_around": "glances too short to confirm",
+               "lookalike_borrow": "pass too short / not seen as an exchange"}
 
 
 def text(img, s, org, scale=0.5, col=WHITE, th=1):

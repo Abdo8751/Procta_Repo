@@ -73,6 +73,9 @@ SENSOR = {                     # sim/perception.py NoiseModel
     "face_as_phone": 0.15,     # v3: hand at the face -> per-frame phone false positive
     "face_head_turn": 0.10,    # v3: hand at the face -> head-direction error
     "arm_up_head_turn": 0.20,  # v3: arm over the head -> head-direction error
+    "look_down_cue": False,    # v4: report a head bowed well below the writing posture (on in v4 runs only)
+    "look_down_thr": 0.70,     # v4: head pitch (rad) counted as "looking down at the lap / under the hand"
+    "pen_as_exchange": 0.5,    # v4: a pen held out between two desks read as a material exchange (per frame)
 }
 
 

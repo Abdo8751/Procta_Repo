@@ -59,11 +59,20 @@ ACTIONS = {
     "head resting on hand  (normal)": ("fidget_head_on_hand", {}),
     "shift posture  (normal)": ("fidget_posture_shift", {}),
     "arrange papers  (normal)": ("fidget_arrange_papers", {}),
+    "REALISTIC: phone between the knees, nervous  (cheating)": ("phone_sneaky", {}),
+    "REALISTIC: cheat sheet under the hand  (cheating)": ("cheat_sheet", {}),
+    "REALISTIC: peeks at left neighbour  (cheating)": ("peek_neighbour", {"towards": "left"}),
+    "REALISTIC: peeks at right neighbour  (cheating)": ("peek_neighbour", {"towards": "right"}),
+    "REALISTIC: looks around a lot  (allowed, restless)": ("nervous_looker", {}),
+    "REALISTIC: borrows a pen from the left  (allowed)": ("borrow_pen", {"to": "left"}),
+    "REALISTIC: borrows a pen from the right  (allowed)": ("borrow_pen", {"to": "right"}),
 }
 SHORT = {"phone": "PHONE", "phone_visible": "PHONE", "hands_lap": "LAP", "single_look": "look1", "head_turn": "LOOK", "pass_paper": "PASS", "calculator": "CALC", "calculator_lap": "CALC-LAP", "look_clock": "CLOCK",
          "glance": "glance", "hand_to_invigilator": "HAND-IN", "raise_hand": "HAND",
          **{f"fidget_{k}": k.split("_")[0] for k in ("stretch", "fix_clothes", "touch_face", "scratch_head", "head_on_hand", "posture_shift", "arrange_papers")}}
-CHEAT = {"phone", "phone_visible", "head_turn", "pass_paper"}
+SHORT.update({"phone_sneaky": "PHONE~", "cheat_sheet": "SHEET", "peek_neighbour": "PEEK", "nervous_looker": "restless",
+              "borrow_pen": "pen"})
+CHEAT = {"phone", "phone_visible", "head_turn", "pass_paper", "phone_sneaky", "cheat_sheet", "peek_neighbour"}
 CONDITIONS = {"P - experiment: one robot run, PROCTA vs frame-level": "P",
               "C - robot looks / walks to check (earlier version)": "C", "B - temporal rule, robot stays at the front": "B",
               "A - frame-level baseline (alert every frame)": "A", "S - static wall camera": "S"}
@@ -182,6 +191,9 @@ class Editor(tk.Tk):
         ttk.Entry(ex, textvariable=self.dim_t, width=4).grid(row=1, column=1)
         ttk.Label(ex, text="for (s)").grid(row=1, column=2)
         ttk.Entry(ex, textvariable=self.dim_d, width=6).grid(row=1, column=3)
+        self.real_on = tk.BooleanVar(value=True)
+        ttk.Checkbutton(ex, text="realistic students (v4: human movement, head-down cue)",
+                        variable=self.real_on).grid(row=4, column=0, columnspan=4, sticky="w")
         self.fidget_on = tk.BooleanVar(value=True)
         ttk.Checkbutton(ex, text="everyday movements for every student (stretching, touching the face, ...)",
                         variable=self.fidget_on).grid(row=3, column=0, columnspan=4, sticky="w")
@@ -228,10 +240,11 @@ class Editor(tk.Tk):
             messagebox.showerror("load", str(e))
             return
         self.files.set(Path(path).name)
-        self.name.set(Path(path).stem if Path(path).stem not in ("showcase", "showcase_exp", "demo_exam", "example", "demo") else "my_exam")
+        self.name.set(Path(path).stem if Path(path).stem not in ("showcase", "showcase_exp", "demo_exam", "example", "demo", "demo_v3", "demo_v4") else "my_exam")
         self.duration.set(str(int(d.get("duration", 180))))
         self.students.set(str(d.get("students", len(H.all_seat_ids()))))
         self.fidget_on.set(bool(d.get("everyday_movements", False)))
+        self.real_on.set(bool(d.get("realistic_students", False)))
         self.events = [dict(e) for e in d.get("events", [])]
         w = (d.get("invigilator_walks") or [None])[0]
         self.inv_on.set(bool(w))
@@ -272,6 +285,8 @@ class Editor(tk.Tk):
             d["students"] = self.n_students()
         if self.fidget_on.get():
             d["everyday_movements"] = True
+        if self.real_on.get():
+            d["realistic_students"] = True
         if self.inv_on.get():
             d["invigilator_walks"].append({"start": float(self.inv_t.get()), "aisle": int(self.inv_aisle.get())})
         if self.dim_on.get():
@@ -334,7 +349,7 @@ class Editor(tk.Tk):
     def save(self):
         """Write the scenario and validate it. Returns the path or None."""
         name = "".join(c for c in (self.name.get().strip() or "my_exam") if c.isalnum() or c in "_-")
-        if name in ("showcase", "showcase_exp", "demo_exam", "example", "demo"):
+        if name in ("showcase", "showcase_exp", "demo_exam", "example", "demo", "demo_v3", "demo_v4"):
             name += "_edit"                                # keep the reference scenarios unchanged
             self.name.set(name)
         try:
@@ -386,6 +401,7 @@ class Editor(tk.Tk):
                   "robot_done.flag", "scenario_done.flag"):
             (self.out_dir / f).unlink(missing_ok=True)
         cfg = {"mode": "scenario", "scenario": str(p), "condition": cond, "strategy": strategy, "out": rel, "v3": True,
+               "v4": self.real_on.get(),
                "quit_when_done": False, "display": True, "evidence": True, "clips": False,
                "snapshots_s": 1e6}                       # 1e6: no snapshots, but log which seats are in view
         (SIM / "run_config.json").write_text(json.dumps(cfg), encoding="utf-8")

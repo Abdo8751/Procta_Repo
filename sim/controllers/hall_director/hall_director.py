@@ -39,6 +39,8 @@ PHOTOS = {                      # name: (eye, target)
     "closeup_R1S2_phone": ((6.3, 2.3, 1.35), (4.75, 3.075, 0.95)),
     "closeup_R2S5_pass": ((4.7, -4.1, 1.55), (3.0, -4.1, 1.0)),
     "closeup_R4S1_hand": ((1.0, 3.4, 1.6), (-0.75, 5.125, 1.3)),
+    "closeup_front_row": ((6.9, 0.0, 1.4), (4.6, 0.0, 0.95)),          # clothes / hair check
+    "closeup_rows_side": ((6.2, -5.6, 1.6), (2.5, -1.0, 0.9)),
 }
 
 
@@ -49,7 +51,13 @@ class Students:
         self.nodes = {s: sup.getFromDef(f"S_{s}") for s in H.all_seat_ids()}
         self.nodes = {s: n for s, n in self.nodes.items() if n is not None}
         self.fields, self.cur, self.target, self.item = {}, {}, {}, {}
+        self.human = False            # v4 scenarios ("realistic_students"): eased, per-student movement
+        self.pace, self.amp = {}, {}
         for seat in self.nodes:
+            import random
+            r = random.Random(f"human-{seat}")
+            self.pace[seat] = r.uniform(2.0, 4.6)        # rad/s: some students move briskly, some slowly
+            self.amp[seat] = r.choice((0.6, 0.9, 1.0, 1.2, 1.6))   # calm ... fidgety
             self.cur[seat] = {k: 0.0 for k in H.WRITING}
             self.set_pose(seat, "writing", None, instant=True)
 
@@ -71,7 +79,8 @@ class Students:
             self._move(seat, 10.0)
 
     def _move(self, seat, dt, wobble=0.0, offsets=None):
-        lim, cur = JOINT_SPEED * dt, self.cur[seat]
+        lim, cur = (self.pace[seat] if self.human else JOINT_SPEED) * dt, self.cur[seat]
+        gain = min(1.0, 6.0 * dt)                        # human: ease out (fast start, slow settle)
         for k, a in self.target[seat].items():
             if k == "rightElbow":
                 a += wobble
@@ -79,7 +88,8 @@ class Students:
                 a += offsets.get(k, 0.0)
             d = a - cur[k]
             if abs(d) > 1e-3:
-                cur[k] += max(-lim, min(lim, d))
+                step = d * gain if self.human and dt < 1.0 else d
+                cur[k] += max(-lim, min(lim, step))
                 self._f(seat, k).setSFFloat(cur[k])
 
     @staticmethod
@@ -90,9 +100,24 @@ class Students:
                 "headPitch": 0.07 * math.sin(0.51 * t + 1.7 * k) - 0.06 * max(0.0, math.sin(0.11 * t + k)),
                 "torsoLean": 0.035 * math.sin(0.23 * t + 0.9 * k)}
 
+    def alive_human(self, t, k, seat, writing=True):
+        """v4: the same drift scaled by the student's temperament, plus breathing, an occasional look up from the
+        paper (thinking), small restless head movements; students keep moving a little in every pose."""
+        a = self.amp[seat]
+        base = self.alive(t, k) if writing else {"headYaw": 0.04 * math.sin(0.8 * t + k), "headPitch": 0.03 * math.sin(1.1 * t + 2 * k)}
+        out = {j: v * a for j, v in base.items()}
+        think = max(0.0, math.sin(0.043 * t + 2.3 * k)) ** 14            # a few seconds every ~2 min
+        out["headPitch"] = out.get("headPitch", 0.0) - (0.42 * think if writing else 0.0)
+        out["headYaw"] = out.get("headYaw", 0.0) + 0.05 * a * math.sin(0.93 * t + 3.1 * k) * (writing or 0.5)
+        out["torsoLean"] = out.get("torsoLean", 0.0) + 0.012 * math.sin(1.6 * t + k)    # breathing
+        return out
+
     def step(self, dt, t, idle=()):
         for k, seat in enumerate(self.target):
-            if seat in idle:
+            if self.human:
+                w = 0.06 * self.amp[seat] * math.sin((1.6 + 0.4 * self.amp[seat]) * t + k)
+                self._move(seat, dt, w if seat in idle else 0.0, self.alive_human(t, k, seat, seat in idle))
+            elif seat in idle:
                 self._move(seat, dt, 0.08 * math.sin(2.1 * t + k), self.alive(t, k) if LIVELY else None)
             else:
                 self._move(seat, dt)
@@ -213,6 +238,7 @@ def main():
         import scenario as S
         scn = S.resolve(cfg)
         absent = [s for s in students.nodes if s not in H.seat_ids()]
+        students.human = bool(getattr(scn, "meta", {}).get("human_motion"))
         for i, s in enumerate(absent):                    # fewer students: their desks stay, empty; the model is
             node = students.nodes.pop(s)                  # parked far outside the hall (beyond the camera's 14 m)
             node.getField("translation").setSFVec3f([200.0 + 2 * i, 200.0, 0.0])

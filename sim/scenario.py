@@ -83,7 +83,8 @@ class Scenario:
         return scn
 
     def ground_truth(self):
-        rows = [(e.gt_type, round(e.start, 2), round(e.end, 2), e.gt_seat, e.note) for e in self.events]
+        rows = [(e.gt_type, round(e.start, 2), round(e.end, 2), e.gt_seat, e.note) for e in self.events
+                if e.gt_type or not e.note.startswith("step:")]
         return sorted(rows, key=lambda r: r[1])
 
     def write(self, out_dir):

@@ -28,6 +28,14 @@ Event kinds (seat = R<row>S<seat>, start / duration in seconds):
   raise_hand          -         no ground truth
   fidget_<movement>   lookalike everyday movement: stretch, fix_clothes, touch_face, scratch_head, head_on_hand,
                                 posture_shift, arrange_papers
+Realistic students (v4, "realistic_students": true): eased, per-student movement, and these composite actions
+(each one ground-truth row over its whole duration; the steps inside are generated, seeded):
+  phone_sneaky        target    nervous glances, then head bowed over a phone between the knees (3-7 s), writing,
+                                repeated                                -> phone_in_hand
+  cheat_sheet         target    glances, then reads a slip under the left hand (1-3 s), writing, repeated -> cheat_sheet
+  peek_neighbour      target    short peeks at the neighbour's paper ("towards") between writing -> head_turned
+  nervous_looker      lookalike honest but restless: looks around a lot          -> lookalike_looking_around
+  borrow_pen          lookalike reaches to the neighbour ("to") for a pen         -> lookalike_borrow (pair)
 Aisles are the gaps between desk columns, numbered 0.. from the students' left (0 = between S1
 and S2). Each seat does one thing at a time; the loader reports every problem at once.
 """
@@ -56,12 +64,58 @@ KINDS = {                  # kind -> (pose, held item, ground-truth type)
     # everyday movements (experiment v3): normal behaviour; an alert on one is a false alert
     **{f"fidget_{k}": (k, None, "lookalike_fidget") for k in ("stretch", "fix_clothes", "touch_face", "scratch_head",
                                                             "head_on_hand", "posture_shift", "arrange_papers")},
+    # v4 composite actions (expanded into steps by _steps)
+    "phone_sneaky": ("writing", None, "phone_in_hand"),
+    "cheat_sheet": ("writing", None, "cheat_sheet"),
+    "peek_neighbour": ("writing", None, "head_turned"),
+    "nervous_looker": ("writing", None, "lookalike_looking_around"),
+    "borrow_pen": (None, "pen", "lookalike_borrow"),
 }
 _FROM_GENERATOR = {"phone_once": "phone", "phone_repeat": "phone", "head_repeat": "head_turn",
                    "paper_pass": "pass_paper", "single_look": "single_look", "clock": "look_clock",
                    "handover": "hand_to_invigilator", "phone_in_hand": "phone", "head_turned": "head_turn", "material_exchange": "pass_paper",
                    "calculator": "calculator", "clock": "look_clock", "glance": "glance",
                    "handover": "hand_to_invigilator", "fidget_look_around": "glance"}
+
+
+COMPOSITE = ("phone_sneaky", "cheat_sheet", "peek_neighbour", "nervous_looker")
+
+
+def _steps(kind, a, b, side, rng):
+    """A realistic behaviour as timed steps [(start, end, pose, item)] inside [a, b]; writing in between."""
+    out, t = [], a + 0.05
+
+    def add(d, pose, item=None):
+        nonlocal t
+        e = min(t + d, b - 0.05)
+        if e - t > 0.3:
+            out.append((round(t, 2), round(e, 2), pose, item))
+        t = e
+
+    def glances(n):
+        nonlocal t
+        for _ in range(n):
+            add(rng.uniform(0.5, 1.2), rng.choice(H.GLANCES))
+            t += rng.uniform(0.3, 0.9)
+
+    while t < b - 1.0:
+        if kind == "phone_sneaky":
+            glances(rng.choice((1, 2, 2, 3)))
+            add(rng.uniform(3.0, 7.0), "phone_lap_down", "phone")
+            t += rng.uniform(2.0, 5.0)
+        elif kind == "cheat_sheet":
+            glances(rng.choice((0, 1, 1, 2)))
+            add(rng.uniform(1.2, 3.0), "sheet_peek", "note")
+            t += rng.uniform(1.5, 4.0)
+        elif kind == "peek_neighbour":
+            if rng.random() < 0.5:
+                glances(1)
+            add(rng.uniform(1.0, 2.2), f"peek_{side}")
+            t += rng.uniform(2.0, 5.0)
+        else:                                                # nervous_looker: honest, restless
+            add(rng.uniform(0.5, 1.6), rng.choice(H.GLANCES + (f"glance_{side}",)))
+            t += rng.uniform(1.5, 6.0)
+    return out
 
 
 def _walk(route):
@@ -126,6 +180,22 @@ def load(path):
             w = _walk(route)
             invig.append(InvigilatorMove(a - w, b + w, "handover", _invig_path(route, a - w) + _invig_path(route[::-1], b), seat))
             pose, gt_seat = f"pass_{side}", f"{seat}+INV"
+        if kind == "borrow_pen":
+            partner = H.neighbour(seat, side) if seat in seats else None
+            if partner is None:
+                problems.append(f"{what}: no neighbour on the {side}")
+                continue
+            pose, partner_pose = f"pass_{side}", ("pass_left" if side == "right" else "pass_right")
+            gt_seat = "+".join(sorted((seat, partner)))
+            occupy(partner, a, b, what)
+        if kind in COMPOSITE and occupy(seat, a, b, what):
+            import random
+            rng = random.Random(f"{d.get('name', path.stem)}-{seat}-{a}")
+            events.append(ScriptedEvent(kind, seat, a, b, "writing", None, None, None, gt, gt_seat, note))
+            for s0, s1, p, it in _steps(kind, a, b, side, rng):
+                events.append(ScriptedEvent(kind, seat, s0, s1, p, it, gt_type="", gt_seat=gt_seat,
+                                            note=f"step: {p}"))
+            continue
         if kind == "glance" and b - a >= 2.0:
             problems.append(f"{what}: a glance must be shorter than 2 s (use head_turn)")
         if occupy(seat, a, b, what):
@@ -169,7 +239,8 @@ def load(path):
         events += fidget_events(duration, taken, d.get("name", path.stem))
     events.sort(key=lambda e: e.start)
     scn = Scenario(d.get("name", path.stem), duration, events, invig, lights, blocks)
-    scn.meta = {"everyday_movements": bool(d.get("everyday_movements")), "students": H.n_students()}
+    scn.meta = {"everyday_movements": bool(d.get("everyday_movements")), "students": H.n_students(),
+                "human_motion": bool(d.get("realistic_students"))}
     return scn
 
 

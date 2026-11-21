@@ -44,7 +44,8 @@ NAMES = {"S": "static camera", "A": "frame-level", "B": "temporal", "C": "active
 RULES = ("procta", "temporal", "frame")                 # P: primary first
 RULE_NAMES = {"frame": "frame-level", "temporal": "temporal only", "procta": "PROCTA (temporal + context)",
               "ahmad": "Ahmad & Refik peek rule"}
-REPEAT_EVENTS = ("head_turned",)                        # PROCTA: alerted only when repeated
+REPEAT_EVENTS = ("head_turned", "looking_down")         # PROCTA: alerted only when repeated (any of these, per
+                                                         # student: e.g. head bowed over the lap + a look around)
 COLS = ["track_id", "event_type", "t_alert", "t_start", "confidence", "positive_ratio",
         "robot_x", "robot_y", "robot_yaw", "point", "state"]
 
@@ -58,7 +59,8 @@ def _box(d):
 def experiment_config():
     """Thresholds of the experiment (fixed on the tuning exams 1-4, before the test runs): phone 1.5 s, paper 1 s,
     head turn 3 s; an alert needs a mean confidence x positive ratio >= 0.45 (rejects weak detector glitches)."""
-    return Config(event_persistence_s={"material_exchange": 1.0, "phone_in_hand": 1.5}, min_alert_confidence=0.45)
+    return Config(event_persistence_s={"material_exchange": 1.0, "phone_in_hand": 1.5, "looking_down": 2.0},
+                  min_alert_confidence=0.45)          # looking_down (v4 only): 2 s, NOT yet tuned
 
 
 class PeekCounter:

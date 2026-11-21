@@ -221,3 +221,28 @@ Reading: the robot sees each student more often, which helps every rule a little
 chances to fire on normal movement (frame-level 46 -> 68 false alerts per student per exam); PROCTA's false alerts
 do not change. The recall change is within the confidence interval. Limitation: in easy / hard exams the cheaters
 fill 5 of the 6 seats in their two rows, so the paper-pass partner is sometimes another cheater.
+
+## 11. Environment v4: realistic students (21 Nov 2026) - built, not yet run as an experiment
+
+Why: the v3 cheaters were too obvious and the students too robotic (supervisor feedback). v4 changes, all opt-in
+(scenario `"realistic_students": true`, run config `"v4": true`), so v3 runs and results are unchanged:
+
+* **Looks:** every student wears a hoodie, jacket, sweater or T-shirt (outer colour from a realistic palette),
+  short / long / bun / buzz / cap hair, 30 % glasses (`SeatedStudent.proto` template fields, seeded in
+  `build_world.py`; the v3 clothes colours are unchanged).
+* **Movement:** per-student pace (2.0-4.6 rad/s) with eased motion, temperament (calm ... fidgety) scaling the idle
+  drift, breathing, an occasional look up from the paper; small movements in every pose.
+* **Realistic cheating** (composite actions, seeded steps, one ground-truth row each):
+  `phone_sneaky` (nervous glances, then head bowed over a phone between the knees 3-7 s, repeated),
+  `cheat_sheet` (glances, then reads a slip under the left hand 1-3 s, repeated; new GT type `cheat_sheet`),
+  `peek_neighbour` (short peeks at the neighbour's paper between writing).
+* **New false-alarm sources:** `nervous_looker` (honest but looks around a lot), `borrow_pen` (reaches to the
+  neighbour for a pen; the detector may read the pen as an exchange, `pen_as_exchange` 0.5).
+* **Detector cue (v4 only):** `looking_down` = head pitch above 0.70 rad (writing ~0.42); PROCTA treats it like a
+  head turn: an alert needs two flags of one student (head down / head turn) within 60 s. Persistence 2 s is a
+  first guess, **not tuned** - the v4 tuning exams come first when the experiment is rerun.
+
+First check (`sim/scenarios/demo_v4.json`, condition P, one run): PROCTA 5 alerts - caught both phones between the
+knees (head-down cue) and the neighbour peeks, missed both cheat sheets, one false alert on a restless honest
+student, one repeat alert on the same phone cheater (39 s after the first, outside the 30 s consolidation);
+frame-level 2,662 alerts. Indicative only (one scenario, untuned).

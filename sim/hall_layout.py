@@ -288,7 +288,21 @@ POSES = {
     "posture_shift": {"torsoLean": -0.16, "headPitch": 0.25, "leftShoulderPitch": -0.15, "leftElbow": -0.8},
     "arrange_papers": {"headPitch": 0.6, "torsoLean": 0.05, "rightShoulderPitch": -0.95, "rightElbow": -0.95,
                        "leftShoulderPitch": -0.95, "leftElbow": -0.95},   # hands on the desk top, not below it
+    # v4 (realistic students): quick looks around, subtle cheating
+    "glance_left": {"headYaw": 0.55, "headPitch": 0.1},
+    "glance_right": {"headYaw": -0.55, "headPitch": 0.1},
+    "glance_back_left": {"headYaw": 1.25, "headPitch": 0.0, "torsoLean": -0.08},     # over the shoulder
+    "glance_back_right": {"headYaw": -1.25, "headPitch": 0.0, "torsoLean": 0.08},
+    "look_up": {"headPitch": -0.22},                                                  # at the invigilator / robot
+    "peek_left": {"headYaw": 0.62, "headPitch": 0.5},                                 # at the neighbour's paper
+    "peek_right": {"headYaw": -0.62, "headPitch": 0.5},
+    # phone held between the knees under the desk, head bowed over it (the desk hides the phone from the front)
+    "phone_lap_down": {"headPitch": 1.0, "rightShoulderPitch": 0.05, "rightShoulderRoll": -0.15, "rightElbow": -1.05,
+                       "leftShoulderPitch": 0.05, "leftElbow": -1.05},
+    # reading a slip under the left hand on the desk: head down and slightly to the left, left hand flat
+    "sheet_peek": {"headPitch": 0.82, "headYaw": 0.28, "leftShoulderPitch": -0.5, "leftElbow": -1.15},
 }
 FIDGETS = ("stretch", "fix_clothes", "touch_face", "scratch_head", "head_on_hand", "posture_shift",
            "arrange_papers", "look_around")                             # look_around = short head turn (head_left/right)
-ITEMS = ("phone", "calculator", "paper")           # objects a student can hold (right hand)
+ITEMS = ("phone", "calculator", "paper", "pen", "note")   # held objects (note: left hand)
+GLANCES = ("glance_left", "glance_right", "look_up", "glance_back_left", "glance_back_right")

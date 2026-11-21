@@ -1,4 +1,5 @@
 #VRML_SIM R2025a utf8
+# template language: javascript
 # license: Apache-2.0 (this file); geometry: Webots Pedestrian model (Cyberbotics, Webots assets licence)
 # A seated exam student built from the Webots Pedestrian meshes, with the joints the PROCTA
 # scenarios need: sideways torso lean, head yaw + pitch, shoulder pitch + roll and elbow for both arms. Legs are fixed
@@ -9,6 +10,9 @@
 # calculator, paper sheet) are always in the hand; they are shown by scaling their shapes
 # (hidden fields *Scale): 1 1 1 = visible, the default 0.001 = hidden inside the hand (works
 # in every arm pose; Recognition then sees only a tiny occluded object).
+# Looks (template fields, set by sim/tools/build_world.py): outfit tshirt | hoodie | jacket | sweater (outerColor =
+# hoodie / jacket / sweater / cap colour, shirtColor = the T-shirt or the shirt under the jacket), hairStyle short |
+# long | bun | cap | buzz, glasses. The left hand can hold a small cheat-sheet slip (noteScale), the right a pen (penScale).
 
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/humans/pedestrian/protos/PedestrianTorso.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/humans/pedestrian/protos/PedestrianNeck.proto"
@@ -35,6 +39,10 @@ PROTO SeatedStudent [
   field       SFColor    shoesColor     0.28 0.15 0.06
   field       SFColor    skinColor      1.0 0.75 0.7
   field       SFColor    hairColor      0.12 0.08 0.05
+  field       SFString   outfit         "tshirt"
+  field       SFColor    outerColor     0.2 0.2 0.22
+  field       SFString   hairStyle      "short"
+  field       SFBool     glasses        FALSE
   hiddenField SFFloat    torsoLean          0
   hiddenField SFFloat    headYaw            0
   hiddenField SFFloat    headPitch          0
@@ -47,6 +55,8 @@ PROTO SeatedStudent [
   hiddenField SFVec3f    phoneScale  0.001 0.001 0.001
   hiddenField SFVec3f    calculatorScale  0.001 0.001 0.001
   hiddenField SFVec3f    paperScale  0.001 0.001 0.001
+  hiddenField SFVec3f    penScale  0.001 0.001 0.001
+  hiddenField SFVec3f    noteScale  0.001 0.001 0.001
 ]
 {
 Robot {
@@ -67,6 +77,36 @@ Robot {
               appearance DEF SHIRT_APP PBRAppearance { baseColor IS shirtColor metalness 0 roughness 1 }
               geometry PedestrianTorso { }
             }
+            %< const outer = fields.outfit.value !== 'tshirt'; >%
+            %< if (outer) { >%
+            # outer garment slightly larger than the torso, so the shirt shows only where it is open
+            Transform {
+              translation 0 0 0.01
+              scale %<= fields.outfit.value === 'jacket' ? '1.07 1.05 1.0' : '1.045 1.04 1.0' >%
+              children [ Shape {
+                appearance DEF OUTER_APP PBRAppearance { baseColor IS outerColor metalness 0 roughness 0.95 }
+                geometry PedestrianTorso { }
+              } ]
+            }
+            %< } >%
+            %< if (fields.outfit.value === 'jacket') { >%
+            # open jacket: the shirt shows in a strip down the front; collar; zip
+            Pose { translation 0.145 0 0.12 children [ Shape { appearance USE SHIRT_APP geometry Box { size 0.02 0.11 0.36 } } ] }
+            Pose { translation 0.10 0.075 0.33 rotation 1 0 0 0.5 children [ Shape { appearance USE OUTER_APP geometry Box { size 0.05 0.03 0.09 } } ] }
+            Pose { translation 0.10 -0.075 0.33 rotation 1 0 0 -0.5 children [ Shape { appearance USE OUTER_APP geometry Box { size 0.05 0.03 0.09 } } ] }
+            Pose { translation 0.152 0.055 0.12 children [ Shape { appearance PBRAppearance { baseColor 0.75 0.75 0.75 roughness 0.3 metalness 0.8 } geometry Box { size 0.006 0.006 0.30 } } ] }
+            %< } >%
+            %< if (fields.outfit.value === 'hoodie') { >%
+            # hood lying on the back, kangaroo pocket, drawstrings
+            Pose { translation -0.11 0 0.33 children [ Transform { scale 0.75 1.25 0.6 children [ Shape { appearance USE OUTER_APP geometry Sphere { radius 0.12 subdivision 2 } } ] } ] }
+            Pose { translation 0.145 0 -0.04 children [ Shape { appearance USE OUTER_APP geometry Box { size 0.03 0.24 0.11 } } ] }
+            Pose { translation 0.15 0.035 0.22 children [ DEF STRING Shape { appearance PBRAppearance { baseColor 0.92 0.92 0.9 roughness 1 metalness 0 } geometry Box { size 0.006 0.006 0.12 } } ] }
+            Pose { translation 0.15 -0.035 0.22 children [ USE STRING ] }
+            %< } >%
+            %< if (fields.outfit.value === 'sweater') { >%
+            # crew-neck rib
+            Pose { translation 0.02 0 0.36 children [ Transform { scale 1 1 0.35 children [ Shape { appearance USE OUTER_APP geometry Cylinder { radius 0.075 height 0.08 } } ] } ] }
+            %< } >%
             Shape {
               appearance DEF SKIN_APP PBRAppearance { baseColor IS skinColor metalness 0 roughness 1 }
               geometry PedestrianNeck { }
@@ -92,8 +132,30 @@ Robot {
                         Pose { translation 0.128 -0.037 0.499 children [ USE BROW ] }
                         Pose { translation 0.146 0 0.452 rotation 0 1 0 0.35 children [ Shape { appearance USE SKIN_APP geometry Box { size 0.026 0.022 0.034 } } ] }
                         Pose { translation 0.132 0 0.415 children [ Shape { appearance PBRAppearance { baseColor 0.55 0.25 0.25 roughness 0.6 metalness 0 } geometry Box { size 0.012 0.04 0.009 } } ] }
+                        %< const hs = fields.hairStyle.value; >%
+                        %< if (hs !== 'buzz') { >%
                         Pose { translation -0.008 0 0.478 children [ Shape { appearance USE HAIR_APP geometry Sphere { radius 0.101 subdivision 2 } } ] }
                         Pose { translation -0.04 0 0.44 children [ Shape { appearance USE HAIR_APP geometry Sphere { radius 0.092 subdivision 2 } } ] }
+                        %< } else { >%
+                        Pose { translation -0.02 0 0.47 children [ Shape { appearance USE HAIR_APP geometry Sphere { radius 0.097 subdivision 2 } } ] }
+                        %< } >%
+                        %< if (hs === 'long') { >%
+                        Pose { translation -0.075 0 0.36 children [ Transform { scale 0.6 1.05 1.35 children [ Shape { appearance USE HAIR_APP geometry Sphere { radius 0.1 subdivision 2 } } ] } ] }
+                        Pose { translation -0.01 0.085 0.40 children [ Transform { scale 0.6 0.35 1.2 children [ Shape { appearance USE HAIR_APP geometry Sphere { radius 0.07 subdivision 2 } } ] } ] }
+                        Pose { translation -0.01 -0.085 0.40 children [ Transform { scale 0.6 0.35 1.2 children [ Shape { appearance USE HAIR_APP geometry Sphere { radius 0.07 subdivision 2 } } ] } ] }
+                        %< } >%
+                        %< if (hs === 'bun') { >%
+                        Pose { translation -0.085 0 0.55 children [ Shape { appearance USE HAIR_APP geometry Sphere { radius 0.045 subdivision 2 } } ] }
+                        %< } >%
+                        %< if (hs === 'cap') { >%
+                        Pose { translation -0.005 0 0.535 children [ Transform { scale 1.05 1.0 0.55 children [ Shape { appearance DEF CAP_APP PBRAppearance { baseColor IS outerColor roughness 0.8 metalness 0 } geometry Sphere { radius 0.105 subdivision 2 } } ] } ] }
+                        Pose { translation 0.115 0 0.528 rotation 0 1 0 -0.12 children [ Shape { appearance USE CAP_APP geometry Box { size 0.09 0.15 0.008 } } ] }
+                        %< } >%
+                        %< if (fields.glasses.value) { >%
+                        Pose { translation 0.141 0.037 0.479 children [ DEF LENS Shape { appearance PBRAppearance { baseColor 0.08 0.08 0.1 roughness 0.3 metalness 0.2 transparency 0.55 } geometry Box { size 0.004 0.032 0.022 } } ] }
+                        Pose { translation 0.141 -0.037 0.479 children [ USE LENS ] }
+                        Pose { translation 0.143 0 0.483 children [ Shape { appearance PBRAppearance { baseColor 0.05 0.05 0.05 roughness 0.4 metalness 0.3 } geometry Box { size 0.004 0.044 0.004 } } ] }
+                        %< } >%
                       ]
                     }
                   }
@@ -111,14 +173,32 @@ Robot {
                     endPoint Solid {
                       name "left upper arm"
                       children [
-                        Shape { appearance USE SHIRT_APP geometry PedestrianLeftUpperArm { } }
+                        Shape { appearance %<= outer ? "USE OUTER_APP" : "USE SHIRT_APP" >% geometry PedestrianLeftUpperArm { } }
                         HingeJoint {
                           jointParameters HingeJointParameters { position IS leftElbow anchor -0.04 0.25 -0.09 axis 0 1 0 }
                           endPoint Solid {
                             name "left lower arm"
                             children [
-                              Shape { appearance USE SKIN_APP geometry PedestrianLeftLowerArm { } }
+                              Shape { appearance %<= outer ? "USE OUTER_APP" : "USE SKIN_APP" >% geometry PedestrianLeftLowerArm { } }
                               Shape { appearance USE SKIN_APP geometry PedestrianLeftHand { } }
+                              # small cheat-sheet slip in the left hand (lies on the desk in the writing pose)
+                              Pose {
+                                translation 0.05 0.26 -0.50
+                                rotation 0 1 0 1.45
+                                children [
+                                  Solid {
+                                    name "note"
+                                    recognitionColors [ 0.98 0.95 0.75 ]
+                                    model "note"
+                                    children [ Transform { scale IS noteScale children [
+                                      Shape {
+                                        appearance PBRAppearance { baseColor 0.98 0.95 0.78 roughness 0.9 metalness 0 }
+                                        geometry Box { size 0.001 0.07 0.10 }
+                                      }
+                                    ] } ]
+                                  }
+                                ]
+                              }
                             ]
                           }
                         }
@@ -139,13 +219,13 @@ Robot {
                     endPoint Solid {
                       name "right upper arm"
                       children [
-                        Shape { appearance USE SHIRT_APP geometry PedestrianRightUpperArm { } }
+                        Shape { appearance %<= outer ? "USE OUTER_APP" : "USE SHIRT_APP" >% geometry PedestrianRightUpperArm { } }
                         HingeJoint {
                           jointParameters HingeJointParameters { position IS rightElbow anchor -0.04 -0.25 -0.09 axis 0 1 0 }
                           endPoint Solid {
                             name "right lower arm"
                             children [
-                              Shape { appearance USE SKIN_APP geometry PedestrianRightLowerArm { } }
+                              Shape { appearance %<= outer ? "USE OUTER_APP" : "USE SKIN_APP" >% geometry PedestrianRightLowerArm { } }
                               Shape { appearance USE SKIN_APP geometry PedestrianRightHand { } }
                               Pose {
                                 translation 0.03 -0.26 -0.47
@@ -240,6 +320,23 @@ Robot {
                                           Shape {
                                             appearance PBRAppearance { baseColor 0.97 0.97 0.95 roughness 0.9 metalness 0 }
                                             geometry Box { size 0.002 0.21 0.297 }
+                                          }
+                                        ] } ]
+                                      }
+                                    ]
+                                  }
+                                  Pose {
+                                    translation 0 0 0.01
+                                    rotation 1 0 0 0.9
+                                    children [
+                                      Solid {
+                                        name "pen"
+                                        recognitionColors [ 0.1 0.2 0.7 ]
+                                        model "pen"
+                                        children [ Transform { scale IS penScale children [
+                                          Shape {
+                                            appearance PBRAppearance { baseColor 0.12 0.22 0.65 roughness 0.5 metalness 0 }
+                                            geometry Cylinder { radius 0.006 height 0.14 }
                                           }
                                         ] } ]
                                       }

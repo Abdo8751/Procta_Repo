@@ -40,6 +40,21 @@ SHIRTS = [(0.15, 0.25, 0.55), (0.55, 0.12, 0.12), (0.2, 0.45, 0.25), (0.85, 0.85
 PANTS = [(0.12, 0.14, 0.25), (0.1, 0.1, 0.1), (0.3, 0.28, 0.25), (0.2, 0.25, 0.4), (0.35, 0.3, 0.2)]
 HAIRS = [(0.08, 0.06, 0.04), (0.2, 0.12, 0.06), (0.45, 0.3, 0.15), (0.05, 0.05, 0.05), (0.6, 0.45, 0.25)]
 SKINS = [(1.0, 0.8, 0.7), (0.92, 0.7, 0.55), (0.75, 0.52, 0.38), (0.55, 0.37, 0.25), (0.4, 0.27, 0.18)]
+# what students wear to an exam (share of the class), and realistic garment colours: dark, denim, earth tones
+OUTFITS = [("hoodie", 0.32), ("tshirt", 0.28), ("jacket", 0.2), ("sweater", 0.2)]
+OUTERS = [(0.1, 0.1, 0.11), (0.22, 0.24, 0.27), (0.13, 0.17, 0.3), (0.42, 0.42, 0.44), (0.35, 0.12, 0.12),
+          (0.25, 0.3, 0.2), (0.55, 0.48, 0.38), (0.18, 0.28, 0.45), (0.62, 0.62, 0.6), (0.3, 0.2, 0.13),
+          (0.5, 0.18, 0.25), (0.15, 0.3, 0.32)]
+HAIRSTYLES = [("short", 0.4), ("long", 0.25), ("bun", 0.1), ("cap", 0.08), ("buzz", 0.17)]
+
+
+def pick(rng, weighted):
+    r, acc = rng.random(), 0.0
+    for k, w in weighted:
+        acc += w
+        if r < acc:
+            return k
+    return weighted[-1][0]
 
 
 def v(*a):
@@ -100,6 +115,8 @@ DESK_COLOURS = {"pencil_case": (0.15, 0.3, 0.7), "ruler": (0.85, 0.85, 0.6), "er
 
 def furniture(rng, rigid):
     out = []
+    import random
+    rng_look = random.Random("student-looks")      # own stream: the v3 colours stay the same
     items = H.desk_items()                     # objects on the desks (the sensor may mistake them for a phone)
     for seat in H.all_seat_ids():
         dx, dy = H.desk_xy(seat)
@@ -128,8 +145,12 @@ def furniture(rng, rigid):
         if rigid:
             continue
         shirt, pants, skin, hair = rng.choice(SHIRTS), rng.choice(PANTS), rng.choice(SKINS), rng.choice(HAIRS)
+        outfit, style = pick(rng_look, OUTFITS), pick(rng_look, HAIRSTYLES)
+        outer, glasses = rng_look.choice(OUTERS), rng_look.random() < 0.3
         out.append(f'DEF S_{seat} SeatedStudent {{ translation {v(sx, sy, H.SEAT_H + 0.30)} name "student_{seat}" '
-                   f'shirtColor {v(*shirt)} pantsColor {v(*pants)} skinColor {v(*skin)} hairColor {v(*hair)} }}')
+                   f'shirtColor {v(*shirt)} pantsColor {v(*pants)} skinColor {v(*skin)} hairColor {v(*hair)} '
+                   f'outfit "{outfit}" outerColor {v(*outer)} hairStyle "{style}" '
+                   f'glasses {"TRUE" if glasses else "FALSE"} }}')
     # invigilator: desk + chair at the front, the invigilator standing beside it
     ix, iy = H.INVIGILATOR_DESK
     out.append(f'Desk {{ translation {v(ix, iy, 0)} rotation 0 0 1 1.5708 name "invigilator desk" }}')
