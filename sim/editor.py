@@ -461,9 +461,44 @@ class Editor(tk.Tk):
         if started or not self.phone_page_open:
             self.phone_page_open = True
             self.after(800, lambda: webbrowser.open(f"http://localhost:{PHONE_PORT}/host"))
+        if d and d.get("url"):
+            self.after(300, lambda: self.show_qr(d["url"], d.get("name") or name))
         if not d:
             return "Phone: dashboard did not start (see its window)"
-        return f"Phone: new session, scan the QR at http://localhost:{PHONE_PORT}/host"
+        return "Phone: new session - scan the QR code in the pop-up window"
+
+    def show_qr(self, url, name):
+        """Pop-up window with this run's QR code, on top of everything (replaces the previous run's pop-up)."""
+        import tkinter as tk
+        try:
+            import qrcode
+            from PIL import ImageTk
+        except ImportError as e:                          # no QR library: the link alone
+            qrcode = None
+            print(f"[editor] no QR image ({e})")
+        old = getattr(self, "qr_win", None)
+        if old is not None and old.winfo_exists():
+            old.destroy()
+        w = self.qr_win = tk.Toplevel(self)
+        w.title("PROCTA - scan to follow this run on your phone")
+        w.configure(bg="white", padx=24, pady=18)
+        tk.Label(w, text="New session: scan with your phone", font=("Segoe UI", 16, "bold"), bg="white").pack()
+        tk.Label(w, text=name, font=("Segoe UI", 12), fg="#555", bg="white").pack(pady=(2, 10))
+        if qrcode is not None:
+            img = qrcode.make(url, box_size=9, border=2).get_image().convert("RGB")
+            self.qr_img = ImageTk.PhotoImage(img)          # keep a reference, or Tk shows nothing
+            tk.Label(w, image=self.qr_img, bg="white").pack()
+        link = tk.Entry(w, font=("Consolas", 11), width=len(url) + 2, justify="center", relief="flat",
+                        readonlybackground="white")
+        link.insert(0, url)
+        link.configure(state="readonly")
+        link.pack(pady=(10, 4))
+        tk.Label(w, text="Phone on the same Wi-Fi as this laptop. The previous run's link no longer works.",
+                 font=("Segoe UI", 10), fg="#666", bg="white").pack()
+        tk.Button(w, text="Close", command=w.destroy, font=("Segoe UI", 11), padx=16).pack(pady=(12, 0))
+        w.attributes("-topmost", True)                     # in front of the editor and the Webots window
+        w.lift()
+        w.focus_force()
 
     def ensure_dashboard(self):
         """The alert dashboard (scripts/dashboard.py, 127.0.0.1 only): started and opened in the browser
