@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROCTA · join session</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="hostpage">
+<main class="host">
+{% if session %}
+  <h1>{{ session.name }}</h1>
+  <p class="lead">Invigilator: scan with your phone camera. The phone must be on the same Wi-Fi as this laptop.</p>
+  <img class="qr" src="/host/qr.png" alt="QR code for the session link" width="420" height="420">
+  <p class="url"><code>{{ url }}</code></p>
+  <p class="meta">Running for <span id="elapsed" data-created="{{ session.created }}">00:00:00</span></p>
+  <form method="post" action="/host/end" onsubmit="return confirmEnd(event)">
+    <input type="hidden" name="token" value="{{ token }}">
+    <button type="submit" class="end" id="endbtn">End session</button>
+  </form>
+  <p class="meta small">Phone shows "Session not found"? Check that it is on the same Wi-Fi, and that Windows allowed Python
+  on private networks. University Wi-Fi often blocks phone-to-laptop traffic: use this laptop's hotspot instead.</p>
+{% elif ended %}
+  <h1>Session ended</h1>
+  <p class="lead">The phone link no longer works. Decisions are saved in <code>sessions/{{ token }}/decisions.csv</code>.</p>
+  <p class="meta">Start a new session: <code>python -m procta.dashboard --session "Room B204"</code></p>
+{% else %}
+  <h1>No session running</h1>
+  <p class="lead">Start one with <code>python -m procta.dashboard --session "Room B204"</code>.</p>
+{% endif %}
+</main>
+<script>
+let armed = false;
+function confirmEnd(e) {                       // two taps instead of a confirm() dialog
+  if (armed) return true;
+  armed = true;
+  const b = document.getElementById('endbtn');
+  b.textContent = 'Tap again to end the session';
+  setTimeout(() => { armed = false; b.textContent = 'End session'; }, 4000);
+  e.preventDefault();
+  return false;
+}
+const el = document.getElementById('elapsed');
+if (el) {
+  const t0 = new Date(el.dataset.created).getTime();
+  const tick = () => {
+    const s = Math.max(0, Math.floor((Date.now() - t0) / 1000));
+    el.textContent = [s / 3600, (s % 3600) / 60, s % 60].map(v => String(Math.floor(v)).padStart(2, '0')).join(':');
+  };
+  tick(); setInterval(tick, 1000);
+}
+</script>
+</body>
+</html>

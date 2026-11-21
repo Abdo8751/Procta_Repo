@@ -49,6 +49,12 @@ COLS = ["track_id", "event_type", "t_alert", "t_start", "confidence", "positive_
         "robot_x", "robot_y", "robot_yaw", "point", "state"]
 
 
+def _box(d):
+    """Detection (centre uv + size on the image) -> (x1, y1, x2, y2) pixels, for the phone dashboard."""
+    (u, v), (w, h) = d["uv"], d["size_px"]
+    return (u - w / 2, v - h / 2, u + w / 2, v + h / 2)
+
+
 def experiment_config():
     """Thresholds of the experiment (fixed on the tuning exams 1-4, before the test runs): phone 1.5 s, paper 1 s,
     head turn 3 s; an alert needs a mean confidence x positive ratio >= 0.45 (rejects weak detector glitches)."""
@@ -180,6 +186,14 @@ class Pipeline:
         self.last_note = {}
         self.n_alerts = 0
         self.counts = {r.name: 0 for r in self.rules}
+        # phone dashboard (python -m procta.dashboard): opt-in, a no-op when no session is running
+        from procta.dashboard.hook import DashboardHook
+        try:
+            import hall_layout as H
+            grid = (H.ROWS, H.SEATS)
+        except ImportError:
+            grid = None
+        self.dash = DashboardHook(condition, grid=grid)
 
     def rel(self, p):
         return Path(p).resolve().relative_to(self.results.resolve()).as_posix()
@@ -206,6 +220,8 @@ class Pipeline:
         """One camera frame. Returns the alert records of the primary rule created in this frame."""
         if self.clips is not None and annotated is not None:
             self.clips.push(t, annotated)
+        if self.dash.on:
+            self.dash.frame(t, annotated, {d["seat"]: _box(d) for d in perception.dets if d["label"] == "student"})
         if self.cue is not None:
             self.cue.step(t, perception.cues, perception.present)
         new = []
@@ -218,6 +234,7 @@ class Pipeline:
                 if not is_new:
                     if rule is self.main:
                         self.log.update_event(ev.log_id, ev.sightings, ev.t_last_seen)
+                        self.dash.extended(ev.log_id, ev.sightings, ev.t_last_seen)
                     continue
                 state_txt = state
                 rule.write(a, robot_pose, point, state_txt)
@@ -238,6 +255,7 @@ class Pipeline:
                 ev = self.main.cons.on_episode_end(key, last_on, "hall")
                 if ev is not None and ev.log_id:
                     self.log.update_event(ev.log_id, ev.sightings, ev.t_last_seen)
+                    self.dash.extended(ev.log_id, ev.sightings, ev.t_last_seen)
             name = self.current_clip.pop(key, None)
             if name and self.clips is not None:
                 self.clips.stop(name, last_on)
@@ -269,6 +287,7 @@ class Pipeline:
         row_id = self.log.add(a, ev_file, point, None, clip_file, note)
         if ev is not None:
             ev.log_id = row_id
+        self.dash.opened(a, row_id, point=point)
         self.records.append((t, who, a.event_type, a.confidence))
         return a
 
@@ -280,6 +299,7 @@ class Pipeline:
         if self.clips is not None:
             self.clips.stop_all(t)
             self.clips.join()
+        self.dash.close()
         for rule in self.rules:
             rule.close()
         if self.csv is not None:

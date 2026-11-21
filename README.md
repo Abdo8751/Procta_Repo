@@ -55,6 +55,45 @@ Methods compared on identical detections: **B0** frame-level (`frame`), **B1** 3
 improvement). Every confirmed event is one record with timestamp, observation point, image region, a still,
 one evidence clip per sighting (animated WebP + MP4) and the invigilator's Confirm / Dismiss decision.
 
+## Phone dashboard (invigilator)
+
+The invigilator follows one exam session on their phone: scan a QR code, see each alert (3 frames of the
+behaviour, the seat, the reason) and tap **OK** (valid, I'm checking) or **Ignore** (false alert). No app to
+install; "Add to Home Screen" makes it full screen.
+
+```bash
+python -m procta.dashboard --session "Room B204"   # laptop: prints the phone link + a QR code in the terminal
+#   big QR for the room:  http://localhost:8000/host   (also "End session")
+python scripts/live.py --mode context              # or the Webots editor: alerts now also go to the phone
+python scripts/fake_alerts.py                      # demo stream: 7 alerts, one extended (no camera needed)
+python scripts/decision_summary.py                 # % OK / % Ignore, time to decide, alerts per hour: B0 vs B3
+```
+
+* **Same Wi-Fi.** The phone must be on the same network as the laptop. The server listens on port 8000 of all
+  the laptop's network interfaces; each session has a random link, and only that link shows its alerts. A wrong
+  or ended link shows "Session not found". Alerts can only be sent, and sessions ended, from the laptop itself.
+* **Windows firewall.** The first start asks whether Python may accept connections: allow it on **private**
+  networks (not public). If you clicked "Cancel", allow `python.exe` in *Windows Defender Firewall → Allow an
+  app*.
+* **University / guest Wi-Fi often blocks device-to-device traffic** (client isolation): the phone then cannot
+  reach the laptop even though both are online. Workarounds:
+  1. Turn on the laptop's mobile hotspot (Settings → Network → Mobile hotspot) and connect the phone to it, or
+     use the phone's hotspot for the laptop.
+  2. A tunnel, `cloudflared tunnel --url http://localhost:8000` (not built in). It gives a public https link to
+     open on the phone. The session link is then reachable from the internet, so use it for demos only, and end
+     the session afterwards.
+* **What reaches the phone.** Only alerts of the verification layer (B3 opens or extends one). Under `--mode frame`
+  / Webots condition A every frame-level alert is sent, which is the B0 flood. Raw detections are never sent.
+* **Storage.** `sessions/<token>/`: `alerts.json`, the alert frames in `clips/`, and `decisions.csv` (`alert_id,
+  seat, event, created, decided, decision, time_to_decision_s, config`). `sessions/` is not in git: the frames
+  show students.
+* **For the thesis.** Review one session per rule, e.g. Webots condition **A** (B0) and **P** (B3) with the
+  same scenario, then run `scripts/decision_summary.py`. Taps from `fake_alerts.py` are marked "demo" and left out.
+* `scripts/dashboard.py` (http://localhost:8765) is the separate **desktop log** for research: every session,
+  accuracy and alarm. It still works as before.
+* Screenshots at iPhone size: `python scripts/phone_screenshots.py`. This is a dev tool that needs
+  `pip install playwright` and `python -m playwright install chromium`; it is not in requirements.txt.
+
 ## Layout
 ```
 procta/       config, detect (YOLO), signals (per-frame events), temporal (B0/B1/temporal alerting), events (consolidation),

@@ -40,6 +40,7 @@ from procta.camera import open_camera  # noqa: E402
 from procta.clips import ClipRecorder  # noqa: E402
 from procta.config import Config  # noqa: E402
 from procta.context import DEFAULT_PATH, ExamContext  # noqa: E402
+from procta.dashboard.hook import DashboardHook  # noqa: E402
 from procta.detect import Detector  # noqa: E402
 from procta.draw import annotate  # noqa: E402
 from procta.events import EventConsolidator, RepeatFlagGate  # noqa: E402
@@ -138,6 +139,7 @@ def main():
     alert_log = AlertLog(ROOT / "results/alerts.db", name, args.mode, started_at, args.camera,
                          f"{first.shape[1]}x{first.shape[0]}" if ok else "",
                          {**cfg.to_dict(), "exam_context": ctx.to_dict() if args.mode == "context" else None})
+    dash = DashboardHook(args.mode)          # phone dashboard: a no-op unless `python -m procta.dashboard` runs
     cached = None
     if args.detections:                      # replay saved detections: no neural networks in the loop
         import bisect
@@ -186,6 +188,7 @@ def main():
                 continue
             if ev.log_id:
                 alert_log.update_event(ev.log_id, ev.sightings, ev.t_last_seen)
+                dash.extended(ev.log_id, ev.sightings, ev.t_last_seen)
 
     def drop_flag(a, info, t, why):
         """A flag that never became an alert: keep a note, delete its evidence (data minimisation)."""
@@ -301,6 +304,8 @@ def main():
             else:
                 dets = det(frame, t)
             signals = sig(dets)
+            if dash.on:
+                dash.frame(t, frame, {p.get("key", p["id"]): p["box"] for p in dets["persons"]})
             alerts = pol.step(t, signals, sig.present)
             img = annotate(frame, dets, signals, show_pose=show_pose) if alerts else None   # evidence still
 
@@ -336,7 +341,8 @@ def main():
                     released_keys.add((a.track_id, a.event_type))
                 eid, sighting = "", 1
                 if cons is None:
-                    alert_log.add(a, rel(ev_file), info["point"], region)
+                    rid = alert_log.add(a, rel(ev_file), info["point"], region)
+                    dash.opened(a, rid, box=region, point=info["point"])           # B0 / B1: every alert
                 else:
                     ev, is_new = cons.on_alert(a, info["point"])
                     eid, sighting = ev.id, ev.sightings
@@ -347,9 +353,11 @@ def main():
                                 if args.mode == "context" else None)
                         ev.log_id = alert_log.add(a, rel(ev_file), point.id, region,
                                                   rel(out / "evidence" / clip_file), note)
+                        dash.opened(a, ev.log_id, box=region, point=point.id)       # B3: a new event
                     else:
                         alert_log.update_event(ev.log_id, ev.sightings, ev.t_last_seen,
                                                rel(out / "evidence" / clip_file))
+                        dash.extended(ev.log_id, ev.sightings, ev.t_last_seen)     # consolidated sighting
                 wr.writerow([a.track_id, a.event_type, f"{a.t_alert:.2f}", f"{a.t_start:.2f}", a.confidence,
                              a.positive_ratio, ev_file.name, info["point"], eid, sighting])
                 log.flush()
@@ -442,6 +450,7 @@ def main():
         cap.release()
         log.close()
         alert_log.close()
+        dash.close()
         if writer is not None:
             writer.release()
             with open(out / f"{name}_times.csv", "w", newline="") as f:

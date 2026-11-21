@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PROCTA · {{ name }}</title>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111418" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PROCTA">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/manifest/{{ token }}.json">
+<link rel="icon" href="/static/icon-192.png">
+<link rel="apple-touch-icon" href="/static/icon-192.png">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body data-token="{{ token }}" data-name="{{ name }}" data-created="{{ created }}">
+<header class="top">
+  <span class="room">{{ name }}</span>
+  <span class="sep">·</span>
+  <span class="elapsed" id="elapsed">00:00</span>
+  <span class="sep">·</span>
+  <span class="pending" id="pending" aria-label="alerts waiting for a decision">0</span>
+  <span class="dot" id="dot" title="connecting" aria-label="connection"></span>
+</header>
+
+<main id="main">
+  <section id="hero" aria-live="polite"></section>
+  <div class="listhead" id="listhead" hidden>
+    <span>Earlier</span>
+    <div class="seg" role="tablist">
+      <button type="button" data-filter="pending" class="on" role="tab">Pending</button>
+      <button type="button" data-filter="all" role="tab">All</button>
+    </div>
+  </div>
+  <section id="list"></section>
+</main>
+
+<button type="button" id="newpill" class="pill" hidden>New alert ↑</button>
+<div id="toast" class="toast" role="status" hidden><span id="toasttxt"></span><button type="button" id="undo">Undo</button></div>
+<noscript><p class="empty">This page needs JavaScript.</p></noscript>
+<script src="/static/app.js"></script>
+</body>
+</html>

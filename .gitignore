@@ -55,3 +55,6 @@ results/eval/hussein/test/
 results/eval/hussein/tune/
 results/eval/hussein/all_default/
 results/report/
+
+# phone dashboard sessions: alert frames of students and reviewer decisions stay on this PC
+sessions/
