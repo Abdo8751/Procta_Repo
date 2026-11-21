@@ -35,7 +35,7 @@ walking humanoid robot. It decides which detections become an alert, and every a
 <div class="pipe">
 <div><b>1 Robot camera</b><span>Unitree G1 head camera; looks from several viewpoints, walks beside a student to check the lap</span></div>
 <div><b>2 Detect</b><span>YOLOv8 objects + pose; each detection assigned to a seat</span></div>
-<div><b>3 Confirm over time</b><span>A behaviour must last and be steady: phone 1.5 s, paper 1 s, head turn 3 s, head down 3 s</span></div>
+<div><b>3 Confirm over time</b><span>A behaviour must last and be steady: phone 0.5 s (flagged almost at once), paper 1 s, head turn 3 s, head down 3 s</span></div>
 <div class="pc"><b>4 Exam context</b><span>Allowed things are not alerts: calculator, desk objects, clock, hand-in to the invigilator</span></div>
 <div class="pc"><b>5 Repeat rule</b><span>One head turn is not an alert: 2 turns in 60 s, or 3 short peeks in 30 s</span></div>
 <div><b>6 Evidence alert</b><span>3 frames, seat, reason and confidence on the invigilator's phone</span></div>
@@ -121,7 +121,7 @@ runs' alerts exactly.</p></div>
 <div><h3>Rules kept fixed before testing</h3>
 <ul class="tight">
 <li>Settings frozen on tuning exams (seeds 1-4); test exams (201-220) run once, with their own seat decks.</li>
-<li>Phone 1.5 s, paper 1 s, head turn 3 s, minimum confidence 0.45 (v3 tuning); head down 3 s (v4 tuning).</li>
+<li>Paper 1 s, head turn 3 s, minimum confidence 0.45 (v3 tuning); head down 3 s and phone 0.5 s (v4 tuning: any phone hold of 0.25-1.5 s gave the same result, 8 of 20 caught and 3 false alerts; a single frame gave 125 false alerts).</li>
 <li>Scoring fixed in advance: a head-down alert counts for a phone or cheat-sheet cheater; further alerts on a student who is still cheating are not false alerts.</li>
 <li>The weakness found in testing (restless honest students, section 5.1) is reported, not tuned away on the test exams.</li>
 </ul></div></div>

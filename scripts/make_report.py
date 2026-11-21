@@ -322,7 +322,7 @@ def main():
         ["Dimmed light", "Lights at 35 % for 45 s in hard and mixed exams", "Tests the detector below normal light",
          "Cheatomaly and Malhotra &amp; Chhabra: lighting causes errors; Ahmad &amp; Refik and Mubin: not varied. The 35 % level is an assumption"]])
     d_rules = dtable([
-        ["Temporal confirmation", "Phone 1.5 s, paper 1 s, head turn 3 s; seen in &ge; 60 % of frames",
+        ["Temporal confirmation", "Phone 1.5 s (v4: 0.5 s), paper 1 s, head turn 3 s; seen in &ge; 60 % of frames",
          "A real behaviour lasts; detector glitches do not", "OEP: a 5-s window works best (3-7 s tested); Haider: duration tracking"],
         ["Repeated looks", "2 confirmed turns in 60 s, or 3 short looks (&ge; 1 s) in 30 s", "One glance is normal; repeated looking is not",
          "Ahmad &amp; Refik (3 peeks); thesis brief (&ge; 3 deviations of &ge; 1 s in 30 s)"],

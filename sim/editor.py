@@ -346,10 +346,45 @@ class Editor(tk.Tk):
         kind, extra = ACTIONS[self.action.get()]
         if kind == "glance":
             dur = min(dur, 1.5)
-        self.events.append({"kind": kind, "seat": self.selected, "start": start, "duration": dur, **extra})
+        new = {"kind": kind, "seat": self.selected, "start": start, "duration": dur, **extra}
+        gone = self.overlapping(new, self.events)
+        self.events = [e for e in self.events if not any(e is g for g in gone)] + [new]
         self.start.set(f"{start + dur + 5:g}")
-        self.status.configure(text="")
+        self.status.configure(text=("Replaced: " + ", ".join(f"{g['seat']} {label_of(g)} at {g['start']:g} s" for g in gone))
+                              if gone else "", foreground="#070")
         self.refresh()
+
+    @staticmethod
+    def event_seats(e):
+        """The students an event occupies: the student, plus the neighbour for a paper pass / borrowed pen."""
+        seats = {e["seat"]}
+        if e["kind"] in ("pass_paper", "borrow_pen"):
+            other = H.neighbour(e["seat"], e.get("to", "right"))
+            if other:
+                seats.add(other)
+        return seats
+
+    def overlapping(self, new, events):
+        """Events that share a student with `new` and overlap it in time (they are replaced by `new`)."""
+        a, b = float(new["start"]), float(new["start"]) + float(new.get("duration", 5.0))
+        seats = self.event_seats(new)
+        return [e for e in events if e is not new and self.event_seats(e) & seats
+                and float(e["start"]) < b and a < float(e["start"]) + float(e.get("duration", 5.0))]
+
+    def tidy(self):
+        """Fix what would stop the run, instead of refusing it: events on empty desks are dropped, and where two
+        events of one student overlap, the one added later wins. -> list of what was removed."""
+        present, kept, removed = set(H.occupied_seats(self.n_students())), [], []
+        for e in self.events:
+            if not self.event_seats(e) <= present:
+                removed.append(f"{e['seat']} {label_of(e)} (empty desk)")
+                continue
+            for g in self.overlapping(e, kept):
+                kept = [k for k in kept if k is not g]
+                removed.append(f"{g['seat']} {label_of(g)} at {g['start']:g} s (overlapped a later event)")
+            kept.append(e)
+        self.events = kept
+        return removed
 
     def delete(self):
         ids = set(self.tree.selection())
@@ -366,6 +401,9 @@ class Editor(tk.Tk):
         if name in ("showcase", "showcase_exp", "demo_exam", "example", "demo", "demo_v3", "demo_v4"):
             name += "_edit"                                # keep the reference scenarios unchanged
             self.name.set(name)
+        fixed = self.tidy()
+        if fixed:
+            self.refresh()
         try:
             d = self.to_json()
         except ValueError:
@@ -384,7 +422,8 @@ class Editor(tk.Tk):
             return None
         self.files.configure(values=self._scenario_files())
         self.files.set(p.name)
-        self.status.configure(text=f"OK - saved sim/scenarios/{p.name}", foreground="#070")
+        self.status.configure(text=f"OK - saved sim/scenarios/{p.name}" +
+                              (f". Removed to make it run: {'; '.join(fixed)}" if fixed else ""), foreground="#070")
         self.after(4000, lambda: self.status.configure(foreground="#a00"))
         return p
 

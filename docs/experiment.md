@@ -300,3 +300,9 @@ PROCTA per behaviour: phone between the knees 14/20, quick phone checks 8/20, ch
 pass 2/20. 22 of 60 restless honest students were flagged (22 of PROCTA's 28 false alerts). What PROCTA saw:
 22,314 candidates in 80 exam minutes (279 / min); 91 picked up (0.4 %); on cheaters 52 of 871, on honest students
 39 of 21,443 (0.18 %). Dismissed: context 46 %, too short 49 %, weak 4 %, not repeated 0.2 %.
+
+**Phone hold, after testing (21 Nov 2026).** On request, a phone is now flagged after 0.5 s in v4 (`PHONE_S_V4`;
+v3 keeps 1.5 s). Chosen on the tuning exams by replay: any hold of 0.25-1.5 s gives 8/20 caught and 3 false alerts;
+0 s (one frame) gives 10/20 and 125 false alerts. Replay of the 20 test exams with 0.5 s: 35/100 caught, 28 false
+alerts, 26/360 innocents (one frame: 45/100, 685 false, 266/360). The reported test results above used 1.5 s; a
+full rerun with 0.5 s was started and stopped. The demo video replays to the same 5 alerts with 0.5 s.

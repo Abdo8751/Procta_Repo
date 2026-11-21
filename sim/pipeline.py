@@ -58,15 +58,19 @@ def _box(d):
 
 
 LOOKING_DOWN_S = 3.0      # v4 "head down" cue: set on the v4 tuning exams (sim/tools/tune_v4.py, docs/experiment.md)
+PHONE_S_V4 = 0.5          # v4: a phone seen steadily for 0.5 s is flagged at once (v3: 1.5 s). Tuning exams 1-4:
+                          # any hold of 0.25-1.5 s gives 8/20 caught, 3 false alerts; 0 s (one frame) gives 125
 LOOKING_DOWN_REPEAT = False  # v4 (tuned 21 Nov 2026): a head down alerts only when repeated (like a head turn); False: the first one alerts
 
 
-def experiment_config(looking_down_s=None):
+def experiment_config(looking_down_s=None, v4=False, phone_s=None):
     """Thresholds of the experiment (fixed on the tuning exams 1-4, before the test runs): phone 1.5 s, paper 1 s,
     head turn 3 s; an alert needs a mean confidence x positive ratio >= 0.45 (rejects weak detector glitches).
-    looking_down (v4 only): LOOKING_DOWN_S unless given (the tuning replay tries several)."""
+    looking_down (v4 only): LOOKING_DOWN_S unless given (the tuning replay tries several).
+    v4: a phone is flagged after PHONE_S_V4 (0.5 s) instead of 1.5 s."""
     ld = LOOKING_DOWN_S if looking_down_s is None else looking_down_s
-    return Config(event_persistence_s={"material_exchange": 1.0, "phone_in_hand": 1.5, "looking_down": ld},
+    ph = phone_s if phone_s is not None else PHONE_S_V4 if v4 else 1.5
+    return Config(event_persistence_s={"material_exchange": 1.0, "phone_in_hand": ph, "looking_down": ld},
                   min_alert_confidence=0.45)
 
 
@@ -231,12 +235,12 @@ class Rule:
 
 class Pipeline:
     def __init__(self, condition, out_dir, seed, results_dir, evidence=True, clips=True, cfg=None,
-                 camera="G1 head camera", resolution="960x540", peeks=False, signal_log=False, phone=True):
+                 camera="G1 head camera", resolution="960x540", peeks=False, signal_log=False, phone=True, v4=False):
         """signal_log (experiment v4): also write every frame's detections (signals.jsonl.gz, for the tuning replay)
         and every candidate PROCTA saw with its decision (candidates.csv)."""
         assert condition in CONDITIONS
         self.cond, self.out, self.results = condition, Path(out_dir), Path(results_dir)
-        self.cfg = cfg or (experiment_config() if condition == "P" else Config())
+        self.cfg = cfg or (experiment_config(v4=v4) if condition == "P" else Config())
         self.out.mkdir(parents=True, exist_ok=True)
         if condition == "P":
             self.rules = [Rule("procta", self.cfg, self.out / "alerts_procta.csv", True, True, True,

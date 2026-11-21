@@ -40,8 +40,9 @@ def frames(run):
             yield d["t"], {(s, e): c for s, e, c in d["ctx"]}, set(d["present"])
 
 
-def replay(run, hold, tmp, repeat=True):
-    cfg = P.experiment_config(hold)
+def replay(run, hold, tmp, repeat=True, phone_s=1.5):
+    """phone_s: the phone hold of the run being replayed (the v4 tuning runs used 1.5 s)."""
+    cfg = P.experiment_config(hold, v4=True, phone_s=phone_s)
     rule = P.Rule("procta", cfg, tmp, True, True, True, peeks="procta", repeat_events=P.repeat_events(repeat))
     out = []
     for t, ctx, present in frames(run):

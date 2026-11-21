@@ -75,7 +75,7 @@ class Brain:
             noise.look_down_cue = noise.look_down_cue or v4      # v4: the "head down" cue
             self.sensor = SimSensor(noise, mode="context", seed=seed, dt=self.period)
         self.pipe = Pipeline(cond, out, seed, results_dir, evidence=evidence, clips=clips, peeks=v3, signal_log=v4,
-                             phone=phone)
+                             phone=phone, v4=v4)
         self.hud, self.minimap = hud, minimap
         self.out, self.snapshots_s, self.last_snap = Path(out), snapshots_s, -1e9
         # navigation / state

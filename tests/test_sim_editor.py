@@ -67,3 +67,28 @@ def test_head_down_cue_only_in_v4():
     assert not any(k[1] == "looking_down" for k in off(frame(1.0), cam, 1.0).ctx)
     assert (seat, "looking_down") in on(frame(1.0), cam, 1.0).ctx              # bowed over the lap
     assert (seat, "looking_down") not in on(frame(0.42), cam, 1.1).ctx         # normal writing posture
+
+
+def test_a_new_activity_replaces_what_overlaps_it_and_save_fixes_conflicts():
+    class Fake:                                           # the editor's logic without opening a window
+        n_students = staticmethod(lambda: 30)
+        event_seats = staticmethod(E.Editor.event_seats)
+        overlapping = E.Editor.overlapping
+        tidy = E.Editor.tidy
+    ed = Fake()
+    ed.events = [{"kind": "phone", "seat": "R2S3", "start": 10, "duration": 20},
+                 {"kind": "calculator", "seat": "R2S4", "start": 12, "duration": 6},
+                 {"kind": "calculator", "seat": "R2S3", "start": 40, "duration": 5}]
+    new = {"kind": "pass_paper", "seat": "R2S3", "start": 15, "duration": 3, "to": "right"}   # R2S3 + R2S4
+    gone = ed.overlapping(new, ed.events)
+    assert [(g["seat"], g["kind"]) for g in gone] == [("R2S3", "phone"), ("R2S4", "calculator")]
+    ed.events.append({"kind": "look_clock", "seat": "R2S3", "start": 41, "duration": 3})   # overlaps the calculator
+    removed = ed.tidy()
+    assert [(e["seat"], e["kind"]) for e in ed.events] == [("R2S3", "phone"), ("R2S4", "calculator"), ("R2S3", "look_clock")]
+    assert len(removed) == 1 and "calculator" in removed[0]
+
+
+def test_v4_flags_a_phone_after_half_a_second_v3_keeps_1_5_s():
+    import pipeline as P
+    assert P.experiment_config(v4=True).persistence_for("phone_in_hand") == P.PHONE_S_V4 == 0.5
+    assert P.experiment_config().persistence_for("phone_in_hand") == 1.5
