@@ -433,6 +433,9 @@ def main():
     m30_never, m15_never = m30["never_detected"], m15["never_detected"]
     ahmad30 = f'{o3["ahmad"]["innocents_flagged"] / o3["ahmad"]["innocents"]:.0%}'.replace("%", " %")
     ahmad15 = f'{o15["ahmad"]["innocents_flagged"] / o15["ahmad"]["innocents"]:.0%}'.replace("%", " %")
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import report_v4
+    v4 = report_v4.section(table, say, o3, "results/sim_exp4")
     css = CSS
     html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PROCTA Progress Report</title>
@@ -615,11 +618,13 @@ and when it alerts, it names the right behaviour.</p>
 <ul class="tight">
 <li>In the easy and hard exams the 5 cheaters sit in two rows that have only 6 students, so the student a paper is passed to is sometimes another cheater.</li>
 <li>One class size was tested (15). A larger class (45-60, as in Haider et al.) is not possible in this hall without a second robot.</li>
-<li>It is a simulation: the detector errors are modelled, not measured. The real-video results are in 4.3-4.5.</li>
+<li>It is a simulation: the detector errors are modelled, not measured. The real-video results are in 4.4-4.6.</li>
 </ul>
 </div>
 
-<div class="res"><h3>4.3 Real classroom: Hussein et al. (2022)</h3>
+{v4}
+
+<div class="res"><h3>4.4 Real classroom: Hussein et al. (2022)</h3>
 <p class="meta">Published dataset &middot; 18 test clips (students 5-8), 2.9 min &middot; camera ~3 m in front &middot; head-turn threshold tuned on students 1-4 &middot; PROCTA's temporal rule with the robot-experiment settings (the repeat rule needs two behaviours, and each clip shows one)</p>
 {hus_t}
 <div class="two"><div><h4>Confusion matrix: frame-level (students)</h4>{cm_frame}</div><div><h4>Confusion matrix: temporal rule (students)</h4>{cm_temp}</div></div>
@@ -629,7 +634,7 @@ as a head turn. With 2.9 min of test footage the numbers are indicative.</p>
 {say("On real classroom footage the false-alert result holds: 20 false alerts on clips with nothing to flag for frame-level, 0 for the temporal rule, and no duplicates. Recall drops because the phone detector sees a phone held low at 3 m in too few frames, a detector problem I can address without training.")}
 </div>
 
-<div class="res"><h3>4.4 Online exam head poses: Mendeley dataset</h3>
+<div class="res"><h3>4.5 Online exam head poses: Mendeley dataset</h3>
 <p class="meta">Published dataset &middot; 15,048 labelled frames, 60 clips, 3 people &middot; tests the head-direction signal (no phones or exchanges)</p>
 {mend_t}
 <div class="two"><div><h4>Confusion matrix: head-turn signal (frames)</h4>{cm_mend}</div><div><h4>Confusion matrix: per clip, frame-level vs temporal</h4>{cm_mend_clip}</div></div>
@@ -638,7 +643,7 @@ Each clip holds one pose, so there is nothing for the temporal rule to filter he
 {say("The head-turn signal is sound on independent data: precision 1.00, recall 0.90, and no false turns in 8,691 frames of people looking at the screen, up or down.")}
 </div>
 
-<div class="res"><h3>4.5 Our own recording: Test_1</h3>
+<div class="res"><h3>4.6 Our own recording: Test_1</h3>
 <p class="meta">4.5 min &middot; 6 students &middot; phone camera at the front &middot; not labelled yet, so no precision or recall; alert counts and 13 cases checked by eye</p>
 <div class="two"><div>{t1_t}</div><div>{t1_checks}</div></div>
 {say("On my own recording, temporal analysis cuts the alerts an invigilator would have to open from 908 to 26. Labelling it with two annotators is the next step, to get real precision and recall.")}

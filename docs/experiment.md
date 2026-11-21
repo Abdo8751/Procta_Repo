@@ -282,3 +282,21 @@ that the replay reproduces the runs' alerts exactly. Choice: most cheaters caugh
   python sim/tools/tune_v4.py                               # -> results/sim_exp4_tune/tuning_v4.md
   python sim/tools/run_batch.py --experiment4               # 20 test exams  -> results/sim_exp4
   python sim/tools/summarize_exp.py --dir results/sim_exp4
+
+**Tuning** (`results/sim_exp4_tune/tuning_v4.md`): replay identical to the runs on all 4 exams; head-down hold 3 s,
+no repeat required (8/20 cheaters caught vs 6/20 with the first guess of 2 s + repeat; 3 false alerts for every
+setting).
+
+**Results, 20 test exams** (`results/sim_exp4/summary.md`, run once after tuning):
+
+| rule | cheaters caught | 95 % CI | false alerts / min | innocents flagged | precision |
+|---|---|---|---|---|---|
+| frame-level | 83/100 | 74-89 % | 638.9 | 360/360 | 0.03 |
+| Ahmad & Refik | 6/100 | 3-12 % | 0.51 | 33/360 | 0.16 |
+| temporal only | 25/100 | 18-34 % | 0.24 | 16/360 | 0.59 |
+| PROCTA | 34/100 | 25-44 % | 0.35 | 26/360 | 0.58 |
+
+PROCTA per behaviour: phone between the knees 14/20, quick phone checks 8/20, cheat sheet 2/20, peeks 8/20, paper
+pass 2/20. 22 of 60 restless honest students were flagged (22 of PROCTA's 28 false alerts). What PROCTA saw:
+22,314 candidates in 80 exam minutes (279 / min); 91 picked up (0.4 %); on cheaters 52 of 871, on honest students
+39 of 21,443 (0.18 %). Dismissed: context 46 %, too short 49 %, weak 4 %, not repeated 0.2 %.
