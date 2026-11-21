@@ -327,7 +327,8 @@ def resolve(cfg):
         return scenario_files.load(p if p.is_absolute() else Path(__file__).resolve().parents[1] / p)
     seed = cfg.get("seed", TUNING_SEEDS[0])
     H.set_students(cfg.get("students"))                     # run_config "students": fewer than a full hall
-    if cfg.get("generator") in ("experiment", "experiment3", "experiment4"):    # the experiment's exams
-        import experiment                                                         # (sim/experiment.py)
-        return experiment.generate(int(seed), version={"experiment3": 3, "experiment4": 4}.get(cfg["generator"], 2))
+    if cfg.get("generator") in ("experiment", "experiment3", "experiment4", "experiment5"):    # the experiment's
+        import experiment                                                                        # exams
+        return experiment.generate(int(seed), version={"experiment3": 3, "experiment4": 4,
+                                                       "experiment5": 5}.get(cfg["generator"], 2))
     return demo() if seed == "demo" else generate(int(seed))

@@ -129,7 +129,10 @@ def section(table, v3_block, n15_block):
               "<p><b>Tuning</b> (4 tuning exams; <code>results/sim_exp4_tune</code>): head down for 3 s, no repeat needed, "
               "caught 8 of 20 instead of 6 with the first guess, at the same 3 false alerts.</p>"
               "<p><b>Main experiment v4</b> (20 test exams, run once; <code>results/sim_exp4</code>): see the final results, section 9.1.</p>"
-              "<p><b>Demo exam</b> (video): 3 of 5 cheaters caught, 0 false alerts, 9 of 9 look-alikes ignored.</p>",
+              "<p><b>Demo exam</b> (video): 3 of 5 cheaters caught, 0 false alerts, 9 of 9 look-alikes ignored.</p>"
+              + ("<p><b>Experiment v5</b> (22 Nov, 20 exams, run once): the same exams much busier - 8 cheaters, 21 look-alikes "
+                 "each, an everyday movement every 10 s - with every setting frozen; results in section 11.2.</p>"
+                 if (ROOT / "results/sim_exp5/summary.json").exists() else ""),
               ["The head-down cue finds the phone between the knees that the desk hides.",
                "Restless honest students cause most of PROCTA's false alerts; cheat sheets (1-3 s looks) are mostly missed.",
                "A one-frame phone trigger would flag most honest students &rarr; 0.5 s, chosen on the tuning exams."])
@@ -145,6 +148,11 @@ def section(table, v3_block, n15_block):
          f'{n15["procta"]["innocents_flagged"]}/136', f'{pm(n15, "frame", 3):,.0f}'],
         ["<b>v4 &middot; 21 Nov</b>", "<b>240 s; subtle cheating; everyone busy; 16-24 look-alikes</b>", f'<b>{v4["procta"]["caught"]}/100</b>',
          f'<b>{pm(v4, "procta", 4):.2f}</b>', f'<b>{v4["procta"]["innocents_flagged"]}/360</b>', f'<b>{pm(v4, "frame", 4):,.0f}</b>']]
+    if (ROOT / "results/sim_exp5/summary.json").exists():           # v5: the busier exam (added when it has run)
+        v5 = _o("sim_exp5")
+        rows.append(["v5 &middot; 22 Nov", "v4, much busier: 8 cheaters, 21 look-alikes repeating, movement every 10 s; nothing re-tuned",
+                     f'{v5["procta"]["caught"]}/{v5["procta"]["incidents"]}', f'{pm(v5, "procta", 4):.2f}',
+                     f'{v5["procta"]["innocents_flagged"]}/{v5["procta"]["innocents"]}', f'{pm(v5, "frame", 4):,.0f}'])
     progress = table(["Simulation version", "What made it harder", "PROCTA: cheaters caught", "PROCTA: false alerts / min",
                       "PROCTA: innocents flagged", "Frame-level: false alerts / min"], rows, "num n2")
 

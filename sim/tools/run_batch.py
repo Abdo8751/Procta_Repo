@@ -73,9 +73,20 @@ def main():
     ap.add_argument("--experiment4", action="store_true",
                     help="experiment v4: realistic students, 240 s, every student busy, many look-alikes, head-down "
                          "cue, candidates.csv; out results/sim_exp4/s<seed> (--tuning: results/sim_exp4_tune)")
+    ap.add_argument("--experiment5", action="store_true",
+                    help="experiment v5: the v4 exams much busier (8 cheaters, every other student a look-alike, "
+                         "everyday movement every ~10 s); settings frozen from v4; out results/sim_exp5")
     ap.add_argument("--students", type=int, default=None,
                     help="seat only this many students (same hall, same cheaters; default out ..._n<N>)")
     args = ap.parse_args()
+    if args.experiment5:
+        import experiment as E
+        seeds = args.seeds or list(E.TUNING_SEEDS if args.tuning else E.TEST_SEEDS)
+        out = args.out if args.out != "results/sim_eval" else ("results/sim_exp5_tune" if args.tuning else "results/sim_exp5")
+        print(f"experiment v5: seeds {seeds} -> {out}", flush=True)
+        failed = [s for s in seeds if not run_one(s, "P", f"{out}/s{s}", args.timeout, "multiview", "experiment5")]
+        print(f"finished; failed: {failed or 'none'}")
+        return
     if args.experiment4:
         import experiment as E
         seeds = args.seeds or list(E.TUNING_SEEDS if args.tuning else E.TEST_SEEDS)

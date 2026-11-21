@@ -134,3 +134,15 @@ def test_every_run_gets_a_new_phone_session(tmp_path):
     assert c.get("/host/token", environ_base=local).get_json()["token"] == new["token"]
     assert json.loads((tmp_path / "active.json").read_text())["token"] == new["token"]
     assert b"/host/qr.png" in c.get("/host", environ_base=local).data
+
+
+def test_v5_is_much_busier_and_keeps_v4_unchanged():
+    H.set_students(None)
+    v4, v5 = E.generate(201, version=4), E.generate(201, version=5)
+    assert v5.to_json() == E.generate(201, version=5).to_json()                 # reproducible
+    c5 = [r for r in v5.meta["roles"] if r["cheater"]]
+    assert len(c5) == 8 and len({e.note.split()[0] for e in v5.events if e.note.startswith("inc=")}) == 8   # all placed
+    assert len([r for r in v5.meta["roles"] if not r["cheater"]]) == len(E.INNOCENTS_V5) == 21
+    fid = lambda s: sum(1 for e in s.events if e.kind.startswith("fidget_"))
+    assert fid(v5) > fid(v4) * 1.1                                              # everyday movement more often
+    assert len([r for r in v4.meta["roles"] if r["cheater"]]) == 5                # v4 untouched

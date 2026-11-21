@@ -11,6 +11,12 @@ Definitions (simulation experiments, scored like summarize_exp.py):
   caught within view  of the cheaters the robot actually saw while they cheated (their seat detected in the robot's
                   camera for >= 1 s during a cheating round; logged per frame since v4, signals.jsonl.gz), the share
                   caught. Runs before v4 did not log the robot's view: not available.
+  caught once detected  of the cheaters whose cheating the robot's detector reported at least once while they cheated
+                  (the detections PROCTA receives: signals.tsv / signals.jsonl.gz, every run), the share caught
+  delay           median time from the start of a cheater's first round to the first correct alert
+  alerts per caught cheater   correct alerts / caught cheaters (1 = one reviewable alert per cheating student)
+  innocents flagged   honest look-alike students with at least one alert / honest look-alike students
+  false alerts per student-hour   false alerts / (students x exam hours): the review load one student causes
 Real video and the rule-only simulation use the measures of their own evaluation (named per row).
 """
 
@@ -52,6 +58,41 @@ def view_seconds(run, rounds):
     return out
 
 
+def detected_frames(run, rounds):
+    """rounds: [(key, seats, start, end, types)] -> {key: frames in which the robot's detector reported one of `types`
+    for one of the seats during the round (+1 s)}. Reads signals.jsonl.gz (context signals) or signals.tsv."""
+    import gzip
+    out = {r[0]: 0 for r in rounds}
+    run = Path(run)
+    if (run / "signals.jsonl.gz").exists():
+        def frames():
+            with gzip.open(run / "signals.jsonl.gz", "rt", encoding="utf-8") as f:
+                for line in f:
+                    d = json.loads(line)
+                    yield d["t"], [(s, e) for s, e, _ in d["ctx"]]
+    elif (run / "signals.tsv").exists():
+        def frames():
+            for line in (run / "signals.tsv").read_text(encoding="utf-8").splitlines():
+                t, _, rest = line.partition("\t")
+                yield float(t), [tuple(k.split("|")[:2]) for k in rest.split()]
+    else:
+        return None
+    for t, sigs in frames():
+        for k, seats, a, b, types in rounds:
+            if a <= t <= b + 1.0 and any(e in types and SE.seats_of(sd) & seats for sd, e in sigs):
+                out[k] += 1
+    return out
+
+
+def robot_stats(runs):
+    ms = [json.loads((d / "robot_metrics.json").read_text(encoding="utf-8")) for d in runs]
+    reo = [r for m in ms for r in m.get("reobservations", [])]
+    return {"walked_m_per_exam": sum(m.get("distance_walked_m", 0) for m in ms) / max(1, len(ms)),
+            "checks_per_exam": len(reo) / max(1, len(ms)),
+            "checks_confirmed": sum(r.get("outcome") == "confirmed" for r in reo),
+            "checks": len(reo), "looks_per_exam": sum(m.get("looks", 0) for m in ms) / max(1, len(ms))}
+
+
 def f1(p, r):
     return 2 * p * r / (p + r) if p + r else 0.0
 
@@ -62,11 +103,23 @@ def sim_run(rel, title, note):
     rules = SE.RULES_V3 if any((d / "alerts_ahmad.csv").exists() for d in runs) else ("frame", "temporal", "procta")
     SE.RULES = rules
     tot = {r: {"cheaters": 0, "caught": 0, "alerts": 0, "true": 0, "false": 0, "correct": 0, "students": 0,
-               "seen": 0, "caught_seen": 0} for r in rules}
-    seconds, has_view = 0.0, True
+               "seen": 0, "caught_seen": 0, "detected": 0, "caught_detected": 0, "student_hours": 0.0} for r in rules}
+    seconds, has_view, has_det, scored = 0.0, True, True, []
+    role_tot = {}
     for d in runs:
         seed, gt, meta, alerts, _ = SE.load_run(d)
-        sc = SE.score_run(seed, gt, {**meta, "candidates": None}, alerts)
+        sc = SE.score_run(seed, gt, meta, alerts)
+        scored.append((seed, meta.get("category", ""), sc))
+        for ro in meta.get("roles", []):
+            if not ro.get("cheater"):
+                role_tot[ro["role"]] = role_tot.get(ro["role"], 0) + 1
+        typed = [(int(g["note"].split("inc=")[1].split()[0]), SE.seats_of(g["seat"]), float(g["start_s"]), float(g["end_s"]),
+                  SE.ACCEPT.get(g["event_type"], {g["event_type"]}))
+                 for g in gt if g["event_type"] in SE.TARGETS and "inc=" in g["note"]]
+        det = detected_frames(d, typed)
+        if det is None:
+            has_det = False
+        det_inc = {k for k, v in det.items() if v > 0} if det is not None else set()
         rounds = [(int(g["note"].split("inc=")[1].split()[0]), SE.seats_of(g["seat"]), float(g["start_s"]), float(g["end_s"]))
                   for g in gt if g["event_type"] in SE.TARGETS and "inc=" in g["note"]]
         view = view_seconds(d, rounds)
@@ -93,22 +146,36 @@ def sim_run(rel, title, note):
             t["students"] += len(s["incidents"]) + honest
             t["seen"] += sum(1 for i in s["incidents"] if i["inc"] in seen_inc)
             t["caught_seen"] += sum(1 for i in s["incidents"] if i["inc"] in seen_inc and i["caught"])
+            t["detected"] += sum(1 for i in s["incidents"] if i["inc"] in det_inc)
+            t["caught_detected"] += sum(1 for i in s["incidents"] if i["inc"] in det_inc and i["caught"])
+            t["student_hours"] += (len(s["incidents"]) + honest) * meta["duration"] / 3600
     hours = seconds / 3600
+    agg = SE.aggregate(scored)
     rows = []
     for r in rules:
         t = tot[r]
+        a = agg[r]
         p = t["true"] / t["alerts"] if t["alerts"] else 0.0
         rc = t["caught"] / t["cheaters"]
         rows.append({"rule": NAMES[r], "key": r, "caught": t["caught"], "cheaters": t["cheaters"], "recall": rc,
                      "precision": p, "f1": f1(p, rc), "accuracy": t["correct"] / t["students"],
                      "alerts_per_hour": t["alerts"] / hours, "false_per_hour": t["false"] / hours,
                      "alerts": t["alerts"], "false": t["false"],
-                     "seen": t["seen"] if has_view else None, "caught_seen": t["caught_seen"] if has_view else None})
+                     "seen": t["seen"] if has_view else None, "caught_seen": t["caught_seen"] if has_view else None,
+                     "detected": t["detected"] if has_det else None,
+                     "caught_detected": t["caught_detected"] if has_det else None,
+                     "delay_s": None if a["median_delay_s"] != a["median_delay_s"] else a["median_delay_s"],
+                     "alerts_per_caught": t["true"] / t["caught"] if t["caught"] else None,
+                     "innocents_flagged": a["innocents_flagged"], "innocents": a["innocents"],
+                     "false_per_student_hour": t["false"] / t["student_hours"],
+                     "per_role": a["per_role"], "innocent_roles_flagged": a["innocent_roles_flagged"],
+                     "innocent_roles_total": role_tot})
     t = tot[rules[0]]                                  # reference: a rule that never alerts (accuracy = honest share)
     rows.append({"rule": "Reference: never alert", "key": "none", "caught": 0, "cheaters": t["cheaters"], "recall": 0.0,
                  "precision": None, "f1": 0.0, "accuracy": (t["students"] - t["cheaters"]) / t["students"],
                  "alerts_per_hour": 0.0, "false_per_hour": 0.0, "alerts": 0, "false": 0})
-    return {"title": title, "note": note, "exams": len(runs), "hours": hours, "source": rel, "rows": rows}
+    return {"title": title, "note": note, "exams": len(runs), "hours": hours, "source": rel, "rows": rows,
+            "robot": robot_stats(runs), "candidates": agg.get("_candidates")}
 
 
 def demo_run():
@@ -123,6 +190,10 @@ def demo_run():
         view = view_seconds(d, [(k, set(g["seats"]), g["start"], g["end"]) for k, rows in inc.items() for g in rows])
         seen = {k for k, v in view.items() if v >= VIEW_MIN_S}
         caught_seen = sum(1 for k, rows in inc.items() if k in seen and any(g["alert"] for g in rows))
+        det = detected_frames(d, [(k, set(g["seats"]), g["start"], g["end"], SE.ACCEPT.get(g["event_type"], {g["event_type"]}))
+                                  for k, rows in inc.items() for g in rows])
+        dset = {k for k, v in det.items() if v > 0}
+        caught_det = sum(1 for k, rows in inc.items() if k in dset and any(g["alert"] for g in rows))
         true_alerts = sum(1 for g in gt if g["target"] and g["alert"]) + sum(len(g.get("repeats", [])) for g in gt)
         false = sum(1 for g in gt if not g["target"] and g["alert"]) + len(extra)
         alerts = true_alerts + false
@@ -135,7 +206,7 @@ def demo_run():
         out.append({"rule": NAMES[key], "key": key, "caught": caught, "cheaters": len(inc), "recall": rc, "precision": p,
                     "f1": f1(p, rc), "accuracy": (caught + honest - len(flagged)) / 30,
                     "alerts_per_hour": alerts / hours, "false_per_hour": false / hours, "alerts": alerts, "false": false,
-                    "seen": len(seen), "caught_seen": caught_seen})
+                    "seen": len(seen), "caught_seen": caught_seen, "detected": len(dset), "caught_detected": caught_det})
     return {"title": "Demo exam (the video)", "note": "1 exam of 240 s, 30 students, 5 cheaters, 9 look-alikes",
             "exams": 1, "hours": 240 / 3600, "source": "results/sim_video_v4", "rows": out}
 
@@ -162,6 +233,12 @@ def replay_phone05():
         rounds = [(int(g["note"].split("inc=")[1].split()[0]), SE.seats_of(g["seat"]), float(g["start_s"]), float(g["end_s"]))
                   for g in gt if g["event_type"] in SE.TARGETS and "inc=" in g["note"]]
         seen = {k for k, v in view_seconds(d, rounds).items() if v >= VIEW_MIN_S}
+        typed = [(int(g["note"].split("inc=")[1].split()[0]), SE.seats_of(g["seat"]), float(g["start_s"]), float(g["end_s"]),
+                  SE.ACCEPT.get(g["event_type"], {g["event_type"]}))
+                 for g in gt if g["event_type"] in SE.TARGETS and "inc=" in g["note"]]
+        det = {k for k, v in detected_frames(d, typed).items() if v > 0}
+        tot["detected"] = tot.get("detected", 0) + sum(1 for i in s["incidents"] if i["inc"] in det)
+        tot["caught_detected"] = tot.get("caught_detected", 0) + sum(1 for i in s["incidents"] if i["inc"] in det and i["caught"])
         tot["seen"] = tot.get("seen", 0) + sum(1 for i in s["incidents"] if i["inc"] in seen)
         tot["caught_seen"] = tot.get("caught_seen", 0) + sum(1 for i in s["incidents"] if i["inc"] in seen and i["caught"])
         tot["cheaters"] += len(s["incidents"])
@@ -178,23 +255,39 @@ def replay_phone05():
            "cheaters": tot["cheaters"], "recall": rc, "precision": p, "f1": f1(p, rc),
            "accuracy": tot["correct"] / tot["students"], "alerts_per_hour": tot["alerts"] / hours,
            "false_per_hour": tot["false"] / hours, "alerts": tot["alerts"], "false": tot["false"],
-           "seen": tot["seen"], "caught_seen": tot["caught_seen"]}
+           "seen": tot["seen"], "caught_seen": tot["caught_seen"],
+           "detected": tot["detected"], "caught_detected": tot["caught_detected"]}
     return {"title": "Main experiment v4, current phone setting (0.5 s), by replay",
             "note": "the same 20 test exams; logged camera frames replayed through PROCTA", "exams": 20, "hours": hours,
             "source": "results/sim_exp4 (signals.jsonl.gz)", "rows": [row]}
 
 
 def robot_conditions():
-    """Phase 5 (3 Nov): conditions A / B / C on test seeds 101-105 (results/sim_eval/summary.md)."""
+    """Phase 5 (3 Nov): conditions A / B / C on test seeds 101-105 (results/sim_eval/summary.md). Headline numbers as
+    reported there (procta/evaluation.py); the detection measure is computed from each run's signals.tsv."""
     hours = 5 * 240 / 3600
     rows = []
-    for name, alerts, true, false, det in (("A frame-level, robot at the front", 490, 257, 233, 42),
-                                           ("B PROCTA temporal, robot at the front", 15, 9, 6, 9),
-                                           ("C PROCTA temporal, robot walks to check", 20, 16, 4, 16)):
-        p, rc = true / alerts, det / 50
-        rows.append({"rule": name, "key": name[0], "caught": det, "cheaters": 50, "recall": rc, "precision": p,
+    for name, alerts, true, false, caught_n in (("A frame-level, robot at the front", 490, 257, 233, 42),
+                                                ("B PROCTA temporal, robot at the front", 15, 9, 6, 9),
+                                                ("C PROCTA temporal, robot walks to check", 20, 16, 4, 16)):
+        det_n = cd_n = 0
+        for seed in range(101, 106):
+            d = ROOT / f"results/sim_eval/{name[0]}_s{seed}"
+            gt = [g for g in csv.DictReader(open(d / f"gt_{seed}.csv", encoding="utf-8"))
+                  if g["event_type"] in ("phone_in_hand", "head_turned", "material_exchange")]
+            al = list(csv.DictReader(open(d / "alerts.csv", encoding="utf-8")))
+            rounds = [(i, SE.seats_of(g["seat"]), float(g["start_s"]), float(g["end_s"]), {g["event_type"]}) for i, g in enumerate(gt)]
+            det = detected_frames(d, rounds) or {}
+            for i, g in enumerate(gt):
+                hit = any(a["event_type"] == g["event_type"] and SE.same_seat(a["track_id"], g["seat"])
+                          and float(g["start_s"]) <= float(a["t_alert"]) <= float(g["end_s"]) + SE.TOL_S for a in al)
+                if det.get(i, 0) > 0:
+                    det_n += 1
+                    cd_n += hit
+        p, rc = true / alerts, caught_n / 50
+        rows.append({"rule": name, "key": name[0], "caught": caught_n, "cheaters": 50, "recall": rc, "precision": p,
                      "f1": f1(p, rc), "accuracy": None, "alerts_per_hour": alerts / hours, "false_per_hour": false / hours,
-                     "alerts": alerts, "false": false})
+                     "alerts": alerts, "false": false, "detected": det_n, "caught_detected": cd_n})
     return {"title": "Robot conditions (3 Nov)", "note": "5 exams of 240 s; 50 cheating events (recall per event)",
             "exams": 5, "hours": hours, "source": "results/sim_eval", "rows": rows}
 
@@ -229,7 +322,12 @@ def main():
             sim_run("results/sim_exp", "Experiment v1", "20 exams of 120 s, 80 cheaters"),
             robot_conditions()]
     real = [hussein()]
-    out = {"simulation": sims, "real": real,
+    v5 = None
+    if any((ROOT / "results/sim_exp5").glob("s*/robot_metrics.json")):
+        v5 = sim_run("results/sim_exp5", "Experiment v5: a much busier exam",
+                     "20 test exams of 240 s, 30 students: 8 cheaters and 21 look-alikes each (most repeat their behaviour), "
+                     "an everyday movement about every 10 s; settings frozen from v4 (phone 0.5 s, head down 3 s)")
+    out = {"simulation": sims, "real": real, "v5": v5,
            "mendeley": {"frame_precision": 1.00, "frame_recall": 0.90, "frame_accuracy": 0.96, "frames": 15048,
                         "clips": {"frame": {"tp": 24, "fn": 0, "fp": 0, "tn": 36}, "temporal": {"tp": 19, "fn": 5, "fp": 0, "tn": 36}}},
            "test1": {"minutes": 271 / 60, "alerts": {"Frame-level (basic detector)": 908, "B1 3-second rule": 63, "PROCTA": 26}},
@@ -239,7 +337,7 @@ def main():
                                              (0.30, "B1 3-second rule", 0.80, 0.42, 0.14), (0.30, "PROCTA temporal", 0.91, 0.97, 0.15))]}
     (ROOT / "results/all_results.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     L = ["# All results, same metrics", ""]
-    for g in sims + real:
+    for g in ([v5] if v5 else []) + sims + real:
         L += [f"## {g['title']} ({g['source']})", "", g["note"], "",
               "| rule | caught | recall | caught within view | precision | F1 | accuracy | alerts / h | false alerts / h |", "|---|---|---|---|---|---|---|---|---|"]
         for r in g["rows"]:
@@ -248,6 +346,21 @@ def main():
             pov = "-" if r.get("seen") is None else f"{r['caught_seen']}/{r['seen']} ({r['caught_seen'] / r['seen']:.3f})"
             L.append(f"| {r['rule']} | {r['caught']}/{r['cheaters']} | {r['recall']:.3f} | {pov} | {prec} | {r['f1']:.3f} | {acc} | "
                      f"{r['alerts_per_hour']:,.1f} | {r['false_per_hour']:,.1f} |")
+        L += ["", "| rule | caught once detected | delay (s) | correct alerts per caught cheater | innocents flagged | "
+                  "false alerts per student-hour |", "|---|---|---|---|---|---|"]
+        for r in g["rows"]:
+            if r.get("key") == "none":
+                continue
+            cd = "-" if r.get("detected") is None else f"{r['caught_detected']}/{r['detected']}"
+            dl = "-" if r.get("delay_s") is None else f"{r['delay_s']:.1f}"
+            ap = "-" if r.get("alerts_per_caught") is None else f"{r['alerts_per_caught']:.2f}"
+            inn = "-" if r.get("innocents") is None else f"{r['innocents_flagged']}/{r['innocents']}"
+            fs = "-" if r.get("false_per_student_hour") is None else f"{r['false_per_student_hour']:.3f}"
+            L.append(f"| {r['rule']} | {cd} | {dl} | {ap} | {inn} | {fs} |")
+        if g.get("robot"):
+            rb = g["robot"]
+            L += ["", f"Robot: walked {rb['walked_m_per_exam']:.0f} m per exam, {rb['checks_per_exam']:.1f} checks beside a "
+                      f"student per exam ({rb['checks_confirmed']} of {rb['checks']} confirmed), {rb['looks_per_exam']:.1f} looks per exam."]
         L.append("")
     (ROOT / "results/all_results.md").write_text("\n".join(L), encoding="utf-8")
     print("\n".join(L))
