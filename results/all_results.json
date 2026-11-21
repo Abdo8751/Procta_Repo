@@ -1,0 +1,669 @@
+{
+ "simulation": [
+  {
+   "title": "Main experiment v4: realistic students",
+   "note": "20 test exams of 240 s, 30 students, 100 cheaters, 360 look-alikes (phone hold 1.5 s)",
+   "exams": 20,
+   "hours": 1.3333333333333333,
+   "source": "results/sim_exp4",
+   "rows": [
+    {
+     "rule": "Frame-level (basic detector)",
+     "key": "frame",
+     "caught": 83,
+     "cheaters": 100,
+     "recall": 0.83,
+     "precision": 0.03099761119326584,
+     "f1": 0.059763272176223375,
+     "accuracy": 0.15285451197053407,
+     "alerts_per_hour": 39559.5,
+     "false_per_hour": 38333.25,
+     "alerts": 52746,
+     "false": 51111
+    },
+    {
+     "rule": "Ahmad & Refik rule",
+     "key": "ahmad",
+     "caught": 6,
+     "cheaters": 100,
+     "recall": 0.06,
+     "precision": 0.16326530612244897,
+     "f1": 0.08775137111517367,
+     "accuracy": 0.7790055248618785,
+     "alerts_per_hour": 36.75,
+     "false_per_hour": 30.75,
+     "alerts": 49,
+     "false": 41
+    },
+    {
+     "rule": "Temporal only",
+     "key": "temporal",
+     "caught": 25,
+     "cheaters": 100,
+     "recall": 0.25,
+     "precision": 0.5869565217391305,
+     "f1": 0.35064935064935066,
+     "accuracy": 0.8397790055248618,
+     "alerts_per_hour": 34.5,
+     "false_per_hour": 14.25,
+     "alerts": 46,
+     "false": 19
+    },
+    {
+     "rule": "PROCTA",
+     "key": "procta",
+     "caught": 34,
+     "cheaters": 100,
+     "recall": 0.34,
+     "precision": 0.582089552238806,
+     "f1": 0.4292651343476854,
+     "accuracy": 0.8360957642725598,
+     "alerts_per_hour": 50.25,
+     "false_per_hour": 21.0,
+     "alerts": 67,
+     "false": 28
+    },
+    {
+     "rule": "Reference: never alert",
+     "key": "none",
+     "caught": 0,
+     "cheaters": 100,
+     "recall": 0.0,
+     "precision": null,
+     "f1": 0.0,
+     "accuracy": 0.8158379373848987,
+     "alerts_per_hour": 0.0,
+     "false_per_hour": 0.0,
+     "alerts": 0,
+     "false": 0
+    }
+   ]
+  },
+  {
+   "title": "Main experiment v4, current phone setting (0.5 s), by replay",
+   "note": "the same 20 test exams; logged camera frames replayed through PROCTA",
+   "exams": 20,
+   "hours": 1.3333333333333333,
+   "source": "results/sim_exp4 (signals.jsonl.gz)",
+   "rows": [
+    {
+     "rule": "PROCTA, phone flagged after 0.5 s (replay)",
+     "key": "procta",
+     "caught": 35,
+     "cheaters": 100,
+     "recall": 0.35,
+     "precision": 0.5942028985507246,
+     "f1": 0.4405218726016884,
+     "accuracy": 0.8379373848987108,
+     "alerts_per_hour": 51.75,
+     "false_per_hour": 21.0,
+     "alerts": 69,
+     "false": 28
+    }
+   ]
+  },
+  {
+   "title": "Demo exam (the video)",
+   "note": "1 exam of 240 s, 30 students, 5 cheaters, 9 look-alikes",
+   "exams": 1,
+   "hours": 0.06666666666666667,
+   "source": "results/sim_video_v4",
+   "rows": [
+    {
+     "rule": "Frame-level (basic detector)",
+     "key": "frame",
+     "caught": 5,
+     "cheaters": 5,
+     "recall": 1.0,
+     "precision": 0.08676171079429736,
+     "f1": 0.15967016491754124,
+     "accuracy": 0.16666666666666666,
+     "alerts_per_hour": 36825.0,
+     "false_per_hour": 33630.0,
+     "alerts": 2455,
+     "false": 2242
+    },
+    {
+     "rule": "PROCTA",
+     "key": "procta",
+     "caught": 3,
+     "cheaters": 5,
+     "recall": 0.6,
+     "precision": 1.0,
+     "f1": 0.7499999999999999,
+     "accuracy": 0.9333333333333333,
+     "alerts_per_hour": 75.0,
+     "false_per_hour": 0.0,
+     "alerts": 5,
+     "false": 0
+    }
+   ]
+  },
+  {
+   "title": "v4 tuning exams",
+   "note": "4 exams of 240 s, run with the first-guess head-down setting (2 s, repeat); used to choose settings, not for testing",
+   "exams": 4,
+   "hours": 0.26666666666666666,
+   "source": "results/sim_exp4_tune",
+   "rows": [
+    {
+     "rule": "Frame-level (basic detector)",
+     "key": "frame",
+     "caught": 19,
+     "cheaters": 20,
+     "recall": 0.95,
+     "precision": 0.03367763214998698,
+     "f1": 0.06504925901905506,
+     "accuracy": 0.17592592592592593,
+     "alerts_per_hour": 43203.75,
+     "false_per_hour": 41748.75,
+     "alerts": 11521,
+     "false": 11133
+    },
+    {
+     "rule": "Ahmad & Refik rule",
+     "key": "ahmad",
+     "caught": 3,
+     "cheaters": 20,
+     "recall": 0.15,
+     "precision": 0.2727272727272727,
+     "f1": 0.19354838709677416,
+     "accuracy": 0.8055555555555556,
+     "alerts_per_hour": 41.25,
+     "false_per_hour": 30.0,
+     "alerts": 11,
+     "false": 8
+    },
+    {
+     "rule": "Temporal only",
+     "key": "temporal",
+     "caught": 6,
+     "cheaters": 20,
+     "recall": 0.3,
+     "precision": 0.5454545454545454,
+     "f1": 0.3870967741935483,
+     "accuracy": 0.8425925925925926,
+     "alerts_per_hour": 41.25,
+     "false_per_hour": 18.75,
+     "alerts": 11,
+     "false": 5
+    },
+    {
+     "rule": "PROCTA",
+     "key": "procta",
+     "caught": 6,
+     "cheaters": 20,
+     "recall": 0.3,
+     "precision": 0.7,
+     "f1": 0.42,
+     "accuracy": 0.8611111111111112,
+     "alerts_per_hour": 37.5,
+     "false_per_hour": 11.25,
+     "alerts": 10,
+     "false": 3
+    },
+    {
+     "rule": "Reference: never alert",
+     "key": "none",
+     "caught": 0,
+     "cheaters": 20,
+     "recall": 0.0,
+     "precision": null,
+     "f1": 0.0,
+     "accuracy": 0.8148148148148148,
+     "alerts_per_hour": 0.0,
+     "false_per_hour": 0.0,
+     "alerts": 0,
+     "false": 0
+    }
+   ]
+  },
+  {
+   "title": "Experiment v3",
+   "note": "20 exams of 180 s, 30 students, everyday movements, 100 cheaters",
+   "exams": 20,
+   "hours": 1.0,
+   "source": "results/sim_exp3",
+   "rows": [
+    {
+     "rule": "Frame-level (basic detector)",
+     "key": "frame",
+     "caught": 69,
+     "cheaters": 100,
+     "recall": 0.69,
+     "precision": 0.0178590487032623,
+     "f1": 0.03481694167172182,
+     "accuracy": 0.12241379310344827,
+     "alerts_per_hour": 28109.0,
+     "false_per_hour": 27607.0,
+     "alerts": 28109,
+     "false": 27607
+    },
+    {
+     "rule": "Ahmad & Refik rule",
+     "key": "ahmad",
+     "caught": 12,
+     "cheaters": 100,
+     "recall": 0.12,
+     "precision": 0.5454545454545454,
+     "f1": 0.19672131147540983,
+     "accuracy": 0.8258620689655173,
+     "alerts_per_hour": 44.0,
+     "false_per_hour": 20.0,
+     "alerts": 44,
+     "false": 20
+    },
+    {
+     "rule": "Temporal only",
+     "key": "temporal",
+     "caught": 12,
+     "cheaters": 100,
+     "recall": 0.12,
+     "precision": 0.41379310344827586,
+     "f1": 0.18604651162790695,
+     "accuracy": 0.8293103448275863,
+     "alerts_per_hour": 29.0,
+     "false_per_hour": 17.0,
+     "alerts": 29,
+     "false": 17
+    },
+    {
+     "rule": "PROCTA",
+     "key": "procta",
+     "caught": 15,
+     "cheaters": 100,
+     "recall": 0.15,
+     "precision": 0.8333333333333334,
+     "f1": 0.2542372881355932,
+     "accuracy": 0.8482758620689655,
+     "alerts_per_hour": 18.0,
+     "false_per_hour": 3.0,
+     "alerts": 18,
+     "false": 3
+    },
+    {
+     "rule": "Reference: never alert",
+     "key": "none",
+     "caught": 0,
+     "cheaters": 100,
+     "recall": 0.0,
+     "precision": null,
+     "f1": 0.0,
+     "accuracy": 0.8275862068965517,
+     "alerts_per_hour": 0.0,
+     "false_per_hour": 0.0,
+     "alerts": 0,
+     "false": 0
+    }
+   ]
+  },
+  {
+   "title": "Experiment v3, 15 students",
+   "note": "the v3 exams with half the class",
+   "exams": 20,
+   "hours": 1.0,
+   "source": "results/sim_exp3_n15",
+   "rows": [
+    {
+     "rule": "Frame-level (basic detector)",
+     "key": "frame",
+     "caught": 77,
+     "cheaters": 100,
+     "recall": 0.77,
+     "precision": 0.026702841639297443,
+     "f1": 0.05161570158317068,
+     "accuracy": 0.2627986348122867,
+     "alerts_per_hour": 21009.0,
+     "false_per_hour": 20448.0,
+     "alerts": 21009,
+     "false": 20448
+    },
+    {
+     "rule": "Ahmad & Refik rule",
+     "key": "ahmad",
+     "caught": 14,
+     "cheaters": 100,
+     "recall": 0.14,
+     "precision": 0.5535714285714286,
+     "f1": 0.22348094747682803,
+     "accuracy": 0.6382252559726962,
+     "alerts_per_hour": 56.0,
+     "false_per_hour": 25.0,
+     "alerts": 56,
+     "false": 25
+    },
+    {
+     "rule": "Temporal only",
+     "key": "temporal",
+     "caught": 16,
+     "cheaters": 100,
+     "recall": 0.16,
+     "precision": 0.43243243243243246,
+     "f1": 0.23357664233576642,
+     "accuracy": 0.6518771331058021,
+     "alerts_per_hour": 37.0,
+     "false_per_hour": 21.0,
+     "alerts": 37,
+     "false": 21
+    },
+    {
+     "rule": "PROCTA",
+     "key": "procta",
+     "caught": 19,
+     "cheaters": 100,
+     "recall": 0.19,
+     "precision": 0.8260869565217391,
+     "f1": 0.3089430894308943,
+     "accuracy": 0.7167235494880546,
+     "alerts_per_hour": 23.0,
+     "false_per_hour": 4.0,
+     "alerts": 23,
+     "false": 4
+    },
+    {
+     "rule": "Reference: never alert",
+     "key": "none",
+     "caught": 0,
+     "cheaters": 100,
+     "recall": 0.0,
+     "precision": null,
+     "f1": 0.0,
+     "accuracy": 0.658703071672355,
+     "alerts_per_hour": 0.0,
+     "false_per_hour": 0.0,
+     "alerts": 0,
+     "false": 0
+    }
+   ]
+  },
+  {
+   "title": "Experiment v2 (open desks)",
+   "note": "20 exams of 120 s, 80 cheaters",
+   "exams": 20,
+   "hours": 0.6666666666666666,
+   "source": "results/sim_exp_v2",
+   "rows": [
+    {
+     "rule": "Frame-level (basic detector)",
+     "key": "frame",
+     "caught": 61,
+     "cheaters": 80,
+     "recall": 0.7625,
+     "precision": 0.02817156300898836,
+     "f1": 0.05433562505424121,
+     "accuracy": 0.11512027491408934,
+     "alerts_per_hour": 24865.5,
+     "false_per_hour": 24165.0,
+     "alerts": 16577,
+     "false": 16110
+    },
+    {
+     "rule": "Temporal only",
+     "key": "temporal",
+     "caught": 23,
+     "cheaters": 80,
+     "recall": 0.2875,
+     "precision": 0.575,
+     "f1": 0.3833333333333333,
+     "accuracy": 0.8814432989690721,
+     "alerts_per_hour": 60.0,
+     "false_per_hour": 25.5,
+     "alerts": 40,
+     "false": 17
+    },
+    {
+     "rule": "PROCTA",
+     "key": "procta",
+     "caught": 19,
+     "cheaters": 80,
+     "recall": 0.2375,
+     "precision": 0.95,
+     "f1": 0.38,
+     "accuracy": 0.8917525773195877,
+     "alerts_per_hour": 30.0,
+     "false_per_hour": 1.5,
+     "alerts": 20,
+     "false": 1
+    },
+    {
+     "rule": "Reference: never alert",
+     "key": "none",
+     "caught": 0,
+     "cheaters": 80,
+     "recall": 0.0,
+     "precision": null,
+     "f1": 0.0,
+     "accuracy": 0.8625429553264605,
+     "alerts_per_hour": 0.0,
+     "false_per_hour": 0.0,
+     "alerts": 0,
+     "false": 0
+    }
+   ]
+  },
+  {
+   "title": "Experiment v1",
+   "note": "20 exams of 120 s, 80 cheaters",
+   "exams": 20,
+   "hours": 0.6666666666666666,
+   "source": "results/sim_exp",
+   "rows": [
+    {
+     "rule": "Frame-level (basic detector)",
+     "key": "frame",
+     "caught": 61,
+     "cheaters": 80,
+     "recall": 0.7625,
+     "precision": 0.027142770975330237,
+     "f1": 0.05241955889275378,
+     "accuracy": 0.11683848797250859,
+     "alerts_per_hour": 24868.5,
+     "false_per_hour": 24193.5,
+     "alerts": 16579,
+     "false": 16129
+    },
+    {
+     "rule": "Temporal only",
+     "key": "temporal",
+     "caught": 21,
+     "cheaters": 80,
+     "recall": 0.2625,
+     "precision": 0.5675675675675675,
+     "f1": 0.35897435897435903,
+     "accuracy": 0.8831615120274914,
+     "alerts_per_hour": 55.5,
+     "false_per_hour": 24.0,
+     "alerts": 37,
+     "false": 16
+    },
+    {
+     "rule": "PROCTA",
+     "key": "procta",
+     "caught": 21,
+     "cheaters": 80,
+     "recall": 0.2625,
+     "precision": 1.0,
+     "f1": 0.4158415841584159,
+     "accuracy": 0.8986254295532646,
+     "alerts_per_hour": 31.5,
+     "false_per_hour": 0.0,
+     "alerts": 21,
+     "false": 0
+    },
+    {
+     "rule": "Reference: never alert",
+     "key": "none",
+     "caught": 0,
+     "cheaters": 80,
+     "recall": 0.0,
+     "precision": null,
+     "f1": 0.0,
+     "accuracy": 0.8625429553264605,
+     "alerts_per_hour": 0.0,
+     "false_per_hour": 0.0,
+     "alerts": 0,
+     "false": 0
+    }
+   ]
+  },
+  {
+   "title": "Robot conditions (3 Nov)",
+   "note": "5 exams of 240 s; 50 cheating events (recall per event)",
+   "exams": 5,
+   "hours": 0.3333333333333333,
+   "source": "results/sim_eval",
+   "rows": [
+    {
+     "rule": "A frame-level, robot at the front",
+     "key": "A",
+     "caught": 42,
+     "cheaters": 50,
+     "recall": 0.84,
+     "precision": 0.5244897959183673,
+     "f1": 0.6457672749027819,
+     "accuracy": null,
+     "alerts_per_hour": 1470.0,
+     "false_per_hour": 699.0,
+     "alerts": 490,
+     "false": 233
+    },
+    {
+     "rule": "B PROCTA temporal, robot at the front",
+     "key": "B",
+     "caught": 9,
+     "cheaters": 50,
+     "recall": 0.18,
+     "precision": 0.6,
+     "f1": 0.2769230769230769,
+     "accuracy": null,
+     "alerts_per_hour": 45.0,
+     "false_per_hour": 18.0,
+     "alerts": 15,
+     "false": 6
+    },
+    {
+     "rule": "C PROCTA temporal, robot walks to check",
+     "key": "C",
+     "caught": 16,
+     "cheaters": 50,
+     "recall": 0.32,
+     "precision": 0.8,
+     "f1": 0.45714285714285713,
+     "accuracy": null,
+     "alerts_per_hour": 60.0,
+     "false_per_hour": 12.0,
+     "alerts": 20,
+     "false": 4
+    }
+   ]
+  }
+ ],
+ "real": [
+  {
+   "title": "Real classroom: Hussein et al. (2022)",
+   "note": "18 test clips (2.9 min); accuracy per student and clip",
+   "hours": 0.04759380555555555,
+   "source": "results/eval/hussein",
+   "rows": [
+    {
+     "rule": "Frame-level (basic detector)",
+     "caught": 12,
+     "cheaters": 14,
+     "recall": 0.8571428571428571,
+     "precision": 0.11214953271028037,
+     "f1": 0.1983471074380165,
+     "accuracy": 0.6944444444444444,
+     "alerts_per_hour": 2248.191728965663,
+     "false_per_hour": 1155.6125709636585,
+     "alerts": 107,
+     "false": 55
+    },
+    {
+     "rule": "Temporal rule (robot settings)",
+     "caught": 4,
+     "cheaters": 14,
+     "recall": 0.2857142857142857,
+     "precision": 0.4444444444444444,
+     "f1": 0.34782608695652173,
+     "accuracy": 0.6388888888888888,
+     "alerts_per_hour": 189.1002388849623,
+     "false_per_hour": 105.0556882694235,
+     "alerts": 9,
+     "false": 5
+    }
+   ]
+  }
+ ],
+ "mendeley": {
+  "frame_precision": 1.0,
+  "frame_recall": 0.9,
+  "frame_accuracy": 0.96,
+  "frames": 15048,
+  "clips": {
+   "frame": {
+    "tp": 24,
+    "fn": 0,
+    "fp": 0,
+    "tn": 36
+   },
+   "temporal": {
+    "tp": 19,
+    "fn": 5,
+    "fp": 0,
+    "tn": 36
+   }
+  }
+ },
+ "test1": {
+  "minutes": 4.516666666666667,
+  "alerts": {
+   "Frame-level (basic detector)": 908,
+   "B1 3-second rule": 63,
+   "PROCTA": 26
+  }
+ },
+ "noise": [
+  {
+   "missed": 0.1,
+   "rule": "Frame-level",
+   "precision": 0.82,
+   "recall": 1.0,
+   "false_per_min": 1.41
+  },
+  {
+   "missed": 0.1,
+   "rule": "B1 3-second rule",
+   "precision": 0.95,
+   "recall": 0.94,
+   "false_per_min": 0.12
+  },
+  {
+   "missed": 0.1,
+   "rule": "PROCTA temporal",
+   "precision": 0.92,
+   "recall": 0.98,
+   "false_per_min": 0.12
+  },
+  {
+   "missed": 0.3,
+   "rule": "Frame-level",
+   "precision": 0.9,
+   "recall": 1.0,
+   "false_per_min": 1.73
+  },
+  {
+   "missed": 0.3,
+   "rule": "B1 3-second rule",
+   "precision": 0.8,
+   "recall": 0.42,
+   "false_per_min": 0.14
+  },
+  {
+   "missed": 0.3,
+   "rule": "PROCTA temporal",
+   "precision": 0.91,
+   "recall": 0.97,
+   "false_per_min": 0.15
+  }
+ ]
+}

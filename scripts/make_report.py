@@ -534,7 +534,9 @@ and when it alerts, it names the right behaviour.</p>
 """
     import report_timeline
     tl = report_timeline.section(table, v3_block, n15_block)
-    css = CSS + report_meeting.CSS + report_timeline.CSS
+    import report_allresults
+    allres = report_allresults.section()
+    css = CSS + report_meeting.CSS + report_timeline.CSS + report_allresults.CSS
     html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PROCTA Thesis Report</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
@@ -550,7 +552,7 @@ still missed, and restless honest students cause most of PROCTA's false alerts.<
 </header>
 
 <nav class="toc"><a href="#weeks">1 Work by week</a><a href="#impl">2 The system today</a><a href="#design">3 Experimental design</a>
-<a href="#backing">4-6 Backing and gap</a><a href="#pilots">7 Pilots</a><a href="#plan">8 Plan</a><a href="#results">9 Final results</a><a href="#limits">10 Limitations</a></nav>
+<a href="#backing">4-6 Backing and gap</a><a href="#pilots">7 Pilots</a><a href="#plan">8 Plan</a><a href="#results">9 Final results</a><a href="#limits">10 Limitations</a><a href="#allresults">11 All results</a></nav>
 
 {mp['checklist']}
 {mp['tiles']}
@@ -669,6 +671,8 @@ Each clip holds one pose, so there is nothing for the temporal rule to filter he
 <li><b>Hard to catch.</b> Talking (no audio); cheat sheets (2 of 20 in v4: each look lasts 1-3 s) and paper passes (2 of 20) in the simulation.</li>
 <li><b>Exam length.</b> Simulated exams last 3-4 min; real exams 1-2 h. False alerts are therefore reported per minute.</li></ul>
 {say("The simulation tests the rules and the robot, not the detector; the real datasets are small. I state both, and the next steps target them directly.")}</section>
+
+{allres}
 
 <footer><p>Sources: Ahmad &amp; Refik (2022) Front. Robot. AI 9:908013 &middot; Mubin et al. (2020) AI &amp; Society 35:981-989 &middot;
 Atoum et al., Automated Online Exam Proctoring, IEEE Trans. Multimedia &middot; Alaoui Mrani et al. (2026) Front. Big Data 9:1817120 &middot;
