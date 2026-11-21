@@ -1,5 +1,25 @@
 # Meeting demo - command sheet (PowerShell)
 
+## Thesis meeting, week of 23 Nov 2026: running order (about 10 min)
+
+Slides: the "PROCTA Thesis Meeting" deck (claude.ai). Before the meeting:
+```powershell
+cd "C:\Users\Ar\Downloads\procta_repo (1)\procta"
+.\.venv\Scripts\Activate.ps1
+python -m pytest -q                                   # expect 106 passed
+```
+1. **Video (4.5 min)** - `results\sim_video_v4\procta_demo_final.mp4`. Realistic exam (demo_v4): every flagged,
+   missed and ignored instance is captioned; the closing card has the score and the frame-level comparison.
+2. **Live robot + phone** - `python sim\editor.py` -> open `demo_v4.json` -> condition P -> **Run**. The browser
+   opens http://localhost:8000/host with a NEW QR code for this run: scan it with the phone (same Wi-Fi; allow
+   Python on private networks once). Alerts arrive on the phone with 3 frames; tap OK / Ignore. Every Run starts a
+   new session; the old link shows "Session not found".
+3. **Results** - report `results\report\PROCTA_report.html`, section 4.3 (experiment v4), or the deck.
+4. **Backup** - if Webots or the Wi-Fi fails: the video + the report. Real video: section 2 below (Test_1).
+
+Recreate the video (about 15 min): run demo_v4 with "movie" in run_config (see `results\sim_video_v4`), then
+`python sim\tools\compose_demo.py --dir results\sim_video_v4 --compare results\sim_video_v4\frame_level`.
+
 ## 0. Before the meeting (once)
 ```powershell
 cd "C:\Users\Ar\Downloads\procta_repo (1)\procta"

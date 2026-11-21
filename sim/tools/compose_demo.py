@@ -154,6 +154,11 @@ def load_run(d):
                   and g["start"] - 1 <= a["t"] <= g["end"] + GRACE_S), None)
         if m is not None:
             m["alert"] = a
+            continue
+        rep_of = next((g for g in gt if g["target"] and g["alert"] is not None and set(a["seats"]) & set(g["seats"])
+                       and a["type"] in ALERT_TYPES[g["event_type"]] and g["start"] - 1 <= a["t"] <= g["end"] + GRACE_S), None)
+        if rep_of is not None:                        # a further alert on a cheater, while still cheating: not false
+            rep_of.setdefault("repeats", []).append(a)
         else:
             extra.append(a)
     for g in gt:                                      # rounds of one student: one alert covers them all
@@ -462,8 +467,10 @@ class Composer:
         body += [("", None, 0), ("Picked up well", GREEN, 0.75)]
         for g in hit.values():
             first = min(r["start"] for r in inc[(tuple(sorted(g["seats"])), g["event_type"])])
+            nrep = sum(len(r.get("repeats", [])) for r in inc[(tuple(sorted(g["seats"])), g["event_type"])])
+            more = f", +{nrep} repeat alert{'s' if nrep > 1 else ''} while still cheating" if nrep else ""
             body.append((f"   {g['seat']} {WHAT[g['event_type']]}: {g['alert']['how']}, {g['alert']['t'] - first:.0f} s "
-                         f"after it began ({g['dist']:.0f} m away, in view {g['in_view']:.0%})", GREY, 0.68))
+                         f"after it began ({g['dist']:.0f} m away, in view {g['in_view']:.0%}){more}", GREY, 0.68))
         for g in lk:
             if not g["alert"]:
                 body.append((f"   {short_seat(g['seat'])} {WHAT[g['event_type']]}: not alerted - "
