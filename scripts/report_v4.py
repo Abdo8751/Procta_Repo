@@ -117,6 +117,7 @@ def section(table, say, o3, run_dir="results/sim_exp4", tune_dir="results/sim_ex
 <li>It is a simulation: the students are animated, and the detector's errors are modelled, not measured.</li>
 <li>Candidates are matched to what the student was doing by time and seat. A few alerts on a cheater between two scripted rounds are counted as "only writing".</li>
 <li>The head-down setting was chosen on 4 tuning exams. The test exams were run once, after it was frozen.</li>
+<li>These results use a phone hold of 1.5 s. Since then a phone is flagged after 0.5 s (chosen on the tuning exams, where 0.25-1.5 s all gave the same result). Replaying the test exams' logged frames with 0.5 s gives 35 of 100 cheaters, the same 28 false alerts and the same 26 innocents flagged. A one-frame trigger would give 685 false alerts.</li>
 <li>One robot: in the hard exams (cheaters in the back rows, dim light) PROCTA caught {s4['per_category']['hard']['procta']['caught']} of 25.</li>
 </ul>
 <div class="two"><div><h4>Caught per cheating behaviour</h4>{roles}</div>
