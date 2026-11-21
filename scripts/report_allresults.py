@@ -5,7 +5,16 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-COLS = ["Rule", "Cheaters caught", "Recall", "Precision", "F1", "Accuracy", "Alerts / hour", "False alerts / hour"]
+COLS = ["Rule", "Cheaters caught", "Recall", "Caught within the robot's view", "Precision", "F1", "Accuracy", "Alerts / hour",
+        "False alerts / hour"]
+
+
+def _pov(r):
+    if r["rule"].startswith("Reference"):
+        return "-"
+    if r.get("seen") is None:
+        return '<span class="muted">not logged</span>'
+    return f'{r["caught_seen"]} / {r["seen"]} ({r["caught_seen"] / r["seen"]:.2f})' if r["seen"] else "-"
 
 
 def _f(x, nd=2):
@@ -22,7 +31,7 @@ def _table(rows):
     for r in rows:
         cls = ' class="pcrow"' if r["rule"].startswith("PROCTA") or r["rule"].startswith("C PROCTA") else \
               ' class="refrow"' if r["rule"].startswith("Reference") else ""
-        body += (f'<tr{cls}><td>{r["rule"]}</td><td>{r["caught"]} / {r["cheaters"]}</td><td>{_f(r["recall"])}</td>'
+        body += (f'<tr{cls}><td>{r["rule"]}</td><td>{r["caught"]} / {r["cheaters"]}</td><td>{_f(r["recall"])}</td><td>{_pov(r)}</td>'
                  f'<td>{_f(r["precision"])}</td><td>{_f(r["f1"])}</td><td>{_f(r["accuracy"])}</td>'
                  f'<td>{_h(r["alerts_per_hour"])}</td><td>{_h(r["false_per_hour"])}</td></tr>')
     return f'<div class="tw"><table class="num allres"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
@@ -80,12 +89,16 @@ def section():
 <div><b>Accuracy</b> Per student: right when a cheater is caught or an honest student is never flagged. Most students are honest,
 so a rule that never alerts already scores about 0.82; compare with the grey reference row.</div>
 <div><b>Alerts / hour, false alerts / hour</b> Over the total exam time of the run, for the whole hall of 30 students.</div>
+<div><b>Caught within the robot's view</b> Of the cheaters the robot actually saw while they cheated (the student detected in its
+camera for at least 1 s during cheating), the share caught. Measured from the per-frame camera log, kept since v4; earlier runs did
+not log the view ("not logged"). A fixed camera sees every student, so there it equals recall.</div>
 </div>
 
 <h3>11.1 The main experiment</h3>
-<div class="tiles">
+<div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
 <div class="tile"><span class="k">PROCTA precision</span><span class="v">{pr['precision']:.2f}</span><span class="s">frame-level {fl['precision']:.2f}</span></div>
 <div class="tile"><span class="k">PROCTA recall</span><span class="v">{pr['recall']:.2f}</span><span class="s">frame-level {fl['recall']:.2f}, mostly by chance</span></div>
+<div class="tile"><span class="k">PROCTA: caught within the robot's view</span><span class="v">{pr['caught_seen']} / {pr['seen']}</span><span class="s">{pr['caught_seen'] / pr['seen']:.2f} of the cheaters it saw; it saw {pr['seen']} of {pr['cheaters']}</span></div>
 <div class="tile"><span class="k">PROCTA F1</span><span class="v">{pr['f1']:.2f}</span><span class="s">frame-level {fl['f1']:.2f}</span></div>
 <div class="tile"><span class="k">PROCTA false alerts / hour</span><span class="v">{pr['false_per_hour']:.0f}</span><span class="s">frame-level {fl['false_per_hour']:,.0f}</span></div>
 </div>
@@ -95,6 +108,10 @@ so its precision is {fl['precision']:.2f} and its accuracy is far below the neve
 ({pr['f1']:.2f}) at {pr['false_per_hour']:.0f} false alerts an hour for the whole hall. Temporal only has fewer false alerts but catches 9 fewer
 cheaters. Accuracy is close to the reference for every careful rule, because 4 of 5 students are honest: recall, precision and false
 alerts per hour say more.</p>
+<p class="note"><b>Within the robot's view.</b> The robot saw {pr['seen']} of the {pr['cheaters']} cheaters while they were cheating, so
+coverage explains only {pr['cheaters'] - pr['seen']} misses. Of the cheaters it saw, PROCTA caught {pr['caught_seen'] / pr['seen']:.0%}: in
+view does not mean the behaviour was visible. The student was seen, but the phone between the knees or the slip under the hand often
+was not, or only for a moment. Frame-level's {fl['caught_seen'] / fl['seen']:.0%} comes with {fl['false_per_hour']:,.0f} false alerts an hour.</p>
 
 <h3>11.2 Earlier simulation runs</h3>
 {older}

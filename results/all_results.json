@@ -19,7 +19,9 @@
      "alerts_per_hour": 39559.5,
      "false_per_hour": 38333.25,
      "alerts": 52746,
-     "false": 51111
+     "false": 51111,
+     "seen": 88,
+     "caught_seen": 81
     },
     {
      "rule": "Ahmad & Refik rule",
@@ -33,7 +35,9 @@
      "alerts_per_hour": 36.75,
      "false_per_hour": 30.75,
      "alerts": 49,
-     "false": 41
+     "false": 41,
+     "seen": 88,
+     "caught_seen": 6
     },
     {
      "rule": "Temporal only",
@@ -47,7 +51,9 @@
      "alerts_per_hour": 34.5,
      "false_per_hour": 14.25,
      "alerts": 46,
-     "false": 19
+     "false": 19,
+     "seen": 88,
+     "caught_seen": 25
     },
     {
      "rule": "PROCTA",
@@ -61,7 +67,9 @@
      "alerts_per_hour": 50.25,
      "false_per_hour": 21.0,
      "alerts": 67,
-     "false": 28
+     "false": 28,
+     "seen": 88,
+     "caught_seen": 34
     },
     {
      "rule": "Reference: never alert",
@@ -98,7 +106,9 @@
      "alerts_per_hour": 51.75,
      "false_per_hour": 21.0,
      "alerts": 69,
-     "false": 28
+     "false": 28,
+     "seen": 88,
+     "caught_seen": 35
     }
    ]
   },
@@ -121,7 +131,9 @@
      "alerts_per_hour": 36825.0,
      "false_per_hour": 33630.0,
      "alerts": 2455,
-     "false": 2242
+     "false": 2242,
+     "seen": 5,
+     "caught_seen": 5
     },
     {
      "rule": "PROCTA",
@@ -135,7 +147,9 @@
      "alerts_per_hour": 75.0,
      "false_per_hour": 0.0,
      "alerts": 5,
-     "false": 0
+     "false": 0,
+     "seen": 5,
+     "caught_seen": 3
     }
    ]
   },
@@ -158,7 +172,9 @@
      "alerts_per_hour": 43203.75,
      "false_per_hour": 41748.75,
      "alerts": 11521,
-     "false": 11133
+     "false": 11133,
+     "seen": 18,
+     "caught_seen": 18
     },
     {
      "rule": "Ahmad & Refik rule",
@@ -172,7 +188,9 @@
      "alerts_per_hour": 41.25,
      "false_per_hour": 30.0,
      "alerts": 11,
-     "false": 8
+     "false": 8,
+     "seen": 18,
+     "caught_seen": 3
     },
     {
      "rule": "Temporal only",
@@ -186,7 +204,9 @@
      "alerts_per_hour": 41.25,
      "false_per_hour": 18.75,
      "alerts": 11,
-     "false": 5
+     "false": 5,
+     "seen": 18,
+     "caught_seen": 6
     },
     {
      "rule": "PROCTA",
@@ -200,7 +220,9 @@
      "alerts_per_hour": 37.5,
      "false_per_hour": 11.25,
      "alerts": 10,
-     "false": 3
+     "false": 3,
+     "seen": 18,
+     "caught_seen": 6
     },
     {
      "rule": "Reference: never alert",
@@ -237,7 +259,9 @@
      "alerts_per_hour": 28109.0,
      "false_per_hour": 27607.0,
      "alerts": 28109,
-     "false": 27607
+     "false": 27607,
+     "seen": null,
+     "caught_seen": null
     },
     {
      "rule": "Ahmad & Refik rule",
@@ -251,7 +275,9 @@
      "alerts_per_hour": 44.0,
      "false_per_hour": 20.0,
      "alerts": 44,
-     "false": 20
+     "false": 20,
+     "seen": null,
+     "caught_seen": null
     },
     {
      "rule": "Temporal only",
@@ -265,7 +291,9 @@
      "alerts_per_hour": 29.0,
      "false_per_hour": 17.0,
      "alerts": 29,
-     "false": 17
+     "false": 17,
+     "seen": null,
+     "caught_seen": null
     },
     {
      "rule": "PROCTA",
@@ -279,7 +307,9 @@
      "alerts_per_hour": 18.0,
      "false_per_hour": 3.0,
      "alerts": 18,
-     "false": 3
+     "false": 3,
+     "seen": null,
+     "caught_seen": null
     },
     {
      "rule": "Reference: never alert",
@@ -316,7 +346,9 @@
      "alerts_per_hour": 21009.0,
      "false_per_hour": 20448.0,
      "alerts": 21009,
-     "false": 20448
+     "false": 20448,
+     "seen": null,
+     "caught_seen": null
     },
     {
      "rule": "Ahmad & Refik rule",
@@ -330,7 +362,9 @@
      "alerts_per_hour": 56.0,
      "false_per_hour": 25.0,
      "alerts": 56,
-     "false": 25
+     "false": 25,
+     "seen": null,
+     "caught_seen": null
     },
     {
      "rule": "Temporal only",
@@ -344,7 +378,9 @@
      "alerts_per_hour": 37.0,
      "false_per_hour": 21.0,
      "alerts": 37,
-     "false": 21
+     "false": 21,
+     "seen": null,
+     "caught_seen": null
     },
     {
      "rule": "PROCTA",
@@ -358,7 +394,9 @@
      "alerts_per_hour": 23.0,
      "false_per_hour": 4.0,
      "alerts": 23,
-     "false": 4
+     "false": 4,
+     "seen": null,
+     "caught_seen": null
     },
     {
      "rule": "Reference: never alert",
@@ -395,7 +433,9 @@
      "alerts_per_hour": 24865.5,
      "false_per_hour": 24165.0,
      "alerts": 16577,
-     "false": 16110
+     "false": 16110,
+     "seen": null,
+     "caught_seen": null
     },
     {
      "rule": "Temporal only",
@@ -409,7 +449,9 @@
      "alerts_per_hour": 60.0,
      "false_per_hour": 25.5,
      "alerts": 40,
-     "false": 17
+     "false": 17,
+     "seen": null,
+     "caught_seen": null
     },
     {
      "rule": "PROCTA",
@@ -423,7 +465,9 @@
      "alerts_per_hour": 30.0,
      "false_per_hour": 1.5,
      "alerts": 20,
-     "false": 1
+     "false": 1,
+     "seen": null,
+     "caught_seen": null
     },
     {
      "rule": "Reference: never alert",
@@ -460,7 +504,9 @@
      "alerts_per_hour": 24868.5,
      "false_per_hour": 24193.5,
      "alerts": 16579,
-     "false": 16129
+     "false": 16129,
+     "seen": null,
+     "caught_seen": null
     },
     {
      "rule": "Temporal only",
@@ -474,7 +520,9 @@
      "alerts_per_hour": 55.5,
      "false_per_hour": 24.0,
      "alerts": 37,
-     "false": 16
+     "false": 16,
+     "seen": null,
+     "caught_seen": null
     },
     {
      "rule": "PROCTA",
@@ -488,7 +536,9 @@
      "alerts_per_hour": 31.5,
      "false_per_hour": 0.0,
      "alerts": 21,
-     "false": 0
+     "false": 0,
+     "seen": null,
+     "caught_seen": null
     },
     {
      "rule": "Reference: never alert",
@@ -576,7 +626,9 @@
      "alerts_per_hour": 2248.191728965663,
      "false_per_hour": 1155.6125709636585,
      "alerts": 107,
-     "false": 55
+     "false": 55,
+     "seen": 14,
+     "caught_seen": 12
     },
     {
      "rule": "Temporal rule (robot settings)",
@@ -589,7 +641,9 @@
      "alerts_per_hour": 189.1002388849623,
      "false_per_hour": 105.0556882694235,
      "alerts": 9,
-     "false": 5
+     "false": 5,
+     "seen": 14,
+     "caught_seen": 4
     }
    ]
   }

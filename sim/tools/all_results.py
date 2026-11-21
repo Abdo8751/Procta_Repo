@@ -8,6 +8,9 @@ Definitions (simulation experiments, scored like summarize_exp.py):
                   student never flagged. (correct) / students. The student a paper is passed to is left out (neither
                   cheating alone nor innocent).
   alerts / hour, false alerts / hour   over the total exam time of the run
+  caught within view  of the cheaters the robot actually saw while they cheated (their seat detected in the robot's
+                  camera for >= 1 s during a cheating round; logged per frame since v4, signals.jsonl.gz), the share
+                  caught. Runs before v4 did not log the robot's view: not available.
 Real video and the rule-only simulation use the measures of their own evaluation (named per row).
 """
 
@@ -25,6 +28,30 @@ NAMES = {"frame": "Frame-level (basic detector)", "ahmad": "Ahmad & Refik rule",
          "procta": "PROCTA"}
 
 
+VIEW_MIN_S = 1.0
+
+
+def view_seconds(run, rounds):
+    """rounds: [(key, seats, start, end)] -> {key: seconds the robot's camera saw one of the seats during the round}.
+    None if the run did not log the robot's view."""
+    import gzip
+    path = Path(run) / "signals.jsonl.gz"
+    if not path.exists():
+        return None
+    out = {k: 0.0 for k, _, _, _ in rounds}
+    prev = None
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        for line in f:
+            d = json.loads(line)
+            if prev is not None:
+                dt = min(d["t"] - prev[0], 0.25)
+                for k, seats, a, b in rounds:
+                    if a <= prev[0] <= b and seats & prev[1]:
+                        out[k] += dt
+            prev = (d["t"], set(d["present"]))
+    return out
+
+
 def f1(p, r):
     return 2 * p * r / (p + r) if p + r else 0.0
 
@@ -34,11 +61,18 @@ def sim_run(rel, title, note):
     runs = [d for d in sorted(base.glob("s*")) if d.name[1:].isdigit() and (d / "robot_metrics.json").exists()]
     rules = SE.RULES_V3 if any((d / "alerts_ahmad.csv").exists() for d in runs) else ("frame", "temporal", "procta")
     SE.RULES = rules
-    tot = {r: {"cheaters": 0, "caught": 0, "alerts": 0, "true": 0, "false": 0, "correct": 0, "students": 0} for r in rules}
-    seconds = 0.0
+    tot = {r: {"cheaters": 0, "caught": 0, "alerts": 0, "true": 0, "false": 0, "correct": 0, "students": 0,
+               "seen": 0, "caught_seen": 0} for r in rules}
+    seconds, has_view = 0.0, True
     for d in runs:
         seed, gt, meta, alerts, _ = SE.load_run(d)
         sc = SE.score_run(seed, gt, {**meta, "candidates": None}, alerts)
+        rounds = [(int(g["note"].split("inc=")[1].split()[0]), SE.seats_of(g["seat"]), float(g["start_s"]), float(g["end_s"]))
+                  for g in gt if g["event_type"] in SE.TARGETS and "inc=" in g["note"]]
+        view = view_seconds(d, rounds)
+        if view is None:
+            has_view = False
+        seen_inc = {k for k, v in view.items() if v >= VIEW_MIN_S} if view is not None else set()   # all rounds
         seconds += meta["duration"]
         SE.E.H.set_students(meta.get("students"))
         n = len(SE.E.H.seat_ids())
@@ -57,6 +91,8 @@ def sim_run(rel, title, note):
             t["false"] += s["false"]
             t["correct"] += caught + honest - len(flagged)
             t["students"] += len(s["incidents"]) + honest
+            t["seen"] += sum(1 for i in s["incidents"] if i["inc"] in seen_inc)
+            t["caught_seen"] += sum(1 for i in s["incidents"] if i["inc"] in seen_inc and i["caught"])
     hours = seconds / 3600
     rows = []
     for r in rules:
@@ -66,7 +102,8 @@ def sim_run(rel, title, note):
         rows.append({"rule": NAMES[r], "key": r, "caught": t["caught"], "cheaters": t["cheaters"], "recall": rc,
                      "precision": p, "f1": f1(p, rc), "accuracy": t["correct"] / t["students"],
                      "alerts_per_hour": t["alerts"] / hours, "false_per_hour": t["false"] / hours,
-                     "alerts": t["alerts"], "false": t["false"]})
+                     "alerts": t["alerts"], "false": t["false"],
+                     "seen": t["seen"] if has_view else None, "caught_seen": t["caught_seen"] if has_view else None})
     t = tot[rules[0]]                                  # reference: a rule that never alerts (accuracy = honest share)
     rows.append({"rule": "Reference: never alert", "key": "none", "caught": 0, "cheaters": t["cheaters"], "recall": 0.0,
                  "precision": None, "f1": 0.0, "accuracy": (t["students"] - t["cheaters"]) / t["students"],
@@ -83,6 +120,9 @@ def demo_run():
         gt, extra = C.load_run(d / sub if sub else d)
         inc = C.incidents(gt)
         caught = sum(1 for rows in inc.values() if any(g["alert"] for g in rows))
+        view = view_seconds(d, [(k, set(g["seats"]), g["start"], g["end"]) for k, rows in inc.items() for g in rows])
+        seen = {k for k, v in view.items() if v >= VIEW_MIN_S}
+        caught_seen = sum(1 for k, rows in inc.items() if k in seen and any(g["alert"] for g in rows))
         true_alerts = sum(1 for g in gt if g["target"] and g["alert"]) + sum(len(g.get("repeats", [])) for g in gt)
         false = sum(1 for g in gt if not g["target"] and g["alert"]) + len(extra)
         alerts = true_alerts + false
@@ -94,7 +134,8 @@ def demo_run():
         honest = 30 - len(cheat)
         out.append({"rule": NAMES[key], "key": key, "caught": caught, "cheaters": len(inc), "recall": rc, "precision": p,
                     "f1": f1(p, rc), "accuracy": (caught + honest - len(flagged)) / 30,
-                    "alerts_per_hour": alerts / hours, "false_per_hour": false / hours, "alerts": alerts, "false": false})
+                    "alerts_per_hour": alerts / hours, "false_per_hour": false / hours, "alerts": alerts, "false": false,
+                    "seen": len(seen), "caught_seen": caught_seen})
     return {"title": "Demo exam (the video)", "note": "1 exam of 240 s, 30 students, 5 cheaters, 9 look-alikes",
             "exams": 1, "hours": 240 / 3600, "source": "results/sim_video_v4", "rows": out}
 
@@ -118,6 +159,11 @@ def replay_phone05():
         honest = 30 - len(cheat) - len(partners)
         flagged = (set(s["innocents_flagged"]) | set(s["bystanders_flagged"])) - cheat - partners
         caught = sum(i["caught"] for i in s["incidents"])
+        rounds = [(int(g["note"].split("inc=")[1].split()[0]), SE.seats_of(g["seat"]), float(g["start_s"]), float(g["end_s"]))
+                  for g in gt if g["event_type"] in SE.TARGETS and "inc=" in g["note"]]
+        seen = {k for k, v in view_seconds(d, rounds).items() if v >= VIEW_MIN_S}
+        tot["seen"] = tot.get("seen", 0) + sum(1 for i in s["incidents"] if i["inc"] in seen)
+        tot["caught_seen"] = tot.get("caught_seen", 0) + sum(1 for i in s["incidents"] if i["inc"] in seen and i["caught"])
         tot["cheaters"] += len(s["incidents"])
         tot["caught"] += caught
         tot["alerts"] += s["alerts"]
@@ -131,7 +177,8 @@ def replay_phone05():
     row = {"rule": "PROCTA, phone flagged after 0.5 s (replay)", "key": "procta", "caught": tot["caught"],
            "cheaters": tot["cheaters"], "recall": rc, "precision": p, "f1": f1(p, rc),
            "accuracy": tot["correct"] / tot["students"], "alerts_per_hour": tot["alerts"] / hours,
-           "false_per_hour": tot["false"] / hours, "alerts": tot["alerts"], "false": tot["false"]}
+           "false_per_hour": tot["false"] / hours, "alerts": tot["alerts"], "false": tot["false"],
+           "seen": tot["seen"], "caught_seen": tot["caught_seen"]}
     return {"title": "Main experiment v4, current phone setting (0.5 s), by replay",
             "note": "the same 20 test exams; logged camera frames replayed through PROCTA", "exams": 20, "hours": hours,
             "source": "results/sim_exp4 (signals.jsonl.gz)", "rows": [row]}
@@ -166,7 +213,8 @@ def hussein():
         rows.append({"rule": name, "caught": r["detected"], "cheaters": r["events"], "recall": r["recall"],
                      "precision": r["precision"], "f1": f1(r["precision"], r["recall"]), "accuracy": ok / tot,
                      "alerts_per_hour": r["alerts"] / r["hours"], "false_per_hour": r["false"] / r["hours"],
-                     "alerts": r["alerts"], "false": r["false"]})
+                     "alerts": r["alerts"], "false": r["false"],
+                     "seen": r["events"], "caught_seen": r["detected"]})     # fixed camera: every student in view
     return {"title": "Real classroom: Hussein et al. (2022)", "note": "18 test clips (2.9 min); accuracy per student and clip",
             "hours": h["B0 frame-level"]["hours"], "source": "results/eval/hussein", "rows": rows}
 
@@ -193,11 +241,12 @@ def main():
     L = ["# All results, same metrics", ""]
     for g in sims + real:
         L += [f"## {g['title']} ({g['source']})", "", g["note"], "",
-              "| rule | caught | recall | precision | F1 | accuracy | alerts / h | false alerts / h |", "|---|---|---|---|---|---|---|---|"]
+              "| rule | caught | recall | caught within view | precision | F1 | accuracy | alerts / h | false alerts / h |", "|---|---|---|---|---|---|---|---|---|"]
         for r in g["rows"]:
             acc = "-" if r["accuracy"] is None else f"{r['accuracy']:.3f}"
             prec = "-" if r["precision"] is None else f"{r['precision']:.3f}"
-            L.append(f"| {r['rule']} | {r['caught']}/{r['cheaters']} | {r['recall']:.3f} | {prec} | {r['f1']:.3f} | {acc} | "
+            pov = "-" if r.get("seen") is None else f"{r['caught_seen']}/{r['seen']} ({r['caught_seen'] / r['seen']:.3f})"
+            L.append(f"| {r['rule']} | {r['caught']}/{r['cheaters']} | {r['recall']:.3f} | {pov} | {prec} | {r['f1']:.3f} | {acc} | "
                      f"{r['alerts_per_hour']:,.1f} | {r['false_per_hour']:,.1f} |")
         L.append("")
     (ROOT / "results/all_results.md").write_text("\n".join(L), encoding="utf-8")
