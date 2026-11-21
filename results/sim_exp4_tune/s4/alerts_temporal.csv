@@ -1,0 +1,2 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R2S6,looking_down,65.31,63.26,0.745,1.0,3.000,-6.763,-3.142,walking,CONFIRMED R2S6 hands_below_desk

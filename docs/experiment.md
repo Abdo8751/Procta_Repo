@@ -246,3 +246,39 @@ First check (`sim/scenarios/demo_v4.json`, condition P, one run): PROCTA 5 alert
 knees (head-down cue) and the neighbour peeks, missed both cheat sheets, one false alert on a restless honest
 student, one repeat alert on the same phone cheater (39 s after the first, outside the 30 s consolidation);
 frame-level 2,662 alerts. Indicative only (one scenario, untuned).
+
+## 12. Experiment v4: realistic students, every student busy (21 Nov 2026)
+
+Why: after the v4 environment (section 11) the supervisor asked for a rerun in which student behaviour is realistic,
+far more happens, every student is doing something, and there are many more false-alarm opportunities. Two new
+metrics: **false alerts per minute** and **what PROCTA saw** (every candidate and whether it was picked up or
+dismissed, and why).
+
+Generator `experiment4` (`sim/experiment.py`, `generate_v4`), same hall, robot (multiview strategy) and categories
+as v3; 240 s exams; tuning seeds 1-4, test seeds 201-220, own seat decks (`-v4`):
+
+| | v3 | v4 |
+|---|---|---|
+| exam length | 180 s | 240 s |
+| movement | fixed speed | per-student pace, eased, breathing, temperament |
+| everyday behaviour | ~1 per student every 50 s, 8 kinds | ~1 per student every 15 s, 17 kinds: readjusting the chair, looking up to think (pen at the chin), leaning in to read, rubbing the eyes, drinking, turning the page, leaning back, pausing the pen, glances, + the v3 ones |
+| cheaters (5) | phone in lap once / 3x, head turn 2x, 3 peeks, paper pass | phone between the knees 40-70 s (glances + head bowed 3-7 s, repeated), 2 quick phone checks 8-14 s, cheat sheet under the hand 35-60 s, peeks at the neighbour 30-50 s, paper pass |
+| look-alike students | 6 (12 in look-alike exams) | 16 (up to 24): 3 restless lookers (60-150 s), 2 pen borrowers, 2 calculators, calculator in the lap, 2 hands in the lap, 2 single looks, 2 clock looks, a glance, a hand-over |
+| scripted events per exam | ~136 (45 per minute) | ~368 (92 per minute; plus ~120 timed steps inside the realistic actions), every one of the 30 students |
+| detector | head turn, phone, exchange | + head down at the lap (`looking_down`, head pitch > 0.70 rad) |
+
+Scoring (`summarize_exp.py`): as v3, plus a phone round is also caught by a head-down alert, and a cheat-sheet round
+by a head-down, head-turn or phone alert (the invigilator is sent to a suspicious student). New columns: false
+alerts per minute (whole hall). New section "What PROCTA saw": `sim/pipeline.py` `CandidateLog` writes every run
+of raw detections of one student and behaviour (gaps up to 1 s bridged) to `candidates.csv` with PROCTA's decision -
+picked up (alert), dismissed by the exam context, not repeated (single head turn / head down), too short, or weak -
+and the summary matches each candidate to what the student was really doing.
+
+Tuning: each run also logs every frame's detections (`signals.jsonl.gz`); `sim/tools/tune_v4.py` replays PROCTA's
+rule on the 4 tuning exams for head-down hold times 1-5 s, with and without the repeat requirement, after checking
+that the replay reproduces the runs' alerts exactly. Choice: most cheaters caught minus 0.5 per false alert.
+
+  python sim/tools/run_batch.py --experiment4 --tuning      # 4 tuning exams -> results/sim_exp4_tune
+  python sim/tools/tune_v4.py                               # -> results/sim_exp4_tune/tuning_v4.md
+  python sim/tools/run_batch.py --experiment4               # 20 test exams  -> results/sim_exp4
+  python sim/tools/summarize_exp.py --dir results/sim_exp4

@@ -35,6 +35,7 @@
    "true_alerts": 502,
    "false_alerts": 27607,
    "false_per_exam": 1380.35,
+   "false_per_min": 460.1166666666667,
    "alerts_per_caught_incident": 7.27536231884058,
    "precision": 0.0178590487032623,
    "innocents": 150,
@@ -104,6 +105,7 @@
    "true_alerts": 24,
    "false_alerts": 20,
    "false_per_exam": 1.0,
+   "false_per_min": 0.3333333333333333,
    "alerts_per_caught_incident": 2.0,
    "precision": 0.5454545454545454,
    "innocents": 150,
@@ -160,6 +162,7 @@
    "true_alerts": 12,
    "false_alerts": 17,
    "false_per_exam": 0.85,
+   "false_per_min": 0.2833333333333333,
    "alerts_per_caught_incident": 1.0,
    "precision": 0.41379310344827586,
    "innocents": 150,
@@ -214,6 +217,7 @@
    "true_alerts": 15,
    "false_alerts": 3,
    "false_per_exam": 0.15,
+   "false_per_min": 0.05,
    "alerts_per_caught_incident": 1.0,
    "precision": 0.8333333333333334,
    "innocents": 150,
@@ -269,6 +273,7 @@
     "true_alerts": 124,
     "false_alerts": 6868,
     "false_per_exam": 1373.6,
+    "false_per_min": 457.8666666666667,
     "alerts_per_caught_incident": 7.75,
     "precision": 0.017734553775743706,
     "innocents": 30,
@@ -338,6 +343,7 @@
     "true_alerts": 10,
     "false_alerts": 6,
     "false_per_exam": 1.2,
+    "false_per_min": 0.4,
     "alerts_per_caught_incident": 2.5,
     "precision": 0.625,
     "innocents": 30,
@@ -392,6 +398,7 @@
     "true_alerts": 4,
     "false_alerts": 6,
     "false_per_exam": 1.2,
+    "false_per_min": 0.4,
     "alerts_per_caught_incident": 1.0,
     "precision": 0.4,
     "innocents": 30,
@@ -446,6 +453,7 @@
     "true_alerts": 6,
     "false_alerts": 0,
     "false_per_exam": 0.0,
+    "false_per_min": 0.0,
     "alerts_per_caught_incident": 1.0,
     "precision": 1.0,
     "innocents": 30,
@@ -493,6 +501,7 @@
     "true_alerts": 107,
     "false_alerts": 6885,
     "false_per_exam": 1377.0,
+    "false_per_min": 459.0,
     "alerts_per_caught_incident": 5.944444444444445,
     "precision": 0.01530320366132723,
     "innocents": 60,
@@ -562,6 +571,7 @@
     "true_alerts": 4,
     "false_alerts": 4,
     "false_per_exam": 0.8,
+    "false_per_min": 0.26666666666666666,
     "alerts_per_caught_incident": 1.3333333333333333,
     "precision": 0.5,
     "innocents": 60,
@@ -616,6 +626,7 @@
     "true_alerts": 3,
     "false_alerts": 5,
     "false_per_exam": 1.0,
+    "false_per_min": 0.3333333333333333,
     "alerts_per_caught_incident": 1.0,
     "precision": 0.375,
     "innocents": 60,
@@ -670,6 +681,7 @@
     "true_alerts": 3,
     "false_alerts": 1,
     "false_per_exam": 0.2,
+    "false_per_min": 0.06666666666666667,
     "alerts_per_caught_incident": 1.0,
     "precision": 0.75,
     "innocents": 60,
@@ -721,6 +733,7 @@
     "true_alerts": 142,
     "false_alerts": 6949,
     "false_per_exam": 1389.8,
+    "false_per_min": 463.26666666666665,
     "alerts_per_caught_incident": 8.352941176470589,
     "precision": 0.020025384289945002,
     "innocents": 30,
@@ -790,6 +803,7 @@
     "true_alerts": 1,
     "false_alerts": 5,
     "false_per_exam": 1.0,
+    "false_per_min": 0.3333333333333333,
     "alerts_per_caught_incident": 1.0,
     "precision": 0.16666666666666666,
     "innocents": 30,
@@ -843,6 +857,7 @@
     "true_alerts": 0,
     "false_alerts": 5,
     "false_per_exam": 1.0,
+    "false_per_min": 0.3333333333333333,
     "alerts_per_caught_incident": NaN,
     "precision": 0.0,
     "innocents": 30,
@@ -897,6 +912,7 @@
     "true_alerts": 2,
     "false_alerts": 2,
     "false_per_exam": 0.4,
+    "false_per_min": 0.13333333333333333,
     "alerts_per_caught_incident": 1.0,
     "precision": 0.5,
     "innocents": 30,
@@ -949,6 +965,7 @@
     "true_alerts": 129,
     "false_alerts": 6905,
     "false_per_exam": 1381.0,
+    "false_per_min": 460.3333333333333,
     "alerts_per_caught_incident": 7.166666666666667,
     "precision": 0.01833949388683537,
     "innocents": 30,
@@ -1018,6 +1035,7 @@
     "true_alerts": 9,
     "false_alerts": 5,
     "false_per_exam": 1.0,
+    "false_per_min": 0.3333333333333333,
     "alerts_per_caught_incident": 2.25,
     "precision": 0.6428571428571429,
     "innocents": 30,
@@ -1071,6 +1089,7 @@
     "true_alerts": 5,
     "false_alerts": 1,
     "false_per_exam": 0.2,
+    "false_per_min": 0.06666666666666667,
     "alerts_per_caught_incident": 1.0,
     "precision": 0.8333333333333334,
     "innocents": 30,
@@ -1120,6 +1139,7 @@
     "true_alerts": 4,
     "false_alerts": 0,
     "false_per_exam": 0.0,
+    "false_per_min": 0.0,
     "alerts_per_caught_incident": 1.0,
     "precision": 1.0,
     "innocents": 30,
@@ -1171,25 +1191,29 @@
     "caught": 3,
     "incidents": 5,
     "false": 1350,
-    "alerts": 1377
+    "alerts": 1377,
+    "false_per_min": 450.0
    },
    "ahmad": {
     "caught": 1,
     "incidents": 5,
     "false": 1,
-    "alerts": 2
+    "alerts": 2,
+    "false_per_min": 0.333
    },
    "temporal": {
     "caught": 0,
     "incidents": 5,
     "false": 1,
-    "alerts": 1
+    "alerts": 1,
+    "false_per_min": 0.333
    },
    "procta": {
     "caught": 2,
     "incidents": 5,
     "false": 0,
-    "alerts": 2
+    "alerts": 2,
+    "false_per_min": 0.0
    }
   },
   {
@@ -1199,25 +1223,29 @@
     "caught": 4,
     "incidents": 5,
     "false": 1430,
-    "alerts": 1473
+    "alerts": 1473,
+    "false_per_min": 476.667
    },
    "ahmad": {
     "caught": 1,
     "incidents": 5,
     "false": 0,
-    "alerts": 3
+    "alerts": 3,
+    "false_per_min": 0.0
    },
    "temporal": {
     "caught": 1,
     "incidents": 5,
     "false": 0,
-    "alerts": 1
+    "alerts": 1,
+    "false_per_min": 0.0
    },
    "procta": {
     "caught": 2,
     "incidents": 5,
     "false": 0,
-    "alerts": 2
+    "alerts": 2,
+    "false_per_min": 0.0
    }
   },
   {
@@ -1227,25 +1255,29 @@
     "caught": 2,
     "incidents": 5,
     "false": 1350,
-    "alerts": 1354
+    "alerts": 1354,
+    "false_per_min": 450.0
    },
    "ahmad": {
     "caught": 0,
     "incidents": 5,
     "false": 3,
-    "alerts": 3
+    "alerts": 3,
+    "false_per_min": 1.0
    },
    "temporal": {
     "caught": 0,
     "incidents": 5,
     "false": 2,
-    "alerts": 2
+    "alerts": 2,
+    "false_per_min": 0.667
    },
    "procta": {
     "caught": 0,
     "incidents": 5,
     "false": 0,
-    "alerts": 0
+    "alerts": 0,
+    "false_per_min": 0.0
    }
   },
   {
@@ -1255,25 +1287,29 @@
     "caught": 4,
     "incidents": 5,
     "false": 1296,
-    "alerts": 1312
+    "alerts": 1312,
+    "false_per_min": 432.0
    },
    "ahmad": {
     "caught": 1,
     "incidents": 5,
     "false": 0,
-    "alerts": 2
+    "alerts": 2,
+    "false_per_min": 0.0
    },
    "temporal": {
     "caught": 1,
     "incidents": 5,
     "false": 0,
-    "alerts": 1
+    "alerts": 1,
+    "false_per_min": 0.0
    },
    "procta": {
     "caught": 1,
     "incidents": 5,
     "false": 0,
-    "alerts": 1
+    "alerts": 1,
+    "false_per_min": 0.0
    }
   },
   {
@@ -1283,25 +1319,29 @@
     "caught": 3,
     "incidents": 5,
     "false": 1442,
-    "alerts": 1476
+    "alerts": 1476,
+    "false_per_min": 480.667
    },
    "ahmad": {
     "caught": 1,
     "incidents": 5,
     "false": 2,
-    "alerts": 6
+    "alerts": 6,
+    "false_per_min": 0.667
    },
    "temporal": {
     "caught": 2,
     "incidents": 5,
     "false": 3,
-    "alerts": 5
+    "alerts": 5,
+    "false_per_min": 1.0
    },
    "procta": {
     "caught": 1,
     "incidents": 5,
     "false": 0,
-    "alerts": 1
+    "alerts": 1,
+    "false_per_min": 0.0
    }
   },
   {
@@ -1311,25 +1351,29 @@
     "caught": 5,
     "incidents": 5,
     "false": 1304,
-    "alerts": 1347
+    "alerts": 1347,
+    "false_per_min": 434.667
    },
    "ahmad": {
     "caught": 1,
     "incidents": 5,
     "false": 0,
-    "alerts": 1
+    "alerts": 1,
+    "false_per_min": 0.0
    },
    "temporal": {
     "caught": 1,
     "incidents": 5,
     "false": 0,
-    "alerts": 1
+    "alerts": 1,
+    "false_per_min": 0.0
    },
    "procta": {
     "caught": 0,
     "incidents": 5,
     "false": 0,
-    "alerts": 0
+    "alerts": 0,
+    "false_per_min": 0.0
    }
   },
   {
@@ -1339,25 +1383,29 @@
     "caught": 3,
     "incidents": 5,
     "false": 1472,
-    "alerts": 1497
+    "alerts": 1497,
+    "false_per_min": 490.667
    },
    "ahmad": {
     "caught": 2,
     "incidents": 5,
     "false": 0,
-    "alerts": 3
+    "alerts": 3,
+    "false_per_min": 0.0
    },
    "temporal": {
     "caught": 1,
     "incidents": 5,
     "false": 0,
-    "alerts": 1
+    "alerts": 1,
+    "false_per_min": 0.0
    },
    "procta": {
     "caught": 0,
     "incidents": 5,
     "false": 0,
-    "alerts": 0
+    "alerts": 0,
+    "false_per_min": 0.0
    }
   },
   {
@@ -1367,25 +1415,29 @@
     "caught": 4,
     "incidents": 5,
     "false": 1390,
-    "alerts": 1405
+    "alerts": 1405,
+    "false_per_min": 463.333
    },
    "ahmad": {
     "caught": 0,
     "incidents": 5,
     "false": 2,
-    "alerts": 2
+    "alerts": 2,
+    "false_per_min": 0.667
    },
    "temporal": {
     "caught": 0,
     "incidents": 5,
     "false": 3,
-    "alerts": 3
+    "alerts": 3,
+    "false_per_min": 1.0
    },
    "procta": {
     "caught": 2,
     "incidents": 5,
     "false": 0,
-    "alerts": 2
+    "alerts": 2,
+    "false_per_min": 0.0
    }
   },
   {
@@ -1395,25 +1447,29 @@
     "caught": 2,
     "incidents": 5,
     "false": 1513,
-    "alerts": 1523
+    "alerts": 1523,
+    "false_per_min": 504.333
    },
    "ahmad": {
     "caught": 0,
     "incidents": 5,
     "false": 1,
-    "alerts": 1
+    "alerts": 1,
+    "false_per_min": 0.333
    },
    "temporal": {
     "caught": 1,
     "incidents": 5,
     "false": 1,
-    "alerts": 2
+    "alerts": 2,
+    "false_per_min": 0.333
    },
    "procta": {
     "caught": 1,
     "incidents": 5,
     "false": 0,
-    "alerts": 1
+    "alerts": 1,
+    "false_per_min": 0.0
    }
   },
   {
@@ -1423,25 +1479,29 @@
     "caught": 4,
     "incidents": 5,
     "false": 1206,
-    "alerts": 1220
+    "alerts": 1220,
+    "false_per_min": 402.0
    },
    "ahmad": {
     "caught": 0,
     "incidents": 5,
     "false": 1,
-    "alerts": 1
+    "alerts": 1,
+    "false_per_min": 0.333
    },
    "temporal": {
     "caught": 0,
     "incidents": 5,
     "false": 1,
-    "alerts": 1
+    "alerts": 1,
+    "false_per_min": 0.333
    },
    "procta": {
     "caught": 0,
     "incidents": 5,
     "false": 1,
-    "alerts": 1
+    "alerts": 1,
+    "false_per_min": 0.333
    }
   },
   {
@@ -1451,25 +1511,29 @@
     "caught": 3,
     "incidents": 5,
     "false": 1291,
-    "alerts": 1327
+    "alerts": 1327,
+    "false_per_min": 430.333
    },
    "ahmad": {
     "caught": 0,
     "incidents": 5,
     "false": 1,
-    "alerts": 1
+    "alerts": 1,
+    "false_per_min": 0.333
    },
    "temporal": {
     "caught": 0,
     "incidents": 5,
     "false": 1,
-    "alerts": 1
+    "alerts": 1,
+    "false_per_min": 0.333
    },
    "procta": {
     "caught": 1,
     "incidents": 5,
     "false": 2,
-    "alerts": 3
+    "alerts": 3,
+    "false_per_min": 0.667
    }
   },
   {
@@ -1479,25 +1543,29 @@
     "caught": 4,
     "incidents": 5,
     "false": 1609,
-    "alerts": 1636
+    "alerts": 1636,
+    "false_per_min": 536.333
    },
    "ahmad": {
     "caught": 0,
     "incidents": 5,
     "false": 3,
-    "alerts": 3
+    "alerts": 3,
+    "false_per_min": 1.0
    },
    "temporal": {
     "caught": 0,
     "incidents": 5,
     "false": 3,
-    "alerts": 3
+    "alerts": 3,
+    "false_per_min": 1.0
    },
    "procta": {
     "caught": 0,
     "incidents": 5,
     "false": 0,
-    "alerts": 0
+    "alerts": 0,
+    "false_per_min": 0.0
    }
   },
   {
@@ -1507,25 +1575,29 @@
     "caught": 4,
     "incidents": 5,
     "false": 1404,
-    "alerts": 1426
+    "alerts": 1426,
+    "false_per_min": 468.0
    },
    "ahmad": {
     "caught": 1,
     "incidents": 5,
     "false": 0,
-    "alerts": 1
+    "alerts": 1,
+    "false_per_min": 0.0
    },
    "temporal": {
     "caught": 0,
     "incidents": 5,
     "false": 0,
-    "alerts": 0
+    "alerts": 0,
+    "false_per_min": 0.0
    },
    "procta": {
     "caught": 1,
     "incidents": 5,
     "false": 0,
-    "alerts": 1
+    "alerts": 1,
+    "false_per_min": 0.0
    }
   },
   {
@@ -1535,25 +1607,29 @@
     "caught": 4,
     "incidents": 5,
     "false": 1372,
-    "alerts": 1396
+    "alerts": 1396,
+    "false_per_min": 457.333
    },
    "ahmad": {
     "caught": 0,
     "incidents": 5,
     "false": 1,
-    "alerts": 1
+    "alerts": 1,
+    "false_per_min": 0.333
    },
    "temporal": {
     "caught": 0,
     "incidents": 5,
     "false": 1,
-    "alerts": 1
+    "alerts": 1,
+    "false_per_min": 0.333
    },
    "procta": {
     "caught": 0,
     "incidents": 5,
     "false": 0,
-    "alerts": 0
+    "alerts": 0,
+    "false_per_min": 0.0
    }
   },
   {
@@ -1563,25 +1639,29 @@
     "caught": 2,
     "incidents": 5,
     "false": 1273,
-    "alerts": 1306
+    "alerts": 1306,
+    "false_per_min": 424.333
    },
    "ahmad": {
     "caught": 0,
     "incidents": 5,
     "false": 0,
-    "alerts": 0
+    "alerts": 0,
+    "false_per_min": 0.0
    },
    "temporal": {
     "caught": 0,
     "incidents": 5,
     "false": 0,
-    "alerts": 0
+    "alerts": 0,
+    "false_per_min": 0.0
    },
    "procta": {
     "caught": 0,
     "incidents": 5,
     "false": 0,
-    "alerts": 0
+    "alerts": 0,
+    "false_per_min": 0.0
    }
   },
   {
@@ -1591,25 +1671,29 @@
     "caught": 4,
     "incidents": 5,
     "false": 1419,
-    "alerts": 1431
+    "alerts": 1431,
+    "false_per_min": 473.0
    },
    "ahmad": {
     "caught": 0,
     "incidents": 5,
     "false": 0,
-    "alerts": 0
+    "alerts": 0,
+    "false_per_min": 0.0
    },
    "temporal": {
     "caught": 0,
     "incidents": 5,
     "false": 0,
-    "alerts": 0
+    "alerts": 0,
+    "false_per_min": 0.0
    },
    "procta": {
     "caught": 1,
     "incidents": 5,
     "false": 0,
-    "alerts": 1
+    "alerts": 1,
+    "false_per_min": 0.0
    }
   },
   {
@@ -1619,25 +1703,29 @@
     "caught": 5,
     "incidents": 5,
     "false": 1362,
-    "alerts": 1399
+    "alerts": 1399,
+    "false_per_min": 454.0
    },
    "ahmad": {
     "caught": 1,
     "incidents": 5,
     "false": 2,
-    "alerts": 3
+    "alerts": 3,
+    "false_per_min": 0.667
    },
    "temporal": {
     "caught": 1,
     "incidents": 5,
     "false": 0,
-    "alerts": 1
+    "alerts": 1,
+    "false_per_min": 0.0
    },
    "procta": {
     "caught": 0,
     "incidents": 5,
     "false": 0,
-    "alerts": 0
+    "alerts": 0,
+    "false_per_min": 0.0
    }
   },
   {
@@ -1647,25 +1735,29 @@
     "caught": 3,
     "incidents": 5,
     "false": 1300,
-    "alerts": 1319
+    "alerts": 1319,
+    "false_per_min": 433.333
    },
    "ahmad": {
     "caught": 1,
     "incidents": 5,
     "false": 0,
-    "alerts": 4
+    "alerts": 4,
+    "false_per_min": 0.0
    },
    "temporal": {
     "caught": 1,
     "incidents": 5,
     "false": 0,
-    "alerts": 1
+    "alerts": 1,
+    "false_per_min": 0.0
    },
    "procta": {
     "caught": 1,
     "incidents": 5,
     "false": 0,
-    "alerts": 1
+    "alerts": 1,
+    "false_per_min": 0.0
    }
   },
   {
@@ -1675,25 +1767,29 @@
     "caught": 2,
     "incidents": 5,
     "false": 1249,
-    "alerts": 1256
+    "alerts": 1256,
+    "false_per_min": 416.333
    },
    "ahmad": {
     "caught": 1,
     "incidents": 5,
     "false": 0,
-    "alerts": 2
+    "alerts": 2,
+    "false_per_min": 0.0
    },
    "temporal": {
     "caught": 1,
     "incidents": 5,
     "false": 0,
-    "alerts": 1
+    "alerts": 1,
+    "false_per_min": 0.0
    },
    "procta": {
     "caught": 0,
     "incidents": 5,
     "false": 0,
-    "alerts": 0
+    "alerts": 0,
+    "false_per_min": 0.0
    }
   },
   {
@@ -1703,25 +1799,29 @@
     "caught": 4,
     "incidents": 5,
     "false": 1575,
-    "alerts": 1629
+    "alerts": 1629,
+    "false_per_min": 525.0
    },
    "ahmad": {
     "caught": 1,
     "incidents": 5,
     "false": 3,
-    "alerts": 5
+    "alerts": 5,
+    "false_per_min": 1.0
    },
    "temporal": {
     "caught": 2,
     "incidents": 5,
     "false": 1,
-    "alerts": 3
+    "alerts": 3,
+    "false_per_min": 0.333
    },
    "procta": {
     "caught": 2,
     "incidents": 5,
     "false": 0,
-    "alerts": 2
+    "alerts": 2,
+    "false_per_min": 0.0
    }
   }
  ],
@@ -1834,7 +1934,8 @@
      "normal movement: touch_face": 51,
      "normal movement: head_on_hand": 57,
      "normal movement: fix_clothes": 51
-    }
+    },
+    "minutes": 3.0
    },
    "ahmad": {
     "chance_windows": 162,
@@ -1895,7 +1996,8 @@
     "bystanders_flagged": [],
     "false_causes": {
      "cheater, wrong type/time": 1
-    }
+    },
+    "minutes": 3.0
    },
    "temporal": {
     "chance_windows": 162,
@@ -1956,7 +2058,8 @@
     "bystanders_flagged": [],
     "false_causes": {
      "cheater, wrong type/time": 1
-    }
+    },
+    "minutes": 3.0
    },
    "procta": {
     "chance_windows": 162,
@@ -2015,8 +2118,10 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
-   }
+    "false_causes": {},
+    "minutes": 3.0
+   },
+   "_candidates": null
   },
   "202": {
    "frame": {
@@ -2126,7 +2231,8 @@
      "normal movement: arrange_papers": 20,
      "innocent glance": 47,
      "normal movement: posture_shift": 6
-    }
+    },
+    "minutes": 3.0
    },
    "ahmad": {
     "chance_windows": 162,
@@ -2185,7 +2291,8 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
+    "false_causes": {},
+    "minutes": 3.0
    },
    "temporal": {
     "chance_windows": 162,
@@ -2244,7 +2351,8 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
+    "false_causes": {},
+    "minutes": 3.0
    },
    "procta": {
     "chance_windows": 162,
@@ -2303,8 +2411,10 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
-   }
+    "false_causes": {},
+    "minutes": 3.0
+   },
+   "_candidates": null
   },
   "203": {
    "frame": {
@@ -2414,7 +2524,8 @@
      "normal movement: posture_shift": 26,
      "normal movement: fix_clothes": 34,
      "innocent glance": 5
-    }
+    },
+    "minutes": 3.0
    },
    "ahmad": {
     "chance_windows": 162,
@@ -2483,7 +2594,8 @@
      "innocent single_look": 1,
      "normal movement: stretch": 1,
      "innocent handover": 1
-    }
+    },
+    "minutes": 3.0
    },
    "temporal": {
     "chance_windows": 162,
@@ -2551,7 +2663,8 @@
     "false_causes": {
      "innocent clock": 1,
      "innocent single_look": 1
-    }
+    },
+    "minutes": 3.0
    },
    "procta": {
     "chance_windows": 162,
@@ -2610,8 +2723,10 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
-   }
+    "false_causes": {},
+    "minutes": 3.0
+   },
+   "_candidates": null
   },
   "204": {
    "frame": {
@@ -2721,7 +2836,8 @@
      "normal movement: stretch": 62,
      "normal movement: arrange_papers": 11,
      "innocent clock": 12
-    }
+    },
+    "minutes": 3.0
    },
    "ahmad": {
     "chance_windows": 162,
@@ -2780,7 +2896,8 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
+    "false_causes": {},
+    "minutes": 3.0
    },
    "temporal": {
     "chance_windows": 162,
@@ -2839,7 +2956,8 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
+    "false_causes": {},
+    "minutes": 3.0
    },
    "procta": {
     "chance_windows": 162,
@@ -2898,8 +3016,10 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
-   }
+    "false_causes": {},
+    "minutes": 3.0
+   },
+   "_candidates": null
   },
   "205": {
    "frame": {
@@ -3009,7 +3129,8 @@
      "normal movement: stretch": 33,
      "innocent handover": 16,
      "innocent hands_lap": 12
-    }
+    },
+    "minutes": 3.0
    },
    "ahmad": {
     "chance_windows": 162,
@@ -3077,7 +3198,8 @@
     "false_causes": {
      "innocent handover": 1,
      "normal movement: look_around": 1
-    }
+    },
+    "minutes": 3.0
    },
    "temporal": {
     "chance_windows": 162,
@@ -3143,7 +3265,8 @@
     "false_causes": {
      "cheater, wrong type/time": 1,
      "innocent handover": 2
-    }
+    },
+    "minutes": 3.0
    },
    "procta": {
     "chance_windows": 162,
@@ -3202,8 +3325,10 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
-   }
+    "false_causes": {},
+    "minutes": 3.0
+   },
+   "_candidates": null
   },
   "206": {
    "frame": {
@@ -3319,7 +3444,8 @@
      "normal movement: fix_clothes": 17,
      "normal movement: posture_shift": 4,
      "normal movement: look_around": 3
-    }
+    },
+    "minutes": 3.0
    },
    "ahmad": {
     "chance_windows": 108,
@@ -3378,7 +3504,8 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
+    "false_causes": {},
+    "minutes": 3.0
    },
    "temporal": {
     "chance_windows": 108,
@@ -3437,7 +3564,8 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
+    "false_causes": {},
+    "minutes": 3.0
    },
    "procta": {
     "chance_windows": 108,
@@ -3496,8 +3624,10 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
-   }
+    "false_causes": {},
+    "minutes": 3.0
+   },
+   "_candidates": null
   },
   "207": {
    "frame": {
@@ -3613,7 +3743,8 @@
      "normal movement: fix_clothes": 22,
      "normal movement: look_around": 12,
      "normal movement: touch_face": 16
-    }
+    },
+    "minutes": 3.0
    },
    "ahmad": {
     "chance_windows": 108,
@@ -3672,7 +3803,8 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
+    "false_causes": {},
+    "minutes": 3.0
    },
    "temporal": {
     "chance_windows": 108,
@@ -3731,7 +3863,8 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
+    "false_causes": {},
+    "minutes": 3.0
    },
    "procta": {
     "chance_windows": 108,
@@ -3790,8 +3923,10 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
-   }
+    "false_causes": {},
+    "minutes": 3.0
+   },
+   "_candidates": null
   },
   "208": {
    "frame": {
@@ -3905,7 +4040,8 @@
      "normal movement: arrange_papers": 17,
      "normal movement: posture_shift": 30,
      "normal movement: touch_face": 81
-    }
+    },
+    "minutes": 3.0
    },
    "ahmad": {
     "chance_windows": 108,
@@ -3973,7 +4109,8 @@
     "false_causes": {
      "innocent clock": 1,
      "innocent handover": 1
-    }
+    },
+    "minutes": 3.0
    },
    "temporal": {
     "chance_windows": 108,
@@ -4041,7 +4178,8 @@
     "false_causes": {
      "innocent clock": 1,
      "innocent handover": 2
-    }
+    },
+    "minutes": 3.0
    },
    "procta": {
     "chance_windows": 108,
@@ -4100,8 +4238,10 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
-   }
+    "false_causes": {},
+    "minutes": 3.0
+   },
+   "_candidates": null
   },
   "209": {
    "frame": {
@@ -4217,7 +4357,8 @@
      "normal movement: look_around": 8,
      "normal movement: fix_clothes": 9,
      "normal movement: stretch": 23
-    }
+    },
+    "minutes": 3.0
    },
    "ahmad": {
     "chance_windows": 108,
@@ -4282,7 +4423,8 @@
     "bystanders_flagged": [],
     "false_causes": {
      "innocent single_look": 1
-    }
+    },
+    "minutes": 3.0
    },
    "temporal": {
     "chance_windows": 108,
@@ -4347,7 +4489,8 @@
     "bystanders_flagged": [],
     "false_causes": {
      "innocent single_look": 1
-    }
+    },
+    "minutes": 3.0
    },
    "procta": {
     "chance_windows": 108,
@@ -4406,8 +4549,10 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
-   }
+    "false_causes": {},
+    "minutes": 3.0
+   },
+   "_candidates": null
   },
   "210": {
    "frame": {
@@ -4523,7 +4668,8 @@
      "normal movement: fix_clothes": 31,
      "normal movement: scratch_head": 5,
      "normal movement: look_around": 9
-    }
+    },
+    "minutes": 3.0
    },
    "ahmad": {
     "chance_windows": 108,
@@ -4584,7 +4730,8 @@
     "bystanders_flagged": [],
     "false_causes": {
      "cheater, wrong type/time": 1
-    }
+    },
+    "minutes": 3.0
    },
    "temporal": {
     "chance_windows": 108,
@@ -4645,7 +4792,8 @@
     "bystanders_flagged": [],
     "false_causes": {
      "cheater, wrong type/time": 1
-    }
+    },
+    "minutes": 3.0
    },
    "procta": {
     "chance_windows": 108,
@@ -4710,8 +4858,10 @@
     "bystanders_flagged": [],
     "false_causes": {
      "innocent hands_lap": 1
-    }
-   }
+    },
+    "minutes": 3.0
+   },
+   "_candidates": null
   },
   "211": {
    "frame": {
@@ -4821,7 +4971,8 @@
      "innocent handover": 40,
      "normal movement: stretch": 61,
      "innocent calculator": 8
-    }
+    },
+    "minutes": 3.0
    },
    "ahmad": {
     "chance_windows": 162,
@@ -4884,7 +5035,8 @@
     ],
     "false_causes": {
      "normal movement: stretch": 1
-    }
+    },
+    "minutes": 3.0
    },
    "temporal": {
     "chance_windows": 162,
@@ -4949,7 +5101,8 @@
     "bystanders_flagged": [],
     "false_causes": {
      "innocent handover": 1
-    }
+    },
+    "minutes": 3.0
    },
    "procta": {
     "chance_windows": 162,
@@ -5017,8 +5170,10 @@
     "false_causes": {
      "normal movement: stretch": 1,
      "innocent glance": 1
-    }
-   }
+    },
+    "minutes": 3.0
+   },
+   "_candidates": null
   },
   "212": {
    "frame": {
@@ -5127,7 +5282,8 @@
      "normal movement: arrange_papers": 6,
      "normal movement: head_on_hand": 103,
      "normal movement: touch_face": 28
-    }
+    },
+    "minutes": 3.0
    },
    "ahmad": {
     "chance_windows": 162,
@@ -5196,7 +5352,8 @@
      "innocent single_look": 1,
      "innocent clock": 1,
      "cheater, wrong type/time": 1
-    }
+    },
+    "minutes": 3.0
    },
    "temporal": {
     "chance_windows": 162,
@@ -5265,7 +5422,8 @@
      "innocent single_look": 1,
      "innocent clock": 1,
      "cheater, wrong type/time": 1
-    }
+    },
+    "minutes": 3.0
    },
    "procta": {
     "chance_windows": 162,
@@ -5324,8 +5482,10 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
-   }
+    "false_causes": {},
+    "minutes": 3.0
+   },
+   "_candidates": null
   },
   "213": {
    "frame": {
@@ -5435,7 +5595,8 @@
      "normal movement: scratch_head": 13,
      "normal movement: fix_clothes": 55,
      "innocent handover": 3
-    }
+    },
+    "minutes": 3.0
    },
    "ahmad": {
     "chance_windows": 162,
@@ -5494,7 +5655,8 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
+    "false_causes": {},
+    "minutes": 3.0
    },
    "temporal": {
     "chance_windows": 162,
@@ -5553,7 +5715,8 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
+    "false_causes": {},
+    "minutes": 3.0
    },
    "procta": {
     "chance_windows": 162,
@@ -5612,8 +5775,10 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
-   }
+    "false_causes": {},
+    "minutes": 3.0
+   },
+   "_candidates": null
   },
   "214": {
    "frame": {
@@ -5723,7 +5888,8 @@
      "innocent glance": 20,
      "normal movement: arrange_papers": 6,
      "normal movement: scratch_head": 18
-    }
+    },
+    "minutes": 3.0
    },
    "ahmad": {
     "chance_windows": 162,
@@ -5788,7 +5954,8 @@
     "bystanders_flagged": [],
     "false_causes": {
      "innocent single_look": 1
-    }
+    },
+    "minutes": 3.0
    },
    "temporal": {
     "chance_windows": 162,
@@ -5853,7 +6020,8 @@
     "bystanders_flagged": [],
     "false_causes": {
      "innocent single_look": 1
-    }
+    },
+    "minutes": 3.0
    },
    "procta": {
     "chance_windows": 162,
@@ -5912,8 +6080,10 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
-   }
+    "false_causes": {},
+    "minutes": 3.0
+   },
+   "_candidates": null
   },
   "215": {
    "frame": {
@@ -6023,7 +6193,8 @@
      "normal movement: look_around": 8,
      "normal movement: arrange_papers": 1,
      "normal movement: fix_clothes": 35
-    }
+    },
+    "minutes": 3.0
    },
    "ahmad": {
     "chance_windows": 162,
@@ -6082,7 +6253,8 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
+    "false_causes": {},
+    "minutes": 3.0
    },
    "temporal": {
     "chance_windows": 162,
@@ -6141,7 +6313,8 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
+    "false_causes": {},
+    "minutes": 3.0
    },
    "procta": {
     "chance_windows": 162,
@@ -6200,8 +6373,10 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
-   }
+    "false_causes": {},
+    "minutes": 3.0
+   },
+   "_candidates": null
   },
   "216": {
    "frame": {
@@ -6311,7 +6486,8 @@
      "innocent hands_lap": 7,
      "normal movement: stretch": 24,
      "normal movement: scratch_head": 2
-    }
+    },
+    "minutes": 3.0
    },
    "ahmad": {
     "chance_windows": 162,
@@ -6370,7 +6546,8 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
+    "false_causes": {},
+    "minutes": 3.0
    },
    "temporal": {
     "chance_windows": 162,
@@ -6429,7 +6606,8 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
+    "false_causes": {},
+    "minutes": 3.0
    },
    "procta": {
     "chance_windows": 162,
@@ -6488,8 +6666,10 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
-   }
+    "false_causes": {},
+    "minutes": 3.0
+   },
+   "_candidates": null
   },
   "217": {
    "frame": {
@@ -6599,7 +6779,8 @@
      "innocent hands_lap": 103,
      "normal movement: posture_shift": 2,
      "normal movement: scratch_head": 4
-    }
+    },
+    "minutes": 3.0
    },
    "ahmad": {
     "chance_windows": 162,
@@ -6665,7 +6846,8 @@
     "false_causes": {
      "innocent handover": 1,
      "cheater, wrong type/time": 1
-    }
+    },
+    "minutes": 3.0
    },
    "temporal": {
     "chance_windows": 162,
@@ -6724,7 +6906,8 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
+    "false_causes": {},
+    "minutes": 3.0
    },
    "procta": {
     "chance_windows": 162,
@@ -6783,8 +6966,10 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
-   }
+    "false_causes": {},
+    "minutes": 3.0
+   },
+   "_candidates": null
   },
   "218": {
    "frame": {
@@ -6894,7 +7079,8 @@
      "innocent glance": 4,
      "innocent single_look": 16,
      "innocent hands_lap": 17
-    }
+    },
+    "minutes": 3.0
    },
    "ahmad": {
     "chance_windows": 162,
@@ -6953,7 +7139,8 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
+    "false_causes": {},
+    "minutes": 3.0
    },
    "temporal": {
     "chance_windows": 162,
@@ -7012,7 +7199,8 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
+    "false_causes": {},
+    "minutes": 3.0
    },
    "procta": {
     "chance_windows": 162,
@@ -7071,8 +7259,10 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
-   }
+    "false_causes": {},
+    "minutes": 3.0
+   },
+   "_candidates": null
   },
   "219": {
    "frame": {
@@ -7182,7 +7372,8 @@
      "innocent single_look": 13,
      "normal movement: arrange_papers": 13,
      "innocent hands_lap": 30
-    }
+    },
+    "minutes": 3.0
    },
    "ahmad": {
     "chance_windows": 162,
@@ -7241,7 +7432,8 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
+    "false_causes": {},
+    "minutes": 3.0
    },
    "temporal": {
     "chance_windows": 162,
@@ -7300,7 +7492,8 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
+    "false_causes": {},
+    "minutes": 3.0
    },
    "procta": {
     "chance_windows": 162,
@@ -7359,8 +7552,10 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
-   }
+    "false_causes": {},
+    "minutes": 3.0
+   },
+   "_candidates": null
   },
   "220": {
    "frame": {
@@ -7470,7 +7665,8 @@
      "normal movement: look_around": 16,
      "normal movement: scratch_head": 9,
      "normal movement: touch_face": 25
-    }
+    },
+    "minutes": 3.0
    },
    "ahmad": {
     "chance_windows": 162,
@@ -7537,7 +7733,8 @@
      "innocent single_look": 1,
      "normal movement: stretch": 1,
      "cheater, wrong type/time": 1
-    }
+    },
+    "minutes": 3.0
    },
    "temporal": {
     "chance_windows": 162,
@@ -7602,7 +7799,8 @@
     "bystanders_flagged": [],
     "false_causes": {
      "innocent single_look": 1
-    }
+    },
+    "minutes": 3.0
    },
    "procta": {
     "chance_windows": 162,
@@ -7661,8 +7859,10 @@
     "innocents_flagged": [],
     "innocent_roles_flagged": [],
     "bystanders_flagged": [],
-    "false_causes": {}
-   }
+    "false_causes": {},
+    "minutes": 3.0
+   },
+   "_candidates": null
   }
  }
 }

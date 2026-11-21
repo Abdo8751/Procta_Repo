@@ -49,6 +49,13 @@ if (el) {
   };
   tick(); setInterval(tick, 1000);
 }
+// a new session (e.g. the Webots editor started a new run): show its QR code
+const shown = {{ (token or '') | tojson }};
+setInterval(() => {
+  fetch('/host/token', {cache: 'no-store'}).then(r => r.json()).then(d => {
+    if (d.token && d.token !== shown) location.reload();
+  }).catch(() => {});
+}, 2000);
 </script>
 </body>
 </html>

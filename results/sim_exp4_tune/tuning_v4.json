@@ -1,0 +1,165 @@
+{
+ "check": [
+  {
+   "seed": 1,
+   "replay": 3,
+   "run": 3,
+   "identical": true
+  },
+  {
+   "seed": 2,
+   "replay": 0,
+   "run": 0,
+   "identical": true
+  },
+  {
+   "seed": 3,
+   "replay": 2,
+   "run": 2,
+   "identical": true
+  },
+  {
+   "seed": 4,
+   "replay": 5,
+   "run": 5,
+   "identical": true
+  }
+ ],
+ "table": [
+  {
+   "hold_s": 1.0,
+   "repeat": true,
+   "caught": 7,
+   "incidents": 20,
+   "false": 3,
+   "false_per_min": 0.188,
+   "score": 5.5
+  },
+  {
+   "hold_s": 1.5,
+   "repeat": true,
+   "caught": 7,
+   "incidents": 20,
+   "false": 3,
+   "false_per_min": 0.188,
+   "score": 5.5
+  },
+  {
+   "hold_s": 2.0,
+   "repeat": true,
+   "caught": 6,
+   "incidents": 20,
+   "false": 3,
+   "false_per_min": 0.188,
+   "score": 4.5
+  },
+  {
+   "hold_s": 2.5,
+   "repeat": true,
+   "caught": 6,
+   "incidents": 20,
+   "false": 3,
+   "false_per_min": 0.188,
+   "score": 4.5
+  },
+  {
+   "hold_s": 3.0,
+   "repeat": true,
+   "caught": 5,
+   "incidents": 20,
+   "false": 3,
+   "false_per_min": 0.188,
+   "score": 3.5
+  },
+  {
+   "hold_s": 4.0,
+   "repeat": true,
+   "caught": 5,
+   "incidents": 20,
+   "false": 3,
+   "false_per_min": 0.188,
+   "score": 3.5
+  },
+  {
+   "hold_s": 5.0,
+   "repeat": true,
+   "caught": 5,
+   "incidents": 20,
+   "false": 3,
+   "false_per_min": 0.188,
+   "score": 3.5
+  },
+  {
+   "hold_s": 1.0,
+   "repeat": false,
+   "caught": 8,
+   "incidents": 20,
+   "false": 3,
+   "false_per_min": 0.188,
+   "score": 6.5
+  },
+  {
+   "hold_s": 1.5,
+   "repeat": false,
+   "caught": 7,
+   "incidents": 20,
+   "false": 3,
+   "false_per_min": 0.188,
+   "score": 5.5
+  },
+  {
+   "hold_s": 2.0,
+   "repeat": false,
+   "caught": 8,
+   "incidents": 20,
+   "false": 3,
+   "false_per_min": 0.188,
+   "score": 6.5
+  },
+  {
+   "hold_s": 2.5,
+   "repeat": false,
+   "caught": 8,
+   "incidents": 20,
+   "false": 3,
+   "false_per_min": 0.188,
+   "score": 6.5
+  },
+  {
+   "hold_s": 3.0,
+   "repeat": false,
+   "caught": 8,
+   "incidents": 20,
+   "false": 3,
+   "false_per_min": 0.188,
+   "score": 6.5
+  },
+  {
+   "hold_s": 4.0,
+   "repeat": false,
+   "caught": 7,
+   "incidents": 20,
+   "false": 3,
+   "false_per_min": 0.188,
+   "score": 5.5
+  },
+  {
+   "hold_s": 5.0,
+   "repeat": false,
+   "caught": 6,
+   "incidents": 20,
+   "false": 3,
+   "false_per_min": 0.188,
+   "score": 4.5
+  }
+ ],
+ "chosen": {
+  "hold_s": 3.0,
+  "repeat": false,
+  "caught": 8,
+  "incidents": 20,
+  "false": 3,
+  "false_per_min": 0.188,
+  "score": 6.5
+ }
+}

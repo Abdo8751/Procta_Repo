@@ -60,7 +60,7 @@ def main(argv=None):
     try:
         app.run(host="0.0.0.0", port=args.port, threaded=True, use_reloader=False)
     finally:
-        store.end_session(token)
+        store.end_session(app.config["HOST_TOKEN"])         # the latest session (the editor may have started new ones)
 
 
 if __name__ == "__main__":

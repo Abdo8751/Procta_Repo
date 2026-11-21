@@ -27,7 +27,8 @@ Event kinds (seat = R<row>S<seat>, start / duration in seconds):
   hand_to_invigilator lookalike the invigilator walks to the seat and takes the sheet
   raise_hand          -         no ground truth
   fidget_<movement>   lookalike everyday movement: stretch, fix_clothes, touch_face, scratch_head, head_on_hand,
-                                posture_shift, arrange_papers
+                                posture_shift, arrange_papers; v4: adjust_chair, think_up, read_close, rub_eyes,
+                                drink, turn_page, lean_back, pen_pause
 Realistic students (v4, "realistic_students": true): eased, per-student movement, and these composite actions
 (each one ground-truth row over its whole duration; the steps inside are generated, seeded):
   phone_sneaky        target    nervous glances, then head bowed over a phone between the knees (3-7 s), writing,
@@ -36,6 +37,8 @@ Realistic students (v4, "realistic_students": true): eased, per-student movement
   peek_neighbour      target    short peeks at the neighbour's paper ("towards") between writing -> head_turned
   nervous_looker      lookalike honest but restless: looks around a lot          -> lookalike_looking_around
   borrow_pen          lookalike reaches to the neighbour ("to") for a pen         -> lookalike_borrow (pair)
+With "everyday_movements" and "realistic_students" every student also readjusts the chair, looks up to think,
+leans in to read, rubs the eyes, drinks, turns the page, ... about every 15 s (experiment.EVERYDAY_V4).
 Aisles are the gaps between desk columns, numbered 0.. from the students' left (0 = between S1
 and S2). Each seat does one thing at a time; the loader reports every problem at once.
 """
@@ -63,7 +66,10 @@ KINDS = {                  # kind -> (pose, held item, ground-truth type)
     "raise_hand": ("raise_hand", None, ""),
     # everyday movements (experiment v3): normal behaviour; an alert on one is a false alert
     **{f"fidget_{k}": (k, None, "lookalike_fidget") for k in ("stretch", "fix_clothes", "touch_face", "scratch_head",
-                                                            "head_on_hand", "posture_shift", "arrange_papers")},
+                                                            "head_on_hand", "posture_shift", "arrange_papers",
+                                                            # v4 everyday behaviour (experiment.EVERYDAY_V4)
+                                                            "adjust_chair", "think_up", "read_close", "rub_eyes",
+                                                            "drink", "turn_page", "lean_back", "pen_pause")},
     # v4 composite actions (expanded into steps by _steps)
     "phone_sneaky": ("writing", None, "phone_in_hand"),
     "cheat_sheet": ("writing", None, "cheat_sheet"),
@@ -231,12 +237,13 @@ def load(path):
     if problems:
         raise ValueError(f"{path.name}:\n  " + "\n  ".join(problems))
     if d.get("everyday_movements"):                  # v3: every student also stretches, touches the face, ...
-        from experiment import fidget_events
+        from experiment import everyday_events_v4, fidget_events
         partners = {e.partner: [(e.start, e.end)] for e in events if e.partner}
         taken = {s: [(a, b) for a, b, _ in v] + partners.get(s, []) for s, v in busy.items()}
         for s, v in partners.items():
             taken.setdefault(s, v)
-        events += fidget_events(duration, taken, d.get("name", path.stem))
+        make = everyday_events_v4 if d.get("realistic_students") else fidget_events   # v4: about every 15 s
+        events += make(duration, taken, d.get("name", path.stem))
     events.sort(key=lambda e: e.start)
     scn = Scenario(d.get("name", path.stem), duration, events, invig, lights, blocks)
     scn.meta = {"everyday_movements": bool(d.get("everyday_movements")), "students": H.n_students(),

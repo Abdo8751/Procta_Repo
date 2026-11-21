@@ -34,6 +34,20 @@ Version 3 (generator "experiment3", 2026-11-16), changes grounded in the literat
     papers, looking around - the false-positive sources named by Cheatomaly, Keerthana et al. and Haider et al.
     Ground truth "lookalike_fidget" (an alert on one is a false alert);
   * separate seat decks ("-v3").
+
+Version 4 (generator "experiment4", 2026-11-21): realistic students (docs/experiment.md, section 12)
+  * 240 s exams; eased, per-student movement; clothes, hair and glasses differ (SeatedStudent.proto);
+  * nobody just sits still: every student writes and, about every 15 s, does something ordinary - readjusts the
+    chair, looks up to think (pen at the chin), leans in to read the question, rubs the eyes, drinks, turns the
+    page, leans back, pauses the pen, glances around, plus the v3 movements (ground truth "lookalike_fidget");
+  * 5 cheaters, now subtle (sim/scenario_files.py _steps): phone_knees (phone between the knees for 40-70 s:
+    nervous glances, head bowed 3-7 s, writing, repeated), phone_quick (two quick checks of 8-14 s), cheat_sheet
+    (a slip under the left hand, read in 1-3 s glances for 35-60 s), peek_neighbour (short peeks for 30-50 s),
+    paper_pass (as v3);
+  * 16 look-alike students (lookalikes category: up to 24): 3 restless honest students who look around a lot
+    (60-150 s), 2 borrow a pen from a neighbour, 2 calculators, a calculator in the lap, 2 hands in the lap,
+    2 single looks, 2 clock looks, a glance, a hand-over to the invigilator;
+  * the "head down" cue (looking_down) is on; separate seat decks ("-v4").
 """
 
 import argparse
@@ -54,6 +68,19 @@ T0, T1 = 6.0, DURATION_S - 8.0           # incidents happen between these times
 DURATION_V3 = 180.0
 CHEATERS_V3 = CHEATERS + ("peek_repeat",)
 FIDGET_EVERY_S = 50.0                    # v3: mean time between two everyday movements of one student
+DURATION_V4 = 240.0
+CHEATERS_V4 = ("phone_knees", "phone_quick", "cheat_sheet", "peek_neighbour", "paper_pass")
+INNOCENTS_V4 = ("nervous_looker", "nervous_looker", "nervous_looker", "borrow_pen", "borrow_pen", "calculator",
+                "calculator", "calculator_lap", "hands_lap", "hands_lap", "single_look", "single_look", "clock",
+                "clock", "glance", "handover")
+EXTRA_LOOKALIKES_V4 = ("nervous_looker", "borrow_pen", "calculator_lap", "hands_lap", "single_look", "clock",
+                       "nervous_looker", "glance")          # lookalikes category: these on top (if seats are free)
+EVERYDAY_EVERY_S = 15.0                  # v4: mean time between two everyday movements of one student
+EVERYDAY_V4 = {"adjust_chair": (1.5, 3.5), "think_up": (2, 6), "read_close": (2, 6), "look_up": (1, 3),
+               "rub_eyes": (1.5, 3), "drink": (2, 4), "turn_page": (1, 2.5), "lean_back": (3, 8),
+               "pen_pause": (2, 5), "glance": (0.5, 1.5), "stretch": (2, 4), "fix_clothes": (2, 4),
+               "touch_face": (1.5, 4), "scratch_head": (1.5, 3), "head_on_hand": (4, 10), "posture_shift": (2, 5),
+               "arrange_papers": (2, 4)}
 FIDGET_S = {"stretch": (2, 4), "fix_clothes": (2, 4), "touch_face": (1.5, 4), "scratch_head": (1.5, 3),
             "head_on_hand": (4, 10), "posture_shift": (2, 5), "arrange_papers": (2, 4), "look_around": (0.8, 2.0)}
 
@@ -137,6 +164,8 @@ def generate(seed, version=2, students=None):
     """students: seat only that many (H.occupied_seats); None keeps what H.set_students() chose (default all)."""
     if students is not None:
         H.set_students(students)
+    if version >= 4:
+        return generate_v4(seed)
     v3 = version >= 3
     dur = DURATION_V3 if v3 else DURATION_S
     t0, t1 = T0, dur - 8.0
@@ -259,6 +288,16 @@ def generate(seed, version=2, students=None):
                                                 gt_type="lookalike_fidget", gt_seat=seat, note=f"normal {k}"))
                 a += d + frng.expovariate(1.0 / FIDGET_EVERY_S)
 
+    lights, blockages = _conditions(cat, rng, dur, invig)
+    events.sort(key=lambda e: e.start)
+    invig.sort(key=lambda m: m.start)
+    scn = Scenario(seed, dur, events, invig, lights, blockages)
+    scn.meta = meta
+    return scn
+
+
+def _conditions(cat, rng, dur, invig):
+    """hard / mixed: dimmed lights and an invigilator walk; mixed: a bag blocking an aisle."""
     lights, blockages = [], []
     if cat in ("hard", "mixed"):
         a = rng.uniform(20, 50)
@@ -277,11 +316,195 @@ def generate(seed, version=2, students=None):
         bx = (H.desk_xy("R2S1")[0] + H.desk_xy("R3S1")[0]) / 2 + rng.choice((0.0, -H.ROW_PITCH))
         blockages.append({"start": round(rng.uniform(10, 40), 1), "end": dur, "x": round(bx, 3),
                           "y": H.GAP_Y[gi], "gap": gi})
+    return lights, blockages
+
+
+def _handover(rng, plan, seat, invig, t0, t1):
+    """The invigilator walks to the seat and takes the sheet -> (span, side) or None."""
+    r, s = H.parse(seat)
+    side = "right" if s == 1 else "left" if s == H.SEATS else rng.choice(("left", "right"))
+    gi = s - 1 if side == "right" else s - 2
+    route = _aisle_route(H.GAP_Y[gi], H.student_xy(seat)[0] + 0.25)
+    walk = sum(math.dist(p, q) for p, q in zip(route, route[1:])) / INVIG_SPEED
+    for _ in range(100):
+        d = rng.uniform(3, 5)
+        a = rng.uniform(t0 + walk, t1 - walk - d)
+        if plan.free([seat], a, a + d) and all(a + d + walk + 2 < m.start or a - walk - 2 > m.end for m in invig):
+            plan.book([seat], a, a + d)
+            invig.append(InvigilatorMove(a - walk, a + d + walk, "handover",
+                                         _invig_path(route, a - walk) + _invig_path(route[::-1], a + d), seat))
+            return (a, a + d), side
+    return None
+
+
+def generate_v4(seed):
+    """Experiment v4: realistic students, every student busy, many look-alikes (module docstring)."""
+    from scenario_files import _steps
+    dur = DURATION_V4
+    t0, t1 = T0, dur - 8.0
+    cat, idx = category_of(seed), exam_index(seed)
+    rng = random.Random(seed * 7919 + 4)
+    plan = _Plan(rng, t0, t1)
+    events, invig = [], []
+    meta = {"category": cat, "roles": [], "students": H.n_students(), "human_motion": True, "version": 4}
+    rows = cheater_rows(cat)
+    pool = [s for s in H.seat_ids() if H.parse(s)[0] in rows]
+    deck = f"{cat}-{'tune' if seed in TUNING_SEEDS else 'test'}-v4"
+    if H.n_students() < len(H.all_seat_ids()):
+        deck += f"-n{H.n_students()}"
+    cheater_seats = deal(deck, idx, len(CHEATERS_V4), pool, "cheat")
+    used = set(cheater_seats)
+
+    def composite(role, kind, seat, spans, gt_type, inc, side):
+        n = len(spans)
+        for k, (a, b) in enumerate(spans, 1):
+            note = f"inc={inc} {role} {k}/{n}" if inc else f"innocent {role}"
+            events.append(ScriptedEvent(role, seat, round(a, 2), round(b, 2), "writing", None, None, None,
+                                        gt_type, seat, note))
+            srng = random.Random(f"v4-{seed}-{seat}-{k}")
+            for s0, s1, pose, item in _steps(kind, a, b, side, srng):
+                events.append(ScriptedEvent(role, seat, s0, s1, pose, item, gt_type="", gt_seat=seat,
+                                            note=f"step: {pose}"))
+
+    def simple(role, seat, spans, pose, item, gt_type, inc, partner=None, partner_pose=None, gt_seat=None):
+        n = len(spans)
+        for k, (a, b) in enumerate(spans, 1):
+            note = f"inc={inc} {role} {k}/{n}" if inc else f"innocent {role}"
+            events.append(ScriptedEvent(role, seat, round(a, 2), round(b, 2), pose, item, partner, partner_pose,
+                                        gt_type, gt_seat or seat, note))
+
+    def pair(seat, taken):
+        """A neighbour for a pass / a borrowed pen -> (side, other, back) or None."""
+        side = _side(rng, seat, taken - {seat}) or _side(rng, seat)
+        if side is None:
+            return None
+        return side, H.neighbour(seat, side), "left" if side == "right" else "right"
+
+    for inc, (role, seat) in enumerate(zip(CHEATERS_V4, cheater_seats), 1):
+        info = {"inc": inc, "role": role, "seat": seat, "cheater": True}
+        if role == "paper_pass":
+            pr = pair(seat, used)
+            if pr:
+                side, other, back = pr
+                used.add(other)
+                info["partner"] = other
+                spans = plan.place([seat, other], _rounds(rng, 1, (2.5, 5.0), (0, 0)), True)
+                if spans:
+                    simple(role, seat, spans, f"pass_{side}", "paper", "material_exchange", inc, other, f"pass_{back}",
+                           "+".join(sorted((seat, other))))
+            meta["roles"].append(info)
+            continue
+        side = _side(rng, seat) or "right"
+        if role == "phone_knees":
+            spans = plan.place([seat], _rounds(rng, 1, (40, 70), (0, 0)), True)
+            kind, gt = "phone_sneaky", "phone_in_hand"
+        elif role == "phone_quick":
+            spans = plan.place([seat], _rounds(rng, 2, (8, 14), (25, 50)), True)
+            kind, gt = "phone_sneaky", "phone_in_hand"
+        elif role == "cheat_sheet":
+            spans = plan.place([seat], _rounds(rng, 1, (35, 60), (0, 0)), True)
+            kind, gt = "cheat_sheet", "cheat_sheet"
+        else:                                                 # peek_neighbour
+            spans = plan.place([seat], _rounds(rng, 1, (30, 50), (0, 0)), True)
+            kind, gt = "peek_neighbour", "head_turned"
+            info["towards"] = side
+        if spans:
+            composite(role, kind, seat, spans, gt, inc, side)
+        meta["roles"].append(info)
+
+    innocents = list(INNOCENTS_V4) + (list(EXTRA_LOOKALIKES_V4) if cat == "lookalikes" else [])
+    free_seats = [s for s in H.seat_ids() if s not in used]
+    innocents = innocents[:len(free_seats)]
+    inno_seats = deal(deck, idx, len(innocents), free_seats, "innocent")
+    for role, seat in zip(innocents, inno_seats):
+        info = {"role": role, "seat": seat, "cheater": False}
+        spans = None
+        if role == "nervous_looker":
+            spans = plan.place([seat], _rounds(rng, 1, (60, 150), (0, 0)), False)
+            if spans:
+                composite(role, "nervous_looker", seat, spans, "lookalike_looking_around", 0, _side(rng, seat) or "left")
+        elif role == "borrow_pen":
+            pr = pair(seat, set())
+            if pr:
+                side, other, back = pr
+                info["partner"] = other
+                spans = plan.place([seat, other], _rounds(rng, 1, (2.0, 3.5), (0, 0)), False)
+                if spans:
+                    simple(role, seat, spans, f"pass_{side}", "pen", "lookalike_borrow", 0, other, f"pass_{back}",
+                           "+".join(sorted((seat, other))))
+        elif role == "calculator":
+            spans = plan.place([seat], _rounds(rng, 3, (4, 8), (6, 12)), False)
+            if spans:
+                simple(role, seat, spans, "hold_calculator", "calculator", "lookalike_calculator", 0)
+        elif role == "calculator_lap":
+            spans = plan.place([seat], _rounds(rng, 1, (6, 12), (0, 0)), False)
+            if spans:
+                simple(role, seat, spans, "phone_lap", "calculator", "lookalike_calculator_lap", 0)
+        elif role == "hands_lap":
+            spans = plan.place([seat], _rounds(rng, 1, (6, 10), (0, 0)), False)
+            if spans:
+                simple(role, seat, spans, "hands_lap", None, "lookalike_hands_lap", 0)
+        elif role == "single_look":
+            spans = plan.place([seat], _rounds(rng, 1, (3.5, 6), (0, 0)), False)
+            if spans:
+                simple(role, seat, spans, f"head_{_side(rng, seat) or 'left'}", None, "lookalike_single_look", 0)
+        elif role == "clock":
+            spans = plan.place([seat], _rounds(rng, 1, (3, 6), (0, 0)), False)
+            if spans:
+                simple(role, seat, spans, "look_clock", None, "lookalike_clock", 0)
+        elif role == "glance":
+            spans = plan.place([seat], _rounds(rng, 1, (0.8, 1.8), (0, 0)), False)
+            if spans:
+                simple(role, seat, spans, f"head_{_side(rng, seat) or 'left'}", None, "lookalike_glance", 0)
+        else:                                                 # handover
+            ho = _handover(rng, plan, seat, invig, t0, t1)
+            if ho:
+                span, side = ho
+                simple(role, seat, [span], f"pass_{side}", "paper", "lookalike_authorised_exchange", 0,
+                       gt_seat=f"{seat}+INV")
+        meta["roles"].append(info)
+
+    for seat in H.seat_ids():                                 # everybody: ordinary behaviour, about every 15 s
+        frng = random.Random(f"{seed}-everyday-v4-{seat}")
+        kinds = sorted(EVERYDAY_V4)
+        a = frng.uniform(0, EVERYDAY_EVERY_S)
+        while a < dur - 3:
+            k = frng.choice(kinds)
+            d = frng.uniform(*EVERYDAY_V4[k])
+            if a + d < dur - 1 and plan.free([seat], a, a + d, buf=0.8):
+                plan.book([seat], a, a + d)
+                pose = frng.choice(H.GLANCES) if k == "glance" else k
+                events.append(ScriptedEvent(f"fidget_{k}", seat, round(a, 2), round(a + d, 2), pose, None,
+                                            gt_type="lookalike_fidget", gt_seat=seat, note=f"normal {k}"))
+            a += d + frng.expovariate(1.0 / EVERYDAY_EVERY_S)
+
+    lights, blockages = _conditions(cat, rng, dur, invig)
     events.sort(key=lambda e: e.start)
     invig.sort(key=lambda m: m.start)
     scn = Scenario(seed, dur, events, invig, lights, blockages)
     scn.meta = meta
     return scn
+
+
+def everyday_events_v4(dur, busy, seed, seats=None):
+    """v4 everyday behaviour (about every 15 s, EVERYDAY_V4) outside the busy spans; scenario files with
+    "everyday_movements" and "realistic_students". busy: {seat: [(start, end, ...)]}."""
+    out = []
+    for seat in seats or H.seat_ids():
+        frng = random.Random(f"{seed}-everyday-v4-{seat}")
+        spans = [(b[0], b[1]) for b in busy.get(seat, [])]
+        kinds = sorted(EVERYDAY_V4)
+        a = frng.uniform(0, EVERYDAY_EVERY_S)
+        while a < dur - 3:
+            k = frng.choice(kinds)
+            d = frng.uniform(*EVERYDAY_V4[k])
+            if a + d < dur - 1 and all(not (a < e + 0.8 and s < a + d + 0.8) for s, e in spans):
+                spans.append((a, a + d))
+                pose = frng.choice(H.GLANCES) if k == "glance" else k
+                out.append(ScriptedEvent(f"fidget_{k}", seat, round(a, 2), round(a + d, 2), pose, None,
+                                         gt_type="lookalike_fidget", gt_seat=seat, note=f"normal {k}"))
+            a += d + frng.expovariate(1.0 / EVERYDAY_EVERY_S)
+    return out
 
 
 def fidget_events(dur, busy, seed, seats=None):
@@ -314,9 +537,12 @@ def main():
         scn = generate(seed, args.version, args.students)
         print(f"exam {seed} ({scn.meta['category']}):")
         for r in scn.meta["roles"]:
-            evs = [e for e in scn.events if e.seat == r["seat"] and e.kind == r["role"]]
+            evs = [e for e in scn.events if e.seat == r["seat"] and e.kind == r["role"] and not e.note.startswith("step:")]
             times = ", ".join(f"{e.start:.0f}-{e.end:.0f}" for e in evs) or "NOT PLACED"
-            print(f"   {'cheater ' if r['cheater'] else 'innocent'} {r['role']:<13} {r['seat']:<5} {times}")
+            print(f"   {'cheater ' if r['cheater'] else 'innocent'} {r['role']:<14} {r['seat']:<5} {times}")
+        if args.version >= 4:
+            n_ev = sum(1 for e in scn.events if e.kind.startswith("fidget_"))
+            print(f"   + {n_ev} everyday movements of {H.n_students()} students")
 
 
 if __name__ == "__main__":

@@ -10,7 +10,12 @@ Pipeline, on the laptop only (loopback):
   POST  /api/s/<token>/alerts                  multipart: packet (JSON) + frame1..frame3 (JPEG)
   PATCH /api/s/<token>/alerts/<id>             {"sightings": .., "last_seen": ..}
 Laptop only:
-  GET  /host                                   big QR code, session name, End session
+  GET  /host                                   big QR code, session name, End session (reloads by itself when a
+                                               new session starts)
+  GET  /host/token                             {"token": .., "name": ..} of the session shown on /host
+  POST /host/new                               {"name": ..} + header X-PROCTA: 1 -> ends the current session and
+                                               starts a new one (new token, new QR); the Webots editor calls this
+                                               for every run
   POST /host/end
 A wrong or ended token answers 404 "Session not found".
 """
@@ -35,7 +40,8 @@ def create_app(root, token=None, url=None):
                 static_url_path="/static")
     app.config["MAX_CONTENT_LENGTH"] = 4 * MAX_FRAME_BYTES
     store = Store(root)
-    app.config.update(STORE=store, HOST_TOKEN=token, HOST_URL=url)
+    app.config.update(STORE=store, HOST_TOKEN=token, HOST_URL=url,
+                      HOST_BASE=url.split("/s/")[0] if url and "/s/" in url else None)
 
     def need_session(tok):
         s = store.session(tok)
@@ -188,6 +194,29 @@ def create_app(root, token=None, url=None):
         buf = io.BytesIO()
         img.save(buf, format="PNG")
         return Response(buf.getvalue(), mimetype="image/png")
+
+    @app.get("/host/token")
+    def host_token():
+        need_local()
+        tok = app.config["HOST_TOKEN"]
+        s = store.session(tok) if tok else None
+        return jsonify(token=tok, name=s["name"] if s else None, url=app.config["HOST_URL"])
+
+    @app.post("/host/new")
+    def host_new():
+        need_local()
+        if request.headers.get("X-PROCTA") != "1":          # a web page cannot send this header to us (no CORS)
+            abort(403)
+        name = str((request.get_json(silent=True) or {}).get("name") or "Exam session")[:80]
+        old = app.config["HOST_TOKEN"]
+        if old:
+            store.end_session(old)
+        tok = store.create_session(name)
+        base = app.config.get("HOST_BASE") or request.host_url.rstrip("/")
+        url = f"{base}/s/{tok}"
+        store.set_active(tok, url)
+        app.config.update(HOST_TOKEN=tok, HOST_URL=url)
+        return jsonify(token=tok, url=url, name=name, ended=old)
 
     @app.post("/host/end")
     def host_end():

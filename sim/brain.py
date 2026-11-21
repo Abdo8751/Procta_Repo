@@ -45,7 +45,7 @@ VIEW_MAX_DWELL_S = 25.0         # after this long at one viewpoint, change the a
 
 class Brain:
     def __init__(self, g1, cond, out, seed, results_dir, hud=None, minimap=None, perception="sim_sensor",
-                 evidence=True, clips=True, snapshots_s=0.0, start_point=None, strategy=None, v3=False, v4=False):
+                 evidence=True, clips=True, snapshots_s=0.0, start_point=None, strategy=None, v3=False, v4=False, phone=True):
         self.g1, self.cond = g1, cond
         self.cam = g1.cam
         self.period = self.cam.getSamplingPeriod() / 1000
@@ -74,7 +74,8 @@ class Brain:
             noise = default_noise()
             noise.look_down_cue = noise.look_down_cue or v4      # v4: the "head down" cue
             self.sensor = SimSensor(noise, mode="context", seed=seed, dt=self.period)
-        self.pipe = Pipeline(cond, out, seed, results_dir, evidence=evidence, clips=clips, peeks=v3)
+        self.pipe = Pipeline(cond, out, seed, results_dir, evidence=evidence, clips=clips, peeks=v3, signal_log=v4,
+                             phone=phone)
         self.hud, self.minimap = hud, minimap
         self.out, self.snapshots_s, self.last_snap = Path(out), snapshots_s, -1e9
         # navigation / state

@@ -148,8 +148,9 @@ def run_scenario(g1, cfg, out):
                   perception=cfg.get("perception", "sim_sensor"),
                   evidence=cfg.get("evidence", True), clips=cfg.get("clips", True),
                   snapshots_s=float(cfg.get("snapshots_s", 0)), start_point=cfg.get("start_point"),
-                  strategy=cfg.get("strategy"), v3=cfg.get("v3", cfg.get("generator") == "experiment3"),
-                  v4=cfg.get("v4", False))
+                  strategy=cfg.get("strategy"), v3=cfg.get("v3", cfg.get("generator") in ("experiment3", "experiment4")),
+                  v4=cfg.get("v4", cfg.get("generator") == "experiment4"),
+                  phone=cfg.get("dashboard", True))           # batch runs never push to the phone
     try:
         while brain.step() and brain.t() < duration - 0.2:
             pass

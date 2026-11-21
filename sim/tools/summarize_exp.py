@@ -18,6 +18,12 @@ Metrics per rule
   delay               first true alert - start of the incident's first round (s)
   chance hit          control for "caught": share of 20 s windows in which an honest student who only writes
                       gets a phone alert anyway - how often a rule would "catch" a phone by chance
+  false alerts / min  false alerts per minute of exam (whole hall) - comparable across exam lengths (v4)
+
+Experiment v4 also scores "what PROCTA saw" (<run>/candidates.csv, sim/pipeline.py CandidateLog): every run of
+raw detections of one student and behaviour is a candidate; PROCTA either picked it up (alert) or dismissed it
+(context / not repeated / too short / weak). Each candidate is matched to what the student was really doing
+(cheating round, look-alike role, everyday movement, or nothing scripted).
 """
 
 import argparse
@@ -36,7 +42,11 @@ RULES = ("frame", "temporal", "procta")
 NAMES = {"frame": "Frame-level (baseline)", "temporal": "Temporal only", "procta": "PROCTA (temporal + context)",
          "ahmad": "Ahmad & Refik peek rule"}
 RULES_V3 = ("frame", "ahmad", "temporal", "procta")
-TARGETS = ("phone_in_hand", "head_turned", "material_exchange")
+TARGETS = ("phone_in_hand", "head_turned", "material_exchange", "cheat_sheet")
+# alert types that count as catching a cheating round (v4: a phone between the knees is seen as a bowed head;
+# a cheat sheet as a bowed / turned head - "suspicious, check it")
+ACCEPT = {"phone_in_hand": {"phone_in_hand", "looking_down"}, "head_turned": {"head_turned"},
+          "material_exchange": {"material_exchange"}, "cheat_sheet": {"looking_down", "head_turned", "phone_in_hand"}}
 TOL_S = 1.0
 
 
@@ -66,7 +76,44 @@ def load_run(d):
     robot = json.loads((d / "robot_metrics.json").read_text(encoding="utf-8"))
     dur = json.loads((d / f"scenario_{seed}.json").read_text(encoding="utf-8")).get("duration", E.DURATION_S)
     meta = {**meta, "duration": dur}
+    cp = d / "candidates.csv"
+    meta["candidates"] = list(csv.DictReader(open(cp, encoding="utf-8"))) if cp.exists() else None
     return seed, gt, meta, alerts, robot
+
+
+def what_was_it(gt_rows, roles, seats, a, b):
+    """What the student(s) were really doing during [a, b] -> (group, label): group cheating / lookalike /
+    everyday / nothing."""
+    best = None
+    for g in gt_rows:
+        if not (seats & seats_of(g["seat"])) or not (g["start"] - 1.0 <= b and a <= g["end"] + TOL_S):
+            continue
+        if g["event_type"] in TARGETS and "inc=" in g["note"]:
+            return "cheating", g["note"].split()[1]
+        if g["event_type"] == "lookalike_fidget":
+            best = best or ("everyday", g["note"].split()[-1])
+        elif g["event_type"].startswith("lookalike_"):
+            best = ("lookalike", g["note"].replace("innocent ", "").split()[0] if g["note"].startswith("innocent")
+                    else g["event_type"][9:])
+    return best or ("nothing", "only writing")
+
+
+def score_candidates(gt, meta):
+    cands = meta.get("candidates")
+    if cands is None:
+        return None
+    rows = [{**g, "start": float(g["start_s"]), "end": float(g["end_s"])} for g in gt]
+    out = {"n": len(cands), "outcome": Counter(), "by_group": defaultdict(Counter), "by_label": defaultdict(Counter),
+           "by_event": defaultdict(Counter)}
+    for c in cands:
+        grp, lab = what_was_it(rows, meta.get("roles", []), seats_of(c["seat"]), float(c["t_start"]), float(c["t_end"]))
+        o = c["outcome"]
+        out["outcome"][o] += 1
+        out["by_group"][grp][o] += 1
+        out["by_label"][f"{grp}: {lab}"][o] += 1
+        out["by_event"][c["event"]][o] += 1
+    return {k: (dict(v) if isinstance(v, Counter) else {kk: dict(vv) for kk, vv in v.items()} if isinstance(v, dict) else v)
+            for k, v in out.items()}
 
 
 def score_run(seed, gt, meta, alerts):
@@ -87,7 +134,8 @@ def score_run(seed, gt, meta, alerts):
         true_by_inc, false, first = defaultdict(int), [], {}
         for a in alerts[rule]:
             t = float(a["t_alert"])
-            hit = next((r for r in rounds if r["event_type"] == a["event_type"] and same_seat(r["seat"], a["track_id"])
+            hit = next((r for r in rounds if a["event_type"] in ACCEPT.get(r["event_type"], {r["event_type"]})
+                        and same_seat(r["seat"], a["track_id"])
                         and r["start"] <= t <= r["end"] + TOL_S), None)
             if hit:
                 true_by_inc[hit["inc"]] += 1
@@ -125,7 +173,8 @@ def score_run(seed, gt, meta, alerts):
                      "incidents": inc_rows, "innocents": len(innocent_seats),
                      "innocents_flagged": sorted(flagged_inno),
                      "innocent_roles_flagged": [innocent_seats[s] for s in sorted(flagged_inno)],
-                     "bystanders_flagged": sorted(flagged_by), "false_causes": dict(causes)}
+                     "bystanders_flagged": sorted(flagged_by), "false_causes": dict(causes), "minutes": dur / 60.0}
+    out["_candidates"] = score_candidates(gt, meta)
     return out
 
 
@@ -155,6 +204,7 @@ def aggregate(runs):
             "caught_ci95": wilson(len(caught), len(incs)),
             "alerts": n_al, "true_alerts": n_true, "false_alerts": n_false,
             "false_per_exam": n_false / len(runs) if runs else float("nan"),
+            "false_per_min": n_false / max(1e-9, sum(sc[rule].get("minutes", 2.0) for _, _, sc in runs)),
             "alerts_per_caught_incident": n_true / len(caught) if caught else float("nan"),
             "precision": n_true / n_al if n_al else float("nan"),
             "innocents": n_inno, "innocents_flagged": n_inno_fl,
@@ -163,7 +213,55 @@ def aggregate(runs):
             "chance_hit_rate": sum(sc[rule]["chance_hits"] for _, _, sc in runs) / max(1, sum(sc[rule]["chance_windows"] for _, _, sc in runs)),
             "per_role": {k: {"caught": v[0], "of": v[1]} for k, v in roles.items()},
             "innocent_roles_flagged": dict(inno_roles), "false_causes": dict(causes)}
+    cands = [sc["_candidates"] for _, _, sc in runs if sc.get("_candidates")]
+    if cands:
+        tot = {"n": 0, "minutes": sum(sc["procta"].get("minutes", 4.0) for _, _, sc in runs if sc.get("_candidates")),
+               "outcome": Counter(), "by_group": defaultdict(Counter), "by_label": defaultdict(Counter),
+               "by_event": defaultdict(Counter)}
+        for c in cands:
+            tot["n"] += c["n"]
+            tot["outcome"].update(c["outcome"])
+            for key in ("by_group", "by_label", "by_event"):
+                for k, v in c[key].items():
+                    tot[key][k].update(v)
+        agg["_candidates"] = {"n": tot["n"], "minutes": tot["minutes"], "outcome": dict(tot["outcome"]),
+                              **{k: {kk: dict(vv) for kk, vv in tot[k].items()} for k in ("by_group", "by_label", "by_event")}}
     return agg
+
+
+def candidates_md(c):
+    """'What PROCTA saw' section (v4)."""
+    OUTCOMES = ("alert", "context", "not_repeated", "too_short", "weak")          # as sim/pipeline.py
+    OUTCOME_NAMES = {"alert": "picked up (alert)", "context": "dismissed: the exam context explains it",
+                     "not_repeated": "dismissed: not repeated (single look / head down)",
+                     "too_short": "dismissed: too short", "weak": "dismissed: weak / unsteady detection"}
+    n, mins = c["n"], c["minutes"]
+    oc = c["outcome"]
+    L = ["", "## What PROCTA saw: every candidate and its decision", "",
+         f"{n} candidates in {mins:.0f} exam minutes ({n / mins:.1f} per minute). A candidate is one run of raw detections "
+         "of one student and one behaviour (gaps up to 1 s bridged). PROCTA picked up "
+         f"{oc.get('alert', 0)} ({100 * oc.get('alert', 0) / max(1, n):.1f}%) and dismissed the rest:", "",
+         "| decision | candidates | share |", "|---|---|---|"]
+    for o in OUTCOMES:
+        L.append(f"| {OUTCOME_NAMES[o]} | {oc.get(o, 0)} | {100 * oc.get(o, 0) / max(1, n):.1f}% |")
+    L += ["", "By what the student was really doing:", "",
+          "| student was ... | candidates | picked up | dismissed | picked-up share |", "|---|---|---|---|---|"]
+    names = {"cheating": "cheating (target)", "lookalike": "look-alike behaviour (honest)",
+             "everyday": "everyday movement (honest)", "nothing": "only writing (honest)"}
+    for g in ("cheating", "lookalike", "everyday", "nothing"):
+        v = c["by_group"].get(g, {})
+        tot = sum(v.values())
+        up = v.get("alert", 0)
+        L.append(f"| {names[g]} | {tot} | {up} | {tot - up} | {100 * up / max(1, tot):.1f}% |")
+    L += ["", "Per behaviour (most candidates first):", "",
+          "| behaviour | candidates | picked up | context | not repeated | too short | weak |", "|---|---|---|---|---|---|---|"]
+    for lab, v in sorted(c["by_label"].items(), key=lambda kv: -sum(kv[1].values())):
+        L.append(f"| {lab} | {sum(v.values())} | " + " | ".join(str(v.get(o, 0)) for o in OUTCOMES) + " |")
+    L += ["", "Per detected event type:", "",
+          "| event | candidates | picked up | context | not repeated | too short | weak |", "|---|---|---|---|---|---|---|"]
+    for ev, v in sorted(c["by_event"].items(), key=lambda kv: -sum(kv[1].values())):
+        L.append(f"| {ev} | {sum(v.values())} | " + " | ".join(str(v.get(o, 0)) for o in OUTCOMES) + " |")
+    return L
 
 
 def fmt(x, nd=2):
@@ -175,14 +273,15 @@ def markdown(overall, per_cat, robot, seeds, title):
          f"Exams: {len(seeds)} (seeds {seeds[0]}-{seeds[-1]}) (cast and exam length: docs/experiment.md) "
          "students per exam. The robot ran each exam ONCE; all three rules scored the same camera frames.", "",
          "## Overall", "",
-         "| rule | cheaters caught | 95% CI | false alerts / exam | alerts per caught cheater | innocents flagged | "
-         "bystanders flagged / exam | precision | median delay (s) | chance hit |",
-         "|---|---|---|---|---|---|---|---|---|---|"]
+         "| rule | cheaters caught | 95% CI | false alerts / exam | false alerts / min | alerts per caught cheater | "
+         "innocents flagged | bystanders flagged / exam | precision | median delay (s) | chance hit |",
+         "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in RULES:
         a = overall[r]
         lo, hi = a["caught_ci95"]
         L.append(f"| {NAMES[r]} | {a['caught']}/{a['incidents']} ({100 * a['caught_rate']:.0f}%) | "
-                 f"{100 * lo:.0f}-{100 * hi:.0f}% | {a['false_per_exam']:.1f} | {fmt(a['alerts_per_caught_incident'], 1)} | "
+                 f"{100 * lo:.0f}-{100 * hi:.0f}% | {a['false_per_exam']:.1f} | {a['false_per_min']:.2f} | "
+                 f"{fmt(a['alerts_per_caught_incident'], 1)} | "
                  f"{a['innocents_flagged']}/{a['innocents']} | {a['bystanders_flagged_per_exam']:.1f} | "
                  f"{fmt(a['precision'])} | {fmt(a['median_delay_s'], 1)} | {100 * a['chance_hit_rate']:.0f}% |")
     L += ["", "Chance hit: in this share of 20 s windows an honest student who only writes got a phone alert anyway. "
@@ -200,12 +299,12 @@ def markdown(overall, per_cat, robot, seeds, title):
         L.append(f"| {cat} | " + " | ".join(cells) + " |")
     L += ["", "## Per cheating behaviour (caught / incidents)", "",
           "| behaviour | " + " | ".join(NAMES[r] for r in RULES) + " |", "|---|" + "---|" * len(RULES)]
-    for role in (E.CHEATERS_V3 if RULES == RULES_V3 else E.CHEATERS):
+    for role in (E.CHEATERS_V4 if V4 else E.CHEATERS_V3 if RULES == RULES_V3 else E.CHEATERS):
         L.append(f"| {role} | " + " | ".join(f"{overall[r]['per_role'].get(role, {}).get('caught', 0)}/"
                                             f"{overall[r]['per_role'].get(role, {}).get('of', 0)}" for r in RULES) + " |")
     L += ["", "## Innocent students flagged, by what they did", "",
           "| innocent behaviour | " + " | ".join(NAMES[r] for r in RULES) + " |", "|---|" + "---|" * len(RULES)]
-    for role in E.INNOCENTS:
+    for role in (sorted(set(E.INNOCENTS_V4 + E.EXTRA_LOOKALIKES_V4)) if V4 else E.INNOCENTS):
         L.append(f"| {role} | " + " | ".join(str(overall[r]["innocent_roles_flagged"].get(role, 0)) for r in RULES) + " |")
     L += ["", "## Where the false alerts come from", "",
           "| cause | " + " | ".join(NAMES[r] for r in RULES) + " |", "|---|" + "---|" * len(RULES)]
@@ -216,17 +315,23 @@ def markdown(overall, per_cat, robot, seeds, title):
           f"* walked {robot['distance_m']:.0f} m per exam on average; {robot['walks']} investigations "
           f"({robot['confirmed']} confirmed, {robot['rejected']} rejected); {robot['looks']} looks from the front",
           f"* blocked aisles met: {robot['blocked']} (re-routed: {robot['rerouted']})"]
+    if overall.get("_candidates"):
+        L += candidates_md(overall["_candidates"])
     return "\n".join(L) + "\n"
 
 
+V4 = False
+
+
 def main():
-    global RULES
+    global RULES, V4
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", default="results/sim_exp")
     args = ap.parse_args()
     base = ROOT / args.dir
     if any(base.glob("s*/alerts_ahmad.csv")):          # experiment v3: the published peek rule as a 4th rule
         RULES = RULES_V3
+    V4 = any(base.glob("s*/candidates.csv"))
     runs, robots, per_exam = [], [], []
     for d in sorted(base.glob("s*"), key=lambda p: int(p.name[1:]) if p.name[1:].isdigit() else 0):
         if not (d / "robot_metrics.json").exists() or not d.name[1:].isdigit():
@@ -238,7 +343,8 @@ def main():
         robots.append(robot)
         per_exam.append({"seed": seed, "category": cat, **{r: {"caught": sum(i["caught"] for i in sc[r]["incidents"]),
                                                               "incidents": len(sc[r]["incidents"]),
-                                                              "false": sc[r]["false"], "alerts": sc[r]["alerts"]}
+                                                              "false": sc[r]["false"], "alerts": sc[r]["alerts"],
+                                                              "false_per_min": round(sc[r]["false"] / sc[r]["minutes"], 3)}
                                                           for r in RULES}})
     if not runs:
         sys.exit(f"no finished runs in {base}")
@@ -252,7 +358,8 @@ def main():
              "blocked": sum(len(r.get("blocked_aisles", [])) for r in robots),
              "rerouted": sum(r.get("blocked_recoveries", 0) for r in robots)}
     seeds = [s for s, _, _ in runs]
-    title = "Experiment results: frame-level vs temporal vs PROCTA" + (" (tuning exams)" if "tune" in args.dir else "")
+    title = ("Experiment v4 results (realistic students)" if V4 else "Experiment results") + \
+        ": frame-level vs temporal vs PROCTA" + (" (tuning exams)" if "tune" in args.dir else "")
     (base / "summary.md").write_text(markdown(overall, per_cat, robot, seeds, title), encoding="utf-8")
     detail = {s: sc for s, _, sc in runs}
     (base / "summary.json").write_text(json.dumps({"seeds": seeds, "overall": overall, "per_category": per_cat,

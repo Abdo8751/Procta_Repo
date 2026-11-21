@@ -28,6 +28,7 @@ evidence image and clip, and to <out>/alerts.csv; P also writes alerts_<rule>.cs
 """
 
 import csv
+import gzip
 import json
 from dataclasses import replace
 from datetime import datetime
@@ -56,11 +57,92 @@ def _box(d):
     return (u - w / 2, v - h / 2, u + w / 2, v + h / 2)
 
 
-def experiment_config():
+LOOKING_DOWN_S = 3.0      # v4 "head down" cue: set on the v4 tuning exams (sim/tools/tune_v4.py, docs/experiment.md)
+LOOKING_DOWN_REPEAT = False  # v4 (tuned 21 Nov 2026): a head down alerts only when repeated (like a head turn); False: the first one alerts
+
+
+def experiment_config(looking_down_s=None):
     """Thresholds of the experiment (fixed on the tuning exams 1-4, before the test runs): phone 1.5 s, paper 1 s,
-    head turn 3 s; an alert needs a mean confidence x positive ratio >= 0.45 (rejects weak detector glitches)."""
-    return Config(event_persistence_s={"material_exchange": 1.0, "phone_in_hand": 1.5, "looking_down": 2.0},
-                  min_alert_confidence=0.45)          # looking_down (v4 only): 2 s, NOT yet tuned
+    head turn 3 s; an alert needs a mean confidence x positive ratio >= 0.45 (rejects weak detector glitches).
+    looking_down (v4 only): LOOKING_DOWN_S unless given (the tuning replay tries several)."""
+    ld = LOOKING_DOWN_S if looking_down_s is None else looking_down_s
+    return Config(event_persistence_s={"material_exchange": 1.0, "phone_in_hand": 1.5, "looking_down": ld},
+                  min_alert_confidence=0.45)
+
+
+OUTCOMES = ("alert", "context", "not_repeated", "too_short", "weak")
+OUTCOME_NAMES = {"alert": "picked up (alert)", "context": "dismissed: the exam context explains it",
+                 "not_repeated": "dismissed: not repeated (single look / head down)",
+                 "too_short": "dismissed: too short", "weak": "dismissed: weak / unsteady detection"}
+
+
+class CandidateLog:
+    """Experiment v4 metric "what PROCTA saw": every run of raw detections of one (student, behaviour) is a
+    CANDIDATE (detector drop-outs up to gap_s bridged). At the end of the run each gets PROCTA's decision:
+      alert         PROCTA raised or extended an alert on it (also: a held head turn released by a repeat)
+      context       the exam context explained every detection (calculator, desk object, clock, invigilator)
+      not_repeated  confirmed, but a head turn / head-down that was never repeated (held by the repeat gate)
+      too_short     ended before the behaviour's persistence time
+      weak          lasted long enough, but too unsteady or too low in confidence
+    -> <out>/candidates.csv (seat, event, start, end, frames, mean confidence, outcome, reason)."""
+    COLS = ["seat", "event", "t_start", "t_end", "frames", "mean_conf", "outcome", "reason"]
+
+    def __init__(self, path, cfg, gap_s=1.0, repeat_window_s=60.0):
+        self.path, self.cfg, self.gap_s, self.window_s = Path(path), cfg, gap_s, repeat_window_s
+        self.open, self.done, self.alerts = {}, [], []          # alerts: (key, t) of every PROCTA alert / extension
+
+    def step(self, t, raw, ctx, notes, alerted, held):
+        for key, c in raw.items():
+            k = (str(key[0]), key[1])
+            o = self.open.get(k)
+            if o is None:
+                o = self.open[k] = {"start": t, "last": t, "n": 0, "conf": 0.0, "n_ctx": 0, "alert": False,
+                                    "held": False, "reason": ""}
+            o["last"], o["n"], o["conf"] = t, o["n"] + 1, o["conf"] + float(c)
+            o["n_ctx"] += key in ctx
+        for k in alerted:
+            self.alerts.append((k, t))
+            if k in self.open:
+                self.open[k]["alert"] = True
+        for k in held:
+            if k in self.open:
+                self.open[k]["held"] = True
+        for who, kind, text in notes:
+            for k, o in self.open.items():
+                if not o["reason"] and str(who) in k[0].split("+") + [k[0]]:
+                    o["reason"] = text
+        for k in [k for k, o in self.open.items() if t - o["last"] > self.gap_s]:
+            self.done.append((k, self.open.pop(k)))
+
+    def rows(self):
+        out = []
+        for k, o in self.done + list(self.open.items()):
+            if o["alert"]:
+                res = "alert"
+            elif o["n_ctx"] == 0:
+                res = "context"
+            elif o["held"]:
+                later = any(ak == k and o["start"] <= at <= o["last"] + self.window_s for ak, at in self.alerts)
+                res = "alert" if later else "not_repeated"
+            elif o["last"] - o["start"] < self.cfg.persistence_for(k[1]):
+                res = "too_short"
+            else:
+                res = "weak"
+            out.append([k[0], k[1], f"{o['start']:.2f}", f"{o['last']:.2f}", o["n"], round(o["conf"] / o["n"], 3), res,
+                        o["reason"] if res == "context" else ""])
+        return sorted(out, key=lambda r: float(r[2]))
+
+    def close(self):
+        with open(self.path, "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(self.COLS)
+            w.writerows(self.rows())
+
+
+def repeat_events(looking_down_repeat=None):
+    """Events PROCTA alerts only when repeated (per student, within 60 s)."""
+    rep = LOOKING_DOWN_REPEAT if looking_down_repeat is None else looking_down_repeat
+    return REPEAT_EVENTS if rep else tuple(e for e in REPEAT_EVENTS if e != "looking_down")
 
 
 class PeekCounter:
@@ -100,8 +182,9 @@ class PeekCounter:
 class Rule:
     """One decision rule on the frame stream: policy (+ consolidation) (+ repeat gate) -> alerts file."""
 
-    def __init__(self, name, cfg, out, context, consolidate, repeat_gate=False, peeks=None):
+    def __init__(self, name, cfg, out, context, consolidate, repeat_gate=False, peeks=None, repeat_events=None):
         self.name, self.context = name, context
+        self.repeat_events = REPEAT_EVENTS if repeat_events is None else tuple(repeat_events)
         # PROCTA: a look counts from 0.7 s DETECTED (tuned on the v3 tuning exams: the detected head turn is ~0.3 s
         # shorter than the look itself - head movement + smoothing); Ahmad & Refik's rule stays as published (1 s)
         self.peeks = PeekCounter(peeks, peek_s=0.7 if peeks == "procta" else 1.0) if peeks else None
@@ -126,7 +209,7 @@ class Rule:
         if self.policy is None:
             return out
         for a in self.policy.step(t, signals, present):
-            if self.gate is not None and a.event_type in REPEAT_EVENTS:
+            if self.gate is not None and a.event_type in self.repeat_events:
                 released, _ = self.gate.flag(a, "hall")
                 batch = [replace(x, t_alert=t) for x, _ in released]      # released now, not at the 1st turn
             else:
@@ -148,14 +231,16 @@ class Rule:
 
 class Pipeline:
     def __init__(self, condition, out_dir, seed, results_dir, evidence=True, clips=True, cfg=None,
-                 camera="G1 head camera", resolution="960x540", peeks=False):
+                 camera="G1 head camera", resolution="960x540", peeks=False, signal_log=False, phone=True):
+        """signal_log (experiment v4): also write every frame's detections (signals.jsonl.gz, for the tuning replay)
+        and every candidate PROCTA saw with its decision (candidates.csv)."""
         assert condition in CONDITIONS
         self.cond, self.out, self.results = condition, Path(out_dir), Path(results_dir)
         self.cfg = cfg or (experiment_config() if condition == "P" else Config())
         self.out.mkdir(parents=True, exist_ok=True)
         if condition == "P":
             self.rules = [Rule("procta", self.cfg, self.out / "alerts_procta.csv", True, True, True,
-                               peeks="procta" if peeks else None),
+                               peeks="procta" if peeks else None, repeat_events=repeat_events()),
                           Rule("temporal", self.cfg, self.out / "alerts_temporal.csv", False, True),
                           Rule("frame", self.cfg, self.out / "alerts_frame.csv", False, False)]
             if peeks:                                          # v3: the published baseline on the same frames
@@ -167,6 +252,11 @@ class Pipeline:
             self.cue = None
         self.main = self.rules[0]
         self.policy = self.main.policy
+        self.cands = self.sig = None
+        self.released = {}                                   # key -> last time PROCTA really alerted on it
+        if signal_log and condition == "P":
+            self.cands = CandidateLog(self.out / "candidates.csv", self.cfg, self.cfg.gap_tolerance_s)
+            self.sig = gzip.open(self.out / "signals.jsonl.gz", "wt", encoding="utf-8")
         self.evidence = evidence
         (self.out / "evidence").mkdir(parents=True, exist_ok=True)
         self.clips = None
@@ -195,7 +285,7 @@ class Pipeline:
             grid = (H.ROWS, H.SEATS)
         except ImportError:
             grid = None
-        self.dash = DashboardHook(condition, grid=grid)
+        self.dash = DashboardHook(condition, grid=grid, token=None if phone else "")   # batch runs: never
 
     def rel(self, p):
         return Path(p).resolve().relative_to(self.results.resolve()).as_posix()
@@ -226,13 +316,21 @@ class Pipeline:
             self.dash.frame(t, annotated, {d["seat"]: _box(d) for d in perception.dets if d["label"] == "student"})
         if self.cue is not None:
             self.cue.step(t, perception.cues, perception.present)
-        new = []
+        new, seen = [], set()
+        if self.sig is not None:
+            self.sig.write(json.dumps({"t": round(t, 3),
+                                       "raw": [[str(k[0]), k[1], round(c, 3)] for k, c in perception.raw.items()],
+                                       "ctx": [[str(k[0]), k[1], round(c, 3)] for k, c in perception.ctx.items()],
+                                       "present": sorted(map(str, perception.present))}) + "\n")
         for rule in self.rules:
             if self.cond == "P":
                 signals = perception.ctx if rule.context else perception.raw
             else:
                 signals = perception.signals
             for a, is_new, ev in rule.step(t, signals, perception.present):
+                if rule is self.main:
+                    seen.add((str(a.track_id), a.event_type))
+                    self.released[(str(a.track_id), a.event_type)] = t
                 if not is_new:
                     if rule is self.main:
                         self.log.update_event(ev.log_id, ev.sightings, ev.t_last_seen)
@@ -248,6 +346,13 @@ class Pipeline:
                     self.w.writerow([str(a.track_id), a.event_type, f"{a.t_alert:.2f}", f"{a.t_start:.2f}",
                                      a.confidence, a.positive_ratio, f"{x:.3f}", f"{y:.3f}", f"{yaw:.3f}", point, state])
                 new.append(self._log_alert(t, a, ev, annotated, robot_pose, point, state))
+        if self.cands is not None:
+            for k, ep in getattr(self.policy, "eps", {}).items():   # confirmed episodes: an alert only if not held
+                k = (str(k[0]), k[1])
+                if ep.alerted and (k[1] not in self.main.repeat_events or t - self.released.get(k, -1e9) <= 60.0):
+                    seen.add(k)
+            held = {(str(a.track_id), a.event_type) for a, _, _ in (self.main.gate.held if self.main.gate else [])}
+            self.cands.step(t, perception.raw, perception.ctx, perception.notes, seen, held)
         for rule in self.rules:
             rule.csv.flush()
         if self.csv is not None:
@@ -302,6 +407,9 @@ class Pipeline:
             self.clips.stop_all(t)
             self.clips.join()
         self.dash.close()
+        if self.cands is not None:
+            self.cands.close()
+            self.sig.close()
         for rule in self.rules:
             rule.close()
         if self.csv is not None:

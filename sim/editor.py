@@ -33,6 +33,7 @@ import run as R  # noqa: E402
 import scenario_files as F  # noqa: E402
 
 DASH_PORT = 8765
+PHONE_PORT = 8000         # phone dashboard (python -m procta.dashboard): a new session + QR for every run
 
 # label in the menu -> (scenario kind, extra field)
 ACTIONS = {
@@ -66,10 +67,20 @@ ACTIONS = {
     "REALISTIC: looks around a lot  (allowed, restless)": ("nervous_looker", {}),
     "REALISTIC: borrows a pen from the left  (allowed)": ("borrow_pen", {"to": "left"}),
     "REALISTIC: borrows a pen from the right  (allowed)": ("borrow_pen", {"to": "right"}),
+    "EVERYDAY: readjusts the chair  (normal)": ("fidget_adjust_chair", {}),
+    "EVERYDAY: looks up, thinking (pen at the chin)  (normal)": ("fidget_think_up", {}),
+    "EVERYDAY: leans in to read the question  (normal)": ("fidget_read_close", {}),
+    "EVERYDAY: rubs the eyes  (normal)": ("fidget_rub_eyes", {}),
+    "EVERYDAY: drinks water  (normal)": ("fidget_drink", {}),
+    "EVERYDAY: turns the page  (normal)": ("fidget_turn_page", {}),
+    "EVERYDAY: leans back  (normal)": ("fidget_lean_back", {}),
+    "EVERYDAY: pauses, pen on the paper  (normal)": ("fidget_pen_pause", {}),
 }
 SHORT = {"phone": "PHONE", "phone_visible": "PHONE", "hands_lap": "LAP", "single_look": "look1", "head_turn": "LOOK", "pass_paper": "PASS", "calculator": "CALC", "calculator_lap": "CALC-LAP", "look_clock": "CLOCK",
          "glance": "glance", "hand_to_invigilator": "HAND-IN", "raise_hand": "HAND",
          **{f"fidget_{k}": k.split("_")[0] for k in ("stretch", "fix_clothes", "touch_face", "scratch_head", "head_on_hand", "posture_shift", "arrange_papers")}}
+SHORT.update({f"fidget_{k}": k.split("_")[0] for k in ("adjust_chair", "think_up", "read_close", "rub_eyes",
+                                                       "drink", "turn_page", "lean_back", "pen_pause")})
 SHORT.update({"phone_sneaky": "PHONE~", "cheat_sheet": "SHEET", "peek_neighbour": "PEEK", "nervous_looker": "restless",
               "borrow_pen": "pen"})
 CHEAT = {"phone", "phone_visible", "head_turn", "pass_paper", "phone_sneaky", "cheat_sheet", "peek_neighbour"}
@@ -91,6 +102,7 @@ class Editor(tk.Tk):
         self.title("PROCTA - exam scenario editor")
         self.geometry("1560x830")
         self.proc = None
+        self.phone_page_open = False
         self.out_dir = None
         self.selected = None
         self.events = []
@@ -410,9 +422,48 @@ class Editor(tk.Tk):
         env = dict(**__import__("os").environ)
         env["PATH"] = str(ROOT / ".venv" / "Scripts") + ";" + env["PATH"]
         dash = self.ensure_dashboard()
+        phone = self.new_phone_session(f"{p.stem} · {cond} · {__import__('time').strftime('%H:%M')}")
         self.proc = subprocess.Popen([str(R.WEBOTS), "--mode=realtime", str(R.WORLD)], env=env)
         self.status.configure(text=f"Webots starting: {p.name}, condition {cond}, {strategy}. "
-                                   f"Watch the 'G1: hud' and 'G1: map' windows. {dash}", foreground="#070")
+                                   f"Watch the 'G1: hud' and 'G1: map' windows. {dash}. {phone}", foreground="#070")
+
+    def new_phone_session(self, name):
+        """Every run gets its own phone-dashboard session: a new link and a new QR code (the QR page
+        http://localhost:8000/host switches to it by itself; the previous session's link stops working).
+        Starts the phone server (python -m procta.dashboard) if it is not running yet."""
+        import time
+        import urllib.error
+        import urllib.request
+        import webbrowser
+        req = urllib.request.Request(f"http://127.0.0.1:{PHONE_PORT}/host/new", method="POST",
+                                     data=json.dumps({"name": name}).encode(),
+                                     headers={"Content-Type": "application/json", "X-PROCTA": "1"})
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        try:
+            with opener.open(req, timeout=2) as r:
+                d = json.loads(r.read())
+            started = False
+        except urllib.error.HTTPError:                    # something else (an older dashboard) holds the port
+            return f"Phone: port {PHONE_PORT} is busy with an older dashboard - close it, then Run again"
+        except Exception:
+            flags = getattr(subprocess, "CREATE_NEW_CONSOLE", 0)
+            subprocess.Popen([sys.executable, "-m", "procta.dashboard", "--session", name, "--port", str(PHONE_PORT)],
+                             cwd=str(ROOT), creationflags=flags)
+            started, d = True, None
+            for _ in range(30):                           # up before Webots starts sending alerts
+                time.sleep(0.15)
+                try:
+                    with opener.open(f"http://127.0.0.1:{PHONE_PORT}/host/token", timeout=0.5) as r:
+                        d = json.loads(r.read())
+                    break
+                except Exception:
+                    pass
+        if started or not self.phone_page_open:
+            self.phone_page_open = True
+            self.after(800, lambda: webbrowser.open(f"http://localhost:{PHONE_PORT}/host"))
+        if not d:
+            return "Phone: dashboard did not start (see its window)"
+        return f"Phone: new session, scan the QR at http://localhost:{PHONE_PORT}/host"
 
     def ensure_dashboard(self):
         """The alert dashboard (scripts/dashboard.py, 127.0.0.1 only): started and opened in the browser

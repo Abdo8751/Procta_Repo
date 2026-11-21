@@ -1,0 +1,1098 @@
+seat,event,t_start,t_end,frames,mean_conf,outcome,reason
+R3S5,phone_in_hand,0.42,0.61,3,0.498,context,pencil case mistaken for a phone
+R4S4,phone_in_hand,0.42,1.57,3,0.477,too_short,
+R4S3,phone_in_hand,0.61,0.61,1,0.443,context,calculator mistaken for a phone
+R4S6,looking_down,0.61,0.61,1,0.335,too_short,
+R3S3,phone_in_hand,0.74,0.74,1,0.432,context,pencil case mistaken for a phone
+R4S3,looking_down,0.74,0.74,1,0.38,too_short,
+R2S4,phone_in_hand,1.06,1.06,1,0.693,context,calculator mistaken for a phone
+R1S4,phone_in_hand,1.44,2.72,6,0.573,too_short,
+R5S4,looking_down,1.50,1.50,1,0.547,too_short,
+R1S5,phone_in_hand,1.70,5.54,13,0.573,context,pencil case mistaken for a phone
+R4S5,phone_in_hand,1.82,1.82,1,0.378,context,pencil case mistaken for a phone
+R1S5,looking_down,2.08,2.46,2,0.437,too_short,
+R4S6,phone_in_hand,2.21,2.21,1,0.328,context,calculator mistaken for a phone
+R1S6,phone_in_hand,2.27,2.27,1,0.393,context,calculator mistaken for a phone
+R4S5,looking_down,2.27,2.40,2,0.409,too_short,
+R2S4,phone_in_hand,2.40,2.78,3,0.579,context,calculator mistaken for a phone
+R4S6,looking_down,2.46,2.46,1,0.575,too_short,
+R2S5,phone_in_hand,2.59,3.10,2,0.577,context,pencil case mistaken for a phone
+R1S4,head_turned,2.78,2.78,1,0.515,too_short,
+R5S6,looking_down,3.10,3.10,1,0.235,too_short,
+R1S4,phone_in_hand,4.13,4.13,1,0.38,too_short,
+R5S6,looking_down,4.26,4.90,3,0.548,too_short,
+R2S4,phone_in_hand,4.38,4.38,1,0.564,context,calculator mistaken for a phone
+R1S6,head_turned,4.70,5.22,5,0.361,too_short,
+R4S5,looking_down,4.77,5.02,2,0.305,too_short,
+R1S6,phone_in_hand,4.96,5.22,2,0.332,too_short,
+R5S5,phone_in_hand,5.09,5.09,1,0.47,context,pencil case mistaken for a phone
+R4S4,phone_in_hand,5.28,5.47,2,0.453,context,calculator mistaken for a phone
+R4S5,phone_in_hand,5.34,5.34,1,0.478,context,ruler mistaken for a phone
+R1S4,phone_in_hand,5.47,5.47,1,0.693,context,calculator mistaken for a phone
+R4S4,looking_down,5.60,5.60,1,0.376,too_short,
+R4S6,phone_in_hand,5.79,5.79,1,0.465,context,calculator mistaken for a phone
+R2S4,phone_in_hand,5.79,6.43,3,0.528,context,calculator mistaken for a phone
+R2S5,looking_down,6.18,6.18,1,0.33,too_short,
+R4S5,head_turned,6.18,6.18,1,0.298,too_short,
+R4S3,phone_in_hand,6.18,6.82,2,0.478,context,ruler mistaken for a phone
+R3S5,phone_in_hand,6.43,6.43,1,0.437,context,bottle mistaken for a phone
+R5S3,phone_in_hand,6.50,7.90,5,0.271,too_short,
+R3S4,phone_in_hand,6.69,6.69,1,0.521,context,pencil case mistaken for a phone
+R5S4,phone_in_hand,6.82,6.82,1,0.481,context,calculator mistaken for a phone
+R2S3,phone_in_hand,7.07,7.07,1,0.582,context,pencil case mistaken for a phone
+R4S5,looking_down,7.14,7.14,1,0.489,too_short,
+R5S1,phone_in_hand,7.14,7.14,1,0.384,too_short,
+R5S3,head_turned,7.14,7.78,2,0.237,too_short,
+R2S3,looking_down,7.33,7.33,1,0.36,too_short,
+R4S4,phone_in_hand,7.46,8.03,3,0.507,context,pencil case mistaken for a phone
+R3S1,looking_down,7.52,8.22,6,0.48,too_short,
+R2S2,phone_in_hand,7.52,12.13,12,0.555,context,calculator mistaken for a phone
+R5S1,looking_down,7.71,9.06,4,0.348,too_short,
+R2S1,looking_down,7.97,7.97,1,0.289,too_short,
+R3S4,phone_in_hand,7.97,7.97,1,0.566,context,pencil case mistaken for a phone
+R3S3,phone_in_hand,7.97,9.50,4,0.535,context,pencil case mistaken for a phone
+R5S2,looking_down,8.16,8.16,1,0.467,too_short,
+R1S3,phone_in_hand,8.48,18.98,26,0.591,context,bottle mistaken for a phone
+R1S2,phone_in_hand,8.61,8.67,2,0.601,too_short,
+R3S2,head_turned,8.80,9.31,9,0.566,too_short,
+R2S3,phone_in_hand,9.06,9.06,1,0.411,too_short,
+R4S3,head_turned,9.12,9.63,3,0.317,too_short,
+R2S1,phone_in_hand,9.25,9.25,1,0.479,context,calculator mistaken for a phone
+R4S3,phone_in_hand,9.57,10.21,6,0.339,too_short,
+R4S1,head_turned,10.34,10.34,1,0.404,too_short,
+R5S1,looking_down,10.34,12.26,4,0.364,too_short,
+R2S3,phone_in_hand,10.59,12.96,9,0.417,weak,
+R4S2,head_turned,10.72,11.36,9,0.696,too_short,
+R4S1,looking_down,11.17,11.17,1,0.416,too_short,
+R4S3,phone_in_hand,11.49,13.79,8,0.402,weak,
+R4S2,phone_in_hand,11.81,11.81,1,0.441,context,pencil case mistaken for a phone
+R3S3,phone_in_hand,11.94,11.94,1,0.629,context,bottle mistaken for a phone
+R4S3,head_turned,11.94,11.94,1,0.242,too_short,
+R1S2,head_turned,12.13,12.19,2,0.506,too_short,
+R4S1,head_turned,12.38,12.38,1,0.158,too_short,
+R4S3,head_turned,13.02,13.73,2,0.348,too_short,
+R2S3,head_turned,13.09,13.09,1,0.312,too_short,
+R3S1,looking_down,13.22,14.18,2,0.492,too_short,
+R4S2,phone_in_hand,13.34,14.18,2,0.467,context,pencil case mistaken for a phone
+R2S2,phone_in_hand,13.41,14.56,3,0.539,too_short,
+R2S1,phone_in_hand,13.47,13.47,1,0.577,context,calculator mistaken for a phone
+R5S3,looking_down,13.79,13.79,1,0.354,too_short,
+R5S2,phone_in_hand,13.79,16.54,4,0.462,context,pencil case mistaken for a phone
+R2S3,phone_in_hand,14.05,17.63,9,0.523,weak,
+R2S3,head_turned,14.18,15.58,6,0.451,too_short,
+R3S4,phone_in_hand,14.24,15.58,6,0.446,too_short,
+R3S2,head_turned,14.30,15.01,12,0.731,too_short,
+R4S5,looking_down,14.43,14.43,1,0.714,too_short,
+R2S2,head_turned,14.62,14.62,1,0.416,too_short,
+R4S4,phone_in_hand,14.62,16.03,4,0.49,context,pencil case mistaken for a phone
+R3S3,phone_in_hand,14.82,15.52,12,0.333,too_short,
+R5S4,looking_down,14.82,21.15,27,0.426,weak,
+R5S5,phone_in_hand,14.94,14.94,1,0.463,context,pencil case mistaken for a phone
+R3S4,head_turned,14.94,15.14,2,0.298,too_short,
+R5S2,looking_down,15.07,15.97,2,0.319,too_short,
+R2S4,phone_in_hand,15.20,15.97,5,0.597,context,eraser mistaken for a phone
+R3S2,phone_in_hand,15.52,15.52,1,0.44,context,pencil case mistaken for a phone
+R4S1,phone_in_hand,15.52,15.52,1,0.377,context,pencil case mistaken for a phone
+R5S3,looking_down,15.71,15.71,1,0.478,too_short,
+R2S2,phone_in_hand,15.84,16.16,3,0.37,too_short,
+R4S4,looking_down,15.97,15.97,1,0.336,too_short,
+R2S2,head_turned,16.22,16.22,1,0.265,too_short,
+R2S2,looking_down,16.29,16.42,2,0.646,too_short,
+R5S1,looking_down,16.42,16.42,1,0.273,too_short,
+R4S3,phone_in_hand,16.48,16.48,1,0.594,context,calculator mistaken for a phone
+R5S1,phone_in_hand,16.54,16.74,2,0.417,context,calculator mistaken for a phone
+R4S1,looking_down,16.61,17.57,4,0.374,too_short,
+R3S1,phone_in_hand,16.67,16.74,2,0.419,too_short,
+R5S3,head_turned,16.67,17.06,7,0.458,too_short,
+R4S1,phone_in_hand,16.80,16.80,1,0.523,context,pencil case mistaken for a phone
+R3S4,looking_down,16.86,16.86,1,0.532,too_short,
+R4S5,head_turned,16.93,16.99,2,0.452,too_short,
+R4S5,phone_in_hand,16.99,17.70,3,0.23,too_short,
+R2S4,phone_in_hand,17.06,21.66,18,0.608,context,calculator mistaken for a phone
+R4S4,phone_in_hand,17.18,18.02,3,0.509,context,calculator mistaken for a phone
+R3S3,phone_in_hand,17.44,17.44,1,0.572,context,pencil case mistaken for a phone
+R5S1,looking_down,17.63,17.76,2,0.329,too_short,
+R4S4,looking_down,17.76,18.46,2,0.401,too_short,
+R3S2,head_turned,17.82,18.34,9,0.559,too_short,
+R5S2,head_turned,18.08,18.08,1,0.517,too_short,
+R4S2,phone_in_hand,18.14,18.14,1,0.521,context,pencil case mistaken for a phone
+R4S3,looking_down,18.27,19.23,2,0.421,too_short,
+R5S3,phone_in_hand,18.40,18.40,1,0.462,context,pencil case mistaken for a phone
+R5S3,looking_down,18.40,18.91,2,0.349,too_short,
+R5S5,looking_down,18.53,19.10,3,0.372,too_short,
+R3S4,phone_in_hand,18.72,19.55,2,0.506,context,pencil case mistaken for a phone
+R4S1,looking_down,19.10,19.10,1,0.376,too_short,
+R2S3,phone_in_hand,19.10,19.74,3,0.607,context,pencil case mistaken for a phone
+R3S2,looking_down,19.17,19.17,1,0.466,too_short,
+R4S6,phone_in_hand,19.23,19.23,1,0.392,too_short,
+R4S2,phone_in_hand,19.30,19.62,4,0.337,too_short,
+R5S4,phone_in_hand,19.42,19.87,2,0.593,context,calculator mistaken for a phone
+R2S5,phone_in_hand,19.49,19.49,1,0.527,context,pencil case mistaken for a phone
+R4S5,phone_in_hand,19.49,19.55,2,0.352,too_short,
+R4S3,phone_in_hand,19.55,19.55,1,0.522,context,calculator mistaken for a phone
+R5S6,head_turned,19.55,19.55,1,0.181,too_short,
+R5S5,phone_in_hand,20.00,20.00,1,0.346,context,pencil case mistaken for a phone
+R5S6,phone_in_hand,20.06,20.06,1,0.135,too_short,
+R4S4,phone_in_hand,20.19,20.51,2,0.475,context,calculator mistaken for a phone
+R1S4,phone_in_hand,20.26,22.94,7,0.606,context,calculator mistaken for a phone
+R5S3,phone_in_hand,20.64,20.64,1,0.489,context,calculator mistaken for a phone
+R5S6,looking_down,20.64,20.64,1,0.307,too_short,
+R3S4,phone_in_hand,21.09,21.09,1,0.566,context,pencil case mistaken for a phone
+R2S3,phone_in_hand,21.15,22.05,3,0.594,context,ruler mistaken for a phone
+R3S3,phone_in_hand,21.28,21.28,1,0.464,context,pencil case mistaken for a phone
+R4S5,head_turned,21.34,21.34,1,0.251,too_short,
+R4S5,phone_in_hand,21.34,23.20,7,0.315,weak,
+R2S4,looking_down,21.41,22.30,2,0.452,too_short,
+R5S2,phone_in_hand,21.66,21.66,1,0.343,context,pencil case mistaken for a phone
+R4S4,looking_down,21.86,21.86,1,0.406,too_short,
+R4S6,phone_in_hand,21.86,22.56,2,0.486,context,calculator mistaken for a phone
+R4S3,phone_in_hand,22.05,22.05,1,0.398,context,calculator mistaken for a phone
+R3S5,phone_in_hand,22.30,22.30,1,0.493,context,pencil case mistaken for a phone
+R3S5,looking_down,22.30,22.30,1,0.528,too_short,
+R4S3,looking_down,22.37,22.37,1,0.466,too_short,
+R4S5,head_turned,22.50,22.50,1,0.414,too_short,
+R5S3,phone_in_hand,22.69,22.69,1,0.455,context,calculator mistaken for a phone
+R4S2,phone_in_hand,23.01,23.01,1,0.423,context,pencil case mistaken for a phone
+R5S4,looking_down,23.07,23.52,5,0.335,too_short,
+R4S3,phone_in_hand,23.14,23.14,1,0.483,context,calculator mistaken for a phone
+R5S3,looking_down,23.33,23.33,1,0.364,too_short,
+R3S5,phone_in_hand,23.46,23.46,1,0.557,context,pencil case mistaken for a phone
+R2S4,phone_in_hand,23.46,25.82,8,0.581,context,eraser mistaken for a phone
+R4S3,looking_down,23.65,24.35,2,0.43,too_short,
+R4S2,looking_down,23.78,23.78,1,0.318,too_short,
+R2S5,phone_in_hand,23.78,23.90,2,0.524,context,pencil case mistaken for a phone
+R3S3,phone_in_hand,23.84,23.84,1,0.461,context,pencil case mistaken for a phone
+R4S6,looking_down,23.90,23.90,1,0.472,too_short,
+R5S5,looking_down,24.03,24.22,2,0.382,too_short,
+R4S4,phone_in_hand,24.03,24.61,4,0.465,too_short,
+R4S4,head_turned,24.16,24.29,2,0.295,too_short,
+R3S3,head_turned,24.54,24.61,2,0.619,too_short,
+R3S2,phone_in_hand,24.74,25.70,3,0.52,context,pencil case mistaken for a phone
+R5S1,looking_down,24.80,24.80,1,0.239,too_short,
+R3S2,head_turned,24.80,25.25,8,0.528,too_short,
+R2S3,phone_in_hand,24.80,25.44,2,0.57,context,ruler mistaken for a phone
+R3S4,phone_in_hand,24.93,24.93,1,0.487,context,pencil case mistaken for a phone
+R1S3,phone_in_hand,25.06,25.06,1,0.633,context,pencil case mistaken for a phone
+R4S3,phone_in_hand,25.18,25.38,2,0.421,context,calculator mistaken for a phone
+R2S2,phone_in_hand,25.31,26.46,4,0.587,context,calculator mistaken for a phone
+R3S3,head_turned,26.08,30.11,64,0.8,not_repeated,
+R1S3,phone_in_hand,26.21,29.73,13,0.602,context,calculator mistaken for a phone
+R3S4,phone_in_hand,26.59,29.54,7,0.537,context,pencil case mistaken for a phone
+R5S3,looking_down,26.66,28.19,3,0.337,too_short,
+R1S3,looking_down,26.85,26.85,1,0.575,too_short,
+R5S1,looking_down,26.85,26.85,1,0.292,too_short,
+R4S2,phone_in_hand,26.85,26.98,2,0.463,context,pencil case mistaken for a phone
+R2S3,phone_in_hand,26.91,26.91,1,0.578,context,ruler mistaken for a phone
+R5S2,phone_in_hand,26.91,26.91,1,0.484,context,pencil case mistaken for a phone
+R3S2,phone_in_hand,27.04,27.94,3,0.594,context,pencil case mistaken for a phone
+R4S2,looking_down,27.10,27.23,2,0.481,too_short,
+R5S2,looking_down,27.23,27.23,1,0.377,too_short,
+R3S3,phone_in_hand,27.42,27.94,2,0.647,context,pencil case mistaken for a phone
+R2S4,phone_in_hand,27.49,27.49,1,0.608,context,eraser mistaken for a phone
+R3S4,looking_down,27.81,27.81,1,0.642,too_short,
+R5S2,head_turned,27.87,27.87,1,0.454,too_short,
+R4S4,phone_in_hand,27.87,28.26,2,0.518,context,calculator mistaken for a phone
+R4S3,phone_in_hand,28.00,28.00,1,0.561,context,calculator mistaken for a phone
+R2S2,phone_in_hand,28.00,32.22,10,0.589,weak,
+R4S4,looking_down,28.13,28.13,1,0.353,too_short,
+R2S3,phone_in_hand,28.32,29.22,5,0.591,context,pencil case mistaken for a phone
+R4S2,looking_down,28.51,28.51,1,0.327,too_short,
+R3S2,head_turned,28.83,29.34,5,0.552,too_short,
+R2S4,phone_in_hand,28.90,30.50,5,0.583,context,pencil case mistaken for a phone
+R3S2,phone_in_hand,29.02,29.86,2,0.554,context,pencil case mistaken for a phone
+R4S2,phone_in_hand,29.09,29.09,1,0.459,context,pencil case mistaken for a phone
+R4S1,looking_down,29.15,29.15,1,0.293,too_short,
+R3S4,looking_down,29.34,29.34,1,0.248,too_short,
+R3S3,phone_in_hand,29.54,29.54,1,0.484,context,bottle mistaken for a phone
+R2S2,looking_down,29.86,30.11,2,0.476,too_short,
+R5S2,looking_down,29.86,30.75,2,0.455,too_short,
+R5S1,head_turned,30.18,30.24,2,0.227,too_short,
+R5S1,looking_down,30.24,31.33,6,0.393,too_short,
+R3S4,phone_in_hand,30.94,30.94,1,0.552,context,pencil case mistaken for a phone
+R4S5,looking_down,31.07,31.07,1,0.344,too_short,
+R5S1,head_turned,31.52,31.52,1,0.156,too_short,
+R3S1,phone_in_hand,31.58,31.58,1,0.561,context,eraser mistaken for a phone
+R4S4,phone_in_hand,31.58,31.58,1,0.549,context,bottle mistaken for a phone
+R4S1,looking_down,31.65,31.65,1,0.306,too_short,
+R2S1,looking_down,31.65,33.06,4,0.479,too_short,
+R4S3,phone_in_hand,31.97,33.89,4,0.443,context,ruler mistaken for a phone
+R3S2,phone_in_hand,32.29,32.80,2,0.464,context,pencil case mistaken for a phone
+R2S3,phone_in_hand,32.35,32.35,1,0.617,context,pencil case mistaken for a phone
+R1S3,phone_in_hand,32.61,35.36,10,0.506,weak,
+R5S2,looking_down,32.80,32.80,1,0.481,too_short,
+R1S3,head_turned,32.80,34.02,4,0.37,too_short,
+R3S2,head_turned,32.86,34.02,14,0.739,too_short,
+R3S3,phone_in_hand,32.99,32.99,1,0.486,context,pencil case mistaken for a phone
+R2S1,phone_in_hand,33.18,34.02,2,0.522,context,calculator mistaken for a phone
+R2S2,phone_in_hand,33.31,35.81,11,0.544,context,pencil case mistaken for a phone
+R5S3,looking_down,33.44,33.44,1,0.391,too_short,
+R2S3,phone_in_hand,33.44,35.49,6,0.598,context,ruler mistaken for a phone
+R3S2,looking_down,34.02,34.02,1,0.374,too_short,
+R1S2,phone_in_hand,34.46,36.32,5,0.389,weak,
+R5S1,looking_down,34.59,36.19,4,0.263,too_short,
+R3S3,phone_in_hand,34.72,34.72,1,0.603,context,pencil case mistaken for a phone
+R3S2,phone_in_hand,34.91,34.91,1,0.493,context,pencil case mistaken for a phone
+R5S2,looking_down,34.91,34.91,1,0.387,too_short,
+R1S2,head_turned,34.91,34.91,1,0.308,too_short,
+R5S3,looking_down,35.17,35.17,1,0.251,too_short,
+R4S3,phone_in_hand,35.42,35.42,1,0.428,context,calculator mistaken for a phone
+R3S1,looking_down,35.55,35.94,2,0.424,too_short,
+R2S1,looking_down,35.68,36.26,4,0.481,too_short,
+R4S3,looking_down,36.26,36.26,1,0.45,too_short,
+R1S2,head_turned,36.32,36.32,1,0.537,too_short,
+R2S4,phone_in_hand,36.38,36.70,3,0.617,too_short,
+R4S4,phone_in_hand,36.38,37.79,4,0.495,too_short,
+R3S4,phone_in_hand,36.70,36.70,1,0.575,context,ruler mistaken for a phone
+R5S4,looking_down,36.70,37.09,2,0.364,too_short,
+R3S2,head_turned,36.96,38.18,20,0.564,alert,
+R5S3,phone_in_hand,37.15,37.15,1,0.438,context,calculator mistaken for a phone
+R5S3,looking_down,37.15,37.15,1,0.353,too_short,
+R4S3,phone_in_hand,37.34,38.11,2,0.465,context,calculator mistaken for a phone
+R3S1,looking_down,37.47,38.05,5,0.424,too_short,
+R4S1,looking_down,37.60,37.60,1,0.429,too_short,
+R5S2,looking_down,37.73,38.88,3,0.342,too_short,
+R2S4,phone_in_hand,37.79,42.02,13,0.59,context,calculator mistaken for a phone
+R3S4,looking_down,37.98,38.82,2,0.461,too_short,
+R4S2,phone_in_hand,38.05,38.05,1,0.31,too_short,
+R3S4,phone_in_hand,38.11,38.11,1,0.481,context,pencil case mistaken for a phone
+R1S1,head_turned,38.18,38.18,1,0.476,too_short,
+R1S2,phone_in_hand,38.18,40.03,9,0.336,weak,
+R2S3,phone_in_hand,38.37,38.37,1,0.54,context,pencil case mistaken for a phone
+R4S3,looking_down,38.37,38.37,1,0.316,too_short,
+R1S4,phone_in_hand,38.43,39.33,2,0.56,context,calculator mistaken for a phone
+R2S1,phone_in_hand,38.50,38.50,1,0.486,context,calculator mistaken for a phone
+R5S3,phone_in_hand,38.75,40.61,5,0.435,context,calculator mistaken for a phone
+R1S3,phone_in_hand,38.75,42.02,12,0.612,context,calculator mistaken for a phone
+R2S2,phone_in_hand,38.94,40.74,4,0.554,context,calculator mistaken for a phone
+R3S3,phone_in_hand,39.01,39.01,1,0.489,context,pencil case mistaken for a phone
+R2S2,looking_down,39.33,39.52,2,0.428,too_short,
+R3S1,looking_down,39.52,39.52,1,0.39,too_short,
+R5S3,looking_down,39.84,39.84,1,0.364,too_short,
+R5S1,looking_down,39.97,39.97,1,0.316,too_short,
+R3S2,phone_in_hand,40.03,40.03,1,0.51,context,pencil case mistaken for a phone
+R3S4,phone_in_hand,40.03,42.27,4,0.483,context,ruler mistaken for a phone
+R4S1,head_turned,40.10,40.10,1,0.602,too_short,
+R3S4,looking_down,40.42,40.42,1,0.474,too_short,
+R1S4,phone_in_hand,40.54,45.54,19,0.594,context,calculator mistaken for a phone
+R5S2,looking_down,40.99,40.99,1,0.32,too_short,
+R2S2,looking_down,41.25,41.25,1,0.304,too_short,
+R4S1,phone_in_hand,41.31,41.31,1,0.394,context,pencil case mistaken for a phone
+R4S1,looking_down,41.31,41.31,1,0.468,too_short,
+R2S1,phone_in_hand,41.44,41.44,1,0.434,context,calculator mistaken for a phone
+R2S1,head_turned,41.82,44.26,10,0.284,too_short,
+R1S1,head_turned,41.95,41.95,1,0.414,too_short,
+R3S1,looking_down,42.21,42.21,1,0.378,too_short,
+R2S3,phone_in_hand,42.34,42.34,1,0.63,context,pencil case mistaken for a phone
+R2S2,phone_in_hand,42.34,42.53,3,0.529,context,calculator mistaken for a phone
+R3S2,phone_in_hand,42.53,42.53,1,0.54,context,pencil case mistaken for a phone
+R3S3,phone_in_hand,42.53,42.98,3,0.54,context,pencil case mistaken for a phone
+R1S2,phone_in_hand,42.53,43.49,5,0.518,context,calculator mistaken for a phone
+R5S3,phone_in_hand,42.78,42.78,1,0.43,context,pencil case mistaken for a phone
+R4S2,looking_down,42.98,43.04,2,0.364,too_short,
+R2S2,phone_in_hand,43.62,44.00,2,0.468,context,calculator mistaken for a phone
+R5S2,looking_down,43.74,43.74,1,0.24,too_short,
+R3S2,head_turned,43.74,43.81,2,0.534,too_short,
+R1S3,phone_in_hand,43.74,45.47,7,0.587,context,pencil case mistaken for a phone
+R2S3,phone_in_hand,43.87,44.58,2,0.512,context,pencil case mistaken for a phone
+R1S1,phone_in_hand,44.00,44.00,1,0.583,context,ruler mistaken for a phone
+R4S3,phone_in_hand,44.13,44.13,1,0.398,context,calculator mistaken for a phone
+R3S2,phone_in_hand,44.19,44.19,1,0.514,context,pencil case mistaken for a phone
+R1S2,looking_down,44.70,45.02,2,0.388,too_short,
+R4S2,phone_in_hand,44.96,45.15,3,0.45,context,pencil case mistaken for a phone
+R3S2,head_turned,45.02,45.09,2,0.456,too_short,
+R2S1,looking_down,45.28,45.28,1,0.453,too_short,
+R5S1,phone_in_hand,45.47,45.92,2,0.433,too_short,
+R3S2,phone_in_hand,45.47,46.30,3,0.443,context,pencil case mistaken for a phone
+R4S3,phone_in_hand,45.60,45.60,1,0.439,context,calculator mistaken for a phone
+R3S3,phone_in_hand,45.73,46.11,2,0.569,context,pencil case mistaken for a phone
+R2S2,phone_in_hand,45.73,47.90,4,0.511,weak,
+R3S1,looking_down,45.86,45.86,1,0.454,too_short,
+R1S2,phone_in_hand,45.92,45.92,1,0.482,context,calculator mistaken for a phone
+R5S1,looking_down,46.11,46.11,1,0.444,too_short,
+R2S1,phone_in_hand,46.37,46.94,4,0.477,context,calculator mistaken for a phone
+R4S2,phone_in_hand,46.62,46.69,2,0.497,context,pencil case mistaken for a phone
+R1S3,phone_in_hand,46.69,47.07,2,0.574,context,pencil case mistaken for a phone
+R3S2,looking_down,47.01,47.01,1,0.5,too_short,
+R1S2,phone_in_hand,47.14,47.14,1,0.596,context,calculator mistaken for a phone
+R1S2,looking_down,47.20,50.08,10,0.505,weak,
+R1S4,phone_in_hand,47.39,47.58,2,0.612,context,calculator mistaken for a phone
+R2S3,phone_in_hand,47.39,48.35,6,0.544,context,pencil case mistaken for a phone
+R3S3,phone_in_hand,47.46,47.71,3,0.523,context,pencil case mistaken for a phone
+R4S3,phone_in_hand,47.46,48.35,2,0.447,context,calculator mistaken for a phone
+R3S1,looking_down,47.90,50.14,6,0.392,weak,
+R2S4,phone_in_hand,47.97,49.44,4,0.581,context,pencil case mistaken for a phone
+R1S2,phone_in_hand,48.61,49.18,2,0.517,context,calculator mistaken for a phone
+R1S4,phone_in_hand,48.74,48.74,1,0.668,context,calculator mistaken for a phone
+R3S2,phone_in_hand,48.80,48.80,1,0.533,context,pencil case mistaken for a phone
+R4S1,looking_down,48.86,48.86,1,0.48,too_short,
+R3S3,phone_in_hand,48.93,48.93,1,0.564,context,eraser mistaken for a phone
+R3S2,looking_down,49.50,49.50,1,0.416,too_short,
+R1S3,phone_in_hand,49.82,51.81,4,0.605,context,pencil case mistaken for a phone
+R2S3,phone_in_hand,49.89,51.81,5,0.566,context,ruler mistaken for a phone
+R2S3+R2S4,material_exchange,49.89,53.73,52,0.82,alert,
+R2S3,head_turned,49.89,54.82,76,0.654,not_repeated,
+R5S2,looking_down,50.08,50.08,1,0.288,too_short,
+R4S3,phone_in_hand,50.08,50.21,3,0.5,context,calculator mistaken for a phone
+R4S1,looking_down,50.21,50.21,1,0.273,too_short,
+R3S3,phone_in_hand,50.27,50.27,1,0.458,context,bottle mistaken for a phone
+R4S3,looking_down,50.27,50.27,1,0.555,too_short,
+R1S2,phone_in_hand,50.27,51.55,6,0.511,context,calculator mistaken for a phone
+R5S1,looking_down,50.34,50.34,1,0.229,too_short,
+R2S2,phone_in_hand,50.34,50.72,3,0.563,context,calculator mistaken for a phone
+R1S4,phone_in_hand,50.53,50.98,2,0.616,context,calculator mistaken for a phone
+R5S3,phone_in_hand,50.72,50.72,1,0.414,too_short,
+R1S1,looking_down,50.78,50.78,1,0.594,too_short,
+R2S1,looking_down,51.10,51.36,3,0.412,too_short,
+R1S1,head_turned,51.17,52.38,5,0.323,too_short,
+R2S1,head_turned,51.23,51.23,1,0.381,too_short,
+R4S2,phone_in_hand,51.23,51.23,1,0.46,context,pencil case mistaken for a phone
+R5S1,phone_in_hand,51.30,51.30,1,0.432,context,calculator mistaken for a phone
+R2S1,phone_in_hand,51.74,51.74,1,0.51,context,calculator mistaken for a phone
+R4S1,looking_down,51.81,52.45,2,0.371,too_short,
+R4S1,phone_in_hand,51.87,51.87,1,0.428,context,pencil case mistaken for a phone
+R1S1,looking_down,51.94,54.05,8,0.559,weak,
+R1S1,phone_in_hand,52.00,52.70,4,0.33,too_short,
+R4S3,phone_in_hand,52.19,52.26,2,0.52,context,calculator mistaken for a phone
+R1S2,looking_down,52.32,52.32,1,0.463,too_short,
+R5S1,looking_down,52.38,52.38,1,0.335,too_short,
+R1S4,phone_in_hand,52.38,53.92,6,0.625,context,calculator mistaken for a phone
+R2S2,phone_in_hand,52.45,52.45,1,0.621,context,pencil case mistaken for a phone
+R4S2,looking_down,52.45,52.45,1,0.307,too_short,
+R5S2,looking_down,52.83,53.92,4,0.339,too_short,
+R2S3,phone_in_hand,52.90,52.90,1,0.465,context,pencil case mistaken for a phone
+R1S4,head_turned,52.96,53.98,17,0.753,too_short,
+R1S3,head_turned,53.02,56.16,48,0.679,not_repeated,
+R3S3,phone_in_hand,53.22,53.47,2,0.489,context,bottle mistaken for a phone
+R1S3,phone_in_hand,53.22,55.26,6,0.575,context,pencil case mistaken for a phone
+R4S1,head_turned,53.34,53.34,1,0.411,too_short,
+R4S2,phone_in_hand,53.41,53.98,2,0.474,context,pencil case mistaken for a phone
+R2S1,phone_in_hand,53.60,53.60,1,0.428,context,calculator mistaken for a phone
+R4S3,phone_in_hand,53.86,53.86,1,0.476,context,calculator mistaken for a phone
+R4S1,looking_down,53.98,54.18,2,0.378,too_short,
+R2S2,phone_in_hand,53.98,60.06,25,0.583,context,pencil case mistaken for a phone
+R2S2,looking_down,54.05,54.05,1,0.614,too_short,
+R2S1,looking_down,54.18,54.18,1,0.212,too_short,
+R2S3,phone_in_hand,54.24,54.24,1,0.417,context,pencil case mistaken for a phone
+R1S1,phone_in_hand,54.30,54.30,1,0.51,context,bottle mistaken for a phone
+R5S2,head_turned,54.30,54.30,1,0.281,too_short,
+R1S2,phone_in_hand,54.50,59.04,17,0.577,context,calculator mistaken for a phone
+R2S1,phone_in_hand,54.94,56.61,4,0.529,context,calculator mistaken for a phone
+R5S2,phone_in_hand,55.07,55.14,2,0.409,too_short,
+R5S3,phone_in_hand,55.14,55.14,1,0.548,context,calculator mistaken for a phone
+R3S3,phone_in_hand,55.39,55.39,1,0.647,context,bottle mistaken for a phone
+R1S1,looking_down,55.90,56.42,4,0.514,too_short,
+R2S3,phone_in_hand,56.03,56.48,2,0.615,context,pencil case mistaken for a phone
+R4S2,phone_in_hand,56.10,57.06,2,0.551,context,pencil case mistaken for a phone
+R2S1,looking_down,56.16,56.16,1,0.457,too_short,
+R3S3,phone_in_hand,56.74,56.86,2,0.583,context,bottle mistaken for a phone
+R4S1,looking_down,56.86,56.86,1,0.274,too_short,
+R5S2,phone_in_hand,57.06,57.44,4,0.209,too_short,
+R1S3,phone_in_hand,57.44,57.44,1,0.568,context,bottle mistaken for a phone
+R4S3,phone_in_hand,57.50,58.21,2,0.598,context,calculator mistaken for a phone
+R2S1,phone_in_hand,57.76,60.26,6,0.553,context,calculator mistaken for a phone
+R3S2,phone_in_hand,57.95,58.14,2,0.493,context,pencil case mistaken for a phone
+R2S3,phone_in_hand,58.21,58.34,2,0.535,context,pencil case mistaken for a phone
+R2S2,head_turned,58.59,59.42,14,0.584,too_short,
+R3S3,phone_in_hand,58.85,58.85,1,0.435,context,pencil case mistaken for a phone
+R5S2,looking_down,58.98,58.98,1,0.394,too_short,
+R2S1,looking_down,59.17,59.17,1,0.502,too_short,
+R3S1,phone_in_hand,59.36,59.36,1,0.552,context,eraser mistaken for a phone
+R3S2,phone_in_hand,59.42,59.42,1,0.457,context,pencil case mistaken for a phone
+R2S3,phone_in_hand,59.55,59.81,2,0.61,context,pencil case mistaken for a phone
+R3S2,head_turned,59.81,60.83,12,0.63,too_short,
+R5S3,phone_in_hand,60.06,60.06,1,0.294,context,calculator mistaken for a phone
+R4S1,phone_in_hand,60.13,60.13,1,0.555,context,pencil case mistaken for a phone
+R1S2,head_turned,60.32,60.64,4,0.403,too_short,
+R3S3,phone_in_hand,60.45,60.45,1,0.622,context,pencil case mistaken for a phone
+R3S1,phone_in_hand,60.64,60.64,1,0.636,context,eraser mistaken for a phone
+R1S2,phone_in_hand,60.70,60.70,1,0.382,too_short,
+R4S3,phone_in_hand,60.96,60.96,1,0.617,context,calculator mistaken for a phone
+R2S2,phone_in_hand,61.15,62.11,4,0.558,too_short,
+R3S2,phone_in_hand,62.30,62.30,1,0.566,context,pencil case mistaken for a phone
+R2S1,phone_in_hand,63.07,64.67,3,0.588,context,calculator mistaken for a phone
+R2S2,phone_in_hand,63.39,64.99,6,0.587,context,calculator mistaken for a phone
+R2S2,phone_in_hand,66.21,66.72,3,0.648,context,calculator mistaken for a phone
+R3S1,phone_in_hand,66.66,66.66,1,0.621,context,eraser mistaken for a phone
+R2S1,phone_in_hand,66.78,68.00,3,0.652,context,calculator mistaken for a phone
+R3S1,phone_in_hand,67.81,67.81,1,0.583,context,eraser mistaken for a phone
+R2S2,phone_in_hand,67.94,71.07,14,0.531,weak,
+R2S2,head_turned,69.02,69.60,2,0.362,too_short,
+R3S1,phone_in_hand,69.41,69.41,1,0.591,context,eraser mistaken for a phone
+R2S1,phone_in_hand,70.18,71.71,4,0.562,context,calculator mistaken for a phone
+R4S1,phone_in_hand,71.71,71.97,2,0.297,too_short,
+R4S1,head_turned,71.78,72.16,2,0.439,too_short,
+R3S2,head_turned,71.78,72.35,10,0.777,too_short,
+R2S1,looking_down,71.84,71.84,1,0.499,too_short,
+R4S2,phone_in_hand,72.10,72.67,3,0.488,too_short,
+R5S3,looking_down,72.42,73.12,2,0.56,too_short,
+R5S2,head_turned,72.48,72.93,2,0.328,too_short,
+R4S3,phone_in_hand,72.54,72.80,2,0.523,context,ruler mistaken for a phone
+R4S3,head_turned,72.61,72.61,1,0.357,too_short,
+R5S2,phone_in_hand,72.67,72.93,2,0.365,too_short,
+R5S4,phone_in_hand,72.80,72.80,1,0.547,too_short,
+R3S3,phone_in_hand,73.18,73.18,1,0.566,context,pencil case mistaken for a phone
+R5S3,phone_in_hand,73.25,73.50,3,0.512,context,pencil case mistaken for a phone
+R4S1,head_turned,73.89,73.89,1,0.32,too_short,
+R5S1,phone_in_hand,74.08,74.08,1,0.492,context,calculator mistaken for a phone
+R2S1,phone_in_hand,74.40,74.40,1,0.619,context,calculator mistaken for a phone
+R1S2,phone_in_hand,74.66,75.10,3,0.606,context,calculator mistaken for a phone
+R1S3,phone_in_hand,75.23,75.62,3,0.482,too_short,
+R1S3,head_turned,75.30,75.55,3,0.468,not_repeated,
+R1S5,phone_in_hand,75.42,75.42,1,0.552,context,pencil case mistaken for a phone
+R1S4,phone_in_hand,76.32,76.45,2,0.564,context,calculator mistaken for a phone
+R1S6,phone_in_hand,77.02,77.02,1,0.497,context,calculator mistaken for a phone
+R1S3,phone_in_hand,77.22,79.46,6,0.561,context,pencil case mistaken for a phone
+R1S5,looking_down,77.34,79.52,6,0.525,weak,
+R1S4,phone_in_hand,77.79,77.79,1,0.637,context,calculator mistaken for a phone
+R1S5,phone_in_hand,78.24,79.52,4,0.502,context,calculator mistaken for a phone
+R4S6,phone_in_hand,78.82,79.52,3,0.444,too_short,
+R2S5,looking_down,78.82,80.42,20,0.677,too_short,
+R2S6,looking_down,78.88,82.02,9,0.458,weak,
+R3S5,phone_in_hand,78.94,80.80,4,0.512,context,pencil case mistaken for a phone
+R2S4,phone_in_hand,79.01,83.42,9,0.566,context,pencil case mistaken for a phone
+R1S6,phone_in_hand,79.07,80.93,4,0.527,context,calculator mistaken for a phone
+R1S4,looking_down,79.14,79.14,1,0.454,too_short,
+R3S6,looking_down,79.52,80.03,2,0.413,too_short,
+R1S6,looking_down,79.58,79.58,1,0.496,too_short,
+R1S4,head_turned,80.03,80.03,1,0.657,too_short,
+R1S4,phone_in_hand,80.03,80.61,4,0.626,context,calculator mistaken for a phone
+R1S4,looking_down,80.48,80.67,2,0.585,too_short,
+R2S6,phone_in_hand,80.80,80.80,1,0.427,context,eraser mistaken for a phone
+R1S5,looking_down,80.93,81.06,2,0.384,too_short,
+R1S5,phone_in_hand,81.31,81.31,1,0.553,context,calculator mistaken for a phone
+R2S5,head_turned,81.57,81.82,5,0.505,too_short,
+R1S3,phone_in_hand,81.76,81.95,2,0.579,context,pencil case mistaken for a phone
+R1S4,phone_in_hand,81.82,82.02,3,0.593,context,calculator mistaken for a phone
+R1S4,looking_down,81.89,81.89,1,0.614,too_short,
+R2S5,phone_in_hand,82.08,83.10,4,0.506,context,pencil case mistaken for a phone
+R3S6,looking_down,82.14,82.34,2,0.447,too_short,
+R1S6,looking_down,82.14,82.78,3,0.483,too_short,
+R4S6,looking_down,82.27,82.27,1,0.393,too_short,
+R1S5,phone_in_hand,82.59,83.30,2,0.579,context,pencil case mistaken for a phone
+R4S6,phone_in_hand,82.91,82.91,1,0.492,context,calculator mistaken for a phone
+R1S3,phone_in_hand,83.04,83.23,2,0.575,context,pencil case mistaken for a phone
+R1S4,phone_in_hand,83.17,84.32,6,0.618,context,calculator mistaken for a phone
+R2S6,head_turned,83.23,83.62,2,0.411,too_short,
+R1S4,looking_down,83.68,83.74,2,0.598,too_short,
+R1S5,looking_down,84.38,84.38,1,0.585,too_short,
+R1S6,phone_in_hand,84.58,86.24,5,0.479,context,calculator mistaken for a phone
+R1S5,phone_in_hand,84.64,85.34,3,0.54,context,pencil case mistaken for a phone
+R1S6,looking_down,85.09,87.20,5,0.473,weak,
+R2S6,phone_in_hand,85.28,85.28,1,0.54,too_short,
+R2S4,phone_in_hand,85.73,90.72,20,0.569,context,calculator mistaken for a phone
+R2S5,phone_in_hand,85.86,85.86,1,0.505,too_short,
+R2S5,head_turned,85.86,85.92,2,0.477,too_short,
+R2S5,looking_down,85.86,88.29,33,0.62,weak,
+R1S4,phone_in_hand,86.05,90.66,12,0.583,context,calculator mistaken for a phone
+R1S3,phone_in_hand,86.30,86.30,1,0.551,context,ruler mistaken for a phone
+R4S6,looking_down,86.30,86.62,3,0.347,too_short,
+R1S5,looking_down,86.43,87.20,2,0.427,too_short,
+R1S5,phone_in_hand,86.43,87.97,6,0.491,weak,
+R4S6,phone_in_hand,86.50,86.50,1,0.455,context,calculator mistaken for a phone
+R2S5,phone_in_hand,86.94,87.58,2,0.481,context,pencil case mistaken for a phone
+R2S6,phone_in_hand,87.71,87.71,1,0.518,context,pencil case mistaken for a phone
+R3S5,phone_in_hand,87.90,88.61,4,0.467,context,pencil case mistaken for a phone
+R1S6,phone_in_hand,88.22,89.89,3,0.405,weak,
+R4S6,phone_in_hand,88.35,88.35,1,0.458,context,pencil case mistaken for a phone
+R1S6,head_turned,88.42,88.80,3,0.391,too_short,
+R3S6,looking_down,88.48,88.48,1,0.325,too_short,
+R2S5,phone_in_hand,88.67,88.67,1,0.519,context,pencil case mistaken for a phone
+R1S6,looking_down,88.74,88.74,1,0.528,too_short,
+R1S5,head_turned,89.18,89.18,1,0.394,too_short,
+R2S6,phone_in_hand,89.44,89.44,1,0.54,context,pencil case mistaken for a phone
+R2S6,looking_down,90.21,90.66,3,0.564,too_short,
+R1S5,phone_in_hand,90.27,90.27,1,0.475,context,pencil case mistaken for a phone
+R2S5,phone_in_hand,90.72,90.72,1,0.607,context,pencil case mistaken for a phone
+R4S6,looking_down,90.72,90.72,1,0.395,too_short,
+R3S6,looking_down,90.91,90.91,1,0.556,too_short,
+R1S6,phone_in_hand,91.04,94.82,11,0.345,weak,
+R1S6,head_turned,91.17,94.62,8,0.366,weak,
+R1S5,phone_in_hand,92.00,93.79,3,0.521,context,calculator mistaken for a phone
+R1S4,phone_in_hand,92.38,95.71,8,0.539,weak,
+R2S5,phone_in_hand,92.45,92.45,1,0.537,context,pencil case mistaken for a phone
+R2S6,phone_in_hand,92.90,92.90,1,0.511,context,pencil case mistaken for a phone
+R3S6,phone_in_hand,93.47,93.47,1,0.479,context,pencil case mistaken for a phone
+R1S4,head_turned,94.50,96.35,5,0.461,too_short,
+R2S6,phone_in_hand,94.82,94.82,1,0.465,context,pencil case mistaken for a phone
+R3S5,phone_in_hand,94.82,94.82,1,0.533,context,pencil case mistaken for a phone
+R4S6,phone_in_hand,94.88,94.88,1,0.503,context,calculator mistaken for a phone
+R1S5,phone_in_hand,94.88,95.39,4,0.565,context,calculator mistaken for a phone
+R4S6,looking_down,95.90,95.90,1,0.394,too_short,
+R1S5,looking_down,95.97,98.85,16,0.623,weak,
+R3S5,phone_in_hand,96.03,96.03,1,0.466,context,pencil case mistaken for a phone
+R1S6,phone_in_hand,96.29,96.61,3,0.392,too_short,
+R1S4,phone_in_hand,96.80,100.45,14,0.482,weak,
+R1S5,phone_in_hand,96.99,96.99,1,0.633,context,calculator mistaken for a phone
+R2S4,phone_in_hand,97.31,97.57,2,0.593,too_short,
+R1S4,head_turned,97.50,99.74,7,0.439,too_short,
+R3S4,phone_in_hand,97.63,97.70,2,0.53,context,pencil case mistaken for a phone
+R2S5,looking_down,97.70,97.70,1,0.533,too_short,
+R2S6,looking_down,97.70,97.70,1,0.444,too_short,
+R3S6,phone_in_hand,97.82,97.82,1,0.493,context,pencil case mistaken for a phone
+R3S5,looking_down,97.95,97.95,1,0.339,too_short,
+R3S5,phone_in_hand,98.02,98.02,1,0.531,context,pencil case mistaken for a phone
+R1S6,looking_down,98.08,98.27,2,0.434,too_short,
+R5S4,phone_in_hand,98.27,99.10,4,0.226,too_short,
+R1S6,phone_in_hand,98.46,98.46,1,0.611,context,calculator mistaken for a phone
+R4S5,looking_down,98.59,99.68,8,0.384,too_short,
+R1S5,phone_in_hand,98.66,98.66,1,0.518,context,calculator mistaken for a phone
+R2S4,phone_in_hand,99.17,107.68,29,0.53,weak,
+R5S3,head_turned,99.23,99.23,1,0.278,too_short,
+R4S4,phone_in_hand,99.23,99.42,3,0.493,context,calculator mistaken for a phone
+R3S6,phone_in_hand,99.30,99.30,1,0.435,context,pencil case mistaken for a phone
+R5S3,looking_down,99.36,99.42,2,0.349,too_short,
+R4S5,phone_in_hand,99.36,100.06,2,0.506,context,pencil case mistaken for a phone
+R2S6,phone_in_hand,99.49,99.81,2,0.499,context,pencil case mistaken for a phone
+R3S4,phone_in_hand,99.55,99.55,1,0.542,context,pencil case mistaken for a phone
+R3S4,head_turned,100.38,100.96,10,0.608,too_short,
+R1S5,looking_down,100.51,101.09,3,0.522,too_short,
+R4S6,phone_in_hand,100.51,101.47,3,0.451,context,calculator mistaken for a phone
+R5S5,head_turned,100.58,100.58,1,0.333,too_short,
+R5S4,phone_in_hand,100.70,100.70,1,0.495,context,calculator mistaken for a phone
+R5S6,looking_down,100.77,101.66,12,0.41,too_short,
+R3S4,phone_in_hand,101.02,101.86,3,0.574,context,pencil case mistaken for a phone
+R3S5,looking_down,101.22,101.22,1,0.36,too_short,
+R2S6,phone_in_hand,101.60,101.60,1,0.602,context,pencil case mistaken for a phone
+R2S4,head_turned,101.66,103.01,6,0.344,too_short,
+R1S4,phone_in_hand,101.79,101.79,1,0.693,context,calculator mistaken for a phone
+R4S5,phone_in_hand,101.79,102.50,2,0.463,context,pencil case mistaken for a phone
+R3S5,phone_in_hand,102.11,102.75,10,0.354,too_short,
+R5S5,looking_down,102.30,103.07,2,0.28,too_short,
+R2S5,phone_in_hand,102.43,103.20,2,0.569,context,pencil case mistaken for a phone
+R4S6,looking_down,102.62,102.62,1,0.402,too_short,
+R2S6,phone_in_hand,102.69,102.69,1,0.548,context,eraser mistaken for a phone
+R4S6,phone_in_hand,102.75,102.75,1,0.541,context,calculator mistaken for a phone
+R4S4,phone_in_hand,102.82,103.39,2,0.482,context,pencil case mistaken for a phone
+R4S4,looking_down,102.88,103.52,5,0.374,too_short,
+R5S6,looking_down,103.39,107.94,24,0.375,weak,
+R4S5,phone_in_hand,103.71,103.71,1,0.465,context,eraser mistaken for a phone
+R4S6,phone_in_hand,104.10,104.86,2,0.471,context,calculator mistaken for a phone
+R3S6,looking_down,104.16,104.16,1,0.44,too_short,
+R1S4,phone_in_hand,104.22,104.86,3,0.532,context,calculator mistaken for a phone
+R2S6,looking_down,104.48,104.48,1,0.299,too_short,
+R2S5,phone_in_hand,104.93,106.08,5,0.553,context,pencil case mistaken for a phone
+R2S4,head_turned,105.25,105.25,1,0.405,too_short,
+R5S4,phone_in_hand,105.31,105.63,4,0.342,too_short,
+R4S4,phone_in_hand,105.38,107.30,6,0.502,weak,
+R2S6,phone_in_hand,105.44,105.50,2,0.486,too_short,
+R5S4,head_turned,105.57,106.59,3,0.241,too_short,
+R2S5,looking_down,105.70,105.70,1,0.448,too_short,
+R3S4,phone_in_hand,105.89,106.27,2,0.512,too_short,
+R1S4,phone_in_hand,105.95,106.02,2,0.597,context,calculator mistaken for a phone
+R5S2,looking_down,106.08,106.72,3,0.321,too_short,
+R3S2,phone_in_hand,106.46,107.87,5,0.379,too_short,
+R1S3,looking_down,106.53,107.49,6,0.552,too_short,
+R4S4,looking_down,106.72,106.72,1,0.522,too_short,
+R2S3,phone_in_hand,106.85,106.85,1,0.557,context,pencil case mistaken for a phone
+R4S3,phone_in_hand,106.98,106.98,1,0.512,context,calculator mistaken for a phone
+R5S4,phone_in_hand,106.98,107.23,2,0.282,too_short,
+R3S5,phone_in_hand,107.04,107.04,1,0.519,context,bottle mistaken for a phone
+R4S1,looking_down,107.49,107.49,1,0.395,too_short,
+R3S1,head_turned,107.55,107.74,4,0.559,too_short,
+R3S2,head_turned,107.55,107.87,2,0.296,too_short,
+R2S2,phone_in_hand,107.74,107.74,1,0.64,too_short,
+R4S3,looking_down,107.81,107.81,1,0.457,too_short,
+R3S4,phone_in_hand,108.00,108.00,1,0.557,context,pencil case mistaken for a phone
+R4S4,looking_down,108.19,108.19,1,0.43,too_short,
+R4S6,phone_in_hand,108.26,109.34,3,0.444,too_short,
+R5S5,looking_down,108.83,108.83,1,0.345,too_short,
+R1S4,phone_in_hand,108.83,111.07,7,0.627,context,calculator mistaken for a phone
+R4S4,phone_in_hand,108.90,110.30,4,0.466,context,calculator mistaken for a phone
+R2S4,phone_in_hand,108.90,112.93,18,0.584,context,calculator mistaken for a phone
+R2S6,phone_in_hand,109.22,109.22,1,0.227,too_short,
+R5S5,phone_in_hand,109.41,109.41,1,0.524,context,pencil case mistaken for a phone
+R2S6,head_turned,109.47,109.47,1,0.287,too_short,
+R3S4,phone_in_hand,109.79,109.79,1,0.55,context,pencil case mistaken for a phone
+R4S4,looking_down,110.43,110.69,2,0.335,too_short,
+R5S4,looking_down,110.62,110.62,1,0.514,too_short,
+R4S5,phone_in_hand,111.20,111.20,1,0.439,context,ruler mistaken for a phone
+R4S6,looking_down,111.58,111.58,1,0.439,too_short,
+R4S4,phone_in_hand,111.84,111.84,1,0.571,context,pencil case mistaken for a phone
+R5S4,looking_down,111.90,111.90,1,0.474,too_short,
+R2S6,phone_in_hand,111.90,112.67,2,0.564,context,pencil case mistaken for a phone
+R2S5,phone_in_hand,112.22,112.22,1,0.527,context,pencil case mistaken for a phone
+R4S4,looking_down,112.22,112.74,6,0.413,too_short,
+R3S4,phone_in_hand,112.48,112.48,1,0.431,context,pencil case mistaken for a phone
+R3S3,head_turned,112.86,112.86,1,0.475,not_repeated,
+R3S3,phone_in_hand,113.06,113.06,1,0.194,too_short,
+R4S2,phone_in_hand,113.18,113.18,1,0.492,too_short,
+R2S1,phone_in_hand,113.82,113.82,1,0.462,context,calculator mistaken for a phone
+R1S2,phone_in_hand,114.21,114.66,3,0.608,context,calculator mistaken for a phone
+R1S1,phone_in_hand,115.04,115.04,1,0.601,context,bottle mistaken for a phone
+R1S1,phone_in_hand,116.19,116.58,2,0.538,context,bottle mistaken for a phone
+R1S2,phone_in_hand,116.58,117.60,3,0.659,context,calculator mistaken for a phone
+R2S1,phone_in_hand,116.58,117.60,3,0.557,context,calculator mistaken for a phone
+R5S1,phone_in_hand,116.96,116.96,1,0.475,too_short,
+R3S1,head_turned,117.09,117.22,3,0.428,too_short,
+R2S2,phone_in_hand,117.34,120.42,11,0.555,context,calculator mistaken for a phone
+R2S2,looking_down,117.34,122.02,65,0.724,not_repeated,
+R1S3,phone_in_hand,117.79,117.79,1,0.639,context,bottle mistaken for a phone
+R2S3,phone_in_hand,117.79,117.79,1,0.528,too_short,
+R3S3,phone_in_hand,117.79,118.11,2,0.552,context,pencil case mistaken for a phone
+R4S1,looking_down,117.92,119.07,3,0.321,too_short,
+R4S2,phone_in_hand,118.11,118.11,1,0.54,context,pencil case mistaken for a phone
+R4S5,looking_down,118.37,118.37,1,0.479,too_short,
+R4S3,looking_down,118.37,120.29,9,0.41,too_short,
+R4S3,phone_in_hand,118.37,120.80,5,0.525,weak,
+R5S5,looking_down,118.43,118.43,1,0.45,too_short,
+R3S1,head_turned,118.62,119.46,2,0.384,too_short,
+R5S1,looking_down,118.62,120.93,8,0.428,weak,
+R3S2,phone_in_hand,118.75,118.75,1,0.524,context,pencil case mistaken for a phone
+R5S3,phone_in_hand,118.75,118.75,1,0.389,context,calculator mistaken for a phone
+R1S2,phone_in_hand,118.82,120.80,6,0.574,context,calculator mistaken for a phone
+R5S1,phone_in_hand,119.07,119.07,1,0.435,context,calculator mistaken for a phone
+R2S3,phone_in_hand,119.07,119.20,2,0.592,context,pencil case mistaken for a phone
+R3S1,phone_in_hand,119.78,119.78,1,0.55,context,eraser mistaken for a phone
+R2S1,phone_in_hand,119.97,123.62,13,0.359,weak,
+R2S3,phone_in_hand,120.54,120.54,1,0.521,context,pencil case mistaken for a phone
+R2S1,head_turned,120.93,121.06,2,0.37,too_short,
+R3S3,phone_in_hand,120.93,124.45,9,0.526,weak,
+R5S1,phone_in_hand,120.99,120.99,1,0.384,context,calculator mistaken for a phone
+R2S2,phone_in_hand,121.63,121.70,2,0.605,context,calculator mistaken for a phone
+R4S1,phone_in_hand,121.89,121.89,1,0.465,context,pencil case mistaken for a phone
+R2S3,phone_in_hand,122.02,122.02,1,0.598,context,pencil case mistaken for a phone
+R3S1,phone_in_hand,122.08,122.08,1,0.527,context,eraser mistaken for a phone
+R5S1,looking_down,122.21,122.21,1,0.311,too_short,
+R5S3,phone_in_hand,122.21,122.21,1,0.44,context,calculator mistaken for a phone
+R5S1,phone_in_hand,122.34,122.34,1,0.533,context,calculator mistaken for a phone
+R3S3,head_turned,122.34,122.66,2,0.37,too_short,
+R2S1,head_turned,122.46,123.55,4,0.36,too_short,
+R1S2,phone_in_hand,122.66,123.36,4,0.609,context,calculator mistaken for a phone
+R4S3,phone_in_hand,122.91,124.77,6,0.529,context,calculator mistaken for a phone
+R2S2,phone_in_hand,122.91,124.96,10,0.623,context,pencil case mistaken for a phone
+R2S3,phone_in_hand,123.74,126.05,9,0.578,context,pencil case mistaken for a phone
+R5S6,looking_down,123.87,123.87,1,0.503,too_short,
+R3S5,looking_down,124.06,124.06,1,0.393,too_short,
+R5S1,phone_in_hand,124.13,124.13,1,0.443,context,calculator mistaken for a phone
+R4S5,phone_in_hand,124.19,124.19,1,0.435,context,pencil case mistaken for a phone
+R3S4,phone_in_hand,124.45,124.45,1,0.471,context,pencil case mistaken for a phone
+R5S4,looking_down,124.51,125.47,2,0.406,too_short,
+R2S2,head_turned,125.09,125.98,13,0.812,too_short,
+R5S2,head_turned,125.15,125.15,1,0.184,too_short,
+R5S5,looking_down,125.22,130.46,8,0.435,weak,
+R3S4,looking_down,125.34,125.86,2,0.531,too_short,
+R4S2,phone_in_hand,125.47,125.60,2,0.489,context,eraser mistaken for a phone
+R5S3,phone_in_hand,125.54,125.54,1,0.43,context,pencil case mistaken for a phone
+R1S3,phone_in_hand,125.60,125.60,1,0.629,context,pencil case mistaken for a phone
+R5S1,phone_in_hand,125.60,125.60,1,0.42,context,calculator mistaken for a phone
+R4S5,phone_in_hand,126.05,126.05,1,0.448,context,pencil case mistaken for a phone
+R5S1,head_turned,126.05,126.37,4,0.4,too_short,
+R5S4,phone_in_hand,126.50,126.50,1,0.393,context,calculator mistaken for a phone
+R3S2,phone_in_hand,126.50,126.56,2,0.606,context,pencil case mistaken for a phone
+R4S4,phone_in_hand,126.56,126.56,1,0.349,context,calculator mistaken for a phone
+R2S2,looking_down,126.56,128.54,32,0.715,not_repeated,
+R3S3,phone_in_hand,126.62,126.69,2,0.569,context,pencil case mistaken for a phone
+R4S5,looking_down,126.62,127.65,2,0.459,too_short,
+R2S4,phone_in_hand,126.69,128.93,7,0.596,weak,
+R1S3,phone_in_hand,126.75,127.26,2,0.643,context,pencil case mistaken for a phone
+R2S2,phone_in_hand,126.75,128.93,8,0.598,context,calculator mistaken for a phone
+R3S3,looking_down,127.33,127.33,1,0.526,too_short,
+R3S1,head_turned,127.46,127.46,1,0.496,too_short,
+R4S3,phone_in_hand,127.65,129.63,6,0.515,context,calculator mistaken for a phone
+R2S3,phone_in_hand,128.10,128.29,3,0.616,context,ruler mistaken for a phone
+R3S2,phone_in_hand,128.80,128.99,2,0.525,context,pencil case mistaken for a phone
+R5S2,looking_down,128.93,128.99,2,0.315,too_short,
+R1S3,phone_in_hand,128.99,129.25,2,0.532,context,pencil case mistaken for a phone
+R3S4,phone_in_hand,129.25,129.25,1,0.607,context,ruler mistaken for a phone
+R5S3,phone_in_hand,129.31,130.08,2,0.559,context,calculator mistaken for a phone
+R5S4,phone_in_hand,129.38,129.38,1,0.483,context,calculator mistaken for a phone
+R4S4,looking_down,129.50,129.50,1,0.426,too_short,
+R4S4,phone_in_hand,129.50,132.26,5,0.534,context,pencil case mistaken for a phone
+R5S3,looking_down,129.89,129.89,1,0.349,too_short,
+R5S5,phone_in_hand,130.21,130.21,1,0.479,context,pencil case mistaken for a phone
+R4S1,looking_down,130.34,130.34,1,0.397,too_short,
+R5S1,looking_down,130.40,130.91,2,0.269,too_short,
+R3S2,phone_in_hand,130.46,130.46,1,0.62,context,pencil case mistaken for a phone
+R3S3,phone_in_hand,130.46,132.06,4,0.589,context,pencil case mistaken for a phone
+R4S4,looking_down,130.66,130.66,1,0.453,too_short,
+R5S2,phone_in_hand,130.85,130.85,1,0.554,context,eraser mistaken for a phone
+R5S2,looking_down,131.04,131.04,1,0.425,too_short,
+R4S3,phone_in_hand,131.04,133.79,7,0.597,context,calculator mistaken for a phone
+R5S4,phone_in_hand,131.81,132.70,2,0.498,context,calculator mistaken for a phone
+R5S3,phone_in_hand,131.94,131.94,1,0.533,context,calculator mistaken for a phone
+R5S1,phone_in_hand,132.13,132.13,1,0.531,too_short,
+R5S1,looking_down,132.38,132.45,2,0.354,too_short,
+R5S4,looking_down,132.45,132.45,1,0.427,too_short,
+R4S2,phone_in_hand,132.51,132.51,1,0.545,context,pencil case mistaken for a phone
+R5S2,phone_in_hand,132.96,132.96,1,0.515,context,pencil case mistaken for a phone
+R5S2,looking_down,133.02,133.02,1,0.56,too_short,
+R3S3,phone_in_hand,133.41,133.41,1,0.572,context,bottle mistaken for a phone
+R5S1,head_turned,134.18,134.50,6,0.509,too_short,
+R4S2,phone_in_hand,134.56,134.56,1,0.564,too_short,
+R5S3,phone_in_hand,134.75,135.90,7,0.635,context,pencil case mistaken for a phone
+R4S3,phone_in_hand,135.33,135.33,1,0.544,context,calculator mistaken for a phone
+R4S3,phone_in_hand,136.99,138.66,8,0.604,context,calculator mistaken for a phone
+R4S2,phone_in_hand,138.21,138.21,1,0.634,context,pencil case mistaken for a phone
+R5S1,phone_in_hand,138.98,139.04,2,0.485,too_short,
+R5S2,phone_in_hand,139.68,139.68,1,0.643,context,pencil case mistaken for a phone
+R4S3,phone_in_hand,139.81,141.98,6,0.632,context,calculator mistaken for a phone
+R4S2,phone_in_hand,141.34,141.34,1,0.595,context,pencil case mistaken for a phone
+R4S1,looking_down,141.92,141.92,1,0.747,too_short,
+R5S2,phone_in_hand,142.18,142.18,1,0.633,context,bottle mistaken for a phone
+R4S3,head_turned,142.30,142.30,1,0.391,too_short,
+R5S3,phone_in_hand,142.43,143.84,4,0.589,context,pencil case mistaken for a phone
+R4S1,phone_in_hand,143.84,144.80,3,0.512,context,calculator mistaken for a phone
+R4S3,head_turned,144.10,144.10,1,0.591,too_short,
+R4S2,phone_in_hand,144.16,144.16,1,0.6,context,eraser mistaken for a phone
+R2S1,phone_in_hand,144.22,144.42,4,0.502,context,calculator mistaken for a phone
+R2S2,phone_in_hand,144.35,146.14,8,0.533,weak,
+R1S1,phone_in_hand,144.61,144.61,1,0.54,context,ruler mistaken for a phone
+R1S2,head_turned,144.61,146.02,4,0.365,too_short,
+R1S2,phone_in_hand,144.61,146.59,7,0.356,weak,
+R3S1,phone_in_hand,144.93,144.93,1,0.451,context,eraser mistaken for a phone
+R4S3,phone_in_hand,145.06,145.70,3,0.589,context,calculator mistaken for a phone
+R3S2,phone_in_hand,146.46,146.91,3,0.532,context,pencil case mistaken for a phone
+R2S3,phone_in_hand,146.72,146.72,1,0.56,context,pencil case mistaken for a phone
+R1S2,head_turned,147.49,147.94,3,0.318,too_short,
+R1S2,phone_in_hand,147.74,147.81,2,0.366,too_short,
+R1S3,phone_in_hand,148.06,148.06,1,0.406,context,pencil case mistaken for a phone
+R2S2,phone_in_hand,148.06,149.41,6,0.542,context,calculator mistaken for a phone
+R2S3,phone_in_hand,148.45,148.70,2,0.545,context,pencil case mistaken for a phone
+R3S3,phone_in_hand,148.70,148.70,1,0.556,context,pencil case mistaken for a phone
+R3S2,phone_in_hand,149.22,149.22,1,0.601,context,pencil case mistaken for a phone
+R1S2,phone_in_hand,149.47,149.47,1,0.517,context,calculator mistaken for a phone
+R1S3,phone_in_hand,149.98,150.11,3,0.534,context,pencil case mistaken for a phone
+R3S3,phone_in_hand,150.30,150.88,2,0.516,context,pencil case mistaken for a phone
+R4S3,phone_in_hand,150.43,150.43,1,0.632,context,ruler mistaken for a phone
+R1S2,phone_in_hand,150.56,150.56,1,0.488,context,calculator mistaken for a phone
+R1S5,phone_in_hand,151.01,151.01,1,0.454,too_short,
+R2S6,phone_in_hand,151.20,152.48,4,0.562,context,eraser mistaken for a phone
+R4S4,phone_in_hand,151.33,152.10,3,0.624,context,pencil case mistaken for a phone
+R4S6,phone_in_hand,151.58,151.78,3,0.545,too_short,
+R4S4,head_turned,151.84,151.84,1,0.426,too_short,
+R4S5,phone_in_hand,151.97,152.10,2,0.598,context,pencil case mistaken for a phone
+R2S5,phone_in_hand,152.10,153.95,3,0.522,context,pencil case mistaken for a phone
+R4S5,looking_down,152.16,152.16,1,0.466,too_short,
+R2S4,phone_in_hand,152.67,157.15,15,0.591,context,calculator mistaken for a phone
+R1S5,phone_in_hand,153.25,154.08,4,0.559,context,pencil case mistaken for a phone
+R1S6,phone_in_hand,153.25,155.74,6,0.537,context,ruler mistaken for a phone
+R1S4,phone_in_hand,153.63,157.15,8,0.557,context,calculator mistaken for a phone
+R1S3,phone_in_hand,153.76,153.95,3,0.546,context,bottle mistaken for a phone
+R2S5,head_turned,154.08,154.59,9,0.37,too_short,
+R3S4,phone_in_hand,154.85,156.13,5,0.625,context,pencil case mistaken for a phone
+R2S5,phone_in_hand,155.55,155.55,1,0.572,context,pencil case mistaken for a phone
+R1S5,phone_in_hand,157.02,158.82,3,0.542,weak,
+R2S5,phone_in_hand,157.47,157.47,1,0.545,context,pencil case mistaken for a phone
+R2S6,phone_in_hand,157.54,158.11,2,0.537,context,eraser mistaken for a phone
+R3S4,head_turned,157.66,157.86,4,0.714,too_short,
+R3S4,phone_in_hand,157.66,158.11,2,0.543,context,pencil case mistaken for a phone
+R3S5,phone_in_hand,157.86,159.46,4,0.605,context,pencil case mistaken for a phone
+R4S6,looking_down,158.24,158.75,4,0.483,too_short,
+R4S6,phone_in_hand,158.37,158.37,1,0.552,context,calculator mistaken for a phone
+R3S6,phone_in_hand,159.52,159.97,2,0.585,context,pencil case mistaken for a phone
+R3S6,looking_down,160.03,160.03,1,0.476,too_short,
+R1S5,phone_in_hand,160.42,160.67,2,0.582,context,calculator mistaken for a phone
+R1S4,phone_in_hand,160.86,160.99,2,0.545,context,calculator mistaken for a phone
+R1S3,phone_in_hand,161.18,162.78,4,0.538,context,pencil case mistaken for a phone
+R1S2,phone_in_hand,161.82,162.46,4,0.563,too_short,
+R1S2,head_turned,162.08,163.04,3,0.327,too_short,
+R1S1,head_turned,162.14,162.21,2,0.278,too_short,
+R2S1,looking_down,162.14,162.72,5,0.561,too_short,
+R1S1,looking_down,162.59,163.87,6,0.589,too_short,
+R1S2,phone_in_hand,163.81,168.93,14,0.598,context,calculator mistaken for a phone
+R2S1,looking_down,164.26,164.26,1,0.436,too_short,
+R2S2,phone_in_hand,164.58,165.98,5,0.556,context,bottle mistaken for a phone
+R2S1,phone_in_hand,164.64,164.64,1,0.662,context,calculator mistaken for a phone
+R1S3,phone_in_hand,164.64,165.22,3,0.576,context,bottle mistaken for a phone
+R1S1,phone_in_hand,164.70,164.70,1,0.503,context,bottle mistaken for a phone
+R1S1,looking_down,165.28,165.41,2,0.504,too_short,
+R2S2,head_turned,166.62,166.62,1,0.394,too_short,
+R1S3,phone_in_hand,166.88,168.93,6,0.591,context,bottle mistaken for a phone
+R2S1,phone_in_hand,167.01,167.52,2,0.464,context,calculator mistaken for a phone
+R2S2,phone_in_hand,167.07,170.21,16,0.475,weak,
+R1S1,phone_in_hand,168.03,168.03,1,0.552,context,ruler mistaken for a phone
+R2S2,head_turned,168.42,168.80,2,0.462,too_short,
+R2S1,phone_in_hand,169.18,169.18,1,0.493,context,calculator mistaken for a phone
+R3S3,phone_in_hand,169.38,169.82,3,0.563,too_short,
+R3S1,head_turned,169.44,169.44,1,0.346,too_short,
+R2S1,looking_down,169.44,169.76,2,0.416,too_short,
+R2S3,phone_in_hand,169.50,170.59,3,0.564,context,pencil case mistaken for a phone
+R3S1,looking_down,169.63,169.63,1,0.336,too_short,
+R4S2,phone_in_hand,169.70,169.70,1,0.578,context,pencil case mistaken for a phone
+R5S1,head_turned,169.76,169.89,2,0.379,too_short,
+R3S2,phone_in_hand,170.14,170.14,1,0.461,context,pencil case mistaken for a phone
+R5S1,looking_down,170.14,170.59,2,0.346,too_short,
+R2S1,head_turned,170.59,170.59,1,0.523,too_short,
+R3S2,looking_down,170.59,170.59,1,0.29,too_short,
+R1S3,phone_in_hand,170.78,170.78,1,0.627,context,ruler mistaken for a phone
+R1S1,looking_down,170.91,170.91,1,0.505,too_short,
+R1S2,phone_in_hand,171.10,171.10,1,0.57,too_short,
+R4S1,looking_down,171.10,171.10,1,0.193,too_short,
+R1S6,looking_down,174.69,177.50,9,0.551,weak,
+R1S6,phone_in_hand,175.07,177.57,8,0.551,context,calculator mistaken for a phone
+R2S6,phone_in_hand,175.20,178.66,12,0.569,weak,
+R4S6,looking_down,175.84,175.84,1,0.451,too_short,
+R5S6,looking_down,175.97,175.97,1,0.637,too_short,
+R4S6,phone_in_hand,176.03,176.03,1,0.489,context,calculator mistaken for a phone
+R1S5,phone_in_hand,176.10,178.91,6,0.585,weak,
+R1S5,head_turned,177.31,178.40,18,0.713,too_short,
+R3S6,phone_in_hand,178.14,178.78,2,0.506,context,pencil case mistaken for a phone
+R1S6,phone_in_hand,178.72,180.45,6,0.572,context,calculator mistaken for a phone
+R1S5,looking_down,179.17,181.66,37,0.612,not_repeated,
+R2S6,phone_in_hand,179.74,180.58,5,0.529,context,calculator mistaken for a phone
+R1S5,phone_in_hand,180.26,182.43,6,0.631,context,calculator mistaken for a phone
+R3S5,looking_down,181.22,181.22,1,0.623,too_short,
+R4S5,phone_in_hand,181.28,181.28,1,0.61,too_short,
+R3S6,looking_down,181.73,181.86,2,0.414,too_short,
+R2S5,phone_in_hand,181.73,183.07,5,0.56,context,pencil case mistaken for a phone
+R5S5,head_turned,181.79,181.79,1,0.471,too_short,
+R5S6,looking_down,181.86,181.86,1,0.323,too_short,
+R5S5,phone_in_hand,181.86,182.05,2,0.161,too_short,
+R3S5,phone_in_hand,182.69,183.84,4,0.548,context,bottle mistaken for a phone
+R5S4,phone_in_hand,182.94,182.94,1,0.417,too_short,
+R1S6,phone_in_hand,183.01,185.95,8,0.581,context,calculator mistaken for a phone
+R2S6,phone_in_hand,183.07,183.26,2,0.634,context,pencil case mistaken for a phone
+R2S6,head_turned,183.39,183.52,3,0.715,too_short,
+R5S5,looking_down,183.78,184.42,3,0.357,too_short,
+R4S5,phone_in_hand,183.97,184.48,2,0.498,context,pencil case mistaken for a phone
+R4S6,phone_in_hand,184.03,184.03,1,0.588,context,calculator mistaken for a phone
+R1S5,phone_in_hand,184.74,184.93,4,0.557,context,calculator mistaken for a phone
+R3S6,phone_in_hand,184.80,184.80,1,0.479,context,pencil case mistaken for a phone
+R1S5,head_turned,184.93,185.76,14,0.841,too_short,
+R4S6,looking_down,185.12,185.12,1,0.358,too_short,
+R2S6,phone_in_hand,185.38,185.95,2,0.5,context,pencil case mistaken for a phone
+R4S5,phone_in_hand,185.70,185.70,1,0.507,context,pencil case mistaken for a phone
+R3S5,phone_in_hand,185.95,187.42,4,0.553,context,pencil case mistaken for a phone
+R1S5,looking_down,185.95,187.68,25,0.619,not_repeated,
+R2S5,phone_in_hand,186.02,186.02,1,0.601,context,pencil case mistaken for a phone
+R4S6,looking_down,186.40,186.40,1,0.225,too_short,
+R4S6,phone_in_hand,186.46,186.53,2,0.474,context,pencil case mistaken for a phone
+R1S5,phone_in_hand,186.46,192.16,17,0.587,context,pencil case mistaken for a phone
+R1S6,phone_in_hand,187.10,187.42,2,0.574,context,calculator mistaken for a phone
+R5S5,phone_in_hand,187.81,187.81,1,0.367,context,pencil case mistaken for a phone
+R4S6,looking_down,187.94,187.94,1,0.511,too_short,
+R4S6,phone_in_hand,188.26,189.60,4,0.481,context,pencil case mistaken for a phone
+R2S5,phone_in_hand,188.45,188.45,1,0.533,context,pencil case mistaken for a phone
+R4S5,phone_in_hand,188.58,188.58,1,0.578,context,pencil case mistaken for a phone
+R1S6,phone_in_hand,188.58,192.10,15,0.58,context,calculator mistaken for a phone
+R2S6,phone_in_hand,189.09,189.09,1,0.551,context,pencil case mistaken for a phone
+R4S6,looking_down,189.09,189.09,1,0.307,too_short,
+R3S6,phone_in_hand,189.15,189.15,1,0.524,context,pencil case mistaken for a phone
+R5S6,looking_down,189.34,190.24,4,0.402,too_short,
+R2S5,phone_in_hand,189.60,191.33,6,0.605,context,pencil case mistaken for a phone
+R3S5,phone_in_hand,189.98,191.01,2,0.46,context,pencil case mistaken for a phone
+R4S6,phone_in_hand,190.82,191.65,3,0.477,context,calculator mistaken for a phone
+R5S5,looking_down,191.26,191.97,4,0.425,too_short,
+R2S5,looking_down,191.52,191.52,1,0.509,too_short,
+R4S6,looking_down,191.71,191.78,2,0.338,too_short,
+R1S5,looking_down,191.71,193.44,26,0.589,not_repeated,
+R5S6,looking_down,191.97,192.03,2,0.363,too_short,
+R3S6,phone_in_hand,192.03,192.03,1,0.638,context,bottle mistaken for a phone
+R2S6,phone_in_hand,192.42,192.42,1,0.58,context,eraser mistaken for a phone
+R3S5,phone_in_hand,192.61,192.61,1,0.435,context,pencil case mistaken for a phone
+R3S6,looking_down,192.93,192.93,1,0.375,too_short,
+R5S6,looking_down,193.12,193.18,2,0.618,too_short,
+R1S6,phone_in_hand,193.38,193.50,2,0.533,context,calculator mistaken for a phone
+R4S6,phone_in_hand,193.50,194.21,3,0.497,context,pencil case mistaken for a phone
+R4S5,phone_in_hand,193.76,194.21,3,0.548,context,pencil case mistaken for a phone
+R3S5,phone_in_hand,193.82,193.82,1,0.537,context,pencil case mistaken for a phone
+R1S5,phone_in_hand,193.89,194.72,4,0.574,context,calculator mistaken for a phone
+R3S6,phone_in_hand,194.14,194.14,1,0.602,context,pencil case mistaken for a phone
+R4S6,looking_down,194.14,194.14,1,0.313,too_short,
+R2S5,phone_in_hand,194.34,194.72,2,0.631,context,pencil case mistaken for a phone
+R2S6,phone_in_hand,194.72,195.81,3,0.531,context,pencil case mistaken for a phone
+R5S6,looking_down,194.72,195.81,10,0.348,too_short,
+R1S6,phone_in_hand,194.85,195.23,2,0.617,context,calculator mistaken for a phone
+R3S5,phone_in_hand,194.98,194.98,1,0.527,context,pencil case mistaken for a phone
+R1S5,head_turned,195.74,196.58,14,0.695,alert,
+R1S6,head_turned,196.32,196.32,1,0.27,too_short,
+R1S6,phone_in_hand,196.32,196.45,2,0.288,too_short,
+R4S6,phone_in_hand,196.38,199.01,10,0.511,context,pencil case mistaken for a phone
+R1S5,phone_in_hand,196.51,204.19,22,0.601,context,calculator mistaken for a phone
+R2S5,phone_in_hand,197.15,197.47,2,0.611,context,pencil case mistaken for a phone
+R3S5,phone_in_hand,197.22,197.22,1,0.557,context,pencil case mistaken for a phone
+R2S6,phone_in_hand,197.28,199.84,6,0.548,context,pencil case mistaken for a phone
+R5S6,looking_down,197.34,197.86,3,0.419,too_short,
+R1S5,looking_down,197.34,199.07,20,0.612,not_repeated,
+R4S6,looking_down,197.41,197.41,1,0.398,too_short,
+R3S6,phone_in_hand,197.92,197.92,1,0.509,context,pencil case mistaken for a phone
+R1S6,head_turned,198.05,199.58,7,0.42,too_short,
+R1S6,phone_in_hand,198.11,201.57,6,0.528,weak,
+R3S5,phone_in_hand,198.37,198.37,1,0.596,context,pencil case mistaken for a phone
+R2S5,phone_in_hand,198.69,199.20,3,0.59,context,pencil case mistaken for a phone
+R4S5,phone_in_hand,199.01,201.12,5,0.447,weak,
+R5S6,looking_down,199.07,199.07,1,0.716,too_short,
+R4S5,looking_down,199.20,199.20,1,0.507,too_short,
+R5S5,phone_in_hand,199.84,200.35,2,0.447,context,pencil case mistaken for a phone
+R4S6,phone_in_hand,200.10,200.10,1,0.551,context,pencil case mistaken for a phone
+R4S6,looking_down,200.74,200.74,1,0.362,too_short,
+R3S5,phone_in_hand,200.93,201.50,3,0.377,too_short,
+R2S6,head_turned,200.99,203.87,10,0.389,too_short,
+R5S6,looking_down,201.06,201.50,2,0.451,too_short,
+R2S6,phone_in_hand,201.12,201.18,2,0.565,context,pencil case mistaken for a phone
+R4S5,head_turned,201.38,201.38,1,0.223,too_short,
+R2S5,phone_in_hand,201.89,201.89,1,0.575,context,pencil case mistaken for a phone
+R2S6,phone_in_hand,202.40,202.66,3,0.552,context,pencil case mistaken for a phone
+R3S5,head_turned,202.46,202.46,1,0.535,too_short,
+R4S5,phone_in_hand,202.59,203.74,7,0.341,too_short,
+R4S5,head_turned,202.66,202.66,1,0.395,too_short,
+R5S6,looking_down,202.78,202.78,1,0.264,too_short,
+R1S6,phone_in_hand,202.85,205.66,5,0.582,context,calculator mistaken for a phone
+R2S5,phone_in_hand,203.23,204.45,6,0.606,context,pencil case mistaken for a phone
+R5S5,phone_in_hand,203.36,203.42,2,0.541,context,pencil case mistaken for a phone
+R5S5,looking_down,203.49,203.49,1,0.333,too_short,
+R3S5,phone_in_hand,203.74,208.22,17,0.39,weak,
+R4S5,head_turned,203.81,204.90,5,0.341,too_short,
+R2S6,phone_in_hand,203.87,204.83,3,0.582,context,pencil case mistaken for a phone
+R3S5,head_turned,204.06,204.58,3,0.39,too_short,
+R1S5,looking_down,204.06,204.96,15,0.646,not_repeated,
+R4S6,phone_in_hand,204.38,204.77,2,0.487,context,calculator mistaken for a phone
+R5S5,phone_in_hand,204.70,204.70,1,0.465,context,pencil case mistaken for a phone
+R5S5,looking_down,204.70,206.82,5,0.429,weak,
+R1S5,phone_in_hand,205.28,206.05,6,0.596,context,pencil case mistaken for a phone
+R3S6,phone_in_hand,205.60,206.24,2,0.544,context,pencil case mistaken for a phone
+R2S5,phone_in_hand,205.60,207.07,4,0.603,context,pencil case mistaken for a phone
+R4S5,phone_in_hand,205.92,205.92,1,0.301,too_short,
+R4S5,head_turned,206.30,207.01,3,0.243,too_short,
+R4S6,phone_in_hand,206.62,206.62,1,0.58,context,pencil case mistaken for a phone
+R4S4,phone_in_hand,206.69,207.26,2,0.51,too_short,
+R5S4,phone_in_hand,206.82,207.01,2,0.161,too_short,
+R2S4,phone_in_hand,206.82,209.18,8,0.624,context,calculator mistaken for a phone
+R3S6,looking_down,207.01,207.01,1,0.455,too_short,
+R4S5,phone_in_hand,207.07,207.07,1,0.37,too_short,
+R1S5,phone_in_hand,207.14,207.14,1,0.556,context,pencil case mistaken for a phone
+R3S5,head_turned,207.14,207.14,1,0.396,too_short,
+R5S4,head_turned,207.20,208.35,3,0.201,too_short,
+R4S4,looking_down,207.26,207.26,1,0.334,too_short,
+R5S3,phone_in_hand,207.39,207.52,2,0.493,context,pencil case mistaken for a phone
+R4S6,phone_in_hand,208.03,208.03,1,0.488,context,pencil case mistaken for a phone
+R4S6,looking_down,208.03,208.03,1,0.317,too_short,
+R1S5,head_turned,208.03,210.34,28,0.86,too_short,
+R3S6,phone_in_hand,208.10,208.10,1,0.373,too_short,
+R4S3,looking_down,208.29,209.31,2,0.391,too_short,
+R5S4,phone_in_hand,208.35,208.74,2,0.461,context,calculator mistaken for a phone
+R3S6,head_turned,208.61,209.18,2,0.354,too_short,
+R5S5,phone_in_hand,208.93,208.93,1,0.506,context,pencil case mistaken for a phone
+R1S5,phone_in_hand,209.06,209.06,1,0.667,context,pencil case mistaken for a phone
+R3S4,looking_down,209.31,209.31,1,0.556,too_short,
+R4S6,phone_in_hand,209.44,209.44,1,0.418,context,calculator mistaken for a phone
+R4S5,phone_in_hand,209.63,209.63,1,0.58,context,eraser mistaken for a phone
+R3S4,phone_in_hand,209.70,209.76,2,0.518,context,pencil case mistaken for a phone
+R5S3,phone_in_hand,209.76,209.89,2,0.379,too_short,
+R5S3,looking_down,210.08,210.40,2,0.473,too_short,
+R1S5,phone_in_hand,210.14,211.10,6,0.611,context,calculator mistaken for a phone
+R3S6,head_turned,210.46,210.59,2,0.272,too_short,
+R2S4,phone_in_hand,210.72,217.31,21,0.603,context,calculator mistaken for a phone
+R3S5,phone_in_hand,210.78,211.55,2,0.575,context,pencil case mistaken for a phone
+R3S4,phone_in_hand,210.85,213.22,6,0.369,weak,
+R1S5,looking_down,210.91,211.42,9,0.582,not_repeated,
+R4S6,phone_in_hand,211.04,211.04,1,0.437,context,pencil case mistaken for a phone
+R4S5,phone_in_hand,211.10,211.10,1,0.521,context,pencil case mistaken for a phone
+R3S4,head_turned,211.17,212.70,4,0.323,too_short,
+R4S4,phone_in_hand,211.23,211.49,2,0.475,context,pencil case mistaken for a phone
+R3S2,phone_in_hand,211.42,211.42,1,0.326,too_short,
+R4S2,head_turned,211.42,211.42,1,0.447,too_short,
+R5S4,phone_in_hand,211.42,212.06,4,0.478,context,calculator mistaken for a phone
+R4S2,phone_in_hand,211.62,212.00,3,0.282,too_short,
+R1S4,phone_in_hand,211.81,213.54,7,0.588,context,calculator mistaken for a phone
+R4S3,phone_in_hand,211.87,212.26,2,0.518,context,calculator mistaken for a phone
+R5S5,head_turned,212.38,212.38,1,0.283,too_short,
+R5S4,looking_down,212.58,212.58,1,0.242,too_short,
+R4S4,phone_in_hand,212.64,213.22,6,0.519,context,pencil case mistaken for a phone
+R5S2,looking_down,212.77,212.83,2,0.201,too_short,
+R2S5,phone_in_hand,212.77,212.90,2,0.589,context,pencil case mistaken for a phone
+R3S3,phone_in_hand,212.96,213.34,3,0.496,context,pencil case mistaken for a phone
+R5S3,phone_in_hand,213.22,213.22,1,0.416,context,pencil case mistaken for a phone
+R4S2,phone_in_hand,213.60,214.18,4,0.249,too_short,
+R3S4,head_turned,213.79,213.79,1,0.36,too_short,
+R5S2,head_turned,213.79,218.78,42,0.671,weak,
+R4S2,head_turned,213.92,214.69,2,0.28,too_short,
+R4S6,phone_in_hand,213.92,215.07,7,0.532,context,calculator mistaken for a phone
+R4S5,phone_in_hand,213.98,213.98,1,0.563,context,eraser mistaken for a phone
+R5S3,looking_down,214.11,214.11,1,0.359,too_short,
+R5S3,phone_in_hand,214.37,214.43,2,0.432,context,calculator mistaken for a phone
+R3S3,looking_down,214.62,214.62,1,0.339,too_short,
+R4S4,phone_in_hand,214.62,214.62,1,0.51,context,calculator mistaken for a phone
+R1S4,phone_in_hand,214.75,216.03,4,0.553,context,calculator mistaken for a phone
+R2S5,phone_in_hand,215.26,215.26,1,0.669,context,pencil case mistaken for a phone
+R4S3,phone_in_hand,215.58,215.58,1,0.538,context,calculator mistaken for a phone
+R3S5,phone_in_hand,215.65,216.80,3,0.555,context,pencil case mistaken for a phone
+R4S4,phone_in_hand,215.71,215.71,1,0.57,context,pencil case mistaken for a phone
+R3S3,looking_down,215.78,215.78,1,0.438,too_short,
+R5S5,phone_in_hand,215.78,216.29,2,0.43,context,pencil case mistaken for a phone
+R5S5,looking_down,215.84,215.84,1,0.317,too_short,
+R5S1,head_turned,216.22,216.54,2,0.227,too_short,
+R4S6,phone_in_hand,216.61,216.61,1,0.596,context,pencil case mistaken for a phone
+R5S6,looking_down,216.67,217.50,4,0.409,too_short,
+R2S5,phone_in_hand,216.93,217.25,2,0.58,context,pencil case mistaken for a phone
+R4S3,phone_in_hand,216.99,217.38,2,0.501,context,calculator mistaken for a phone
+R3S4,phone_in_hand,217.06,217.95,2,0.493,context,pencil case mistaken for a phone
+R4S4,looking_down,217.50,217.50,1,0.352,too_short,
+R4S4,phone_in_hand,217.70,223.71,20,0.579,context,calculator mistaken for a phone
+R4S2,phone_in_hand,217.89,217.89,1,0.441,context,pencil case mistaken for a phone
+R4S5,phone_in_hand,218.14,218.98,2,0.526,context,ruler mistaken for a phone
+R2S5,phone_in_hand,218.40,218.40,1,0.59,context,pencil case mistaken for a phone
+R2S4,phone_in_hand,218.46,218.91,2,0.603,context,calculator mistaken for a phone
+R4S3,phone_in_hand,218.78,219.17,4,0.587,context,calculator mistaken for a phone
+R3S4,head_turned,218.98,219.42,8,0.793,too_short,
+R5S2,phone_in_hand,219.17,219.17,1,0.483,context,pencil case mistaken for a phone
+R5S2,looking_down,219.23,219.23,1,0.42,too_short,
+R3S4,phone_in_hand,220.26,220.26,1,0.552,context,pencil case mistaken for a phone
+R5S3,looking_down,220.51,220.51,1,0.402,too_short,
+R5S3,phone_in_hand,220.58,220.58,1,0.589,context,calculator mistaken for a phone
+R5S4,phone_in_hand,220.58,220.58,1,0.568,context,calculator mistaken for a phone
+R5S2,phone_in_hand,220.64,220.64,1,0.483,context,pencil case mistaken for a phone
+R5S5,phone_in_hand,220.90,220.90,1,0.514,context,pencil case mistaken for a phone
+R5S3,phone_in_hand,222.18,222.18,1,0.637,context,calculator mistaken for a phone
+R5S4,phone_in_hand,223.20,223.71,2,0.587,context,calculator mistaken for a phone
+R4S3,phone_in_hand,224.54,226.02,9,0.593,context,calculator mistaken for a phone
+R3S3,phone_in_hand,224.61,225.63,3,0.61,context,eraser mistaken for a phone
+R4S4,phone_in_hand,224.86,228.06,14,0.593,context,calculator mistaken for a phone
+R5S3,phone_in_hand,224.86,230.05,13,0.578,context,calculator mistaken for a phone
+R4S3,phone_in_hand,227.36,228.00,2,0.575,context,calculator mistaken for a phone
+R3S3,phone_in_hand,229.02,229.02,1,0.561,context,eraser mistaken for a phone
+R4S4,phone_in_hand,229.15,229.47,3,0.6,context,calculator mistaken for a phone
+R4S2,looking_down,229.66,229.66,1,0.485,too_short,
+R4S2,phone_in_hand,229.73,229.73,1,0.556,context,pencil case mistaken for a phone
+R5S2,looking_down,229.79,229.79,1,0.464,too_short,
+R5S4,phone_in_hand,229.92,230.18,2,0.588,context,calculator mistaken for a phone
+R5S1,looking_down,229.98,229.98,1,0.53,too_short,
+R5S4,phone_in_hand,231.26,231.26,1,0.645,context,calculator mistaken for a phone
+R5S3,phone_in_hand,231.65,231.97,3,0.565,context,pencil case mistaken for a phone
+R4S2,phone_in_hand,232.29,232.29,1,0.564,too_short,
+R3S2,head_turned,232.48,232.86,7,0.807,too_short,
+R4S1,phone_in_hand,232.54,232.99,4,0.514,context,pencil case mistaken for a phone
+R5S1,looking_down,232.61,232.61,1,0.352,too_short,
+R4S3,phone_in_hand,232.86,234.08,4,0.593,context,calculator mistaken for a phone
+R4S4,phone_in_hand,233.18,234.14,4,0.591,context,calculator mistaken for a phone
+R2S2,phone_in_hand,233.31,235.42,8,0.519,weak,
+R4S2,phone_in_hand,233.63,233.63,1,0.571,too_short,
+R5S1,head_turned,233.89,233.95,2,0.623,too_short,
+R1S2,phone_in_hand,234.02,234.02,1,0.469,context,calculator mistaken for a phone
+R2S3,phone_in_hand,234.08,234.78,3,0.551,context,pencil case mistaken for a phone
+R3S2,phone_in_hand,234.08,235.17,4,0.564,context,pencil case mistaken for a phone
+R3S3,phone_in_hand,234.08,237.09,11,0.424,weak,
+R5S1,phone_in_hand,234.21,234.21,1,0.538,context,calculator mistaken for a phone
+R3S3,head_turned,234.21,234.27,2,0.422,too_short,
+R5S1,looking_down,234.34,234.34,1,0.297,too_short,
+R3S1,head_turned,234.53,234.53,1,0.429,too_short,
+R3S1,looking_down,234.53,236.70,9,0.515,weak,
+R4S1,phone_in_hand,234.59,235.81,7,0.315,too_short,
+R4S2,phone_in_hand,234.85,234.85,1,0.515,context,pencil case mistaken for a phone
+R4S1,head_turned,234.85,235.17,2,0.284,too_short,
+R4S3,phone_in_hand,235.30,235.49,3,0.52,context,calculator mistaken for a phone
+R3S4,phone_in_hand,235.55,235.55,1,0.597,too_short,
+R3S3,head_turned,235.81,236.26,2,0.448,too_short,
+R5S1,looking_down,236.19,236.19,1,0.328,too_short,
+R4S2,looking_down,236.19,236.96,5,0.634,too_short,
+R2S3,phone_in_hand,236.19,237.86,6,0.542,context,pencil case mistaken for a phone
+R4S2,phone_in_hand,236.26,236.58,2,0.535,context,pencil case mistaken for a phone
+R3S2,phone_in_hand,236.32,237.73,6,0.512,context,pencil case mistaken for a phone
+R3S1,phone_in_hand,236.51,236.51,1,0.453,context,eraser mistaken for a phone
+R1S1,phone_in_hand,236.64,236.64,1,0.464,context,ruler mistaken for a phone
+R1S2,phone_in_hand,237.02,237.02,1,0.426,context,calculator mistaken for a phone
+R4S3,phone_in_hand,237.09,237.15,2,0.62,context,calculator mistaken for a phone
+R2S2,phone_in_hand,237.22,237.34,2,0.498,context,calculator mistaken for a phone
+R5S1,phone_in_hand,237.60,237.86,2,0.458,context,calculator mistaken for a phone
+R1S2,phone_in_hand,238.30,238.30,1,0.474,context,calculator mistaken for a phone
+R3S2,looking_down,238.43,238.43,1,0.494,too_short,
+R4S2,looking_down,238.43,238.43,1,0.482,too_short,
+R4S2,phone_in_hand,238.50,239.20,2,0.52,context,eraser mistaken for a phone
+R2S2,phone_in_hand,238.56,238.75,2,0.537,context,pencil case mistaken for a phone
+R5S1,looking_down,238.69,239.39,3,0.46,too_short,
+R4S3,phone_in_hand,238.75,239.07,3,0.605,context,calculator mistaken for a phone
+R3S2,phone_in_hand,238.88,239.71,3,0.573,context,pencil case mistaken for a phone
+R1S1,phone_in_hand,239.33,239.33,1,0.464,context,bottle mistaken for a phone
+R5S1,head_turned,239.52,239.58,2,0.587,too_short,
+R3S3,phone_in_hand,239.65,239.65,1,0.647,context,bottle mistaken for a phone
+R4S2,looking_down,239.78,239.78,1,0.537,too_short,

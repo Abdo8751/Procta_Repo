@@ -302,6 +302,24 @@ POSES = {
     # reading a slip under the left hand on the desk: head down and slightly to the left, left hand flat
     "sheet_peek": {"headPitch": 0.82, "headYaw": 0.28, "leftShoulderPitch": -0.5, "leftElbow": -1.15},
 }
+POSES.update({
+    # v4 everyday behaviour of honest students (experiment v4: every student, every ~15 s)
+    "adjust_chair": {"torsoLean": 0.06, "headPitch": 0.35, "rightShoulderPitch": 0.25, "rightShoulderRoll": -0.35,
+                     "rightElbow": -0.35, "leftShoulderPitch": 0.25, "leftShoulderRoll": 0.35, "leftElbow": -0.35},
+                     # both hands at the seat edges, below the desk: pulls the chair in / shifts back
+    "think_up": {"headPitch": -0.18, "headYaw": 0.1, "rightShoulderPitch": -1.05, "rightShoulderRoll": 0.25,
+                 "rightElbow": -2.3},                       # pen at the chin, looking up while thinking
+    "read_close": {"headPitch": 0.64, "torsoLean": 0.03, "rightShoulderPitch": -0.5, "rightElbow": -1.2},
+                 # leaning in to read the question: head lower than writing, just above the head-down cue
+    "rub_eyes": {"headPitch": 0.3, "rightShoulderPitch": -1.3, "rightShoulderRoll": 0.2, "rightElbow": -2.4,
+                 "leftShoulderPitch": -1.3, "leftShoulderRoll": -0.2, "leftElbow": -2.4},
+    "drink": {"headPitch": -0.35, "rightShoulderPitch": -1.2, "rightShoulderRoll": 0.15, "rightElbow": -2.2},
+    "turn_page": {"headPitch": 0.5, "torsoLean": -0.04, "leftShoulderPitch": -0.75, "leftShoulderRoll": 0.3,
+                  "leftElbow": -0.9},
+    "lean_back": {"torsoLean": 0.0, "headPitch": 0.05, "rightShoulderPitch": -0.15, "rightElbow": -0.9,
+                  "leftShoulderPitch": -0.15, "leftElbow": -0.9},  # sits back, arms on the lap edge, looks ahead
+    "pen_pause": {"headPitch": 0.42, "rightShoulderPitch": -0.55, "rightElbow": -1.45, "headYaw": -0.15},
+})
 FIDGETS = ("stretch", "fix_clothes", "touch_face", "scratch_head", "head_on_hand", "posture_shift",
            "arrange_papers", "look_around")                             # look_around = short head turn (head_left/right)
 ITEMS = ("phone", "calculator", "paper", "pen", "note")   # held objects (note: left hand)

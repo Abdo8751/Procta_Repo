@@ -4,12 +4,12 @@ Exams: 20 (seeds 201-220) (cast and exam length: docs/experiment.md) students pe
 
 ## Overall
 
-| rule | cheaters caught | 95% CI | false alerts / exam | alerts per caught cheater | innocents flagged | bystanders flagged / exam | precision | median delay (s) | chance hit |
-|---|---|---|---|---|---|---|---|---|---|
-| Frame-level (baseline) | 69/100 (69%) | 59-77% | 1380.3 | 7.3 | 149/150 | 16.4 | 0.02 | 2.8 | 72% |
-| Ahmad & Refik peek rule | 12/100 (12%) | 7-20% | 1.0 | 2.0 | 11/150 | 0.1 | 0.55 | 15.8 | 0% |
-| Temporal only | 12/100 (12%) | 7-20% | 0.8 | 1.0 | 11/150 | 0.0 | 0.41 | 17.7 | 0% |
-| PROCTA (temporal + context) | 15/100 (15%) | 9-23% | 0.1 | 1.0 | 2/150 | 0.1 | 0.83 | 15.5 | 0% |
+| rule | cheaters caught | 95% CI | false alerts / exam | false alerts / min | alerts per caught cheater | innocents flagged | bystanders flagged / exam | precision | median delay (s) | chance hit |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Frame-level (baseline) | 69/100 (69%) | 59-77% | 1380.3 | 460.12 | 7.3 | 149/150 | 16.4 | 0.02 | 2.8 | 72% |
+| Ahmad & Refik peek rule | 12/100 (12%) | 7-20% | 1.0 | 0.33 | 2.0 | 11/150 | 0.1 | 0.55 | 15.8 | 0% |
+| Temporal only | 12/100 (12%) | 7-20% | 0.8 | 0.28 | 1.0 | 11/150 | 0.0 | 0.41 | 17.7 | 0% |
+| PROCTA (temporal + context) | 15/100 (15%) | 9-23% | 0.1 | 0.05 | 1.0 | 2/150 | 0.1 | 0.83 | 15.5 | 0% |
 
 Chance hit: in this share of 20 s windows an honest student who only writes got a phone alert anyway. A rule with a high chance hit also 'catches' cheaters by accident, so its caught rate is inflated.
 
