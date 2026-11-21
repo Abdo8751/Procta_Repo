@@ -536,7 +536,9 @@ and when it alerts, it names the right behaviour.</p>
     tl = report_timeline.section(table, v3_block, n15_block)
     import report_allresults
     allres = report_allresults.section()
-    css = CSS + report_meeting.CSS + report_timeline.CSS + report_allresults.CSS
+    import report_talk
+    talk = report_talk.section()
+    css = CSS + report_meeting.CSS + report_timeline.CSS + report_allresults.CSS + report_talk.CSS
     html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PROCTA Thesis Report</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
@@ -552,7 +554,7 @@ still missed, and restless honest students cause most of PROCTA's false alerts.<
 </header>
 
 <nav class="toc"><a href="#weeks">1 Work by week</a><a href="#impl">2 The system today</a><a href="#design">3 Experimental design</a>
-<a href="#backing">4-6 Backing and gap</a><a href="#pilots">7 Pilots</a><a href="#plan">8 Plan</a><a href="#results">9 Final results</a><a href="#limits">10 Limitations</a><a href="#allresults">11 All results</a></nav>
+<a href="#backing">4-6 Backing and gap</a><a href="#pilots">7 Pilots</a><a href="#plan">8 Plan</a><a href="#results">9 Final results</a><a href="#limits">10 Limitations</a><a href="#allresults">11 All results</a><a href="#talk">12 What to say</a></nav>
 
 {mp['checklist']}
 {mp['tiles']}
@@ -673,6 +675,8 @@ Each clip holds one pose, so there is nothing for the temporal rule to filter he
 {say("The simulation tests the rules and the robot, not the detector; the real datasets are small. I state both, and the next steps target them directly.")}</section>
 
 {allres}
+
+{talk}
 
 <footer><p>Sources: Ahmad &amp; Refik (2022) Front. Robot. AI 9:908013 &middot; Mubin et al. (2020) AI &amp; Society 35:981-989 &middot;
 Atoum et al., Automated Online Exam Proctoring, IEEE Trans. Multimedia &middot; Alaoui Mrani et al. (2026) Front. Big Data 9:1817120 &middot;
