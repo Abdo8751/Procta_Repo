@@ -240,7 +240,9 @@ class Editor(tk.Tk):
             messagebox.showerror("load", str(e))
             return
         self.files.set(Path(path).name)
-        self.name.set(Path(path).stem if Path(path).stem not in ("showcase", "showcase_exp", "demo_exam", "example", "demo", "demo_v3", "demo_v4") else "my_exam")
+        stem = Path(path).stem                  # reference scenarios are saved as <name>_edit, never over my_exam
+        self.name.set(stem if stem not in ("showcase", "showcase_exp", "demo_exam", "example", "demo", "demo_v3", "demo_v4")
+                      else f"{stem}_edit")
         self.duration.set(str(int(d.get("duration", 180))))
         self.students.set(str(d.get("students", len(H.all_seat_ids()))))
         self.fidget_on.set(bool(d.get("everyday_movements", False)))
