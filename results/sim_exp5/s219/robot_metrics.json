@@ -1,0 +1,123 @@
+{
+ "condition": "P",
+ "strategy": "multiview",
+ "looks": 8,
+ "distance_walked_m": 70.53,
+ "patrol_loops": 0,
+ "observation_seat_seconds_per_row": {
+  "1": 362.2,
+  "2": 377.8,
+  "3": 398.5,
+  "4": 367.0,
+  "5": 339.9
+ },
+ "time_in_state_s": {
+  "PATROL": 54.0,
+  "OVERVIEW": 58.8,
+  "RE-OBSERVE": 82.3,
+  "CONFIRMED": 1.5,
+  "OBSERVE": 37.2,
+  "REJECTED": 6.0
+ },
+ "dwell_extensions": 1,
+ "pauses": 7,
+ "reobservations": [
+  {
+   "seat": "R3S6",
+   "key": [
+    "R3S6",
+    "hands_below_desk"
+   ],
+   "point": "W3_6",
+   "reason": "occluded",
+   "t_start": 49.024,
+   "t_arrived": null,
+   "from": "from the overview",
+   "outcome": "confirmed",
+   "t_end": 62.2,
+   "duration": 13.2
+  },
+  {
+   "seat": "R2S3",
+   "key": [
+    "R2S3",
+    "looking_down"
+   ],
+   "point": "P1",
+   "reason": "occluded",
+   "t_start": 79.552,
+   "t_arrived": 92.57600000000001,
+   "from": "P3",
+   "outcome": "rejected",
+   "t_end": 97.6,
+   "duration": 18.0
+  },
+  {
+   "seat": "R5S2",
+   "key": [
+    "R5S2",
+    "looking_down"
+   ],
+   "point": "R2",
+   "reason": "low confidence",
+   "t_start": 106.464,
+   "t_arrived": 126.048,
+   "from": "P3",
+   "outcome": "rejected",
+   "t_end": 131.1,
+   "duration": 24.6
+  },
+  {
+   "seat": "R1S6",
+   "key": [
+    "R1S6",
+    "looking_down"
+   ],
+   "point": "P4",
+   "reason": "occluded",
+   "t_start": 156.672,
+   "t_arrived": 164.736,
+   "from": "P4",
+   "outcome": "rejected",
+   "t_end": 169.8,
+   "duration": 13.1
+  },
+  {
+   "seat": "R4S4",
+   "key": [
+    "R4S4",
+    "hands_below_desk"
+   ],
+   "point": "W4_4",
+   "reason": "occluded",
+   "t_start": 176.89600000000002,
+   "t_arrived": 185.216,
+   "from": "P3",
+   "outcome": "rejected",
+   "t_end": 190.2,
+   "duration": 13.3
+  }
+ ],
+ "reobservations_confirmed": 1,
+ "blocked_aisles": [],
+ "blocked_recoveries": 0,
+ "alerts": 2,
+ "viewpoint_moves": [
+  {
+   "t": 18.8,
+   "from": "P0",
+   "to": "P4"
+  },
+  {
+   "t": 221.3,
+   "from": "P4",
+   "to": "P3"
+  }
+ ],
+ "alerts_per_rule": {
+  "procta": 2,
+  "temporal": 4,
+  "frame": 2549,
+  "ahmad": 3
+ }
+}

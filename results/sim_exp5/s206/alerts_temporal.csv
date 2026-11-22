@@ -1,0 +1,3 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R1S4,looking_down,176.61,173.60,0.479,0.723,6.500,2.965,-1.571,P4,OBSERVE pause: R5S6 (low confidence)
+R2S4,head_turned,177.70,174.69,0.751,0.936,6.500,2.965,-1.571,P4,OBSERVE pause: R5S6 (low confidence)

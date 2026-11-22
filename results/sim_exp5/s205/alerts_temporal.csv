@@ -1,0 +1,4 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R1S6,looking_down,69.79,66.78,0.56,0.745,5.365,-6.763,-3.142,W1_6,RE-OBSERVE R1S6 -> W1_6
+R1S6,phone_in_hand,69.79,68.51,0.475,0.6,5.365,-6.763,-3.142,W1_6,RE-OBSERVE R1S6 -> W1_6
+R1S5,looking_down,161.57,158.56,0.635,0.915,6.500,1.145,-1.571,P4,OBSERVE pause: R1S5 (not confirmed before leaving)

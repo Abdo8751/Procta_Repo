@@ -358,7 +358,8 @@ def main():
              "blocked": sum(len(r.get("blocked_aisles", [])) for r in robots),
              "rerouted": sum(r.get("blocked_recoveries", 0) for r in robots)}
     seeds = [s for s, _, _ in runs]
-    title = ("Experiment v4 results (realistic students)" if V4 else "Experiment results") + \
+    title = ("Experiment v5 results (a much busier exam)" if "exp5" in args.dir else
+             "Experiment v4 results (realistic students)" if V4 else "Experiment results") + \
         ": frame-level vs temporal vs PROCTA" + (" (tuning exams)" if "tune" in args.dir else "")
     (base / "summary.md").write_text(markdown(overall, per_cat, robot, seeds, title), encoding="utf-8")
     detail = {s: sc for s, _, sc in runs}

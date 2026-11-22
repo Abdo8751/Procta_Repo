@@ -1,0 +1,156 @@
+{
+ "condition": "P",
+ "strategy": "multiview",
+ "looks": 1,
+ "distance_walked_m": 63.5,
+ "patrol_loops": 0,
+ "observation_seat_seconds_per_row": {
+  "1": 418.8,
+  "2": 496.6,
+  "3": 438.8,
+  "4": 358.0,
+  "5": 314.1
+ },
+ "time_in_state_s": {
+  "PATROL": 40.8,
+  "OVERVIEW": 8.1,
+  "RE-OBSERVE": 120.9,
+  "REJECTED": 12.0,
+  "OBSERVE": 58.0
+ },
+ "dwell_extensions": 4,
+ "pauses": 10,
+ "reobservations": [
+  {
+   "seat": "R2S5",
+   "key": [
+    "R2S5",
+    "hands_below_desk"
+   ],
+   "point": "W2_5",
+   "reason": "not confirmed before leaving",
+   "t_start": 8.096,
+   "t_arrived": 19.648,
+   "from": "from the overview",
+   "outcome": "rejected",
+   "t_end": 24.7,
+   "duration": 16.6
+  },
+  {
+   "seat": "R2S3",
+   "key": [
+    "R2S3",
+    "hands_below_desk"
+   ],
+   "point": "W2_3",
+   "reason": "occluded",
+   "t_start": 40.576,
+   "t_arrived": 54.912,
+   "from": "P4",
+   "outcome": "rejected",
+   "t_end": 62.9,
+   "duration": 22.4
+  },
+  {
+   "seat": "R3S3",
+   "key": [
+    "R3S3",
+    "hands_below_desk"
+   ],
+   "point": "W3_3",
+   "reason": "occluded",
+   "t_start": 93.056,
+   "t_arrived": 101.312,
+   "from": "P4",
+   "outcome": "rejected",
+   "t_end": 106.3,
+   "duration": 13.3
+  },
+  {
+   "seat": "R1S5",
+   "key": [
+    "R1S5",
+    "hands_below_desk"
+   ],
+   "point": "W1_5",
+   "reason": "not confirmed before leaving",
+   "t_start": 117.312,
+   "t_arrived": 131.552,
+   "from": "P4",
+   "outcome": "rejected",
+   "t_end": 136.6,
+   "duration": 19.3
+  },
+  {
+   "seat": "R1S2",
+   "key": [
+    "R1S2",
+    "looking_down"
+   ],
+   "point": "P3",
+   "reason": "occluded",
+   "t_start": 152.256,
+   "t_arrived": 158.68800000000002,
+   "from": "P4",
+   "outcome": "rejected",
+   "t_end": 163.7,
+   "duration": 11.5
+  },
+  {
+   "seat": "R1S4",
+   "key": [
+    "R1S4",
+    "looking_down"
+   ],
+   "point": "P0",
+   "reason": "not confirmed before leaving",
+   "t_start": 173.856,
+   "t_arrived": 177.856,
+   "from": "P4",
+   "outcome": "rejected",
+   "t_end": 182.9,
+   "duration": 9.0
+  },
+  {
+   "seat": "R5S4",
+   "key": [
+    "R5S4",
+    "looking_down"
+   ],
+   "point": "P5",
+   "reason": "occluded",
+   "t_start": 184.38400000000001,
+   "t_arrived": 196.38400000000001,
+   "from": "after an investigation",
+   "outcome": "rejected",
+   "t_end": 201.4,
+   "duration": 17.0
+  },
+  {
+   "seat": "R2S5",
+   "key": [
+    "R2S5",
+    "head_turned"
+   ],
+   "point": "P6",
+   "reason": "occluded",
+   "t_start": 213.728,
+   "t_arrived": 220.608,
+   "from": "P3",
+   "outcome": "rejected",
+   "t_end": 225.6,
+   "duration": 11.9
+  }
+ ],
+ "reobservations_confirmed": 0,
+ "blocked_aisles": [],
+ "blocked_recoveries": 0,
+ "alerts": 1,
+ "viewpoint_moves": [],
+ "alerts_per_rule": {
+  "procta": 1,
+  "temporal": 2,
+  "frame": 2668,
+  "ahmad": 2
+ }
+}

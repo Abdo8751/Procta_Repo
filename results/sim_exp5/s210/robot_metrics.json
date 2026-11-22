@@ -1,0 +1,111 @@
+{
+ "condition": "P",
+ "strategy": "multiview",
+ "looks": 4,
+ "distance_walked_m": 63.09,
+ "patrol_loops": 0,
+ "observation_seat_seconds_per_row": {
+  "1": 406.5,
+  "2": 476.0,
+  "3": 465.7,
+  "4": 433.5,
+  "5": 381.9
+ },
+ "time_in_state_s": {
+  "PATROL": 49.8,
+  "OVERVIEW": 38.0,
+  "RE-OBSERVE": 83.1,
+  "REJECTED": 7.5,
+  "OBSERVE": 61.3
+ },
+ "dwell_extensions": 3,
+ "pauses": 11,
+ "reobservations": [
+  {
+   "seat": "R1S5",
+   "key": [
+    "R1S5",
+    "hands_below_desk"
+   ],
+   "point": "W1_5",
+   "reason": "not confirmed before leaving",
+   "t_start": 4.128,
+   "t_arrived": 13.696,
+   "from": "from the overview",
+   "outcome": "rejected",
+   "t_end": 18.7,
+   "duration": 14.6
+  },
+  {
+   "seat": "R3S3",
+   "key": [
+    "R3S3",
+    "hands_below_desk"
+   ],
+   "point": "W3_3",
+   "reason": "not confirmed before leaving",
+   "t_start": 47.104,
+   "t_arrived": 57.408,
+   "from": "P4",
+   "outcome": "rejected",
+   "t_end": 62.4,
+   "duration": 15.3
+  },
+  {
+   "seat": "R5S4",
+   "key": [
+    "R5S4",
+    "hands_below_desk"
+   ],
+   "point": "W5_4",
+   "reason": "far seat",
+   "t_start": 89.376,
+   "t_arrived": 99.36,
+   "from": "from the overview",
+   "outcome": "rejected",
+   "t_end": 104.4,
+   "duration": 15.0
+  },
+  {
+   "seat": "R1S2",
+   "key": [
+    "R1S2",
+    "looking_down"
+   ],
+   "point": "P3",
+   "reason": "occluded",
+   "t_start": 127.36,
+   "t_arrived": 136.992,
+   "from": "P0",
+   "outcome": "rejected",
+   "t_end": 142.0,
+   "duration": 14.7
+  },
+  {
+   "seat": "R2S4",
+   "key": [
+    "R2S4",
+    "hands_below_desk"
+   ],
+   "point": "W2_4",
+   "reason": "occluded",
+   "t_start": 165.696,
+   "t_arrived": 174.17600000000002,
+   "from": "P4",
+   "outcome": "rejected",
+   "t_end": 179.2,
+   "duration": 13.5
+  }
+ ],
+ "reobservations_confirmed": 0,
+ "blocked_aisles": [],
+ "blocked_recoveries": 0,
+ "alerts": 7,
+ "viewpoint_moves": [],
+ "alerts_per_rule": {
+  "procta": 7,
+  "temporal": 11,
+  "frame": 2635,
+  "ahmad": 11
+ }
+}

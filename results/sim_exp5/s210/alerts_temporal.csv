@@ -1,0 +1,12 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R5S2,head_turned,40.29,37.28,0.463,0.745,6.500,-2.187,1.571,P4,OBSERVE pause: R2S2 (low confidence)
+R1S3,phone_in_hand,72.16,71.65,0.786,1.0,1.289,0.000,0.262,walking,PATROL -> P4
+R4S5,looking_down,92.96,89.70,0.464,0.667,3.347,-2.050,-3.142,W5_4,RE-OBSERVE R5S4 -> W5_4
+R1S3,phone_in_hand,113.70,113.18,0.818,1.0,1.797,-2.050,0.000,walking,PATROL -> P0 (overview)
+R1S3,looking_down,126.94,123.94,0.726,1.0,4.980,-2.050,0.000,P0,OBSERVE pause: R1S3 (not confirmed before leaving)
+R2S4,looking_down,153.50,150.50,0.722,1.0,6.500,2.050,-2.450,P4,OBSERVE pause: R4S5 (low confidence)
+R1S4,head_turned,154.14,151.14,0.593,0.894,6.500,2.050,-2.450,P4,OBSERVE pause: R4S5 (low confidence)
+R1S3,head_turned,154.27,151.26,0.645,0.83,6.500,2.050,-2.450,P4,OBSERVE pause: R4S5 (low confidence)
+R2S3,head_turned,157.73,154.72,0.764,0.872,6.500,2.050,-2.450,P4,OBSERVE extend: R2S3 (not confirmed before leaving)
+R2S4,head_turned,215.20,212.19,0.639,0.894,6.500,-2.050,-3.139,walking,OVERVIEW look: R3S5 (low confidence)
+R2S5,head_turned,215.20,212.19,0.461,0.66,6.500,-2.050,-3.139,walking,OVERVIEW look: R3S5 (low confidence)

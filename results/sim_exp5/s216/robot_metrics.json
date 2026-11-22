@@ -1,0 +1,127 @@
+{
+ "condition": "P",
+ "strategy": "multiview",
+ "looks": 5,
+ "distance_walked_m": 78.93,
+ "patrol_loops": 0,
+ "observation_seat_seconds_per_row": {
+  "1": 327.4,
+  "2": 447.9,
+  "3": 527.6,
+  "4": 510.1,
+  "5": 422.7
+ },
+ "time_in_state_s": {
+  "PATROL": 33.7,
+  "OVERVIEW": 29.9,
+  "RE-OBSERVE": 115.9,
+  "REJECTED": 6.0,
+  "OBSERVE": 51.3,
+  "BLOCKED": 1.5,
+  "CONFIRMED": 1.5
+ },
+ "dwell_extensions": 3,
+ "pauses": 9,
+ "reobservations": [
+  {
+   "seat": "R2S3",
+   "key": [
+    "R2S3",
+    "hands_below_desk"
+   ],
+   "point": "W2_3",
+   "reason": "not confirmed before leaving",
+   "t_start": 11.36,
+   "t_arrived": 15.328000000000001,
+   "from": "from the overview",
+   "outcome": "rejected",
+   "t_end": 20.4,
+   "duration": 9.0
+  },
+  {
+   "seat": "R2S5",
+   "key": [
+    "R2S5",
+    "hands_below_desk"
+   ],
+   "point": "W2_5",
+   "reason": "occluded",
+   "t_start": 36.480000000000004,
+   "t_arrived": 50.592,
+   "from": "P4",
+   "outcome": "rejected",
+   "t_end": 55.6,
+   "duration": 19.1
+  },
+  {
+   "seat": "R3S3",
+   "key": [
+    "R3S3",
+    "hands_below_desk"
+   ],
+   "point": "W3_3",
+   "reason": "not confirmed before leaving",
+   "t_start": 64.19200000000001,
+   "t_arrived": 116.128,
+   "from": "P4",
+   "outcome": "rejected",
+   "t_end": 121.2,
+   "duration": 57.0
+  },
+  {
+   "seat": "R4S2",
+   "key": [
+    "R4S2",
+    "hands_below_desk"
+   ],
+   "point": "W4_2",
+   "reason": "low confidence",
+   "t_start": 176.992,
+   "t_arrived": null,
+   "from": "from the overview",
+   "outcome": "confirmed",
+   "t_end": 177.0,
+   "duration": 0.0
+  },
+  {
+   "seat": "R5S4",
+   "key": [
+    "R5S4",
+    "looking_down"
+   ],
+   "point": "P5",
+   "reason": "occluded",
+   "t_start": 184.064,
+   "t_arrived": 191.04,
+   "from": "P3",
+   "outcome": "rejected",
+   "t_end": 196.1,
+   "duration": 12.0
+  }
+ ],
+ "reobservations_confirmed": 1,
+ "blocked_aisles": [
+  {
+   "t": 80.4,
+   "at": [
+    2.59,
+    0.01
+   ],
+   "edge": [
+    "W2_3",
+    "W3_3"
+   ],
+   "goal": "W3_3",
+   "rerouted": true
+  }
+ ],
+ "blocked_recoveries": 1,
+ "alerts": 2,
+ "viewpoint_moves": [],
+ "alerts_per_rule": {
+  "procta": 2,
+  "temporal": 3,
+  "frame": 2724,
+  "ahmad": 2
+ }
+}

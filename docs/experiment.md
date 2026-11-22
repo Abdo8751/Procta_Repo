@@ -306,3 +306,25 @@ v3 keeps 1.5 s). Chosen on the tuning exams by replay: any hold of 0.25-1.5 s gi
 0 s (one frame) gives 10/20 and 125 false alerts. Replay of the 20 test exams with 0.5 s: 35/100 caught, 28 false
 alerts, 26/360 innocents (one frame: 45/100, 685 false, 266/360). The reported test results above used 1.5 s; a
 full rerun with 0.5 s was started and stopped. The demo video replays to the same 5 alerts with 0.5 s.
+
+## 13. Experiment v5: a much busier exam (22 Nov 2026)
+
+The v4 exams with far more happening, settings frozen from v4 (phone 0.5 s, head down 3 s, nothing re-tuned):
+8 cheaters per exam (2 phone between the knees, 2 quick phone checks, 2 cheat sheets, peeks, paper pass; up to 4
+cheating at the same time), 21 honest look-alikes (every other student; pen borrowing, clock looks, glances, hands
+and calculator in the lap repeat twice), an everyday movement about every 10 s. Generator `experiment5`
+(`generate_v4(seed, 5)`), own seat decks (`-v5`); the v4 exams are unchanged. 20 test exams, run once
+(`python sim/tools/run_batch.py --experiment5`, `results/sim_exp5`).
+
+| rule | caught | precision | F1 | false alerts / hour | innocents flagged | caught once detected |
+|---|---|---|---|---|---|---|
+| frame-level | 130/160 | 0.05 | 0.09 | 37,898 | 420/420 | 127/127 |
+| Ahmad & Refik | 1/160 | 0.02 | 0.01 | 37 | 35/420 | 1/127 |
+| temporal only | 26/160 | 0.53 | 0.25 | 20 | 22/420 | 26/127 |
+| PROCTA | 30/160 | 0.73 | 0.30 | 10 | 11/420 | 30/127 |
+
+PROCTA's false alerts did not rise in the busier room (v4: 21 per hour); recall fell (v4 0.34 -> 0.19): the robot
+detected 127 of 160 cheaters but confirmed fewer of them, because one robot cannot check 8 cheaters closely.
+New metrics for every run (`sim/tools/all_results.py`, `results/all_results.md`): caught once detected, caught within
+view (v4+), median delay, correct alerts per caught cheater, look-alikes flagged per behaviour, false alerts per
+student-hour, robot activity.

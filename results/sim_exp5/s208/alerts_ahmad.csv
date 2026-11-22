@@ -1,0 +1,4 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R5S6,head_turned,50.02,48.29,0.579,1.0,6.500,0.396,-1.571,P4,OBSERVE extend: R5S6 (far seat)
+R2S6,head_turned,132.58,130.59,0.616,1.0,6.500,1.347,-1.571,P4,OBSERVE extend: R5S5 (low confidence)
+R4S1,head_turned,182.24,114.34,0.436,1.0,4.520,0.000,-3.142,W4_3,RE-OBSERVE R4S3 -> W4_3

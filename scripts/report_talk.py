@@ -15,6 +15,7 @@ def section():
     demo = {r["key"]: r for r in d["simulation"][2]["rows"]}
     v3 = {r["key"]: r for r in d["simulation"][4]["rows"]}
     unseen = pr["cheaters"] - pr["seen"]
+    v5 = {r["key"]: r for r in d["v5"]["rows"]} if d.get("v5") else None
 
     def part(title, time, items):
         lis = "".join(f"<li>{x}</li>" for x in items)
@@ -54,6 +55,11 @@ def section():
             "cheating itself was hidden: a phone between the knees, a slip under the hand.”",
             "“On real video false alerts drop too: from 20 to 0 on classroom clips with nothing to flag, and from 908 to 26 alerts on my "
             "own recording.”",
+        ] + ([
+            f"“I then made the exam much busier without re-tuning anything: 8 cheaters, every other student an honest look-alike, "
+            f"a movement every 10 seconds. PROCTA’s false alerts stayed low, {v5['procta']['false_per_hour']:.0f} an hour, precision "
+            f"{v5['procta']['precision']:.2f}, {v5['procta']['innocents_flagged']} of {v5['procta']['innocents']} honest look-alikes flagged; "
+            f"recall fell to {v5['procta']['recall']:.2f}, because one robot checks fewer of 8 cheaters closely.”"] if v5 else []) + [
             "“Weak points, openly: cheat sheets are mostly missed (each look lasts 1 to 3 s), and restless honest students cause most "
             "of PROCTA’s false alerts, because looking around looks like peeking.”"])
         + part("4. Plan", "45 s", [
@@ -92,7 +98,11 @@ def section():
          f"The exams became much harder (v3 → v4: subtle cheating, everyone busy, 2.4× as many look-alikes). PROCTA’s recall "
          f"rose from {v3['procta']['recall']:.2f} to {pr['recall']:.2f} with the head-down cue; false alerts rose from "
          f"{v3['procta']['false_per_hour']:.0f} to {pr['false_per_hour']:.0f} an hour, mostly from restless honest students."),
-    ]
+    ] + ([("Does it hold in a busier room?",
+           f"Yes for false alerts: in v5 (8 cheaters, 21 look-alikes per exam, nothing re-tuned) PROCTA raised "
+           f"{v5['procta']['false_per_hour']:.0f} false alerts an hour with precision {v5['procta']['precision']:.2f}. Recall dropped to "
+           f"{v5['procta']['recall']:.2f}: the robot detected {v5['procta']['detected']} of {v5['procta']['cheaters']} cheaters but could "
+           f"confirm only {v5['procta']['caught_detected']}, because it cannot check 8 at once.")] if v5 else [])
     qa_html = "".join(f'<div class="qa"><b>{q}</b><p>{a}</p></div>' for q, a in qa)
     return f"""
 <section id="talk"><h2>12. For the meeting: what to say</h2>

@@ -1,0 +1,5 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R3S6,phone_in_hand,62.43,61.47,0.492,0.6,2.107,-6.763,-3.142,walking,CONFIRMED R3S6 hands_below_desk
+R3S6,looking_down,62.50,59.49,0.694,0.894,2.107,-6.763,-3.142,walking,CONFIRMED R3S6 hands_below_desk
+R4S4,head_turned,86.37,83.36,0.619,0.83,6.500,0.259,1.571,P1,RE-OBSERVE R2S3 -> P1
+R5S1,head_turned,117.47,114.08,0.478,0.698,6.383,4.100,3.011,R2,RE-OBSERVE R5S2 -> R2

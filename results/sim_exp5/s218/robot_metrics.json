@@ -1,0 +1,117 @@
+{
+ "condition": "P",
+ "strategy": "multiview",
+ "looks": 5,
+ "distance_walked_m": 78.83,
+ "patrol_loops": 0,
+ "observation_seat_seconds_per_row": {
+  "1": 371.4,
+  "2": 455.9,
+  "3": 464.4,
+  "4": 456.8,
+  "5": 372.2
+ },
+ "time_in_state_s": {
+  "PATROL": 50.9,
+  "OVERVIEW": 42.5,
+  "RE-OBSERVE": 95.6,
+  "REJECTED": 6.0,
+  "OBSERVE": 43.2,
+  "BLOCKED": 1.5
+ },
+ "dwell_extensions": 4,
+ "pauses": 7,
+ "reobservations": [
+  {
+   "seat": "R3S5",
+   "key": [
+    "R3S5",
+    "hands_below_desk"
+   ],
+   "point": "W3_5",
+   "reason": "not confirmed before leaving",
+   "t_start": 6.5280000000000005,
+   "t_arrived": 20.096,
+   "from": "from the overview",
+   "outcome": "rejected",
+   "t_end": 25.1,
+   "duration": 18.6
+  },
+  {
+   "seat": "R1S2",
+   "key": [
+    "R1S2",
+    "looking_down"
+   ],
+   "point": "P3",
+   "reason": "occluded",
+   "t_start": 50.112,
+   "t_arrived": 59.168,
+   "from": "P4",
+   "outcome": "rejected",
+   "t_end": 64.2,
+   "duration": 14.1
+  },
+  {
+   "seat": "R4S2",
+   "key": [
+    "R4S2",
+    "looking_down"
+   ],
+   "point": "P2",
+   "reason": "low confidence",
+   "t_start": 65.696,
+   "t_arrived": 72.416,
+   "from": "after an investigation",
+   "outcome": "rejected",
+   "t_end": 78.4,
+   "duration": 12.7
+  },
+  {
+   "seat": "R4S4",
+   "key": [
+    "R4S4",
+    "hands_below_desk"
+   ],
+   "point": "W4_4",
+   "reason": "far seat",
+   "t_start": 160.672,
+   "t_arrived": 207.424,
+   "from": "from the overview",
+   "outcome": "rejected",
+   "t_end": 212.4,
+   "duration": 51.8
+  }
+ ],
+ "reobservations_confirmed": 0,
+ "blocked_aisles": [
+  {
+   "t": 171.7,
+   "at": [
+    0.84,
+    -2.04
+   ],
+   "edge": [
+    "P5",
+    "W3_4"
+   ],
+   "goal": "W4_4",
+   "rerouted": true
+  }
+ ],
+ "blocked_recoveries": 1,
+ "alerts": 2,
+ "viewpoint_moves": [
+  {
+   "t": 119.7,
+   "from": "P4",
+   "to": "P3"
+  }
+ ],
+ "alerts_per_rule": {
+  "procta": 2,
+  "temporal": 4,
+  "frame": 2707,
+  "ahmad": 3
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "condition": "P",
+ "strategy": "multiview",
+ "looks": 9,
+ "distance_walked_m": 57.43,
+ "patrol_loops": 0,
+ "observation_seat_seconds_per_row": {
+  "1": 419.1,
+  "2": 455.2,
+  "3": 427.3,
+  "4": 399.9,
+  "5": 324.7
+ },
+ "time_in_state_s": {
+  "PATROL": 41.8,
+  "OVERVIEW": 53.7,
+  "RE-OBSERVE": 84.6,
+  "REJECTED": 7.5,
+  "OBSERVE": 52.3
+ },
+ "dwell_extensions": 6,
+ "pauses": 8,
+ "reobservations": [
+  {
+   "seat": "R2S6",
+   "key": [
+    "R2S6",
+    "looking_down"
+   ],
+   "point": "P4",
+   "reason": "occluded",
+   "t_start": 17.888,
+   "t_arrived": 23.488,
+   "from": "from the overview",
+   "outcome": "rejected",
+   "t_end": 28.5,
+   "duration": 10.6
+  },
+  {
+   "seat": "R4S6",
+   "key": [
+    "R4S6",
+    "looking_down"
+   ],
+   "point": "R3",
+   "reason": "occluded",
+   "t_start": 37.088,
+   "t_arrived": 47.104,
+   "from": "P3",
+   "outcome": "rejected",
+   "t_end": 52.1,
+   "duration": 15.0
+  },
+  {
+   "seat": "R3S1",
+   "key": [
+    "R3S1",
+    "head_turned"
+   ],
+   "point": "R1",
+   "reason": "low confidence",
+   "t_start": 87.2,
+   "t_arrived": 101.568,
+   "from": "P3",
+   "outcome": "rejected",
+   "t_end": 106.6,
+   "duration": 19.4
+  },
+  {
+   "seat": "R1S3",
+   "key": [
+    "R1S3",
+    "hands_below_desk"
+   ],
+   "point": "W1_3",
+   "reason": "occluded",
+   "t_start": 130.94400000000002,
+   "t_arrived": 142.592,
+   "from": "P4",
+   "outcome": "rejected",
+   "t_end": 147.6,
+   "duration": 16.7
+  },
+  {
+   "seat": "R3S3",
+   "key": [
+    "R3S3",
+    "hands_below_desk"
+   ],
+   "point": "W3_3",
+   "reason": "not confirmed before leaving",
+   "t_start": 175.744,
+   "t_arrived": 186.976,
+   "from": "from the overview",
+   "outcome": "rejected",
+   "t_end": 192.0,
+   "duration": 16.3
+  }
+ ],
+ "reobservations_confirmed": 0,
+ "blocked_aisles": [],
+ "blocked_recoveries": 0,
+ "alerts": 3,
+ "viewpoint_moves": [],
+ "alerts_per_rule": {
+  "procta": 3,
+  "temporal": 3,
+  "frame": 2787,
+  "ahmad": 1
+ }
+}

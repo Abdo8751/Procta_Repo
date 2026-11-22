@@ -1,0 +1,2 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R2S6,looking_down,69.79,66.78,0.668,0.936,6.500,-2.050,-3.139,walking,OVERVIEW look: R2S6 (not confirmed before leaving)

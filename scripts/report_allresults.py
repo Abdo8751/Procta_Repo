@@ -160,7 +160,12 @@ instead of 15 s. It tests whether PROCTA's low false-alert rate survives a much 
 <div class="tile"><span class="k">PROCTA F1</span><span class="v">{p5['f1']:.2f}</span><span class="s">v4: {pr['f1']:.2f}</span></div>
 <div class="tile"><span class="k">Innocent look-alikes flagged</span><span class="v">{p5['innocents_flagged']} / {p5['innocents']}</span><span class="s">frame-level {f5['innocents_flagged']} / {f5['innocents']}</span></div>
 </div>
-{group(v5)}"""
+{group(v5)}
+<p class="note"><b>What v5 shows.</b> In a much busier room PROCTA's false alerts did not rise: {p5['false_per_hour']:.0f} an hour
+(v4: {pr['false_per_hour']:.0f}), precision {p5['precision']:.2f}, and {p5['innocents_flagged']} of {p5['innocents']} honest look-alikes flagged,
+the fewest of any rule. Recall fell to {p5['recall']:.2f}: with 8 cheaters at once the one robot checks fewer of them closely. The robot's
+detector reported {p5['detected']} of {p5['cheaters']} cheaters, and PROCTA confirmed {p5['caught_detected']} of those
+({p5['caught_detected'] / p5['detected']:.0%}, v4: {pr['caught_detected'] / pr['detected']:.0%}). The settings were not re-tuned for v5.</p>"""
 
     n0 = 3 if v5 else 2
     return f"""
