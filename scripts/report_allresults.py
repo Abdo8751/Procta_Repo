@@ -168,6 +168,42 @@ detector reported {p5['detected']} of {p5['cheaters']} cheaters, and PROCTA conf
 ({p5['caught_detected'] / p5['detected']:.0%}, v4: {pr['caught_detected'] / pr['detected']:.0%}). The settings were not re-tuned for v5.</p>"""
 
     n0 = 3 if v5 else 2
+    fun = d.get("funnel", {})
+    WHY = {"too_short": "too short to confirm", "context": "explained away by the exam context", "weak": "too weak / unsteady",
+           "not_repeated": "a head turn not repeated", "alert": "alerted, but as another behaviour or too late", "unknown": "other"}
+    fcols = ["Where each cheater ended up (PROCTA)"] + [f"{k} ({fun[k]['total']} cheaters)" for k in fun]
+    def frow(label, key, strong=False):
+        cells = "".join(f"<td>{fun[k][key]} ({fun[k][key] / fun[k]['total']:.0%})</td>" for k in fun)
+        return f'<tr{" class=pcrow" if strong else ""}><td>{label}</td>{cells}</tr>'
+    whys = sorted({w for k in fun for w in fun[k]["why"]}, key=lambda w: list(WHY).index(w) if w in WHY else 9)
+    fbody = (frow("<b>Caught</b>", "caught", True)
+             + frow("Missed: the robot detected the cheating, PROCTA did not confirm it", "detected_not_confirmed")
+             + "".join(f'<tr><td>&nbsp;&nbsp;&nbsp;of which: {WHY.get(w, w)}</td>'
+                       + "".join(f"<td>{fun[k]['why'].get(w, 0)}</td>" for k in fun) + "</tr>" for w in whys)
+             + frow("Missed: in the robot's view, but the cheating was never detected", "in_view_not_detected")
+             + frow("Missed: never in the robot's view while cheating", "not_in_view")
+             + f'<tr class="refrow"><td>Seen by the robot / detected by the robot</td>'
+             + "".join(f"<td>{fun[k]['seen']} / {fun[k]['detected']}</td>" for k in fun) + "</tr>")
+    ftable = _wrap(fcols, fbody)
+    rcols = ["Behaviour"] + [f"{k}: caught / detected, not confirmed / not detected / not in view" for k in fun]
+    rbody = ""
+    for role in ["phone_knees", "phone_quick", "cheat_sheet", "peek_neighbour", "paper_pass"]:
+        cells = ""
+        for k in fun:
+            r = fun[k]["roles"].get(role)
+            cells += "<td>-</td>" if not r else (f"<td>{r['caught']} / {r['detected_not_confirmed']} / {r['in_view_not_detected']} / "
+                                                  f"{r['not_in_view']} <span class=muted>(of {r['total']})</span></td>")
+        rbody += f"<tr><td>{ROLE_NAMES[role]}</td>{cells}</tr>"
+    rtable = _wrap(rcols, rbody)
+    funnel_html = "" if not fun else f"""
+<h3>Where every cheater ended up</h3>
+<p>Each cheater falls in exactly one row: caught, or missed for one of three reasons. "Detected" means the robot's detector reported
+the cheating at least once; "in view" means the robot's camera saw the student for at least 1 s while cheating.</p>
+{ftable}
+<p class="note">Most misses are not about where the robot looked: PROCTA had detections of the cheater but they were too short to confirm
+(a phone between the knees seen for a moment, a 1-3 s look at a slip), or the exam context explained them as allowed (a phone in the lap
+taken for a calculator). Paper passes are the exception: most were never detected or never in view.</p>
+{rtable}"""
     return f"""
 <section id="allresults"><h2>11. All results in one place</h2>
 <p>Every run of the project with the same measures, so they can be compared directly. Each simulation run has two tables: the main
@@ -207,6 +243,7 @@ and its detector reported the cheating of {pr['detected']}. So {pr['cheaters'] -
 the {pr['detected']} that were, PROCTA confirmed {pr['caught_detected']} ({pr['caught_detected'] / pr['detected']:.0%}): the rest were
 detected too briefly or too unsteadily to confirm (a phone between the knees seen for a moment, a 1-3 s look at a slip).</p>
 {v5_html}
+{funnel_html}
 <h3>11.{n0} Per behaviour</h3>
 <p>Cheaters caught per cheating behaviour, and honest look-alike students flagged per behaviour (lower is better).</p>
 {beh1}

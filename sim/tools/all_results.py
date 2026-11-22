@@ -312,6 +312,42 @@ def hussein():
             "hours": h["B0 frame-level"]["hours"], "source": "results/eval/hussein", "rows": rows}
 
 
+def funnel(rel):
+    """Where every cheater ended up with PROCTA: caught / detected but not confirmed (and why) / in view but the cheating
+    not detected / not in the robot's view; overall and per behaviour."""
+    SE.RULES = SE.RULES_V3
+    out = {"total": 0, "caught": 0, "detected_not_confirmed": 0, "in_view_not_detected": 0, "not_in_view": 0,
+           "seen": 0, "detected": 0, "why": {}, "roles": {}}
+    for d in sorted((ROOT / rel).glob("s2*")):
+        seed, gt, meta, alerts, _ = SE.load_run(d)
+        sc = SE.score_run(seed, gt, meta, alerts)["procta"]
+        tg = [g for g in gt if g["event_type"] in SE.TARGETS and "inc=" in g["note"]]
+        rounds = [(int(g["note"].split("inc=")[1].split()[0]), SE.seats_of(g["seat"]), float(g["start_s"]), float(g["end_s"])) for g in tg]
+        typed = [r + (SE.ACCEPT.get(g["event_type"], {g["event_type"]}),) for r, g in zip(rounds, tg)]
+        view, det = view_seconds(d, rounds), detected_frames(d, typed)
+        cands = list(csv.DictReader(open(d / "candidates.csv", encoding="utf-8")))
+        for i in sc["incidents"]:
+            k = i["inc"]
+            seen, dt = view.get(k, 0) >= VIEW_MIN_S, det.get(k, 0) > 0
+            st = "caught" if i["caught"] else "detected_not_confirmed" if dt else "in_view_not_detected" if seen else "not_in_view"
+            out[st] += 1
+            out["total"] += 1
+            out["seen"] += seen
+            out["detected"] += dt
+            ro = out["roles"].setdefault(i["role"], {"total": 0, "caught": 0, "detected_not_confirmed": 0,
+                                                     "in_view_not_detected": 0, "not_in_view": 0})
+            ro["total"] += 1
+            ro[st] += 1
+            if st == "detected_not_confirmed":
+                rr = [r for r in rounds if r[0] == k]
+                outs = [c["outcome"] for c in cands if SE.seats_of(c["seat"]) & rr[0][1]
+                        and any(a - 1 <= float(c["t_start"]) <= b + 1 for _, _, a, b in rr)]
+                order = ["too_short", "context", "weak", "not_repeated", "alert"]       # ties: fixed order
+                w = sorted(set(outs), key=lambda o: (-outs.count(o), order.index(o) if o in order else 9))[0] if outs else "unknown"
+                out["why"][w] = out["why"].get(w, 0) + 1
+    return out
+
+
 def main():
     sims = [sim_run("results/sim_exp4", "Main experiment v4: realistic students", "20 test exams of 240 s, 30 students, 100 cheaters, 360 look-alikes (phone hold 1.5 s)"),
             replay_phone05(), demo_run(),
@@ -327,7 +363,10 @@ def main():
         v5 = sim_run("results/sim_exp5", "Experiment v5: a much busier exam",
                      "20 test exams of 240 s, 30 students: 8 cheaters and 21 look-alikes each (most repeat their behaviour), "
                      "an everyday movement about every 10 s; settings frozen from v4 (phone 0.5 s, head down 3 s)")
-    out = {"simulation": sims, "real": real, "v5": v5,
+    funnels = {"v4": funnel("results/sim_exp4")}
+    if v5:
+        funnels["v5"] = funnel("results/sim_exp5")
+    out = {"simulation": sims, "real": real, "v5": v5, "funnel": funnels,
            "mendeley": {"frame_precision": 1.00, "frame_recall": 0.90, "frame_accuracy": 0.96, "frames": 15048,
                         "clips": {"frame": {"tp": 24, "fn": 0, "fp": 0, "tn": 36}, "temporal": {"tp": 19, "fn": 5, "fp": 0, "tn": 36}}},
            "test1": {"minutes": 271 / 60, "alerts": {"Frame-level (basic detector)": 908, "B1 3-second rule": 63, "PROCTA": 26}},

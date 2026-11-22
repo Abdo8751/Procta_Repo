@@ -2692,6 +2692,109 @@
    }
   }
  },
+ "funnel": {
+  "v4": {
+   "total": 100,
+   "caught": 34,
+   "detected_not_confirmed": 48,
+   "in_view_not_detected": 8,
+   "not_in_view": 10,
+   "seen": 88,
+   "detected": 82,
+   "why": {
+    "too_short": 40,
+    "context": 8
+   },
+   "roles": {
+    "phone_knees": {
+     "total": 20,
+     "caught": 14,
+     "detected_not_confirmed": 5,
+     "in_view_not_detected": 0,
+     "not_in_view": 1
+    },
+    "phone_quick": {
+     "total": 20,
+     "caught": 8,
+     "detected_not_confirmed": 11,
+     "in_view_not_detected": 0,
+     "not_in_view": 1
+    },
+    "cheat_sheet": {
+     "total": 20,
+     "caught": 2,
+     "detected_not_confirmed": 17,
+     "in_view_not_detected": 1,
+     "not_in_view": 0
+    },
+    "peek_neighbour": {
+     "total": 20,
+     "caught": 8,
+     "detected_not_confirmed": 12,
+     "in_view_not_detected": 0,
+     "not_in_view": 0
+    },
+    "paper_pass": {
+     "total": 20,
+     "caught": 2,
+     "detected_not_confirmed": 3,
+     "in_view_not_detected": 7,
+     "not_in_view": 8
+    }
+   }
+  },
+  "v5": {
+   "total": 160,
+   "caught": 30,
+   "detected_not_confirmed": 97,
+   "in_view_not_detected": 15,
+   "not_in_view": 18,
+   "seen": 142,
+   "detected": 127,
+   "why": {
+    "too_short": 80,
+    "context": 12,
+    "weak": 5
+   },
+   "roles": {
+    "phone_knees": {
+     "total": 40,
+     "caught": 19,
+     "detected_not_confirmed": 20,
+     "in_view_not_detected": 1,
+     "not_in_view": 0
+    },
+    "phone_quick": {
+     "total": 40,
+     "caught": 8,
+     "detected_not_confirmed": 24,
+     "in_view_not_detected": 4,
+     "not_in_view": 4
+    },
+    "cheat_sheet": {
+     "total": 40,
+     "caught": 0,
+     "detected_not_confirmed": 37,
+     "in_view_not_detected": 1,
+     "not_in_view": 2
+    },
+    "peek_neighbour": {
+     "total": 20,
+     "caught": 3,
+     "detected_not_confirmed": 16,
+     "in_view_not_detected": 0,
+     "not_in_view": 1
+    },
+    "paper_pass": {
+     "total": 20,
+     "caught": 0,
+     "detected_not_confirmed": 0,
+     "in_view_not_detected": 9,
+     "not_in_view": 11
+    }
+   }
+  }
+ },
  "mendeley": {
   "frame_precision": 1.0,
   "frame_recall": 0.9,
