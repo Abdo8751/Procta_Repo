@@ -1,0 +1,228 @@
+"""
+Turns per-frame observations into alerts. This is the part of PROCTA the thesis evaluates.
+
+Configurations (same detections for all, see config.CONFIG_FLAGS):
+  B0  frame-level : an alert for any positive frame (5 s cooldown per student+event)
+  B1  + temporal  : E1 needs >= 70% positive frames over a 3 s window; E3 needs a head deviation of
+                    >= 1 s repeated 3x within 30 s, or one of >= 5 s; 2 s hysteresis to close
+  B2  + context   : E1 only when the phone is near a wrist (a phone merely visible is not an alert);
+                    head direction measured against each student's own calibrated baseline;
+                    people seen for < 1 s are ignored (passers-by, the invigilator walking through)
+  B3  + consolidation : one alert per student+event; a repeat within 30 s extends it
+
+Time is counted in OBSERVED seconds per view: when the robot looks at another view, the evidence for
+students in the old view is frozen, not reset and not counted as negative (this matters for RQ3).
+"""
+from collections import deque, defaultdict
+from dataclasses import dataclass, field
+
+import numpy as np
+
+from .config import CONFIG_FLAGS
+
+E1, E3 = "E1_phone", "E3_head"
+MAX_DT = 0.5  # a frame gap longer than this (head moving, dropped frames) counts as at most 0.5 s
+
+
+@dataclass
+class Alert:
+    alert_id: int
+    key: tuple
+    event: str
+    config: str
+    open_t: float
+    last_t: float
+    close_t: object = None
+    reason: str = ""
+    confidence: float = 0.0
+    merged: int = 0
+    seat: str = ""
+
+    def row(self):
+        return {
+            "alert_id": self.alert_id, "view": self.key[0], "track_id": self.key[1], "seat": self.seat,
+            "event": self.event, "config": self.config, "open_t": round(self.open_t, 3),
+            "last_t": round(self.last_t, 3),
+            "close_t": "" if self.close_t is None else round(self.close_t, 3),
+            "reason": self.reason, "confidence": round(self.confidence, 2), "merged": self.merged,
+        }
+
+
+@dataclass
+class _Track:
+    first_clock: float
+    ratios: list = field(default_factory=list)
+    baseline: object = None
+
+
+@dataclass
+class _Stream:
+    window: deque = field(default_factory=deque)   # (clock, value)
+    last_pos_clock: object = None
+    run_start: object = None                       # E3: clock when the current positive run began
+    run_counted: bool = False
+    episodes: deque = field(default_factory=deque) # E3: clocks of counted deviations
+    open_alert: object = None
+    last_b0_t: float = -1e9
+
+
+class Verifier:
+    def __init__(self, vs, ds, seat_lookup=None):
+        self.vs, self.ds = vs, ds
+        self.config = vs.config
+        self.temporal, self.context, self.consolidate = CONFIG_FLAGS[vs.config]
+        self.view_clock = defaultdict(float)
+        self.view_last_t = {}
+        self.tracks = {}
+        self.streams = defaultdict(_Stream)
+        self.recent_closed = {}     # (key, event) -> Alert closed recently (B3)
+        self.alerts = []
+        self.next_id = 1
+        self.seat_lookup = seat_lookup  # callable(view, box) -> seat label, optional
+
+    # ---------- helpers ----------
+    def _new_alert(self, key, ev, t, reason, conf, box):
+        seat = self.seat_lookup(key[0], box) if self.seat_lookup else ""
+        a = Alert(self.next_id, key, ev, self.config, t, t, reason=reason, confidence=conf, seat=seat)
+        self.next_id += 1
+        self.alerts.append(a)
+        return a
+
+    def _window_fraction(self, st, clock):
+        while st.window and st.window[0][0] < clock - self.vs.window_s:
+            st.window.popleft()
+        if not st.window:
+            return 0.0, 0.0
+        span = clock - st.window[0][0]
+        frac = sum(v for _, v in st.window) / len(st.window)
+        return frac, span
+
+    # ---------- main entry ----------
+    def update(self, t, view, observations):
+        """t = capture time (s), view = active view index. Returns list of (action, Alert)."""
+        events = []
+        last = self.view_last_t.get(view)
+        dt = 0.0 if last is None else min(max(t - last, 0.0), MAX_DT)
+        self.view_last_t[view] = t
+        self.view_clock[view] += dt
+        clock = self.view_clock[view]
+
+        for ob in observations:
+            tr = self.tracks.get(ob.key)
+            if tr is None:
+                tr = self.tracks[ob.key] = _Track(first_clock=clock)
+            if self.context and clock - tr.first_clock < self.vs.min_track_age_s:
+                continue
+
+            # E1 phone interaction
+            e1 = ob.phone_near if self.context else (ob.phone_near or ob.phone_in_box)
+            events += self._feed(ob, E1, bool(e1), t, clock)
+
+            # E3 head direction
+            if ob.head_ratio is not None:
+                base = 0.0
+                if self.context:
+                    if tr.baseline is None:
+                        tr.ratios.append(ob.head_ratio)
+                        if len(tr.ratios) >= self.ds.head_calib_frames:
+                            tr.baseline = float(np.median(tr.ratios))
+                        continue
+                    base = tr.baseline
+                turned = abs(ob.head_ratio - base) > self.ds.head_turn_ratio
+                events += self._feed(ob, E3, turned, t, clock)
+
+        # close stale open alerts of this view (nobody positive for close_after_s observed seconds)
+        if self.temporal:
+            for (key, ev), st in self.streams.items():
+                if key[0] != view or st.open_alert is None:
+                    continue
+                ref = st.last_pos_clock if st.last_pos_clock is not None else clock
+                if clock - ref >= self.vs.close_after_s:
+                    events.append(self._close(key, ev, st, t))
+        return events
+
+    def _feed(self, ob, ev, val, t, clock):
+        st = self.streams[(ob.key, ev)]
+        vs = self.vs
+        out = []
+
+        if not self.temporal:  # ---- B0: frame level ----
+            if val and t - st.last_b0_t >= vs.b0_cooldown_s:
+                st.last_b0_t = t
+                what = "Phone near hand or in view" if ev == E1 else "Head turned away"
+                a = self._new_alert(ob.key, ev, t, what + " (single frame)", 1.0, ob.box)
+                a.close_t = t
+                out.append(("open", a))
+            return out
+
+        st.window.append((clock, 1 if val else 0))
+        frac, span = self._window_fraction(st, clock)
+        if val:
+            st.last_pos_clock = clock
+
+        fire, reason = False, ""
+        if ev == E1:
+            if span >= 0.8 * vs.window_s and frac >= vs.min_fraction:
+                fire = True
+                reason = "Phone near hand in %d%% of frames over %.1f s" % (round(frac * 100), span)
+        else:  # E3 episodes
+            if val:
+                if st.run_start is None:
+                    st.run_start, st.run_counted = clock, False
+                run = clock - st.run_start
+                if run >= vs.head_episode_min_s and not st.run_counted:
+                    st.run_counted = True
+                    st.episodes.append(clock)
+                while st.episodes and st.episodes[0] < clock - vs.head_count_window_s:
+                    st.episodes.popleft()
+                if run >= vs.head_long_s:
+                    fire, reason = True, "Head turned away for %.1f s" % run
+                elif len(st.episodes) >= vs.head_count:
+                    fire, reason = True, "Head turned away %d times within %d s" % (len(st.episodes), vs.head_count_window_s)
+                frac = max(frac, 0.7 if fire else frac)
+            else:
+                st.run_start = None
+
+        if st.open_alert is not None:
+            st.open_alert.last_t = t
+            if fire:
+                st.open_alert.confidence = max(st.open_alert.confidence, frac)
+        elif fire:
+            prev = self.recent_closed.get((ob.key, ev)) if self.consolidate else None
+            if prev is not None and t - prev.close_t <= vs.consolidate_s:
+                prev.close_t, prev.last_t = None, t
+                prev.merged += 1
+                prev.reason = reason + " (repeat %d)" % (prev.merged + 1)
+                st.open_alert = prev
+                out.append(("extend", prev))
+            else:
+                st.open_alert = self._new_alert(ob.key, ev, t, reason, frac, ob.box)
+                out.append(("open", st.open_alert))
+            if ev == E3:
+                st.episodes.clear()  # evidence used; start counting fresh
+        return out
+
+    def _close(self, key, ev, st, t):
+        a = st.open_alert
+        a.close_t = t
+        st.open_alert = None
+        self.recent_closed[(key, ev)] = a
+        return ("close", a)
+
+    def suspicious(self, view):
+        """For adaptive scanning: is anything building up or open in this view?"""
+        for (key, ev), st in self.streams.items():
+            if key[0] != view:
+                continue
+            if st.open_alert is not None:
+                return True
+            if st.window and sum(v for _, v in st.window) / len(st.window) >= 0.3:
+                return True
+        return False
+
+    def finish(self, t):
+        out = []
+        for (key, ev), st in self.streams.items():
+            if st.open_alert is not None:
+                out.append(self._close(key, ev, st, t))
+        return out

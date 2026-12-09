@@ -1,0 +1,6 @@
+ultralytics
+opencv-python
+numpy
+requests
+pytest
+lap            # ByteTrack needs it; without it ultralytics tries to download it on first run

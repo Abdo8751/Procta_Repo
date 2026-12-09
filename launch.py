@@ -1,0 +1,268 @@
+"""
+PROCTA on Yanshee - live launcher (your laptop is the 'server', the robot is the eyes and the head).
+
+  laptop                                   Yanshee (on the router, fixed on a raised platform)
+  ------                                   -------
+  launch.py ── REST :9090 (YanAPI) ──────▶ turn head (NeckLR), battery, speech
+            ◀── MJPEG :8000/stream.mjpg ── camera frames
+  YOLO det + pose  ->  verifier (B0..B3)  ->  alerts, recording, ground truth
+
+Examples
+  python launch.py --ip 192.168.1.23 --check                 # test connection, camera, head; no detection
+  python launch.py --ip 192.168.1.23 --snapshots             # one picture per view, for seats.json
+  python launch.py --ip 192.168.1.23 --name trial1 --config B3 --scan sweep --minutes 15
+  python launch.py --fake 0 --config B3                      # no robot: webcam 0, fake head (test at home)
+  python launch.py --ip 192.168.1.23 --name run1 --record-only   # just record; score B0..B3 later with replay.py
+"""
+import argparse
+import sys
+import time
+from pathlib import Path
+
+import cv2
+
+from procta_yanshee.camera import LocalCamera, YansheeCamera
+from procta_yanshee.config import (DetectionSettings, RobotSettings, ScanSettings, VerifierSettings,
+                                   to_dict)
+from procta_yanshee.draw import overlay, put
+from procta_yanshee.head import HeadScanner
+from procta_yanshee.session import (EventLog, GroundTruthKeys, Session, load_seat_map, save_meta,
+                                    write_alerts)
+from procta_yanshee.verifier import Verifier
+from procta_yanshee.yanshee_link import FakeLink, YansheeError, YansheeLink
+
+
+def parse():
+    p = argparse.ArgumentParser(description="PROCTA live run on the Yanshee robot")
+    p.add_argument("--ip", default=RobotSettings.ip, help="Yanshee IP address on the lab router")
+    p.add_argument("--fake", metavar="SOURCE", help="no robot: webcam index (0) or a video file")
+    p.add_argument("--config", default="B3", choices=["B0", "B1", "B2", "B3"])
+    p.add_argument("--scan", default="sweep", choices=["static", "sweep", "adaptive"])
+    p.add_argument("--views", default="60,90,120", help="NeckLR angles of the views, e.g. 60,90,120")
+    p.add_argument("--static-angle", type=int, default=90)
+    p.add_argument("--dwell", type=float, default=8.0, help="seconds per view (sweep/adaptive)")
+    p.add_argument("--name", default="session")
+    p.add_argument("--minutes", type=float, default=0, help="stop automatically after N minutes (0 = until q)")
+    p.add_argument("--seats", default="seats.json", help="seat map file (optional)")
+    p.add_argument("--resolution", default="640x480")
+    p.add_argument("--imgsz", type=int, default=416)
+    p.add_argument("--record-only", action="store_true", help="record video + head log, no detection")
+    p.add_argument("--no-record", action="store_true")
+    p.add_argument("--speak", action="store_true", help="robot says a short reminder when an alert opens")
+    p.add_argument("--dashboard", default="", help="POST alerts to this URL (optional, see README)")
+    p.add_argument("--check", action="store_true", help="connection + camera + head test only")
+    p.add_argument("--snapshots", action="store_true", help="save one image per view and exit")
+    p.add_argument("--out", default="sessions")
+    return p.parse_args()
+
+
+def connect(args, rs):
+    link = FakeLink(rs) if args.fake is not None else YansheeLink(rs)
+    try:
+        batt = link.connect()
+    except YansheeError as e:
+        print("\n[FAIL] %s\n" % e)
+        sys.exit(1)
+    print("[ OK ] robot connected, battery %s%%" % batt)
+    for n in link.notes:
+        print("       note: %s" % n)
+    if isinstance(batt, int) and 0 <= batt < 25:
+        print("[WARN] battery below 25%% - charge before a long session")
+    if args.fake is not None:
+        cam = LocalCamera(args.fake)
+    else:
+        url = link.open_stream()
+        print("       camera stream: %s  (you can also open this in a browser)" % url)
+        cam = YansheeCamera(url)
+    if not cam.start():
+        print("[FAIL] no camera frames. Real robot: open the stream URL in a browser to check it; "
+              "try again after 5 s (the stream needs a moment to start).")
+        link.close_stream()
+        sys.exit(1)
+    time.sleep(1.0)
+    print("[ OK ] camera running at ~%.1f fps" % cam.fps())
+    return link, cam
+
+
+def wait_frame(cam, timeout=3.0):
+    t0 = time.time()
+    while time.time() - t0 < timeout:
+        f, t = cam.read()
+        if f is not None:
+            return f, t
+        time.sleep(0.01)
+    return None, None
+
+
+def run_check(link, cam, scanner, rs):
+    print("Turning head through the views (watch the robot)...")
+    for i, a in enumerate(scanner.views):
+        link.set_neck(a)
+        time.sleep(rs.neck_runtime_ms / 1000.0 + rs.settle_s)
+        print("  view %d -> NeckLR %d  (robot reports %s)" % (i, a, link.get_neck()))
+    link.set_neck(rs.neck_center)
+    f, _ = wait_frame(cam)
+    if f is not None:
+        cv2.imwrite("check_frame.jpg", f)
+        print("[ OK ] frame %dx%d saved to check_frame.jpg" % (f.shape[1], f.shape[0]))
+    print("[ OK ] check finished")
+
+
+def run_snapshots(link, cam, scanner, rs):
+    out = Path("snapshots")
+    out.mkdir(exist_ok=True)
+    for i, a in enumerate(scanner.views):
+        link.set_neck(a)
+        time.sleep(rs.neck_runtime_ms / 1000.0 + rs.settle_s + 0.5)
+        f = None
+        for _ in range(5):  # drop a few frames so the image is from after the turn
+            f, _ = wait_frame(cam)
+        if f is None:
+            continue
+        h, w = f.shape[:2]
+        for k in range(1, 10):  # grid at 0.1 steps to read x0/x1 for seats.json
+            x = int(w * k / 10)
+            cv2.line(f, (x, 0), (x, h), (0, 255, 255), 1)
+            put(f, "%.1f" % (k / 10), 14, (0, 255, 255), x=x + 2, scale=0.4)
+        put(f, "view %d  NeckLR %d" % (i, a), h - 10)
+        cv2.imwrite(str(out / ("view_%d.jpg" % i)), f)
+        print("saved snapshots/view_%d.jpg" % i)
+    link.set_neck(rs.neck_center)
+
+
+def main():
+    args = parse()
+    rs = RobotSettings(ip=args.ip, stream_resolution=args.resolution)
+    sc = ScanSettings(mode=args.scan, views=[int(v) for v in args.views.split(",")],
+                      static_angle=args.static_angle, dwell_s=args.dwell)
+    ds = DetectionSettings(imgsz=args.imgsz)
+    vs = VerifierSettings(config=args.config)
+
+    link, cam = connect(args, rs)
+    scanner = HeadScanner(link, sc, rs)
+
+    if args.check:
+        run_check(link, cam, scanner, rs)
+        cam.stop(); link.close_stream()
+        return
+    if args.snapshots:
+        run_snapshots(link, cam, scanner, rs)
+        cam.stop(); link.close_stream()
+        return
+
+    detector = None
+    if not args.record_only:
+        try:
+            from procta_yanshee.detector import Detector
+            detector = Detector(ds, len(scanner.views))
+        except ImportError:
+            print("[FAIL] ultralytics not installed (pip install ultralytics) - or use --record-only")
+            sys.exit(1)
+
+    seat_map = load_seat_map(args.seats)
+    verifier = Verifier(vs, ds)
+    session = None if args.no_record else Session(args.out, args.name, fps_hint=max(cam.fps(), 5.0))
+    evlog = EventLog(session.dir / ("events_%s.csv" % vs.config)) if session else None
+    gt = GroundTruthKeys(session.dir / "gt.csv") if session else None
+    pusher = None
+    if args.dashboard:
+        from procta_yanshee.dashboard_push import DashboardPusher
+        pusher = DashboardPusher(args.dashboard)
+
+    meta = {"started": time.strftime("%Y-%m-%d %H:%M:%S"), "args": vars(args),
+            "settings": to_dict(rs, sc, ds, vs), "battery_start": link.battery()}
+    if session:
+        print("[ OK ] recording to %s" % session.dir)
+
+    scanner.start()
+    t_begin = time.time()  # the script's 00:00 (the volunteers' script times count from here)
+    t_end = time.time() + args.minutes * 60 if args.minutes > 0 else None
+    messages, observations, phone_boxes = [], [], []
+    proc_stamps = []
+    last_frame = None
+    try:
+        while True:
+            frame, t = cam.read()
+            if frame is None:
+                time.sleep(0.005)
+                if t_end and time.time() > t_end:
+                    break
+                key = cv2.waitKey(1) & 0xFF
+                if key == ord("q"):
+                    break
+                continue
+            last_frame = frame
+            view, angle, moving = scanner.update(time.time(), verifier.suspicious(scanner.view_idx))
+            if session:
+                session.write_frame(frame, t, view, angle, moving)
+
+            if moving:
+                observations, phone_boxes = [], []
+            elif detector is not None:
+                if seat_map and verifier.seat_lookup is None:
+                    w = frame.shape[1]
+                    verifier.seat_lookup = lambda v, b, w=w: seat_map(v, b, w)
+                observations, phone_boxes = detector(frame, view)
+                for action, a in verifier.update(t, view, observations):
+                    if evlog:
+                        evlog.log(t, action, a)
+                    if action != "close":
+                        messages.insert(0, "ALERT %s %s view%d id%d%s: %s" % (
+                            time.strftime("%H:%M:%S"), a.event, a.key[0], a.key[1],
+                            (" " + a.seat) if a.seat else "", a.reason))
+                        if session and action == "open":
+                            kf = session.save_keyframe(a, frame)
+                            if pusher:
+                                pusher.push(a, kf)
+                        if args.speak and action == "open":
+                            link.say("Please keep your eyes on your own exam.")
+                proc_stamps = [s for s in proc_stamps if s > time.time() - 3] + [time.time()]
+
+            open_keys = {k for (k, _), st in verifier.streams.items() if st.open_alert is not None}
+            el = int(time.time() - t_begin)
+            header = "%02d:%02d | %s | %s scan | view %d NeckLR %d | cam %.1f fps | proc %.1f fps" % (
+                el // 60, el % 60, vs.config, sc.mode, view, angle, cam.fps(), len(proc_stamps) / 3.0)
+            lines = (gt.status() if gt else []) + messages[:8] + ["head: " + e for e in scanner.errors[-2:]]
+            cv2.imshow("PROCTA on Yanshee", overlay(frame, observations, phone_boxes, open_keys, header,
+                                                    lines, moving))
+            key = cv2.waitKey(1) & 0xFF
+            if key == ord("q"):
+                break
+            if gt and key != 255:
+                msg = gt.key(chr(key), t)
+                if msg:
+                    messages.insert(0, msg)
+            if t_end and time.time() > t_end:
+                break
+    finally:
+        t_now = time.time()
+        for action, a in verifier.finish(t_now):
+            if evlog:
+                evlog.log(t_now, action, a)
+        scanner.center()
+        cam.stop()
+        link.close_stream()
+        cv2.destroyAllWindows()
+        if session:
+            session.close()
+            if detector is not None:
+                write_alerts(session.dir / ("alerts_%s.csv" % vs.config), verifier.alerts)
+            gt.finish(t_now)
+            evlog.close()
+            with open(session.dir / "head_log.csv", "w") as f:
+                f.write("t,view,angle,reason\n")
+                for r in scanner.log:
+                    f.write("%.3f,%d,%d,%s\n" % r)
+            meta.update({"ended": time.strftime("%Y-%m-%d %H:%M:%S"),
+                         "frames": session.frame_idx, "frame_size": getattr(session, "frame_size", None),
+                         "camera_fps": cam.fps(), "battery_end": link.battery(),
+                         "alerts": len(verifier.alerts), "head_errors": scanner.errors})
+            save_meta(session.dir, meta)
+            print("\nSaved session to %s" % session.dir)
+            print("Alerts (%s): %d   ground-truth events: %d" % (vs.config, len(verifier.alerts), len(gt.rows)))
+            print("Next: python replay.py \"%s\" --configs B0 B1 B2 B3   then   python evaluate.py \"%s\""
+                  % (session.dir, session.dir))
+
+
+if __name__ == "__main__":
+    main()

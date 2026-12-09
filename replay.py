@@ -1,0 +1,85 @@
+"""
+Re-run a recorded session offline with any configuration, on exactly the same frames.
+
+This is how B0, B1, B2 and B3 are compared fairly: the robot session is recorded once, then every
+configuration sees identical video, identical head positions and identical timestamps.
+
+  python replay.py sessions/trial1_20261210-101500 --configs B0 B1 B2 B3
+  python replay.py sessions/trial1_... --configs B0 B3 --show      # watch it while it runs
+"""
+import argparse
+import csv
+from pathlib import Path
+
+import cv2
+
+from procta_yanshee.config import DetectionSettings, VerifierSettings
+from procta_yanshee.session import EventLog, load_seat_map, write_alerts
+from procta_yanshee.verifier import Verifier
+
+
+def load_frames(session_dir):
+    rows = []
+    with open(Path(session_dir) / "frames.csv") as f:
+        for r in csv.DictReader(f):
+            rows.append((float(r["t"]), int(r["view"]), int(r["moving"])))
+    return rows
+
+
+def replay(session_dir, configs, imgsz=416, seats=None, show=False, detector=None):
+    session_dir = Path(session_dir)
+    frames = load_frames(session_dir)
+    n_views = max(v for _, v, _ in frames) + 1 if frames else 1
+    ds = DetectionSettings(imgsz=imgsz)
+    if detector is None:
+        from procta_yanshee.detector import Detector
+        detector = Detector(ds, n_views)
+    verifiers = {c: Verifier(VerifierSettings(config=c), ds) for c in configs}
+    logs = {c: EventLog(session_dir / ("events_%s.csv" % c)) for c in configs}
+    seat_map = load_seat_map(seats or session_dir / "seats.json") or load_seat_map("seats.json")
+
+    cap = cv2.VideoCapture(str(session_dir / "video.mp4"))
+    i, t = 0, 0.0
+    while True:
+        ok, frame = cap.read()
+        if not ok or i >= len(frames):
+            break
+        t, view, moving = frames[i]
+        i += 1
+        if moving:
+            continue
+        if seat_map:
+            w = frame.shape[1]
+            for v in verifiers.values():
+                if v.seat_lookup is None:
+                    v.seat_lookup = lambda vv, b, w=w: seat_map(vv, b, w)
+        obs, _ = detector(frame, view)  # detect ONCE, feed every configuration
+        for c, v in verifiers.items():
+            for action, a in v.update(t, view, obs):
+                logs[c].log(t, action, a)
+        if show:
+            cv2.imshow("replay", frame)
+            if cv2.waitKey(1) & 0xFF == ord("q"):
+                break
+        if i % 200 == 0:
+            print("  frame %d / %d" % (i, len(frames)))
+    cap.release()
+    if show:
+        cv2.destroyAllWindows()
+    for c, v in verifiers.items():
+        for action, a in v.finish(t):
+            logs[c].log(t, action, a)
+        logs[c].close()
+        write_alerts(session_dir / ("alerts_%s.csv" % c), v.alerts)
+        print("%s: %d alerts -> %s" % (c, len(v.alerts), session_dir / ("alerts_%s.csv" % c)))
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("session_dir")
+    p.add_argument("--configs", nargs="+", default=["B0", "B1", "B2", "B3"])
+    p.add_argument("--imgsz", type=int, default=416)
+    p.add_argument("--seats", default=None)
+    p.add_argument("--show", action="store_true")
+    a = p.parse_args()
+    replay(a.session_dir, a.configs, a.imgsz, a.seats, a.show)
