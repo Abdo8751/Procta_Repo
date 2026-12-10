@@ -20,6 +20,7 @@ import argparse
 import json
 import shutil
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -305,17 +306,33 @@ def main():
     messages, observations, phone_boxes = [], [], []
     proc_stamps = []
     last_frame = None
+    last_frame_wall = last_warn = last_reopen = time.time()
     try:
+      try:
         while True:
             frame, t = cam.read()
             if frame is None:
                 time.sleep(0.005)
+                now = time.time()
+                if now - last_frame_wall >= 5 and now - last_warn >= 5:   # the camera stream stalled
+                    last_warn = now
+                    print("[WARN] no camera frames for %.0f s - robot asleep / off the Wi-Fi? Waiting and "
+                          "retrying. Press q in the video window or Ctrl+C to stop (the session is saved)."
+                          % (now - last_frame_wall))
+                    if health:
+                        health.row("%.3f" % now, "stream_stall", "%.1f" % (now - last_frame_wall), "no frames")
+                    if args.fake is None and now - last_reopen >= 10:   # ask the robot to restart its stream
+                        last_reopen = now
+                        threading.Thread(target=link.open_stream, daemon=True).start()
                 if t_end and time.time() > t_end:
                     break
                 key = cv2.waitKey(1) & 0xFF
                 if key == ord("q"):
                     break
                 continue
+            if time.time() - last_frame_wall >= 5:
+                print("[ OK ] camera frames are back")
+            last_frame_wall = time.time()
             last_frame = frame
             view, angle, moving = scanner.update(time.time(), verifier.suspicious(scanner.view_idx))
             if session:
@@ -378,14 +395,14 @@ def main():
                     messages.insert(0, msg)
             if t_end and time.time() > t_end:
                 break
+      except KeyboardInterrupt:
+        print("\nStopped with Ctrl+C - saving the session ...")
     finally:
         t_now = time.time()
         for action, a in verifier.finish(t_now):
             if evlog:
                 evlog.log(t_now, action, a)
-        scanner.center()
         cam.stop()
-        link.close_stream()
         cv2.destroyAllWindows()
         dash.close()
         if verifier.context_skips:
@@ -406,10 +423,10 @@ def main():
                     f.write("%.3f,%d,%d,%s\n" % r)
             meta.update({"ended": time.strftime("%Y-%m-%d %H:%M:%S"),
                          "frames": session.frame_idx, "frame_size": getattr(session, "frame_size", None),
-                         "camera_fps": cam.fps(), "battery_end": link.battery(),
+                         "camera_fps": cam.fps(), "battery_end": None,
                          "alerts": len(verifier.alerts), "head_errors": scanner.errors,
                          "context_skips": dict(verifier.context_skips)})
-            save_meta(session.dir, meta)
+            save_meta(session.dir, meta)   # saved BEFORE talking to the robot again (it may be unreachable)
             print("\nSaved session to %s" % session.dir)
             print("Alerts (%s): %d   ground-truth events: %d" % (vs.config, len(verifier.alerts), len(gt.rows)))
             try:
@@ -419,6 +436,30 @@ def main():
                 print("[WARN] session check could not run: %s" % e)
             print("Next: python replay.py \"%s\" --configs B0 B1 B2 B3   then   python evaluate.py \"%s\""
                   % (session.dir, session.dir))
+        robot_goodbye(scanner, link, meta, session)
+
+
+def robot_goodbye(scanner, link, meta, session):
+    """Centre the head, close the stream, read the battery - in a thread, at most a few seconds, so an
+    unreachable robot never blocks the end of a session (everything is already saved)."""
+    done = {}
+
+    def work():
+        scanner.center()
+        link.close_stream()
+        done["battery"] = link.battery()
+
+    th = threading.Thread(target=work, daemon=True)
+    th.start()
+    try:
+        th.join(6.0)
+    except KeyboardInterrupt:
+        return
+    if "battery" not in done:
+        print("[WARN] the robot did not answer at the end (head not centred). Everything is saved.")
+    elif session:
+        meta["battery_end"] = done["battery"]
+        save_meta(session.dir, meta)
 
 
 if __name__ == "__main__":
