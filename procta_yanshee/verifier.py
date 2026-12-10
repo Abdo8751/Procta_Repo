@@ -25,6 +25,10 @@ from .config import CONFIG_FLAGS
 
 E1, E3 = "E1_phone", "E3_head"
 MAX_DT = 0.5  # a frame gap longer than this (head moving, dropped frames) counts as at most 0.5 s
+# B2/B3 head baseline maintenance (not thresholds: config.py stays frozen)
+BASELINE_WINDOW_S = 30.0  # recent head positions kept per student (observed seconds)
+STUCK_S = 20.0            # if a student looks "turned" for this long ...
+STUCK_FRAC = 0.9          # ... in at least this share of frames, the baseline was learned wrong: re-learn it
 
 
 @dataclass
@@ -56,6 +60,7 @@ class _Track:
     first_clock: float
     ratios: list = field(default_factory=list)
     baseline: object = None
+    recent: deque = field(default_factory=deque)   # (clock, head_ratio, turned) of the last BASELINE_WINDOW_S
 
 
 @dataclass
@@ -85,6 +90,7 @@ class Verifier:
         self.exam_context = exam_context  # context.ExamContext, optional (used by B2/B3 only)
         self.frame_wh = None            # (w, h) of the camera frames; needed for ignore zones
         self.context_skips = defaultdict(int)  # what the exam context suppressed (for the thesis)
+        self.recalibrations = 0                # head baselines re-learned because they were stuck
 
     # ---------- helpers ----------
     def _new_alert(self, key, ev, t, reason, conf, box):
@@ -93,6 +99,24 @@ class Verifier:
         self.next_id += 1
         self.alerts.append(a)
         return a
+
+    def _maintain_baseline(self, tr, clock, ratio, turned):
+        """B2/B3: keep each student's 'looking straight' right.
+        Normally it follows the median of the recent frames in which the student was NOT turned (slow posture
+        drift; real looks away never pull it). If the student looked 'turned' in >= STUCK_FRAC of the frames
+        for STUCK_S, the first calibration was wrong (e.g. they were still sitting down): re-learn it from all
+        recent frames. Without this, one wrong calibration makes a head alert stay open forever."""
+        tr.recent.append((clock, ratio, turned))
+        while tr.recent and tr.recent[0][0] < clock - BASELINE_WINDOW_S:
+            tr.recent.popleft()
+        calm = [r for _, r, tu in tr.recent if not tu]
+        recent_turned = [tu for c, _, tu in tr.recent if c >= clock - STUCK_S]
+        if clock - tr.recent[0][0] >= STUCK_S and sum(recent_turned) >= STUCK_FRAC * len(recent_turned):
+            tr.baseline = float(np.median([r for c, r, _ in tr.recent if c >= clock - STUCK_S]))
+            tr.recent.clear()
+            self.recalibrations += 1
+        elif calm:
+            tr.baseline = float(np.median(calm))
 
     def _window_fraction(self, st, clock):
         while st.window and st.window[0][0] < clock - self.vs.window_s:
@@ -140,7 +164,10 @@ class Verifier:
                         continue
                     base = tr.baseline
                 turned = abs(ob.head_ratio - base) > self.ds.head_turn_ratio
-                if turned and self.context and self.exam_context is not None                         and self.exam_context.look_allowed(view, ob.head_ratio - base):
+                if self.context:
+                    self._maintain_baseline(tr, clock, ob.head_ratio, turned)
+                if turned and self.context and self.exam_context is not None \
+                        and self.exam_context.look_allowed(view, ob.head_ratio - base):
                     self.context_skips["head turn to an allowed side"] += 1
                     turned = False
                 events += self._feed(ob, E3, turned, t, clock)

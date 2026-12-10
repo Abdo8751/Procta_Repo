@@ -79,3 +79,13 @@ def test_view_change_freezes_evidence():
     assert len(a) == 1
     # 2 s of evidence before looking away is kept (frozen), so it confirms almost immediately on return at t=14
     assert 14.0 <= a[0].open_t <= 14.6, a[0].open_t
+
+def test_wrong_head_calibration_recovers_instead_of_sticking():
+    # the student is still turned while the baseline is learned, then looks straight for 70 s, then really
+    # turns away for 7 s: before the fix one head alert stayed open forever and hid the real turn
+    tl = [(2, dict(ratio=0.6)), (70, dict(ratio=0.0)), (7, dict(ratio=0.6)), (4, dict(ratio=0.0))]
+    v3, _ = run("B3", tl)
+    heads = [a for a in v3.alerts if a.event == "E3_head"]
+    assert v3.recalibrations == 1
+    assert heads[0].close_t is not None and heads[0].close_t < 30          # the stuck alert closes
+    assert len(heads) == 2 and "for 5" in heads[1].reason and heads[1].open_t > 72   # the real turn is caught
