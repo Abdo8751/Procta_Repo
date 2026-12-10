@@ -116,7 +116,7 @@ def plots(rows, out):
     fig.tight_layout(); fig.savefig(out / "delay_b0_vs_b3.png", dpi=130); plt.close(fig)
 
 
-def trace(session_dir, alert_id, vers, names, out):
+def trace(session_dir, alert_id, vers, names, out, blur=False):
     """One alert end to end: raw frame -> tracked observation -> temporal rule -> clip -> alert."""
     import cv2
     d = Path(session_dir)
@@ -146,6 +146,15 @@ def trace(session_dir, alert_id, vers, names, out):
     cap.release()
     fig = plt.figure(figsize=(11, 6.5))
     ax0 = fig.add_subplot(1, 2, 1)
+    if ok and blur:   # faces: blur the top part of every person box in this frame
+        for o in obs:
+            if int(o["frame_idx"]) == fi:
+                x1, y1, x2, y2 = [int(float(o[k])) for k in ("x1", "y1", "x2", "y2")]
+                hy = y1 + int(0.45 * (y2 - y1))
+                x1, y1 = max(0, x1), max(0, y1)
+                if x2 - x1 > 4 and hy - y1 > 4:
+                    k = max(15, ((x2 - x1) // 3) | 1)
+                    img[y1:hy, x1:x2] = cv2.GaussianBlur(img[y1:hy, x1:x2], (k, k), 0)
     if ok:
         b = next((o for o in mine if abs(float(o["t"]) - a.open_t) < 0.3), None)
         if b:
