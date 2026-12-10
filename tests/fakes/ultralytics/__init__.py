@@ -19,6 +19,8 @@ class YOLO:
         b, g, r = [int(x) for x in frame[2, 2]]
         return b > 128, g > 128   # phone-in-hand, head turned
     def predict(self, frame, **kw):
+        if isinstance(frame, list):  # batch of crops: the marker pixel is only in full frames
+            return [_R(_Boxes(np.zeros((0, 4)))) for _ in frame]
         phone, _ = self._state(frame)
         return [_R(_Boxes([[180, 240, 210, 280]] if phone else np.zeros((0, 4))))]
     def track(self, frame, **kw):

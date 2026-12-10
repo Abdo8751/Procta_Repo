@@ -116,12 +116,12 @@ class HeadScanner:
         return self.view_idx, self.angle, self.moving
 
     # ---- focus mode ----
-    def _small_move(self, angle, now, reason):
+    def _small_move(self, angle, now, reason, settle_s=STEP_SETTLE_S):
         angle = self.link.clamp_neck(angle)
         if angle == self.angle or not self._command(angle, STEP_RUNTIME_MS):
             return False
         self.angle = angle
-        self.moving_until = now + STEP_RUNTIME_MS / 1000.0 + STEP_SETTLE_S
+        self.moving_until = now + STEP_RUNTIME_MS / 1000.0 + settle_s
         self.next_step_t = self.moving_until + self.sc.dwell_s
         self.log.append((now, self.view_idx, angle, reason))
         return True
@@ -131,7 +131,8 @@ class HeadScanner:
         if self.moving:
             return False
         lo, hi = self.patrol_lo - TRACK_MARGIN_DEG, self.patrol_hi + TRACK_MARGIN_DEG
-        return self._small_move(max(lo, min(hi, self.angle + int(round(delta_deg)))), now, "track")
+        # no extra settle: tracking steps are small, and skipping frames costs evidence
+        return self._small_move(max(lo, min(hi, self.angle + int(round(delta_deg)))), now, "track", 0.0)
 
     def center(self):
         try:

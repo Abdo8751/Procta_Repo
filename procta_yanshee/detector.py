@@ -72,28 +72,42 @@ def features_from(view_idx, track_ids, boxes, kxy, kconf, phone_boxes, proximity
 
 
 class Detector:
-    def __init__(self, det_settings, n_views):
+    def __init__(self, det_settings, n_views, person_crops=False):
+        """person_crops=True: the PHONE model ALSO runs on a 2x zoom crop around every detected person,
+        and phones found either way are kept. On a robot recording the crops found 2.4x more phones,
+        but the whole frame caught some the crops missed, so both are used (never fewer detections
+        than without crops). The pose model always sees the whole frame."""
         from ultralytics import YOLO  # heavy import only when the real detector is used
 
         self.s = det_settings
+        self.person_crops = person_crops
         self.phone_model = YOLO(det_settings.det_model)
         # one pose model (= one tracker state) per view
         self.pose_models = [YOLO(det_settings.pose_model) for _ in range(max(1, n_views))]
 
-    def __call__(self, frame, view_idx, phone_crop=None):
-        """phone_crop = (x0, y0, x1, y1): run the PHONE model only on that region (digital zoom, focus
-        mode); YOLO scales the crop up to imgsz, so small phones get more pixels. Boxes come back in
-        full-frame coordinates. The pose model always sees the whole frame."""
+    def _phones(self, images, offsets):
+        """Run the phone model on one or more images; return boxes in full-frame coordinates."""
         s = self.s
-        x0, y0 = 0, 0
-        img = frame
+        out = []
+        if not images:
+            return np.zeros((0, 4))
+        src = images[0] if len(images) == 1 else images  # one image: same call as before
+        for res, (x0, y0) in zip(self.phone_model.predict(src, classes=[PHONE], conf=s.phone_conf,
+                                                          imgsz=s.imgsz, verbose=False), offsets):
+            if res.boxes is not None and len(res.boxes):
+                out.append(res.boxes.xyxy.cpu().numpy() + np.array([x0, y0, x0, y0], dtype=float))
+        return np.vstack(out) if out else np.zeros((0, 4))
+
+    def __call__(self, frame, view_idx, phone_crop=None):
+        """phone_crop = (x0, y0, x1, y1): run the PHONE model only on that region (used by replay.py
+        for sessions recorded with a single zoom crop). Boxes come back in full-frame coordinates."""
+        s = self.s
+        h, w = frame.shape[:2]
         if phone_crop is not None:
             x0, y0, x1, y1 = [int(v) for v in phone_crop]
-            img = frame[y0:y1, x0:x1]
-        det = self.phone_model.predict(img, classes=[PHONE], conf=s.phone_conf, imgsz=s.imgsz, verbose=False)[0]
-        phone_boxes = det.boxes.xyxy.cpu().numpy() if det.boxes is not None and len(det.boxes) else np.zeros((0, 4))
-        if len(phone_boxes):
-            phone_boxes = phone_boxes + np.array([x0, y0, x0, y0], dtype=float)
+            phone_boxes = self._phones([frame[y0:y1, x0:x1]], [(x0, y0)])
+        else:
+            phone_boxes = self._phones([frame], [(0, 0)])
 
         pose = self.pose_models[view_idx].track(
             frame, persist=True, classes=[PERSON], conf=s.person_conf, imgsz=s.imgsz,
@@ -105,4 +119,10 @@ class Detector:
         boxes = pose.boxes.xyxy.cpu().numpy()
         kxy = pose.keypoints.xy.cpu().numpy()
         kconf = pose.keypoints.conf.cpu().numpy() if pose.keypoints.conf is not None else None
+        if self.person_crops and phone_crop is None:  # also zoom in on every person for the phone model
+            from .focus import crop_around
+            crops = [crop_around(b, w, h, 2.0) for b in boxes]
+            more = self._phones([frame[y0:y1, x0:x1] for x0, y0, x1, y1 in crops],
+                                [(x0, y0) for x0, y0, _, _ in crops])
+            phone_boxes = np.vstack([phone_boxes, more]) if len(more) else phone_boxes
         return features_from(view_idx, ids, boxes, kxy, kconf, phone_boxes, s.phone_proximity_factor), phone_boxes

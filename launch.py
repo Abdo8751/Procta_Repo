@@ -41,8 +41,9 @@ def parse():
     p.add_argument("--fake", metavar="SOURCE", help="no robot: webcam index (0) or a video file")
     p.add_argument("--config", default="B3", choices=["B0", "B1", "B2", "B3"])
     p.add_argument("--scan", default="sweep", choices=["static", "sweep", "adaptive", "focus"])
-    p.add_argument("--focus-zoom", type=float, default=2.0, help="focus mode: digital zoom while focused (1 = off)")
-    p.add_argument("--focus-max", type=float, default=20.0, help="focus mode: max seconds on one student")
+    p.add_argument("--focus-max", type=float, default=30.0, help="focus mode: max seconds of following before patrolling again")
+    p.add_argument("--person-crops", action="store_true",
+                   help="phone detector on a 2x zoom crop around every person (always on in focus mode)")
     p.add_argument("--calibrate", action="store_true", help="measure head turn vs image shift for focus mode")
     p.add_argument("--views", default="60,90,120", help="NeckLR angles of the views, e.g. 60,90,120")
     p.add_argument("--static-angle", type=int, default=90)
@@ -136,15 +137,12 @@ def run_snapshots(link, cam, scanner, rs):
     link.set_neck(rs.neck_center)
 
 
-def draw_zoom(shown, frame, crop):
-    """Display only: the phone-zoom region (cyan) and an enlarged inset of it, bottom-right."""
-    x0, y0, x1, y1 = crop
-    cv2.rectangle(shown, (x0, y0), (x1, y1), (255, 255, 0), 1)
-    h, w = shown.shape[:2]
-    iw, ih = w // 3, h // 3
-    inset = cv2.resize(frame[y0:y1, x0:x1], (iw, ih))
-    shown[h - ih - 24:h - 24, w - iw - 4:w - 4] = inset
-    cv2.rectangle(shown, (w - iw - 4, h - ih - 24), (w - 4, h - 24), (255, 255, 0), 1)
+def draw_group(shown, box):
+    """Display only: cyan box around the group of students being followed, and the frame centre."""
+    x0, y0, x1, y1 = [int(v) for v in box]
+    cv2.rectangle(shown, (x0, y0), (x1, y1), (255, 255, 0), 2)
+    cx, h = shown.shape[1] // 2, shown.shape[0]
+    cv2.line(shown, (cx, h // 2 - 10), (cx, h // 2 + 10), (255, 255, 0), 1)
 
 
 def run_calibrate(link, cam, rs):
@@ -202,15 +200,16 @@ def main():
         if focus_calib is None:
             print("[FAIL] focus mode needs a calibration first:  python launch.py --ip %s --calibrate" % args.ip)
             cam.stop(); link.close_stream(); sys.exit(1)
-        controller = focus.FocusController(focus_calib["deg_per_px"], args.focus_zoom, args.focus_max)
+        controller = focus.FocusController(focus_calib["deg_per_px"], args.focus_max)
+        args.person_crops = True
         print("[ OK ] focus mode: %.3f deg per pixel (field of view ~%.0f deg), phone zoom x%.1f"
-              % (focus_calib["deg_per_px"], focus_calib["fov_deg"], args.focus_zoom))
+              % (focus_calib["deg_per_px"], focus_calib["fov_deg"], 2.0))
 
     detector = None
     if not args.record_only:
         try:
             from procta_yanshee.detector import Detector
-            detector = Detector(ds, scanner.n_trackers)
+            detector = Detector(ds, scanner.n_trackers, person_crops=args.person_crops)
         except ImportError:
             print("[FAIL] ultralytics not installed (pip install ultralytics) - or use --record-only")
             sys.exit(1)
@@ -250,9 +249,8 @@ def main():
                 continue
             last_frame = frame
             view, angle, moving = scanner.update(time.time(), verifier.suspicious(scanner.view_idx))
-            crop = controller.crop if controller is not None and controller.active and not moving else None
             if session:
-                session.write_frame(frame, t, view, angle, moving, crop)
+                session.write_frame(frame, t, view, angle, moving)
 
             if moving:
                 observations, phone_boxes = [], []
@@ -260,7 +258,7 @@ def main():
                 if seat_map and verifier.seat_lookup is None:
                     w = frame.shape[1]
                     verifier.seat_lookup = lambda v, b, w=w: seat_map(v, b, w)
-                observations, phone_boxes = detector(frame, view, phone_crop=crop) if crop else detector(frame, view)
+                observations, phone_boxes = detector(frame, view)
                 for action, a in verifier.update(t, view, observations):
                     if evlog:
                         evlog.log(t, action, a)
@@ -276,7 +274,7 @@ def main():
                             link.say("Please keep your eyes on your own exam.")
                 proc_stamps = [s for s in proc_stamps if s > time.time() - 3] + [time.time()]
 
-            if controller is not None:  # focus mode: follow a suspicious student in small steps
+            if controller is not None:  # focus mode: follow the suspicious students in small steps
                 msg = controller.update(time.time(), frame.shape, observations, moving,
                                         lambda k: focus.key_suspicious(verifier, k), scanner)
                 if msg:
@@ -288,11 +286,11 @@ def main():
             header = "%02d:%02d | %s | %s scan | view %d NeckLR %d | cam %.1f fps | proc %.1f fps" % (
                 el // 60, el % 60, vs.config, sc.mode, view, angle, cam.fps(), len(proc_stamps) / 3.0)
             if controller is not None and controller.active:
-                header += " | TRACKING id%d" % controller.key[1]
+                header += " | TRACKING %s" % " ".join("id%d" % k[1] for k in controller.targets)
             lines = (gt.status() if gt else []) + messages[:8] + ["head: " + e for e in scanner.errors[-2:]]
             shown = overlay(frame, observations, phone_boxes, open_keys, header, lines, moving)
-            if controller is not None and controller.crop is not None:
-                draw_zoom(shown, frame, controller.crop)
+            if controller is not None and controller.active and controller.targets:
+                draw_group(shown, controller.group_box)
             cv2.imshow("PROCTA on Yanshee", shown)
             key = cv2.waitKey(1) & 0xFF
             if key == ord("q"):

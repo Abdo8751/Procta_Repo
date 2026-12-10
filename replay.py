@@ -9,6 +9,7 @@ configuration sees identical video, identical head positions and identical times
 """
 import argparse
 import csv
+import json
 from pathlib import Path
 
 import cv2
@@ -34,7 +35,12 @@ def replay(session_dir, configs, imgsz=416, seats=None, show=False, detector=Non
     ds = DetectionSettings(imgsz=imgsz)
     if detector is None:
         from procta_yanshee.detector import Detector
-        detector = Detector(ds, n_views)
+        meta = session_dir / "meta.json"
+        args = json.loads(meta.read_text()).get("args", {}) if meta.exists() else {}
+        person_crops = bool(args.get("person_crops"))  # repeat the live phone detection exactly
+        if person_crops:
+            print("  phone detection on person crops (as in the live session)")
+        detector = Detector(ds, n_views, person_crops=person_crops)
     verifiers = {c: Verifier(VerifierSettings(config=c), ds) for c in configs}
     logs = {c: EventLog(session_dir / ("events_%s.csv" % c)) for c in configs}
     seat_map = load_seat_map(seats or session_dir / "seats.json") or load_seat_map("seats.json")

@@ -1,20 +1,22 @@
 """
-Focus mode: a live tracker. The head patrols in small steps; when a student does something
-suspicious it follows that student in small steps, keeping them centred, until the activity ends.
+Focus mode: a live tracker. The head patrols in small steps; when students do something
+suspicious it follows them in small steps, keeping the whole group in view, until it ends.
 
   patrol  - HeadScanner pans between the lowest and highest --views angle in PATROL_STEP_DEG steps
-  lock on - FocusController picks a student with a phone in hand (3 frames in a row) or whom the
-            verifier is already building up suspicion about (phone or head turns)
-  follow  - every processed frame, if the student is more than DEADBAND of the width off-centre,
-            the head is nudged by (offset x deg_per_px x GAIN), at most MAX_STEP_DEG per step
-  release - after RELEASE_S without suspicion, LOST_S without seeing the student, or --focus-max
+  lock on - a student with a phone in hand (FRAMES_NEEDED frames in a row) or whom the verifier is
+            already building up suspicion about (phone or head turns) joins the followed group;
+            more students can join while following
+  follow  - the head aims at the middle of the group: if that is more than DEADBAND of the width
+            off-centre in OFF_FRAMES frames in a row, it is nudged by (offset x deg_per_px x GAIN),
+            at most MAX_STEP_DEG per step
+  release - a student leaves the group after LOST_S unseen; following ends when nobody in the group
+            was suspicious for RELEASE_S, nobody is left, or after --focus-max
 
 Everything runs in ONE view with ONE tracker, so the evidence for a student is never reset by a
 head move (small moves keep ByteTrack's identities).
 
-"Zoom": the camera has a fixed lens, so while following, the phone detector runs on a crop around
-the student (at least 1/zoom of the frame); the pose model still sees the whole frame, so the
-student is never cut off. The crop is saved per frame (frames.csv), so replay.py repeats it.
+"Zoom": the camera has a fixed lens, so in focus mode the phone detector runs on a 2x crop around
+EVERY person (Detector(person_crops=True)); the pose model still sees the whole frame.
 
 `--calibrate` measures how many degrees of NeckLR move the image by one pixel (and in which
 direction) with phase correlation between two head angles; saved in focus_calib.json.
@@ -29,7 +31,8 @@ import numpy as np
 CALIB_FILE = Path("focus_calib.json")
 
 FRAMES_NEEDED = 3     # consecutive frames with a phone in hand / suspicion before locking on
-DEADBAND = 0.10       # don't move while the student is within +-10% of the width from the centre
+DEADBAND = 0.12       # don't move while the group centre is within +-12% of the width from the centre
+OFF_FRAMES = 2        # ... and only after it was off-centre in 2 processed frames in a row
 GAIN = 0.6            # move 60% of the way per step (smooth, no overshoot)
 MAX_STEP_DEG = 8.0    # largest single correction
 RELEASE_S = 3.0       # let go after this long without suspicion ...
@@ -122,76 +125,102 @@ def key_suspicious(verifier, key):
 
 
 class FocusController:
-    """Decides whom to follow and nudges the head (see the module docstring)."""
+    """
+    Decides whom to follow and nudges the head. Several students can be followed at once: the head
+    aims at the middle of the group of all suspicious students, so they all stay in view.
+    """
 
-    def __init__(self, deg_per_px, zoom=2.0, max_s=20.0):
-        self.dpp, self.zoom, self.max_s = deg_per_px, zoom, max_s
+    def __init__(self, deg_per_px, max_s=30.0):
+        self.dpp, self.max_s = deg_per_px, max_s
         self.active = False
-        self.key = None
-        self.box = None
-        self.crop = None          # phone-detector crop for the next frame (None = whole frame)
+        self.targets = {}         # key -> {"box", "seen", "susp"}
         self.counts = {}
         self.released_t = -1e9
-        self.started = self.last_seen = self.last_susp = 0.0
+        self.started = 0.0
+        self.off_frames = 0
 
     def update(self, now, frame_shape, observations, moving, is_suspicious, scanner):
         """Call once per loop. Returns a short message for the screen when something changes."""
         h, w = frame_shape[:2]
-        if not self.active:
-            if moving or now - self.released_t < COOLDOWN_S:
-                self.counts.clear()
-                return None
-            hits = {ob.key: ob for ob in observations if ob.phone_near or is_suspicious(ob.key)}
-            self.counts = {k: self.counts.get(k, 0) + 1 for k in hits}
-            best = max(self.counts, key=self.counts.get, default=None)
-            if best is None or self.counts[best] < FRAMES_NEEDED:
-                return None
-            ob = hits[best]
-            self.active, self.key, self.box = True, ob.key, ob.box
-            self.started = self.last_seen = self.last_susp = now
-            self.counts.clear()
-            scanner.tracking = True
-            self._aim(now, w, h, scanner)
-            return "TRACK start id%d (%s)" % (ob.key[1], "phone" if ob.phone_near else "suspicious")
-
+        msgs = []
         if not moving:
-            ob = self._find(observations, w)
-            if ob is not None:
-                self.key, self.box, self.last_seen = ob.key, ob.box, now
-                if ob.phone_near or is_suspicious(ob.key):
-                    self.last_susp = now
+            self._match(observations, now, w, is_suspicious)
+            if not self.active and now - self.released_t < COOLDOWN_S:
+                self.counts.clear()
+            else:
+                hot = {ob.key: ob for ob in observations
+                       if ob.key not in self.targets and (ob.phone_near or is_suspicious(ob.key))}
+                self.counts = {k: self.counts.get(k, 0) + 1 for k in hot}
+                for k, n in list(self.counts.items()):
+                    if n >= FRAMES_NEEDED:
+                        self.targets[k] = {"box": hot[k].box, "seen": now, "susp": now}
+                        del self.counts[k]
+                        msgs.append("+id%d (%s)" % (k[1], "phone" if hot[k].phone_near else "suspicious"))
+                        if not self.active:
+                            self.active, self.started, self.off_frames = True, now, 0
+                            scanner.tracking = True
+        if not self.active:
+            return None
+
+        for k, tg in list(self.targets.items()):
+            if now - tg["seen"] > LOST_S:
+                del self.targets[k]
+                msgs.append("-id%d (lost)" % k[1])
         reason = None
-        if now - self.last_seen > LOST_S:
-            reason = "student lost"
+        if not self.targets:
+            reason = "students lost"
         elif now - self.started > self.max_s:
             reason = "max %.0f s" % self.max_s
-        elif now - self.started >= MIN_TRACK_S and now - self.last_susp > RELEASE_S:
+        elif now - self.started >= MIN_TRACK_S and all(now - tg["susp"] > RELEASE_S for tg in self.targets.values()):
             reason = "activity ended"
         if reason:
-            self.active, self.key, self.box, self.crop = False, None, None, None
+            self.active, self.targets, self.counts = False, {}, {}
             self.released_t = now
             scanner.tracking = False
             return "TRACK end (%s)" % reason
-        if not moving and self.last_seen == now:
-            self._aim(now, w, h, scanner)
-        return None
+        if not moving:
+            self._aim(now, w, scanner)
+        return ("TRACK " + ", ".join(msgs)) if msgs else None
 
-    def _find(self, observations, w):
-        """The followed student: same track id, or else the nearest person (ID switch after a move)."""
-        for ob in observations:
-            if ob.key == self.key:
-                return ob
-        if self.box is None or not observations:
+    def _match(self, observations, now, w, is_suspicious):
+        """Update every followed student: same track id, or else the nearest free person (ID switch)."""
+        by_key = {ob.key: ob for ob in observations}
+        free = [ob for ob in observations if ob.key not in self.targets]
+        for k in list(self.targets):
+            tg = self.targets[k]
+            ob = by_key.get(k)
+            if ob is None and free:
+                cx = (tg["box"][0] + tg["box"][2]) / 2.0
+                ob = min(free, key=lambda o: abs((o.box[0] + o.box[2]) / 2.0 - cx))
+                if abs((ob.box[0] + ob.box[2]) / 2.0 - cx) > 0.25 * w:
+                    ob = None
+                else:
+                    free.remove(ob)
+                    del self.targets[k]
+                    k = ob.key
+                    self.targets[k] = tg
+            if ob is not None:
+                tg["box"], tg["seen"] = ob.box, now
+                if ob.phone_near or is_suspicious(ob.key):
+                    tg["susp"] = now
+
+    @property
+    def group_box(self):
+        """Box around all followed students (for drawing)."""
+        if not self.targets:
             return None
-        cx = (self.box[0] + self.box[2]) / 2.0
-        near = [ob for ob in observations if abs((ob.box[0] + ob.box[2]) / 2.0 - cx) < 0.25 * w]
-        return min(near, key=lambda ob: abs((ob.box[0] + ob.box[2]) / 2.0 - cx), default=None)
+        b = np.array([tg["box"] for tg in self.targets.values()])
+        return b[:, 0].min(), b[:, 1].min(), b[:, 2].max(), b[:, 3].max()
 
-    def _aim(self, now, w, h, scanner):
-        self.crop = crop_around(self.box, w, h, self.zoom) if self.zoom > 1 else None
-        cx = (self.box[0] + self.box[2]) / 2.0
+    def _aim(self, now, w, scanner):
+        x0, _, x1, _ = self.group_box
+        cx = (x0 + x1) / 2.0
         if abs(cx - w / 2.0) <= DEADBAND * w:
+            self.off_frames = 0
             return
+        self.off_frames += 1
+        if self.off_frames < OFF_FRAMES:   # off-centre twice in a row before moving: less jitter
+            return
+        self.off_frames = 0
         step = target_angle(0.0, cx, w, self.dpp) * GAIN
-        step = max(-MAX_STEP_DEG, min(MAX_STEP_DEG, step))
-        scanner.nudge(step, now)
+        scanner.nudge(max(-MAX_STEP_DEG, min(MAX_STEP_DEG, step)), now)
