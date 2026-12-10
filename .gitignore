@@ -19,3 +19,5 @@ calib_a.jpg
 calib_b.jpg
 dashboard_sessions/
 results/
+experiments/
+last_session_info.json

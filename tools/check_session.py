@@ -55,7 +55,10 @@ def check(session_dir, min_minutes=MIN_MINUTES):
     gt = _rows(d / "gt.csv")
     script = _rows(d / "script.csv")
     if not script:
-        warn.append("no script.csv (start launch.py with --script scripts_today/script_N.csv)")
+        if meta.get("script"):
+            warn.append("script %s was given but not copied into the session" % meta["script"])
+        else:
+            info.append("no script file: ground truth = your key presses only")
     elif len(gt) < len(script):
         warn.append("ground truth: %d events logged, script has %d lines (missed key presses?)" % (len(gt), len(script)))
     info.append("ground truth: %d events logged%s" % (len(gt), "" if not script else ", script lines: %d" % len(script)))
