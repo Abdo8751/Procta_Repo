@@ -31,6 +31,7 @@ class Observation:
     phone_in_box: bool
     head_ratio: object    # float or None
     kps: object = None    # (17,2) array for drawing, optional
+    person_conf: object = None  # pose model's person-box confidence (logged; not used by the rules)
 
 
 def _diag(b):
@@ -41,7 +42,7 @@ def _center(b):
     return np.array([(b[0] + b[2]) / 2.0, (b[1] + b[3]) / 2.0])
 
 
-def features_from(view_idx, track_ids, boxes, kxy, kconf, phone_boxes, proximity_factor):
+def features_from(view_idx, track_ids, boxes, kxy, kconf, phone_boxes, proximity_factor, person_confs=None):
     """Pure function (no YOLO) so it can be unit-tested."""
     obs = []
     for i, tid in enumerate(track_ids):
@@ -67,7 +68,8 @@ def features_from(view_idx, track_ids, boxes, kxy, kconf, phone_boxes, proximity
                 mid = (xy[L_SH][0] + xy[R_SH][0]) / 2.0
                 head_ratio = float((xy[NOSE][0] - mid) / width)
 
-        obs.append(Observation((view_idx, int(tid)), box, phone_near, phone_in_box, head_ratio, xy))
+        pc = float(person_confs[i]) if person_confs is not None else None
+        obs.append(Observation((view_idx, int(tid)), box, phone_near, phone_in_box, head_ratio, xy, pc))
     return obs
 
 
@@ -125,4 +127,6 @@ class Detector:
             more = self._phones([frame[y0:y1, x0:x1] for x0, y0, x1, y1 in crops],
                                 [(x0, y0) for x0, y0, _, _ in crops])
             phone_boxes = np.vstack([phone_boxes, more]) if len(more) else phone_boxes
-        return features_from(view_idx, ids, boxes, kxy, kconf, phone_boxes, s.phone_proximity_factor), phone_boxes
+        pconf = pose.boxes.conf.cpu().numpy() if getattr(pose.boxes, "conf", None) is not None else None
+        return features_from(view_idx, ids, boxes, kxy, kconf, phone_boxes, s.phone_proximity_factor,
+                             pconf), phone_boxes

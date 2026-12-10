@@ -17,6 +17,8 @@ Examples
   python launch.py --ip 192.168.1.23 --name f1 --scan focus --dwell 4 --minutes 15   # turn + zoom to a phone
 """
 import argparse
+import json
+import shutil
 import sys
 import time
 from pathlib import Path
@@ -31,7 +33,9 @@ from procta_yanshee.config import (DetectionSettings, RobotSettings, ScanSetting
                                    to_dict)
 from procta_yanshee.draw import overlay, put
 from procta_yanshee.head import HeadScanner
-from procta_yanshee.session import (EventLog, GroundTruthKeys, Session, load_seat_map, save_meta,
+from procta_yanshee.health import HealthMonitor
+from procta_yanshee.session import (CONDITION_KEYS, ConditionKeys, EventLog, GroundTruthKeys, ObservationLog,
+                                    Session, load_seat_map, save_meta,
                                     write_alerts)
 from procta_yanshee.verifier import Verifier
 from procta_yanshee.yanshee_link import FakeLink, YansheeError, YansheeLink
@@ -65,6 +69,14 @@ def parse():
     p.add_argument("--check", action="store_true", help="connection + camera + head test only")
     p.add_argument("--snapshots", action="store_true", help="save one image per view and exit")
     p.add_argument("--out", default="sessions")
+    # evaluation-guide metadata
+    p.add_argument("--split", default="test", choices=["pilot", "test"],
+                   help="pilot/dev sessions are never pooled with held-out test sessions")
+    p.add_argument("--lighting", default="normal", choices=["normal", "dim", "backlit"])
+    p.add_argument("--position", default="pos1", help="robot position / viewpoint label, e.g. pos1, pos2")
+    p.add_argument("--script", default="", help="the volunteers' script csv (copied into the session)")
+    p.add_argument("--notes", default="", help="free text stored in meta.json")
+    p.add_argument("--no-ask", action="store_true", help="don't ask for room / seat info (keep last answers)")
     return p.parse_args()
 
 
@@ -172,8 +184,46 @@ def run_calibrate(link, cam, rs):
     print("[ OK ] saved %s - focus mode can be used now" % focus.CALIB_FILE)
 
 
+INFO_FILE = Path("last_session_info.json")
+INFO_QUESTIONS = [
+    ("room_size", "Room size (e.g. 8 x 6 m)", ""),
+    ("platform_height_cm", "Platform height (cm)", ""),
+    ("seat_distances_m", "Distance robot -> each seat in m (e.g. S1=2.0, S2=2.5, S3=2.2)", ""),
+    ("participants", "Number of participants", "3"),
+    ("participant_ids", "Participant IDs per seat, no names (e.g. S1=P1, S2=P2, S3=P3)", "S1=P1, S2=P2, S3=P3"),
+]
+
+
+def pairs(text):
+    """'S1=2.0, S2=2.5' -> {'S1': '2.0', 'S2': '2.5'} (best effort; the raw text is kept too)."""
+    out = {}
+    for part in str(text).replace(";", ",").split(","):
+        if "=" in part:
+            k, v = part.split("=", 1)
+            out[k.strip()] = v.strip()
+    return out
+
+
+def ask_session_info(args):
+    """Room / seat facts for meta.json. Enter keeps the last answer (last_session_info.json)."""
+    last = json.loads(INFO_FILE.read_text()) if INFO_FILE.exists() else {}
+    info = {k: last.get(k, d) for k, _, d in INFO_QUESTIONS}
+    if not args.no_ask and sys.stdin.isatty():
+        print("\nSession info for the evaluation (Enter keeps the value in [brackets]):")
+        for k, q, _ in INFO_QUESTIONS:
+            ans = input("  %s [%s]: " % (q, info[k])).strip()
+            if ans:
+                info[k] = ans
+        INFO_FILE.write_text(json.dumps(info, indent=1))
+    info["seat_distances"] = pairs(info["seat_distances_m"])
+    info["participant_map"] = pairs(info["participant_ids"])
+    return info
+
+
 def main():
     args = parse()
+    recording = not (args.check or args.snapshots or args.calibrate or args.no_record)
+    session_info = ask_session_info(args) if recording else None
     rs = RobotSettings(ip=args.ip, stream_resolution=args.resolution)
     sc = ScanSettings(mode=args.scan, views=[int(v) for v in args.views.split(",")],
                       static_angle=args.static_angle, dwell_s=args.dwell)
@@ -227,15 +277,28 @@ def main():
     session = None if args.no_record else Session(args.out, args.name, fps_hint=max(cam.fps(), 5.0))
     evlog = EventLog(session.dir / ("events_%s.csv" % vs.config)) if session else None
     gt = GroundTruthKeys(session.dir / "gt.csv") if session else None
+    obslog = ObservationLog(session.dir / "observations.csv") if session and detector is not None else None
+    health = HealthMonitor(session.dir / "health.csv", link, cam) if session else None
+    cond = ConditionKeys(session.dir / "conditions.csv") if session else None
+    if session and args.script:
+        if Path(args.script).exists():
+            shutil.copy(args.script, session.dir / "script.csv")
+        else:
+            print("[WARN] script %s not found - not copied" % args.script)
     meta = {"started": time.strftime("%Y-%m-%d %H:%M:%S"), "args": vars(args),
             "settings": to_dict(rs, sc, ds, vs), "battery_start": link.battery(),
             "focus_calib": focus_calib,
-            "exam_context": exam_context.to_dict() if exam_context is not None else None}
+            "exam_context": exam_context.to_dict() if exam_context is not None else None,
+            "split": args.split, "lighting": args.lighting, "position": args.position, "scan": sc.mode,
+            "notes": args.notes, "script": args.script, "session_info": session_info}
     if session:
         print("[ OK ] recording to %s" % session.dir)
 
     scanner.start()
     t_begin = time.time()  # the script's 00:00 (the volunteers' script times count from here)
+    meta["t_begin"] = t_begin
+    if health:
+        health.start(meta["battery_start"])
     dash = YansheeDashboard(vs, t_begin, has_seats=seat_map is not None, enabled=not args.no_dashboard)
     print("[ OK ] phone dashboard: %s" % dash.status if dash.on else "       phone dashboard %s" % dash.status)
     t_end = time.time() + args.minutes * 60 if args.minutes > 0 else None
@@ -257,6 +320,9 @@ def main():
             view, angle, moving = scanner.update(time.time(), verifier.suspicious(scanner.view_idx))
             if session:
                 session.write_frame(frame, t, view, angle, moving)
+            processed = not moving and detector is not None
+            if health:
+                health.frame(time.time(), t, moving, processed, scanner)
 
             if moving:
                 observations, phone_boxes = [], []
@@ -266,6 +332,8 @@ def main():
                     verifier.seat_lookup = lambda v, b, w=w: seat_map(v, b, w)
                 verifier.frame_wh = (frame.shape[1], frame.shape[0])
                 observations, phone_boxes = detector(frame, view)
+                if obslog:
+                    obslog.log(session.frame_idx - 1, t, observations, len(phone_boxes))
                 dash.frame(t, frame, observations)
                 for action, a in verifier.update(t, view, observations):
                     if evlog:
@@ -294,7 +362,7 @@ def main():
                 el // 60, el % 60, vs.config, sc.mode, view, angle, cam.fps(), len(proc_stamps) / 3.0)
             if controller is not None and controller.active:
                 header += " | TRACKING %s" % " ".join("id%d" % k[1] for k in controller.targets)
-            lines = (gt.status() if gt else []) + messages[:8] + ["head: " + e for e in scanner.errors[-2:]]
+            lines = (gt.status() if gt else []) + (cond.status() if cond else []) + messages[:8] + ["head: " + e for e in scanner.errors[-2:]]
             shown = overlay(frame, observations, phone_boxes, open_keys, header, lines, moving)
             if controller is not None and controller.active and controller.targets:
                 draw_group(shown, controller.group_box)
@@ -302,7 +370,9 @@ def main():
             key = cv2.waitKey(1) & 0xFF
             if key == ord("q"):
                 break
-            if gt and key != 255:
+            if key != 255 and cond and chr(key) in CONDITION_KEYS:
+                messages.insert(0, cond.key(chr(key), t))
+            elif gt and key != 255:
                 msg = gt.key(chr(key), t)
                 if msg:
                     messages.insert(0, msg)
@@ -326,6 +396,10 @@ def main():
                 write_alerts(session.dir / ("alerts_%s.csv" % vs.config), verifier.alerts)
             gt.finish(t_now)
             evlog.close()
+            cond.close(t_now)
+            health.close(t_now)
+            if obslog:
+                obslog.close()
             with open(session.dir / "head_log.csv", "w") as f:
                 f.write("t,view,angle,reason\n")
                 for r in scanner.log:
@@ -338,6 +412,11 @@ def main():
             save_meta(session.dir, meta)
             print("\nSaved session to %s" % session.dir)
             print("Alerts (%s): %d   ground-truth events: %d" % (vs.config, len(verifier.alerts), len(gt.rows)))
+            try:
+                from tools.check_session import check, banner
+                banner(check(session.dir))
+            except Exception as e:  # the check must never lose a recorded session
+                print("[WARN] session check could not run: %s" % e)
             print("Next: python replay.py \"%s\" --configs B0 B1 B2 B3   then   python evaluate.py \"%s\""
                   % (session.dir, session.dir))
 

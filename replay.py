@@ -6,6 +6,8 @@ configuration sees identical video, identical head positions and identical times
 
   python replay.py sessions/trial1_20261210-101500 --configs B0 B1 B2 B3
   python replay.py sessions/trial1_... --configs B0 B3 --show      # watch it while it runs
+  python replay.py sessions/trial1_... --from-obs                  # no YOLO: re-run the rules on the
+                                                                   # logged observations.csv (seconds)
 """
 import argparse
 import csv
@@ -16,7 +18,7 @@ import cv2
 
 from procta_yanshee.config import DetectionSettings, VerifierSettings
 from procta_yanshee.context import ExamContext
-from procta_yanshee.session import EventLog, load_seat_map, write_alerts
+from procta_yanshee.session import EventLog, load_seat_map, read_observations, write_alerts
 from procta_yanshee.verifier import Verifier
 
 
@@ -36,6 +38,50 @@ def load_context(session_dir, path=None):
     if saved and not path:
         return ExamContext(saved)
     return ExamContext.load(path or "exam_context.json")
+
+
+def run_from_obs(session_dir, settings, seats=None, context=None):
+    """Re-run the verifier on the logged observations (observations.csv), no YOLO.
+    settings: {name: VerifierSettings}. Returns ({name: Verifier}, {name: [(t, action, Alert)]}).
+    The verifier sees exactly what it saw live: the same processed frames, times, views and observations."""
+    session_dir = Path(session_dir)
+    frames = load_frames(session_dir)
+    obs = read_observations(session_dir / "observations.csv")
+    meta_p = session_dir / "meta.json"
+    meta = json.loads(meta_p.read_text()) if meta_p.exists() else {}
+    fw = meta.get("frame_size")
+    exam_context = load_context(session_dir, context)
+    seat_map = load_seat_map(seats or session_dir / "seats.json") or load_seat_map("seats.json")
+    ds = DetectionSettings()
+    vers = {n: Verifier(vs, ds, exam_context=exam_context) for n, vs in settings.items()}
+    for v in vers.values():
+        if fw:
+            v.frame_wh = tuple(fw)
+            if seat_map:
+                v.seat_lookup = lambda vv, b, w=fw[0]: seat_map(vv, b, w)
+    events = {n: [] for n in settings}
+    t = 0.0
+    for i, (t, view, moving, _crop) in enumerate(frames):
+        if moving:
+            continue
+        o = obs.get(i, [])
+        for n, v in vers.items():
+            events[n] += [(t, a, al) for a, al in v.update(t, view, o)]
+    for n, v in vers.items():
+        events[n] += [(t, a, al) for a, al in v.finish(t)]
+    return vers, events
+
+
+def replay_from_obs(session_dir, configs, seats=None, context=None):
+    session_dir = Path(session_dir)
+    vers, events = run_from_obs(session_dir, {c: VerifierSettings(config=c) for c in configs}, seats, context)
+    for c, v in vers.items():
+        log = EventLog(session_dir / ("events_%s.csv" % c))
+        for t, action, a in events[c]:
+            log.log(t, action, a)
+        log.close()
+        write_alerts(session_dir / ("alerts_%s.csv" % c), v.alerts)
+        print("%s: %d alerts -> %s  (from observations.csv)" % (c, len(v.alerts), session_dir / ("alerts_%s.csv" % c)))
 
 
 def replay(session_dir, configs, imgsz=416, seats=None, show=False, detector=None, context=None):
@@ -107,5 +153,9 @@ if __name__ == "__main__":
     p.add_argument("--seats", default=None)
     p.add_argument("--show", action="store_true")
     p.add_argument("--context", default=None, help="exam context file (default: the one the session used)")
+    p.add_argument("--from-obs", action="store_true", help="re-run the rules on observations.csv, no YOLO")
     a = p.parse_args()
-    replay(a.session_dir, a.configs, a.imgsz, a.seats, a.show, context=a.context)
+    if a.from_obs:
+        replay_from_obs(a.session_dir, a.configs, a.seats, a.context)
+    else:
+        replay(a.session_dir, a.configs, a.imgsz, a.seats, a.show, context=a.context)

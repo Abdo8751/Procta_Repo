@@ -56,6 +56,8 @@ def main():
     p.add_argument("--phone", type=int, default=3, help="phone events per cheater")
     p.add_argument("--head", type=int, default=3, help="head-turn events per cheater")
     p.add_argument("--looks", type=int, default=4, help="look-alikes per student")
+    p.add_argument("--out", default=None,
+                   help="folder for csv/md/html (default: csv/md here, html in scripts/ - as before)")
     p.add_argument("--guide-tests", action="store_true",
                    help="add the supervisor's five live tests (occlusion, repeats, exchange, unseen)")
     a = p.parse_args()
@@ -117,7 +119,9 @@ def main():
                 rows.append((st, s, "lookalike", desc, d, ""))
     rows.sort()
 
-    with open("script_%d.csv" % a.seed, "w", newline="") as f:
+    base = Path(a.out) if a.out else Path(".")
+    base.mkdir(parents=True, exist_ok=True)
+    with open(base / ("script_%d.csv" % a.seed), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["time_mm_ss", "start_s", "seat", "event", "instruction", "duration_s", "tag"])
         for st, s, ev, desc, d, tag in rows:
@@ -130,14 +134,14 @@ def main():
           "| time | seat | key | do this | tag |", "|---|---|---|---|---|"]
     for st, s, ev, desc, d, tag in rows:
         md.append("| %02d:%02d | %s | %s %s | %s | %s |" % (st // 60, st % 60, s, s[1:], KEYOF[ev], desc, tag))
-    open("script_%d.md" % a.seed, "w").write("\n".join(md) + "\n")
+    open(base / ("script_%d.md" % a.seed), "w").write("\n".join(md) + "\n")
 
-    out = Path("scripts")
+    out = Path(a.out) if a.out else Path("scripts")
     out.mkdir(exist_ok=True)
     html_path = out / ("script_%d.html" % a.seed)
     html_path.write_text(make_html(a, title, rows), encoding="utf-8")
     print("\n".join(md))
-    print("\nSaved script_%d.csv, script_%d.md and %s" % (a.seed, a.seed, html_path))
+    print("\nSaved %s, %s and %s" % (base / ("script_%d.csv" % a.seed), base / ("script_%d.md" % a.seed), html_path))
 
 
 def make_html(a, title, rows):

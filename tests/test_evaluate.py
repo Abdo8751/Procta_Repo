@@ -33,7 +33,8 @@ def make_session(d, gt_rows):
 
 
 def run_evaluate(monkeypatch, session):
-    monkeypatch.setattr(sys, "argv", ["evaluate.py", str(session), "--configs", "B3"])
+    monkeypatch.setattr(sys, "argv", ["evaluate.py", str(session), "--configs", "B3",
+                                      "--results", str(session.parent / "results")])
     evaluate.main()
     with open(session / "results.csv") as f:
         return {r["event"]: r for r in csv.DictReader(f)}, (session / "results.md").read_text()

@@ -154,3 +154,107 @@ def load_seat_map(path):
 
 def save_meta(session_dir, meta):
     Path(session_dir, "meta.json").write_text(json.dumps(meta, indent=2, default=str))
+
+
+# ---------------------------------------------------------------- evaluation logs (buffered, never slow)
+class CsvLog:
+    """CSV file whose rows are kept in memory and written at most every `flush_s` seconds, so the live loop
+    never waits for the disk. close() writes the rest."""
+
+    def __init__(self, path, cols, flush_s=1.0):
+        self.f = open(path, "w", newline="", encoding="utf-8")
+        self.w = csv.writer(self.f)
+        self.w.writerow(cols)
+        self.f.flush()  # the header is on disk at once, even if the session crashes
+        self.buf, self.flush_s, self.last = [], flush_s, time.time()
+
+    def row(self, *vals):
+        self.buf.append(vals)
+        if time.time() - self.last >= self.flush_s:
+            self.flush()
+
+    def flush(self):
+        if self.buf:
+            self.w.writerows(self.buf)
+            self.buf.clear()
+        self.f.flush()
+        self.last = time.time()
+
+    def close(self):
+        self.flush()
+        self.f.close()
+
+
+OBS_COLS = ["frame_idx", "t", "view", "track_id", "x1", "y1", "x2", "y2", "phone_near", "phone_in_box",
+            "head_ratio", "n_phone_boxes", "person_conf"]
+HEALTH_COLS = ["t", "kind", "value", "detail"]
+COND_COLS = ["t", "key", "label", "state"]
+
+
+class ObservationLog(CsvLog):
+    """observations.csv: one row per person per processed frame - everything the verifier needs, so
+    thresholds, traces and plots can be redone later without running YOLO again (replay.py --from-obs)."""
+
+    def __init__(self, path):
+        super().__init__(path, OBS_COLS)
+
+    def log(self, frame_idx, t, observations, n_phone_boxes):
+        for ob in observations:
+            b = ob.box
+            conf = getattr(ob, "person_conf", None)
+            self.row(frame_idx, "%.3f" % t, ob.key[0], ob.key[1], "%.1f" % b[0], "%.1f" % b[1], "%.1f" % b[2],
+                     "%.1f" % b[3], int(bool(ob.phone_near)), int(bool(ob.phone_in_box)),
+                     "" if ob.head_ratio is None else "%.4f" % ob.head_ratio, int(n_phone_boxes),
+                     "" if conf is None else "%.3f" % conf)
+
+
+def read_observations(path):
+    """observations.csv -> {frame_idx: [Observation, ...]} (frames without people are simply absent)."""
+    import numpy as np
+    from .detector import Observation
+    out = {}
+    with open(path, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            ob = Observation((int(r["view"]), int(r["track_id"])),
+                             np.array([float(r["x1"]), float(r["y1"]), float(r["x2"]), float(r["y2"])]),
+                             r["phone_near"] == "1", r["phone_in_box"] == "1",
+                             float(r["head_ratio"]) if r["head_ratio"] else None)
+            ob.person_conf = float(r["person_conf"]) if r.get("person_conf") else None
+            out.setdefault(int(r["frame_idx"]), []).append(ob)
+    return out
+
+
+CONDITION_KEYS = {"o": "occlusion", "v": "viewpoint", "l": "lighting", "x": "unusual"}
+
+
+class ConditionKeys:
+    """Condition markers typed live (conditions.csv): o occlusion, v viewpoint change, l lighting change
+    start/stop; x = one-off note 'something unusual happened'."""
+
+    def __init__(self, path):
+        self.log = CsvLog(path, COND_COLS, flush_s=0.0)
+        self.open = {}
+
+    def key(self, ch, t):
+        label = CONDITION_KEYS.get(ch)
+        if label is None:
+            return None
+        if ch == "x":
+            self.log.row("%.3f" % t, ch, label, "note")
+            return "MARK unusual (note)"
+        if ch in self.open:
+            del self.open[ch]
+            self.log.row("%.3f" % t, ch, label, "stop")
+            return "MARK %s stop" % label
+        self.open[ch] = t
+        self.log.row("%.3f" % t, ch, label, "start")
+        return "MARK %s start" % label
+
+    def status(self):
+        return ["COND open: %s" % CONDITION_KEYS[k] for k in self.open]
+
+    def close(self, t):
+        for ch in list(self.open):
+            self.log.row("%.3f" % t, ch, CONDITION_KEYS[ch], "stop")
+        self.open.clear()
+        self.log.close()

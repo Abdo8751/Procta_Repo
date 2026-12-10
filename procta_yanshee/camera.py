@@ -53,6 +53,8 @@ class YansheeCamera:
         self._thread = None
         self._last_seq = 0
         self.status = "not started"
+        self.reconnects = 0       # stream dropped and was re-opened (logged to health.csv)
+        self._streamed = False
 
     def start(self):
         self._thread = threading.Thread(target=self._run, daemon=True)
@@ -72,6 +74,9 @@ class YansheeCamera:
                 self.status = "connecting"
                 with requests.get(self.url, stream=True, timeout=(3, 5)) as r:
                     r.raise_for_status()
+                    if self._streamed:
+                        self.reconnects += 1
+                    self._streamed = True
                     self.status = "streaming"
                     data = b""
                     for chunk in r.iter_content(chunk_size=16384):
@@ -116,6 +121,7 @@ class LocalCamera:
         self.n = 0
         self.t0 = None
         self.stamps = deque(maxlen=60)
+        self.reconnects = 0
 
     def start(self):
         src = self.source if self.is_file else int(self.source)

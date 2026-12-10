@@ -32,5 +32,6 @@ def overlay(frame, observations, phone_boxes, open_keys, header, lines, moving):
     for line in lines[:10]:
         put(img, line, y, RED if line.startswith("ALERT") else WHITE)
         y += 18
-    put(img, "q quit | 1-9 seat | p phone | h head | c look-alike | e exchange (ground truth)", h - 10, WHITE, scale=0.42)
+    put(img, "GT: 1-9 seat | p phone | h head | c look-alike | e exchange", h - 26, WHITE, scale=0.42)
+    put(img, "COND: o occlusion | v viewpoint | l lighting | x note  ||  q quit", h - 10, WHITE, scale=0.42)
     return img
