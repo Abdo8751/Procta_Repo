@@ -46,7 +46,7 @@ def parse():
     p.add_argument("--calibrate", action="store_true", help="measure head turn vs image shift for focus mode")
     p.add_argument("--views", default="60,90,120", help="NeckLR angles of the views, e.g. 60,90,120")
     p.add_argument("--static-angle", type=int, default=90)
-    p.add_argument("--dwell", type=float, default=8.0, help="seconds per view (sweep/adaptive)")
+    p.add_argument("--dwell", type=float, default=8.0, help="seconds per view (sweep/adaptive); focus: pause after each small patrol step")
     p.add_argument("--name", default="session")
     p.add_argument("--minutes", type=float, default=0, help="stop automatically after N minutes (0 = until q)")
     p.add_argument("--seats", default="seats.json", help="seat map file (optional)")
@@ -136,6 +136,17 @@ def run_snapshots(link, cam, scanner, rs):
     link.set_neck(rs.neck_center)
 
 
+def draw_zoom(shown, frame, crop):
+    """Display only: the phone-zoom region (cyan) and an enlarged inset of it, bottom-right."""
+    x0, y0, x1, y1 = crop
+    cv2.rectangle(shown, (x0, y0), (x1, y1), (255, 255, 0), 1)
+    h, w = shown.shape[:2]
+    iw, ih = w // 3, h // 3
+    inset = cv2.resize(frame[y0:y1, x0:x1], (iw, ih))
+    shown[h - ih - 24:h - 24, w - iw - 4:w - 4] = inset
+    cv2.rectangle(shown, (w - iw - 4, h - ih - 24), (w - 4, h - 24), (255, 255, 0), 1)
+
+
 def run_calibrate(link, cam, rs):
     """Focus mode: measure how far the image moves per degree of NeckLR (and which way)."""
     def grab():
@@ -182,7 +193,7 @@ def main():
         cam.stop(); link.close_stream()
         return
 
-    focus_calib, trigger, focus_cy = None, None, 0.5
+    focus_calib, controller = None, None
     if sc.mode == "focus":
         if args.record_only:
             print("[FAIL] focus mode needs live detection: don't use --record-only with it")
@@ -191,8 +202,8 @@ def main():
         if focus_calib is None:
             print("[FAIL] focus mode needs a calibration first:  python launch.py --ip %s --calibrate" % args.ip)
             cam.stop(); link.close_stream(); sys.exit(1)
-        trigger = focus.FocusTrigger()
-        print("[ OK ] focus mode: %.3f deg per pixel (field of view ~%.0f deg), zoom x%.1f"
+        controller = focus.FocusController(focus_calib["deg_per_px"], args.focus_zoom, args.focus_max)
+        print("[ OK ] focus mode: %.3f deg per pixel (field of view ~%.0f deg), phone zoom x%.1f"
               % (focus_calib["deg_per_px"], focus_calib["fov_deg"], args.focus_zoom))
 
     detector = None
@@ -216,7 +227,7 @@ def main():
 
     meta = {"started": time.strftime("%Y-%m-%d %H:%M:%S"), "args": vars(args),
             "settings": to_dict(rs, sc, ds, vs), "battery_start": link.battery(),
-            "focus_calib": focus_calib, "focus_view": scanner.focus_idx if focus_calib else None}
+            "focus_calib": focus_calib}
     if session:
         print("[ OK ] recording to %s" % session.dir)
 
@@ -237,12 +248,11 @@ def main():
                 if key == ord("q"):
                     break
                 continue
-            view, angle, moving = scanner.update(time.time(), verifier.suspicious(scanner.view_idx))
-            if scanner.in_focus and not moving and args.focus_zoom > 1:
-                frame = focus.zoom(frame, args.focus_zoom, focus_cy)  # zoom before recording: replay sees the same
             last_frame = frame
+            view, angle, moving = scanner.update(time.time(), verifier.suspicious(scanner.view_idx))
+            crop = controller.crop if controller is not None and controller.active and not moving else None
             if session:
-                session.write_frame(frame, t, view, angle, moving)
+                session.write_frame(frame, t, view, angle, moving, crop)
 
             if moving:
                 observations, phone_boxes = [], []
@@ -250,7 +260,7 @@ def main():
                 if seat_map and verifier.seat_lookup is None:
                     w = frame.shape[1]
                     verifier.seat_lookup = lambda v, b, w=w: seat_map(v, b, w)
-                observations, phone_boxes = detector(frame, view)
+                observations, phone_boxes = detector(frame, view, phone_crop=crop) if crop else detector(frame, view)
                 for action, a in verifier.update(t, view, observations):
                     if evlog:
                         evlog.log(t, action, a)
@@ -266,27 +276,24 @@ def main():
                             link.say("Please keep your eyes on your own exam.")
                 proc_stamps = [s for s in proc_stamps if s > time.time() - 3] + [time.time()]
 
-            if trigger is not None:  # focus mode: turn to a student with a phone in hand
-                target = trigger.update(time.time(), observations, moving, scanner.in_focus)
-                if target is not None:
-                    h, w = frame.shape[:2]
-                    cx = (target.box[0] + target.box[2]) / 2.0
-                    to = scanner.focus_on(focus.target_angle(angle, cx, w, focus_calib["deg_per_px"]),
-                                          time.time(), args.focus_max)
-                    if to is not None:
-                        focus_cy = (target.box[1] + target.box[3]) / 2.0 / h
-                        messages.insert(0, "FOCUS %s view%d id%d -> NeckLR %d" % (
-                            time.strftime("%H:%M:%S"), target.key[0], target.key[1], to))
+            if controller is not None:  # focus mode: follow a suspicious student in small steps
+                msg = controller.update(time.time(), frame.shape, observations, moving,
+                                        lambda k: focus.key_suspicious(verifier, k), scanner)
+                if msg:
+                    messages.insert(0, "%s %s" % (time.strftime("%H:%M:%S"), msg))
+                    print("  %s %s  (NeckLR %d)" % (time.strftime("%H:%M:%S"), msg, scanner.angle))
 
             open_keys = {k for (k, _), st in verifier.streams.items() if st.open_alert is not None}
             el = int(time.time() - t_begin)
             header = "%02d:%02d | %s | %s scan | view %d NeckLR %d | cam %.1f fps | proc %.1f fps" % (
                 el // 60, el % 60, vs.config, sc.mode, view, angle, cam.fps(), len(proc_stamps) / 3.0)
-            if scanner.in_focus:
-                header += " | FOCUS x%.1f" % args.focus_zoom
+            if controller is not None and controller.active:
+                header += " | TRACKING id%d" % controller.key[1]
             lines = (gt.status() if gt else []) + messages[:8] + ["head: " + e for e in scanner.errors[-2:]]
-            cv2.imshow("PROCTA on Yanshee", overlay(frame, observations, phone_boxes, open_keys, header,
-                                                    lines, moving))
+            shown = overlay(frame, observations, phone_boxes, open_keys, header, lines, moving)
+            if controller is not None and controller.crop is not None:
+                draw_zoom(shown, frame, controller.crop)
+            cv2.imshow("PROCTA on Yanshee", shown)
             key = cv2.waitKey(1) & 0xFF
             if key == ord("q"):
                 break

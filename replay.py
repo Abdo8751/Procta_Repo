@@ -22,14 +22,15 @@ def load_frames(session_dir):
     rows = []
     with open(Path(session_dir) / "frames.csv") as f:
         for r in csv.DictReader(f):
-            rows.append((float(r["t"]), int(r["view"]), int(r["moving"])))
+            crop = tuple(int(v) for v in r["crop"].split()) if r.get("crop") else None  # focus-mode zoom
+            rows.append((float(r["t"]), int(r["view"]), int(r["moving"]), crop))
     return rows
 
 
 def replay(session_dir, configs, imgsz=416, seats=None, show=False, detector=None):
     session_dir = Path(session_dir)
     frames = load_frames(session_dir)
-    n_views = max(v for _, v, _ in frames) + 1 if frames else 1
+    n_views = max(fr[1] for fr in frames) + 1 if frames else 1
     ds = DetectionSettings(imgsz=imgsz)
     if detector is None:
         from procta_yanshee.detector import Detector
@@ -44,7 +45,7 @@ def replay(session_dir, configs, imgsz=416, seats=None, show=False, detector=Non
         ok, frame = cap.read()
         if not ok or i >= len(frames):
             break
-        t, view, moving = frames[i]
+        t, view, moving, crop = frames[i]
         i += 1
         if moving:
             continue
@@ -53,7 +54,8 @@ def replay(session_dir, configs, imgsz=416, seats=None, show=False, detector=Non
             for v in verifiers.values():
                 if v.seat_lookup is None:
                     v.seat_lookup = lambda vv, b, w=w: seat_map(vv, b, w)
-        obs, _ = detector(frame, view)  # detect ONCE, feed every configuration
+        # detect ONCE, feed every configuration (with the same phone zoom as live, if any)
+        obs, _ = detector(frame, view, phone_crop=crop) if crop else detector(frame, view)
         for c, v in verifiers.items():
             for action, a in v.update(t, view, obs):
                 logs[c].log(t, action, a)

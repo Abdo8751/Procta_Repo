@@ -80,10 +80,20 @@ class Detector:
         # one pose model (= one tracker state) per view
         self.pose_models = [YOLO(det_settings.pose_model) for _ in range(max(1, n_views))]
 
-    def __call__(self, frame, view_idx):
+    def __call__(self, frame, view_idx, phone_crop=None):
+        """phone_crop = (x0, y0, x1, y1): run the PHONE model only on that region (digital zoom, focus
+        mode); YOLO scales the crop up to imgsz, so small phones get more pixels. Boxes come back in
+        full-frame coordinates. The pose model always sees the whole frame."""
         s = self.s
-        det = self.phone_model.predict(frame, classes=[PHONE], conf=s.phone_conf, imgsz=s.imgsz, verbose=False)[0]
+        x0, y0 = 0, 0
+        img = frame
+        if phone_crop is not None:
+            x0, y0, x1, y1 = [int(v) for v in phone_crop]
+            img = frame[y0:y1, x0:x1]
+        det = self.phone_model.predict(img, classes=[PHONE], conf=s.phone_conf, imgsz=s.imgsz, verbose=False)[0]
         phone_boxes = det.boxes.xyxy.cpu().numpy() if det.boxes is not None and len(det.boxes) else np.zeros((0, 4))
+        if len(phone_boxes):
+            phone_boxes = phone_boxes + np.array([x0, y0, x0, y0], dtype=float)
 
         pose = self.pose_models[view_idx].track(
             frame, persist=True, classes=[PERSON], conf=s.person_conf, imgsz=s.imgsz,

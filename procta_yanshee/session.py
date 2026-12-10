@@ -3,7 +3,8 @@ Everything a session leaves on disk, so it can be re-run (replay.py) and scored 
 
 sessions/<name>_<YYYYmmdd-HHMMSS>/
   video.mp4        raw frames exactly as the pipeline received them (no drawings)
-  frames.csv       frame_idx, t, view, angle, moving    (one row per recorded frame)
+  frames.csv       frame_idx, t, view, angle, moving, crop    (one row per recorded frame;
+                   crop = phone-detector zoom region in focus mode, empty otherwise)
   alerts_<CFG>.csv alerts produced by the live run (and later by replay.py for other configs)
   events_<CFG>.csv open / extend / close log with times
   gt.csv           ground truth typed live by the operator (seat, event, start_t, end_t)
@@ -31,17 +32,19 @@ class Session:
         self.frame_idx = 0
         self.frames_f = open(self.dir / "frames.csv", "w", newline="")
         self.frames_w = csv.writer(self.frames_f)
-        self.frames_w.writerow(["frame_idx", "t", "view", "angle", "moving"])
+        self.frames_w.writerow(["frame_idx", "t", "view", "angle", "moving", "crop"])
         self.t_start = time.time()
 
-    def write_frame(self, frame, t, view, angle, moving):
+    def write_frame(self, frame, t, view, angle, moving, crop=None):
+        """crop = phone-detector zoom region (focus mode), saved so replay.py can repeat it."""
         if self.writer is None:
             h, w = frame.shape[:2]
             fourcc = cv2.VideoWriter_fourcc(*"mp4v")
             self.writer = cv2.VideoWriter(str(self.dir / "video.mp4"), fourcc, self.fps_hint, (w, h))
             self.frame_size = (w, h)
         self.writer.write(frame)
-        self.frames_w.writerow([self.frame_idx, "%.3f" % t, view, angle, int(bool(moving))])
+        self.frames_w.writerow([self.frame_idx, "%.3f" % t, view, angle, int(bool(moving)),
+                                " ".join(str(int(v)) for v in crop) if crop else ""])
         self.frame_idx += 1
 
     def save_keyframe(self, alert, frame):

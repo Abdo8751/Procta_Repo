@@ -6,10 +6,10 @@ Modes
   sweep     - cycle through the view angles, dwell_s seconds each
   adaptive  - like sweep, but stay on a view (up to adaptive_max_dwell_s) while the verifier
               reports something suspicious there that is not yet confirmed or still open
-  focus     - like sweep, but when launch.py sees a phone in hand it calls focus_on(): the head
-              turns to centre that student (an extra view index, focus_idx, with its own tracker),
-              stays at least FOCUS_MIN_S and while it is suspicious (at most focus_max_s), then
-              returns to the view it came from and continues the sweep
+  focus     - live tracker: patrol between the lowest and highest view angle in small steps
+              (PATROL_STEP_DEG, pausing dwell_s after each step); while `tracking` is True the
+              patrol stops and focus.FocusController moves the head with nudge(). Everything is
+              ONE view (view 0, one tracker), so evidence is never reset by a head move.
 
 The servo call blocks for ~0.3 s over Wi-Fi, so it runs in a worker thread; the main loop
 never stalls. While the head is moving (plus a short settle time), `moving` is True and the
@@ -18,7 +18,10 @@ pipeline skips those frames (they are blurred and belong to no view).
 import threading
 import time
 
-FOCUS_MIN_S = 6.0  # time to confirm in the focus view (3 s window + 1 s track age + margin)
+PATROL_STEP_DEG = 6      # focus mode: size of one patrol step
+STEP_RUNTIME_MS = 200    # focus mode: small moves are fast (YanAPI minimum)
+STEP_SETTLE_S = 0.15     # focus mode: small moves blur little
+TRACK_MARGIN_DEG = 15    # focus mode: following may go at most this far beyond the patrol range
 
 
 class HeadScanner:
@@ -38,37 +41,21 @@ class HeadScanner:
         self._busy = False
         self.errors = []
         self.log = []  # (t, view_idx, angle, event)
-        # focus mode: one extra view index for "looking at a specific student"
-        self.focus_idx = len(self.views)
-        self.n_trackers = len(self.views) + (1 if self.sc.mode == "focus" else 0)
-        self.focus_until = 0.0
-        self.return_idx = 0
-
-    @property
-    def in_focus(self):
-        return self.view_idx == self.focus_idx
-
-    def focus_on(self, target_angle, now, max_s):
-        """Turn to target_angle and treat it as the focus view. Returns the angle, or None if busy."""
-        if self.sc.mode != "focus" or self.in_focus:
-            return None
-        target = self.link.clamp_neck(target_angle)
-        if not self._command(target):
-            return None
-        travel = abs(target - self.angle)
-        self.return_idx = self.view_idx
-        self.view_idx, self.angle = self.focus_idx, target
-        self.moving_until = now + (self.rs.neck_runtime_ms / 1000.0 if travel > 0 else 0) + self.rs.settle_s
-        self.view_since = self.moving_until
-        self.focus_until = self.moving_until + max_s
-        self.log.append((now, self.focus_idx, target, "focus"))
-        return target
+        # focus mode (live tracker)
+        self.focus = self.sc.mode == "focus"
+        self.n_trackers = 1 if self.focus else len(self.views)
+        self.tracking = False
+        if self.focus:
+            self.patrol_lo, self.patrol_hi = min(self.views), max(self.views)
+            self.angle = link.clamp_neck((self.patrol_lo + self.patrol_hi) / 2.0)
+            self.patrol_dir = 1
+            self.next_step_t = 0.0
 
     # ---- servo command in background ----
-    def _command(self, angle):
+    def _command(self, angle, runtime_ms=None):
         def work():
             try:
-                self.link.set_neck(angle)
+                self.link.set_neck(angle, runtime_ms)
             except Exception as e:
                 self.errors.append("%s: %s" % (time.strftime("%H:%M:%S"), e))
             finally:
@@ -87,6 +74,8 @@ class HeadScanner:
         self._command(self.angle)
         self.moving_until = now + self.rs.neck_runtime_ms / 1000.0 + self.rs.settle_s + 0.5
         self.view_since = self.moving_until
+        if self.focus:
+            self.next_step_t = self.moving_until + self.sc.dwell_s
         self.log.append((now, self.view_idx, self.angle, "start"))
 
     @property
@@ -109,11 +98,13 @@ class HeadScanner:
 
     def update(self, now, suspicious_in_view=False):
         """Call every loop. Returns current (view_idx, angle, moving)."""
-        if self.in_focus:
-            if not self.moving:
-                stayed = now - self.view_since
-                if now >= self.focus_until or (stayed >= FOCUS_MIN_S and not suspicious_in_view):
-                    self.goto_view(self.return_idx, now, "focus-end")
+        if self.focus:
+            if not self.tracking and not self.moving and now >= self.next_step_t:
+                nxt = self.angle + self.patrol_dir * PATROL_STEP_DEG
+                if not self.patrol_lo <= nxt <= self.patrol_hi:
+                    self.patrol_dir = -self.patrol_dir
+                    nxt = self.angle + self.patrol_dir * PATROL_STEP_DEG
+                self._small_move(max(self.patrol_lo, min(self.patrol_hi, nxt)), now, "patrol")
             return self.view_idx, self.angle, self.moving
         if len(self.views) > 1 and not self.moving:
             dwell = now - self.view_since
@@ -123,6 +114,24 @@ class HeadScanner:
             if dwell >= limit:
                 self.goto_view(self.view_idx + 1, now, "adaptive-next" if self.sc.mode == "adaptive" else "sweep")
         return self.view_idx, self.angle, self.moving
+
+    # ---- focus mode ----
+    def _small_move(self, angle, now, reason):
+        angle = self.link.clamp_neck(angle)
+        if angle == self.angle or not self._command(angle, STEP_RUNTIME_MS):
+            return False
+        self.angle = angle
+        self.moving_until = now + STEP_RUNTIME_MS / 1000.0 + STEP_SETTLE_S
+        self.next_step_t = self.moving_until + self.sc.dwell_s
+        self.log.append((now, self.view_idx, angle, reason))
+        return True
+
+    def nudge(self, delta_deg, now):
+        """Focus mode: turn the head by a small amount (rounded to whole degrees) to follow a student."""
+        if self.moving:
+            return False
+        lo, hi = self.patrol_lo - TRACK_MARGIN_DEG, self.patrol_hi + TRACK_MARGIN_DEG
+        return self._small_move(max(lo, min(hi, self.angle + int(round(delta_deg)))), now, "track")
 
     def center(self):
         try:

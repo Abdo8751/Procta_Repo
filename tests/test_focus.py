@@ -1,4 +1,6 @@
-"""Focus mode: calibration, aiming, zoom, trigger and head behaviour (simulated camera, no robot)."""
+"""Focus mode (live tracker): calibration, small-step following, patrol, release (no robot)."""
+import time
+
 import cv2
 import numpy as np
 import pytest
@@ -6,11 +8,12 @@ import pytest
 from procta_yanshee import focus
 from procta_yanshee.config import RobotSettings, ScanSettings
 from procta_yanshee.detector import Observation
-from procta_yanshee.head import FOCUS_MIN_S, HeadScanner
+from procta_yanshee.head import PATROL_STEP_DEG, HeadScanner
 from procta_yanshee.yanshee_link import FakeLink
 
 W, H = 640, 480
-PX_PER_DEG = 9.0  # simulated lens: ~71 deg field of view
+PX_PER_DEG = 9.0  # simulated lens: ~71 deg field of view (the real robot measured 71)
+RS = RobotSettings(neck_runtime_ms=200, settle_s=0.0)
 
 
 class PanCamera:
@@ -23,30 +26,45 @@ class PanCamera:
         self.link, self.sign = link, sign
 
     def left_edge(self, angle):
-        return int(round(1200 + self.sign * (angle - 90) * PX_PER_DEG))
+        return 1200 + self.sign * (angle - 90) * PX_PER_DEG
 
     def frame(self):
-        x0 = self.left_edge(self.link.neck)
+        x0 = int(round(self.left_edge(self.link.neck)))
         return self.room[:, x0:x0 + W].copy()
 
 
-RS = RobotSettings(neck_runtime_ms=200, settle_s=0.0)
+def wait_servo():
+    time.sleep(0.03)  # servo commands run in a worker thread
 
 
 @pytest.mark.parametrize("sign", [+1, -1])  # works whichever way NeckLR turns the head
-def test_calibrate_then_aim_centres_the_target(monkeypatch, tmp_path, sign):
+def test_follows_student_in_small_steps_until_centred(monkeypatch, tmp_path, sign):
     monkeypatch.setattr(focus.time, "sleep", lambda s: None)
     link = FakeLink(RS)
     cam = PanCamera(link, sign)
     calib = focus.calibrate(link, cam.frame, RS, save_dir=tmp_path)
     assert abs(calib["fov_deg"] - W / PX_PER_DEG) < 3
 
-    link.set_neck(60)
-    room_x = cam.left_edge(60) + 100            # a student near the left edge of the picture
-    to = focus.target_angle(60, 100, W, calib["deg_per_px"])
-    link.set_neck(to)
-    x_after = room_x - cam.left_edge(link.neck)
-    assert abs(x_after - W / 2) < 15, (to, x_after)   # now (almost) in the middle
+    hs = HeadScanner(link, ScanSettings(mode="focus", views=[60, 90, 120], dwell_s=1.0), RS)
+    hs.start(); wait_servo()
+    ctl = focus.FocusController(calib["deg_per_px"], zoom=2.0)
+    room_x = cam.left_edge(90) + 90               # student near the LEFT edge of the picture
+    now, steps, angles = 100.0, 0, [link.neck]
+    for _ in range(40):
+        x = room_x - cam.left_edge(link.neck)     # where the student is in the picture right now
+        ob = Observation((0, 7), np.array([x - 50, 150, x + 50, 400.0]), True, True, None)
+        hs.moving_until = 0.0                     # simulated time: the previous step has settled
+        ctl.update(now, (H, W), [ob], False, lambda k: True, hs)
+        wait_servo()
+        if link.neck != angles[-1]:
+            angles.append(link.neck)
+        now += 0.2
+    x_end = room_x - cam.left_edge(link.neck)
+    assert abs(x_end - W / 2) <= focus.DEADBAND * W + 5, (angles, x_end)    # centred
+    steps = np.diff(angles)
+    assert len(steps) >= 3, angles                                           # several small steps...
+    assert max(abs(steps)) <= focus.MAX_STEP_DEG + 0.5, angles               # ...none bigger than MAX_STEP
+    assert ctl.active and hs.tracking and ctl.crop is not None
 
 
 def test_calibrate_refuses_when_image_does_not_move(monkeypatch, tmp_path):
@@ -56,60 +74,87 @@ def test_calibrate_refuses_when_image_does_not_move(monkeypatch, tmp_path):
         focus.calibrate(FakeLink(RS), lambda: still, RS, save_dir=tmp_path)
 
 
-def test_zoom_keeps_size_and_magnifies_the_centre():
-    f = np.zeros((H, W, 3), np.uint8)
-    f[H // 2 - 10:H // 2 + 10, W // 2 - 10:W // 2 + 10] = 255     # 20x20 white square in the middle
-    z = focus.zoom(f, 2.0)
-    assert z.shape == f.shape
-    assert 35 <= int((z[:, :, 0] > 128).sum() ** 0.5) <= 45         # now ~40x40
-    assert focus.zoom(f, 1.0) is f
+def test_crop_contains_the_whole_person_and_zooms():
+    box = np.array([300, 200, 360, 300.0])            # small (far away) student
+    x0, y0, x1, y1 = focus.crop_around(box, W, H, zoom=2.0)
+    assert (x1 - x0, y1 - y0) == (W // 2, H // 2)     # 2x zoom
+    assert x0 <= 300 and x1 >= 360 and y0 <= 200 and y1 >= 300
+    big = np.array([100, 20, 560, 470.0])             # student close to the robot: never cut off
+    x0, y0, x1, y1 = focus.crop_around(big, W, H, zoom=2.0)
+    assert x0 <= 100 and x1 >= 560 and y0 <= 20 and y1 >= 470
 
 
-def ob(key, near, x=100):
+class FakeScanner:
+    def __init__(self):
+        self.tracking, self.nudges = False, []
+
+    def nudge(self, d, now):
+        self.nudges.append(d)
+
+
+def ob(key=(0, 1), near=True, x=320):
     return Observation(key, np.array([x - 40, 100, x + 40, 300.0]), near, near, None)
 
 
-def test_trigger_needs_consecutive_frames_and_cooldown():
-    tr = focus.FocusTrigger(frames_needed=3, cooldown_s=5)
-    assert tr.update(0.0, [ob((0, 1), True)], False, False) is None
-    assert tr.update(0.1, [ob((0, 1), False)], False, False) is None   # broken run
-    assert tr.update(0.2, [ob((0, 1), True)], False, False) is None
-    assert tr.update(0.3, [ob((0, 1), True)], False, False) is None
-    assert tr.update(0.4, [ob((0, 1), True)], False, False).key == (0, 1)
-    tr.update(1.0, [], False, True)                                   # focusing...
-    tr.update(9.0, [], False, False)                                  # ...ended at t=9
-    for t in (9.1, 9.2, 9.3):
-        assert tr.update(t, [ob((0, 1), True)], False, False) is None  # cooldown
-    for t in (14.2, 14.3):
-        tr.update(t, [ob((0, 1), True)], False, False)
-    assert tr.update(14.4, [ob((0, 1), True)], False, False) is not None
+def test_lock_on_needs_3_frames_then_releases_when_activity_ends():
+    ctl, sc = focus.FocusController(-0.11), FakeScanner()
+    assert ctl.update(0.0, (H, W), [ob()], False, lambda k: False, sc) is None
+    assert ctl.update(0.1, (H, W), [ob(near=False)], False, lambda k: False, sc) is None  # broken run
+    assert ctl.update(0.2, (H, W), [ob()], False, lambda k: False, sc) is None
+    assert ctl.update(0.3, (H, W), [ob()], False, lambda k: False, sc) is None
+    assert ctl.update(0.4, (H, W), [ob()], False, lambda k: False, sc).startswith("TRACK start")
+    assert sc.tracking
+    t = 0.5
+    while t < 3.5:                                   # phone still in hand: keep following
+        assert ctl.update(t, (H, W), [ob()], False, lambda k: False, sc) is None
+        t += 0.1
+    msg = None
+    while msg is None and t < 20:                    # phone put away
+        msg = ctl.update(t, (H, W), [ob(near=False)], False, lambda k: False, sc)
+        t += 0.1
+    assert msg == "TRACK end (activity ended)" and not sc.tracking
+    assert focus.MIN_TRACK_S <= t <= 3.5 + focus.RELEASE_S + 0.3
 
 
-def test_head_focus_stays_then_returns():
+def test_lock_on_from_verifier_suspicion_and_lost_student():
+    ctl, sc = focus.FocusController(-0.11), FakeScanner()
+    for t in (0.0, 0.1):
+        ctl.update(t, (H, W), [ob((0, 5), near=False)], False, lambda k: k == (0, 5), sc)
+    assert ctl.update(0.2, (H, W), [ob((0, 5), near=False)], False, lambda k: k == (0, 5), sc) \
+        == "TRACK start id5 (suspicious)"
+    msg = None
+    t = 0.3
+    while msg is None and t < 10:                    # student disappears
+        msg = ctl.update(t, (H, W), [], False, lambda k: True, sc)
+        t += 0.1
+    assert msg == "TRACK end (student lost)"
+
+
+def test_patrol_moves_in_small_steps_and_stops_while_tracking():
     link = FakeLink(RS)
-    hs = HeadScanner(link, ScanSettings(mode="focus", views=[60, 90, 120], dwell_s=4), RS)
-    assert hs.n_trackers == 4 and hs.focus_idx == 3
-    hs.update(0.0)
-    hs.view_idx, hs.angle, hs.moving_until = 1, 90, 0.0             # looking at view 1
-    assert hs.focus_on(70, 10.0, max_s=20) == 70
-    import time; time.sleep(0.05)                                     # servo thread
-    assert link.neck == 70 and hs.in_focus
-    t0 = hs.view_since
-    assert hs.update(t0 + 1.0, suspicious_in_view=False)[0] == 3      # too early to leave
-    assert hs.update(t0 + FOCUS_MIN_S + 0.1, suspicious_in_view=True)[0] == 3   # still suspicious: stay
-    v, a, _ = hs.update(t0 + FOCUS_MIN_S + 0.2, suspicious_in_view=False)
-    assert (v, a) == (1, 90)                                          # back to the view it came from
+    hs = HeadScanner(link, ScanSettings(mode="focus", views=[60, 90, 120], dwell_s=1.0), RS)
+    assert hs.n_trackers == 1 and hs.angle == 90
+    hs.start(); wait_servo()
+    angles = []
+    now = hs.next_step_t
+    for _ in range(20):
+        hs.moving_until = 0.0
+        hs.update(now); wait_servo()
+        angles.append(link.neck)
+        now = hs.next_step_t
+    assert all(abs(d) == PATROL_STEP_DEG for d in np.diff([90] + angles)), angles
+    assert min(angles) >= 60 and max(angles) <= 120 and 60 in angles and 120 in angles  # turns at the ends
+    hs.tracking = True
+    before = link.neck
+    hs.moving_until = 0.0
+    hs.update(now + 10); wait_servo()
+    assert link.neck == before                       # no patrol while following a student
+    for _ in range(20):                              # following never goes beyond patrol range +- 15
+        hs.moving_until = 0.0
+        hs.nudge(-8, now); wait_servo()
+    assert link.neck == 60 - 15
 
 
-def test_head_focus_max_time():
-    link = FakeLink(RS)
-    hs = HeadScanner(link, ScanSettings(mode="focus", views=[60, 90, 120]), RS)
-    hs.focus_on(100, 0.0, max_s=20)
-    import time; time.sleep(0.05)
-    assert hs.update(hs.view_since + 19, suspicious_in_view=True)[0] == 3
-    assert hs.update(hs.view_since + 20.5, suspicious_in_view=True)[0] == 0
-
-
-def test_other_modes_have_no_focus():
+def test_other_modes_unchanged():
     hs = HeadScanner(FakeLink(RS), ScanSettings(mode="sweep", views=[60, 90, 120]), RS)
-    assert hs.n_trackers == 3 and hs.focus_on(70, 0.0, 20) is None and not hs.in_focus
+    assert hs.n_trackers == 3 and hs.angle == 60 and not hs.tracking
