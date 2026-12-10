@@ -19,6 +19,12 @@ Open **PowerShell**. Replace `<ROBOT-IP>` with the robot's address (e.g. `192.16
 
 **Operator during a session:** click the video window first. Start the stopwatch when the terminal prints `recording to ...`. At every script line, press the **seat number**, then **p** phone / **h** head / **c** look-alike / **e** exchange, at the start **and** at the end. Don't press **q** (it ends the session). Nothing is scripted in the first 60 s (calibration).
 
+**Phone dashboard (invigilator) + exam context, before step 6:**
+- Exam context, once per room (optional, used by B2/B3 only): `copy exam_context_example.json exam_context.json`, `notepad exam_context.json`. Set the side of the clock/board per view (`allowed_look_sides`) and the invigilator's desk / door (`ignore_zones`, fractions read off `snapshots\view_N.jpg`). Delete the file to switch it off.
+- Second terminal, leave it running: `python -m procta_yanshee.dashboard --session "Room B204"`. Scan the QR code (or open http://localhost:8000/host) with the invigilator's phone, on the **same Wi-Fi as the laptop**. Allow Python through the Windows firewall on private networks if asked.
+- Run the session as usual (`--config B3`): its alerts appear on the phone with 3 frames, seat, reason and uncertainty. Tap **OK** (valid, checking) or **Ignore** (false alarm). The phone shows only B2/B3, never B0.
+- Afterwards: `python decision_summary.py` (% OK / % Ignore, false alarms per hour) and step 9 for B0 vs B3 on the same recording.
+
 **Write down (step 10):** room size (m × m); platform height (m); robot-to-desk distance for each seat (m); which seat each volunteer sat in (no names needed); lighting (windows/blinds, ceiling lights on/off, time of day); battery at the start and end of every session (the launcher prints it; charge below 25%); anything unusual (someone walked through, a script line was skipped or done late).
 **Photos:** robot on the platform; the whole room from behind the robot; the seats from the front; the laptop screen during a session.
 

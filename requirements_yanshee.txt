@@ -4,3 +4,5 @@ numpy
 requests
 pytest
 lap            # ByteTrack needs it; without it ultralytics tries to download it on first run
+flask          # phone dashboard server (procta_yanshee/dashboard)
+qrcode[pil]    # QR code to open the dashboard on the phone

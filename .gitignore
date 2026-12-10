@@ -17,3 +17,5 @@ robot_probe/
 focus_calib.json
 calib_a.jpg
 calib_b.jpg
+dashboard_sessions/
+results/

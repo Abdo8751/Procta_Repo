@@ -25,6 +25,8 @@ import cv2
 
 from procta_yanshee import focus
 from procta_yanshee.camera import LocalCamera, YansheeCamera
+from procta_yanshee.context import ExamContext
+from procta_yanshee.dashboard.yanshee import YansheeDashboard
 from procta_yanshee.config import (DetectionSettings, RobotSettings, ScanSettings, VerifierSettings,
                                    to_dict)
 from procta_yanshee.draw import overlay, put
@@ -56,7 +58,10 @@ def parse():
     p.add_argument("--record-only", action="store_true", help="record video + head log, no detection")
     p.add_argument("--no-record", action="store_true")
     p.add_argument("--speak", action="store_true", help="robot says a short reminder when an alert opens")
-    p.add_argument("--dashboard", default="", help="POST alerts to this URL (optional, see README)")
+    p.add_argument("--no-dashboard", action="store_true",
+                   help="don't send alerts to the phone dashboard (it is used only if one is running)")
+    p.add_argument("--context", default="exam_context.json",
+                   help="exam context for B2/B3: allowed look sides, ignore zones (optional, see context.py)")
     p.add_argument("--check", action="store_true", help="connection + camera + head test only")
     p.add_argument("--snapshots", action="store_true", help="save one image per view and exit")
     p.add_argument("--out", default="sessions")
@@ -215,23 +220,24 @@ def main():
             sys.exit(1)
 
     seat_map = load_seat_map(args.seats)
-    verifier = Verifier(vs, ds)
+    exam_context = ExamContext.load(args.context)
+    if exam_context is not None:
+        print("[ OK ] exam context: %s (%s) - used by B2/B3" % (args.context, exam_context.exam or "no name"))
+    verifier = Verifier(vs, ds, exam_context=exam_context)
     session = None if args.no_record else Session(args.out, args.name, fps_hint=max(cam.fps(), 5.0))
     evlog = EventLog(session.dir / ("events_%s.csv" % vs.config)) if session else None
     gt = GroundTruthKeys(session.dir / "gt.csv") if session else None
-    pusher = None
-    if args.dashboard:
-        from procta_yanshee.dashboard_push import DashboardPusher
-        pusher = DashboardPusher(args.dashboard)
-
     meta = {"started": time.strftime("%Y-%m-%d %H:%M:%S"), "args": vars(args),
             "settings": to_dict(rs, sc, ds, vs), "battery_start": link.battery(),
-            "focus_calib": focus_calib}
+            "focus_calib": focus_calib,
+            "exam_context": exam_context.to_dict() if exam_context is not None else None}
     if session:
         print("[ OK ] recording to %s" % session.dir)
 
     scanner.start()
     t_begin = time.time()  # the script's 00:00 (the volunteers' script times count from here)
+    dash = YansheeDashboard(vs, t_begin, has_seats=seat_map is not None, enabled=not args.no_dashboard)
+    print("[ OK ] phone dashboard: %s" % dash.status if dash.on else "       phone dashboard %s" % dash.status)
     t_end = time.time() + args.minutes * 60 if args.minutes > 0 else None
     messages, observations, phone_boxes = [], [], []
     proc_stamps = []
@@ -258,18 +264,19 @@ def main():
                 if seat_map and verifier.seat_lookup is None:
                     w = frame.shape[1]
                     verifier.seat_lookup = lambda v, b, w=w: seat_map(v, b, w)
+                verifier.frame_wh = (frame.shape[1], frame.shape[0])
                 observations, phone_boxes = detector(frame, view)
+                dash.frame(t, frame, observations)
                 for action, a in verifier.update(t, view, observations):
                     if evlog:
                         evlog.log(t, action, a)
+                    dash.alert(action, a)
                     if action != "close":
                         messages.insert(0, "ALERT %s %s view%d id%d%s: %s" % (
                             time.strftime("%H:%M:%S"), a.event, a.key[0], a.key[1],
                             (" " + a.seat) if a.seat else "", a.reason))
                         if session and action == "open":
-                            kf = session.save_keyframe(a, frame)
-                            if pusher:
-                                pusher.push(a, kf)
+                            session.save_keyframe(a, frame)
                         if args.speak and action == "open":
                             link.say("Please keep your eyes on your own exam.")
                 proc_stamps = [s for s in proc_stamps if s > time.time() - 3] + [time.time()]
@@ -310,6 +317,9 @@ def main():
         cam.stop()
         link.close_stream()
         cv2.destroyAllWindows()
+        dash.close()
+        if verifier.context_skips:
+            print("Exam context suppressed: " + ", ".join("%s x%d" % kv for kv in verifier.context_skips.items()))
         if session:
             session.close()
             if detector is not None:
@@ -323,7 +333,8 @@ def main():
             meta.update({"ended": time.strftime("%Y-%m-%d %H:%M:%S"),
                          "frames": session.frame_idx, "frame_size": getattr(session, "frame_size", None),
                          "camera_fps": cam.fps(), "battery_end": link.battery(),
-                         "alerts": len(verifier.alerts), "head_errors": scanner.errors})
+                         "alerts": len(verifier.alerts), "head_errors": scanner.errors,
+                         "context_skips": dict(verifier.context_skips)})
             save_meta(session.dir, meta)
             print("\nSaved session to %s" % session.dir)
             print("Alerts (%s): %d   ground-truth events: %d" % (vs.config, len(verifier.alerts), len(gt.rows)))

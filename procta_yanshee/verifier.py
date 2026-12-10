@@ -7,7 +7,10 @@ Configurations (same detections for all, see config.CONFIG_FLAGS):
                     >= 1 s repeated 3x within 30 s, or one of >= 5 s; 2 s hysteresis to close
   B2  + context   : E1 only when the phone is near a wrist (a phone merely visible is not an alert);
                     head direction measured against each student's own calibrated baseline;
-                    people seen for < 1 s are ignored (passers-by, the invigilator walking through)
+                    people seen for < 1 s are ignored (passers-by, the invigilator walking through);
+                    with an exam context (exam_context.json, see context.py): people in an ignore zone
+                    (invigilator desk, door) are not students, and a head turn to a side where looking
+                    is allowed in that view (clock, board) is not a deviation
   B3  + consolidation : one alert per student+event; a repeat within 30 s extends it
 
 Time is counted in OBSERVED seconds per view: when the robot looks at another view, the evidence for
@@ -67,7 +70,7 @@ class _Stream:
 
 
 class Verifier:
-    def __init__(self, vs, ds, seat_lookup=None):
+    def __init__(self, vs, ds, seat_lookup=None, exam_context=None):
         self.vs, self.ds = vs, ds
         self.config = vs.config
         self.temporal, self.context, self.consolidate = CONFIG_FLAGS[vs.config]
@@ -79,6 +82,9 @@ class Verifier:
         self.alerts = []
         self.next_id = 1
         self.seat_lookup = seat_lookup  # callable(view, box) -> seat label, optional
+        self.exam_context = exam_context  # context.ExamContext, optional (used by B2/B3 only)
+        self.frame_wh = None            # (w, h) of the camera frames; needed for ignore zones
+        self.context_skips = defaultdict(int)  # what the exam context suppressed (for the thesis)
 
     # ---------- helpers ----------
     def _new_alert(self, key, ev, t, reason, conf, box):
@@ -113,6 +119,11 @@ class Verifier:
                 tr = self.tracks[ob.key] = _Track(first_clock=clock)
             if self.context and clock - tr.first_clock < self.vs.min_track_age_s:
                 continue
+            if self.context and self.exam_context is not None and self.frame_wh:
+                why = self.exam_context.ignored(view, ob.box, *self.frame_wh)
+                if why:
+                    self.context_skips["ignored person (%s)" % why] += 1
+                    continue
 
             # E1 phone interaction
             e1 = ob.phone_near if self.context else (ob.phone_near or ob.phone_in_box)
@@ -129,6 +140,9 @@ class Verifier:
                         continue
                     base = tr.baseline
                 turned = abs(ob.head_ratio - base) > self.ds.head_turn_ratio
+                if turned and self.context and self.exam_context is not None                         and self.exam_context.look_allowed(view, ob.head_ratio - base):
+                    self.context_skips["head turn to an allowed side"] += 1
+                    turned = False
                 events += self._feed(ob, E3, turned, t, clock)
 
         # close stale open alerts of this view (nobody positive for close_after_s observed seconds)

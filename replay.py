@@ -15,6 +15,7 @@ from pathlib import Path
 import cv2
 
 from procta_yanshee.config import DetectionSettings, VerifierSettings
+from procta_yanshee.context import ExamContext
 from procta_yanshee.session import EventLog, load_seat_map, write_alerts
 from procta_yanshee.verifier import Verifier
 
@@ -28,9 +29,21 @@ def load_frames(session_dir):
     return rows
 
 
-def replay(session_dir, configs, imgsz=416, seats=None, show=False, detector=None):
+def load_context(session_dir, path=None):
+    """The exam context the live session used (saved in meta.json), else the given / default file."""
+    meta = Path(session_dir) / "meta.json"
+    saved = json.loads(meta.read_text()).get("exam_context") if meta.exists() else None
+    if saved and not path:
+        return ExamContext(saved)
+    return ExamContext.load(path or "exam_context.json")
+
+
+def replay(session_dir, configs, imgsz=416, seats=None, show=False, detector=None, context=None):
     session_dir = Path(session_dir)
     frames = load_frames(session_dir)
+    exam_context = load_context(session_dir, context)
+    if exam_context is not None:
+        print("  exam context for B2/B3: %s" % (exam_context.exam or "unnamed"))
     n_views = max(fr[1] for fr in frames) + 1 if frames else 1
     ds = DetectionSettings(imgsz=imgsz)
     if detector is None:
@@ -41,7 +54,7 @@ def replay(session_dir, configs, imgsz=416, seats=None, show=False, detector=Non
         if person_crops:
             print("  phone detection on person crops (as in the live session)")
         detector = Detector(ds, n_views, person_crops=person_crops)
-    verifiers = {c: Verifier(VerifierSettings(config=c), ds) for c in configs}
+    verifiers = {c: Verifier(VerifierSettings(config=c), ds, exam_context=exam_context) for c in configs}
     logs = {c: EventLog(session_dir / ("events_%s.csv" % c)) for c in configs}
     seat_map = load_seat_map(seats or session_dir / "seats.json") or load_seat_map("seats.json")
 
@@ -55,6 +68,8 @@ def replay(session_dir, configs, imgsz=416, seats=None, show=False, detector=Non
         i += 1
         if moving:
             continue
+        for v in verifiers.values():
+            v.frame_wh = (frame.shape[1], frame.shape[0])
         if seat_map:
             w = frame.shape[1]
             for v in verifiers.values():
@@ -80,6 +95,8 @@ def replay(session_dir, configs, imgsz=416, seats=None, show=False, detector=Non
         logs[c].close()
         write_alerts(session_dir / ("alerts_%s.csv" % c), v.alerts)
         print("%s: %d alerts -> %s" % (c, len(v.alerts), session_dir / ("alerts_%s.csv" % c)))
+        if v.context_skips:
+            print("    exam context suppressed: " + ", ".join("%s x%d" % kv for kv in v.context_skips.items()))
 
 
 if __name__ == "__main__":
@@ -89,5 +106,6 @@ if __name__ == "__main__":
     p.add_argument("--imgsz", type=int, default=416)
     p.add_argument("--seats", default=None)
     p.add_argument("--show", action="store_true")
+    p.add_argument("--context", default=None, help="exam context file (default: the one the session used)")
     a = p.parse_args()
-    replay(a.session_dir, a.configs, a.imgsz, a.seats, a.show)
+    replay(a.session_dir, a.configs, a.imgsz, a.seats, a.show, context=a.context)
