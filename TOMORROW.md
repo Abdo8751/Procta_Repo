@@ -5,8 +5,8 @@ Open **PowerShell**. Replace `<ROBOT-IP>` with the robot's address (e.g. `192.16
 | # | Step | Command / action |
 |---|---|---|
 | 0 | Go to the folder, activate the venv | `cd C:\Users\Ar\Downloads\procta_yanshee\procta_yanshee` then `venv\Scripts\Activate.ps1` (the prompt now starts with `(venv)`) |
-| 1 | Find the robot IP, then ping it | Robot on, laptop on the **same router**. IP from the Yanshee app or the router's device list. `ping <ROBOT-IP>` must answer |
-| 2 | Copy YanAPI.py (once) | `scp pi@<ROBOT-IP>:/usr/lib/python3.5/YanAPI.py procta_yanshee\vendor\` (ask the lab for the password) |
+| 1 | Find the robot IP | Robot on and awake, laptop on the **same router** (lab: `Vodafone_VDSL_4FBD`, robot was `192.168.1.12`). Run `powershell -ExecutionPolicy Bypass -File find_robot.ps1` and use the line marked `<-- probably the YANSHEE` |
+| 2 | YanAPI.py: **not needed** | The launcher uses its built-in REST client (no SSH, no password). Only if you ever get UBTECH's `YanAPI.py`, put it in `procta_yanshee\vendor\` and it is used instead |
 | 3 | Check robot, camera, head | `python launch.py --ip <ROBOT-IP> --check` (the head turns left/centre/right, `check_frame.jpg` is saved) |
 | 4 | Snapshots, then seat map | `python launch.py --ip <ROBOT-IP> --snapshots`, then `copy seats_example.json seats.json` and `notepad seats.json`. Set x0/x1 per seat from the yellow grid in `snapshots\view_0..2.jpg` (seat names S1–S4) |
 | 5 | Pilot: 3 min, check framing | `python launch.py --ip <ROBOT-IP> --name pilot --config B3 --scan static --minutes 3`. All 4 students visible with a box? If not, move the robot or desks, **not** thresholds |
@@ -27,7 +27,7 @@ Open **PowerShell**. Replace `<ROBOT-IP>` with the robot's address (e.g. `192.16
 |---|---|
 | `Activate.ps1 cannot be loaded` | Run once: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, answer `Y`, try again |
 | Robot doesn't connect (`did not answer on port 9090`) | Same router? `ping <ROBOT-IP>`. Robot awake (press a button)? Close the Yanshee app on the phone. Check the IP again |
-| `YanAPI.py not found` | Step 2: the file must be in `procta_yanshee\vendor\` |
+| Robot was found, but now doesn't answer | It fell asleep or changed network: wake it, run `find_robot.ps1` again (the IP can change), use the new IP |
 | No camera (`no camera frames`) | Open `http://<ROBOT-IP>:8000/stream.mjpg` in a browser. Wait 5 s and run again. Still nothing: reboot the robot |
 | Head doesn't move | Run step 3 and look for `head:` errors. Close the Yanshee app (it can hold the servos). Battery low? Reboot the robot |
 | Window doesn't react to keys | Click on the video window. Caps Lock must be **off** |

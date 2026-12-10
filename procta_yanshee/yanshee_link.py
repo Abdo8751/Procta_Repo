@@ -31,10 +31,9 @@ def _import_yanapi():
         except ModuleNotFoundError as e:
             missing = e.name
             if missing is None or missing == "YanAPI":
-                raise YansheeError(
-                    "YanAPI.py not found. Copy it from the robot into procta_yanshee/vendor/ "
-                    "(see README, step 2)."
-                ) from e
+                # no UBTECH file: use the built-in client for the same REST server (no SSH needed)
+                from . import yanapi_rest
+                return yanapi_rest, stubbed
             if missing in ("requests",):
                 raise YansheeError("Missing package 'requests': run  pip install requests") from e
             # create an empty placeholder module so YanAPI can load; its REST functions don't need it
@@ -69,6 +68,8 @@ class YansheeLink:
     # ---------- connection ----------
     def connect(self):
         api, stubbed = _import_yanapi()
+        if api.__name__.endswith("yanapi_rest"):
+            self.notes.append("YanAPI.py not in procta_yanshee/vendor/: using the built-in REST client")
         if stubbed:
             self.notes.append("stubbed optional modules: %s" % ", ".join(stubbed))
         api.yan_api_init(self.s.ip)
