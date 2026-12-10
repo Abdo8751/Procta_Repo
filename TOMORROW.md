@@ -13,6 +13,7 @@ Open **PowerShell**. Replace `<ROBOT-IP>` with the robot's address (e.g. `192.16
 | 6 | Session A (script **seed 1**) | `python launch.py --ip <ROBOT-IP> --name static1 --config B3 --scan static --minutes 15` |
 | 7 | Session B (script **seed 2**) | `python launch.py --ip <ROBOT-IP> --name sweep1 --config B3 --scan sweep --dwell 8 --minutes 15` |
 | 8 | Session C (script **seed 3**, guide tests) | `python launch.py --ip <ROBOT-IP> --name adapt1 --config B3 --scan adaptive --dwell 8 --minutes 15` |
+| 8b | Optional session D: **focus** (head turns to a phone and zooms x2) | Once per room: `python launch.py --ip <ROBOT-IP> --calibrate` (people still). Then `python launch.py --ip <ROBOT-IP> --name focus1 --config B3 --scan focus --dwell 4 --minutes 15` |
 | 9 | After each session: replay, then evaluate | Copy the two commands the launcher prints at the end, or run, e.g.: `python replay.py sessions\static1_<time> --configs B0 B1 B2 B3` (press **Tab** to complete the folder name), then `python evaluate.py sessions\static1_*` |
 | 10 | Write down / photograph | See the list below |
 

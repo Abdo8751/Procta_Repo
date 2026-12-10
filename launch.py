@@ -13,6 +13,8 @@ Examples
   python launch.py --ip 192.168.1.23 --name trial1 --config B3 --scan sweep --minutes 15
   python launch.py --fake 0 --config B3                      # no robot: webcam 0, fake head (test at home)
   python launch.py --ip 192.168.1.23 --name run1 --record-only   # just record; score B0..B3 later with replay.py
+  python launch.py --ip 192.168.1.23 --calibrate             # once per robot/room: measure head turn vs image
+  python launch.py --ip 192.168.1.23 --name f1 --scan focus --dwell 4 --minutes 15   # turn + zoom to a phone
 """
 import argparse
 import sys
@@ -21,6 +23,7 @@ from pathlib import Path
 
 import cv2
 
+from procta_yanshee import focus
 from procta_yanshee.camera import LocalCamera, YansheeCamera
 from procta_yanshee.config import (DetectionSettings, RobotSettings, ScanSettings, VerifierSettings,
                                    to_dict)
@@ -37,7 +40,10 @@ def parse():
     p.add_argument("--ip", default=RobotSettings.ip, help="Yanshee IP address on the lab router")
     p.add_argument("--fake", metavar="SOURCE", help="no robot: webcam index (0) or a video file")
     p.add_argument("--config", default="B3", choices=["B0", "B1", "B2", "B3"])
-    p.add_argument("--scan", default="sweep", choices=["static", "sweep", "adaptive"])
+    p.add_argument("--scan", default="sweep", choices=["static", "sweep", "adaptive", "focus"])
+    p.add_argument("--focus-zoom", type=float, default=2.0, help="focus mode: digital zoom while focused (1 = off)")
+    p.add_argument("--focus-max", type=float, default=20.0, help="focus mode: max seconds on one student")
+    p.add_argument("--calibrate", action="store_true", help="measure head turn vs image shift for focus mode")
     p.add_argument("--views", default="60,90,120", help="NeckLR angles of the views, e.g. 60,90,120")
     p.add_argument("--static-angle", type=int, default=90)
     p.add_argument("--dwell", type=float, default=8.0, help="seconds per view (sweep/adaptive)")
@@ -130,6 +136,28 @@ def run_snapshots(link, cam, scanner, rs):
     link.set_neck(rs.neck_center)
 
 
+def run_calibrate(link, cam, rs):
+    """Focus mode: measure how far the image moves per degree of NeckLR (and which way)."""
+    def grab():
+        f = None
+        for _ in range(5):  # drop a few frames so the image is from after the turn
+            f, _ = wait_frame(cam)
+        return f
+
+    print("Calibrating: the head turns 80 -> 100 -> 80 degrees. Keep people in front of the robot still.")
+    try:
+        calib = focus.calibrate(link, grab, rs)
+    except RuntimeError as e:
+        print("[FAIL] calibration: %s" % e)
+        sys.exit(1)
+    focus.save_calib(calib)
+    print("[ OK ] image moved %.0f px for 20 deg: %.3f deg per pixel, field of view ~%.0f deg"
+          % (calib["shift_px"], calib["deg_per_px"], calib["fov_deg"]))
+    print("       (a student on the left of the picture -> NeckLR goes %s)"
+          % ("up" if calib["deg_per_px"] > 0 else "down"))
+    print("[ OK ] saved %s - focus mode can be used now" % focus.CALIB_FILE)
+
+
 def main():
     args = parse()
     rs = RobotSettings(ip=args.ip, stream_resolution=args.resolution)
@@ -149,12 +177,29 @@ def main():
         run_snapshots(link, cam, scanner, rs)
         cam.stop(); link.close_stream()
         return
+    if args.calibrate:
+        run_calibrate(link, cam, rs)
+        cam.stop(); link.close_stream()
+        return
+
+    focus_calib, trigger, focus_cy = None, None, 0.5
+    if sc.mode == "focus":
+        if args.record_only:
+            print("[FAIL] focus mode needs live detection: don't use --record-only with it")
+            cam.stop(); link.close_stream(); sys.exit(1)
+        focus_calib = focus.load_calib()
+        if focus_calib is None:
+            print("[FAIL] focus mode needs a calibration first:  python launch.py --ip %s --calibrate" % args.ip)
+            cam.stop(); link.close_stream(); sys.exit(1)
+        trigger = focus.FocusTrigger()
+        print("[ OK ] focus mode: %.3f deg per pixel (field of view ~%.0f deg), zoom x%.1f"
+              % (focus_calib["deg_per_px"], focus_calib["fov_deg"], args.focus_zoom))
 
     detector = None
     if not args.record_only:
         try:
             from procta_yanshee.detector import Detector
-            detector = Detector(ds, len(scanner.views))
+            detector = Detector(ds, scanner.n_trackers)
         except ImportError:
             print("[FAIL] ultralytics not installed (pip install ultralytics) - or use --record-only")
             sys.exit(1)
@@ -170,7 +215,8 @@ def main():
         pusher = DashboardPusher(args.dashboard)
 
     meta = {"started": time.strftime("%Y-%m-%d %H:%M:%S"), "args": vars(args),
-            "settings": to_dict(rs, sc, ds, vs), "battery_start": link.battery()}
+            "settings": to_dict(rs, sc, ds, vs), "battery_start": link.battery(),
+            "focus_calib": focus_calib, "focus_view": scanner.focus_idx if focus_calib else None}
     if session:
         print("[ OK ] recording to %s" % session.dir)
 
@@ -191,8 +237,10 @@ def main():
                 if key == ord("q"):
                     break
                 continue
-            last_frame = frame
             view, angle, moving = scanner.update(time.time(), verifier.suspicious(scanner.view_idx))
+            if scanner.in_focus and not moving and args.focus_zoom > 1:
+                frame = focus.zoom(frame, args.focus_zoom, focus_cy)  # zoom before recording: replay sees the same
+            last_frame = frame
             if session:
                 session.write_frame(frame, t, view, angle, moving)
 
@@ -218,10 +266,24 @@ def main():
                             link.say("Please keep your eyes on your own exam.")
                 proc_stamps = [s for s in proc_stamps if s > time.time() - 3] + [time.time()]
 
+            if trigger is not None:  # focus mode: turn to a student with a phone in hand
+                target = trigger.update(time.time(), observations, moving, scanner.in_focus)
+                if target is not None:
+                    h, w = frame.shape[:2]
+                    cx = (target.box[0] + target.box[2]) / 2.0
+                    to = scanner.focus_on(focus.target_angle(angle, cx, w, focus_calib["deg_per_px"]),
+                                          time.time(), args.focus_max)
+                    if to is not None:
+                        focus_cy = (target.box[1] + target.box[3]) / 2.0 / h
+                        messages.insert(0, "FOCUS %s view%d id%d -> NeckLR %d" % (
+                            time.strftime("%H:%M:%S"), target.key[0], target.key[1], to))
+
             open_keys = {k for (k, _), st in verifier.streams.items() if st.open_alert is not None}
             el = int(time.time() - t_begin)
             header = "%02d:%02d | %s | %s scan | view %d NeckLR %d | cam %.1f fps | proc %.1f fps" % (
                 el // 60, el % 60, vs.config, sc.mode, view, angle, cam.fps(), len(proc_stamps) / 3.0)
+            if scanner.in_focus:
+                header += " | FOCUS x%.1f" % args.focus_zoom
             lines = (gt.status() if gt else []) + messages[:8] + ["head: " + e for e in scanner.errors[-2:]]
             cv2.imshow("PROCTA on Yanshee", overlay(frame, observations, phone_boxes, open_keys, header,
                                                     lines, moving))

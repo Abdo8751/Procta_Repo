@@ -6,6 +6,10 @@ Modes
   sweep     - cycle through the view angles, dwell_s seconds each
   adaptive  - like sweep, but stay on a view (up to adaptive_max_dwell_s) while the verifier
               reports something suspicious there that is not yet confirmed or still open
+  focus     - like sweep, but when launch.py sees a phone in hand it calls focus_on(): the head
+              turns to centre that student (an extra view index, focus_idx, with its own tracker),
+              stays at least FOCUS_MIN_S and while it is suspicious (at most focus_max_s), then
+              returns to the view it came from and continues the sweep
 
 The servo call blocks for ~0.3 s over Wi-Fi, so it runs in a worker thread; the main loop
 never stalls. While the head is moving (plus a short settle time), `moving` is True and the
@@ -13,6 +17,8 @@ pipeline skips those frames (they are blurred and belong to no view).
 """
 import threading
 import time
+
+FOCUS_MIN_S = 6.0  # time to confirm in the focus view (3 s window + 1 s track age + margin)
 
 
 class HeadScanner:
@@ -32,6 +38,31 @@ class HeadScanner:
         self._busy = False
         self.errors = []
         self.log = []  # (t, view_idx, angle, event)
+        # focus mode: one extra view index for "looking at a specific student"
+        self.focus_idx = len(self.views)
+        self.n_trackers = len(self.views) + (1 if self.sc.mode == "focus" else 0)
+        self.focus_until = 0.0
+        self.return_idx = 0
+
+    @property
+    def in_focus(self):
+        return self.view_idx == self.focus_idx
+
+    def focus_on(self, target_angle, now, max_s):
+        """Turn to target_angle and treat it as the focus view. Returns the angle, or None if busy."""
+        if self.sc.mode != "focus" or self.in_focus:
+            return None
+        target = self.link.clamp_neck(target_angle)
+        if not self._command(target):
+            return None
+        travel = abs(target - self.angle)
+        self.return_idx = self.view_idx
+        self.view_idx, self.angle = self.focus_idx, target
+        self.moving_until = now + (self.rs.neck_runtime_ms / 1000.0 if travel > 0 else 0) + self.rs.settle_s
+        self.view_since = self.moving_until
+        self.focus_until = self.moving_until + max_s
+        self.log.append((now, self.focus_idx, target, "focus"))
+        return target
 
     # ---- servo command in background ----
     def _command(self, angle):
@@ -78,6 +109,12 @@ class HeadScanner:
 
     def update(self, now, suspicious_in_view=False):
         """Call every loop. Returns current (view_idx, angle, moving)."""
+        if self.in_focus:
+            if not self.moving:
+                stayed = now - self.view_since
+                if now >= self.focus_until or (stayed >= FOCUS_MIN_S and not suspicious_in_view):
+                    self.goto_view(self.return_idx, now, "focus-end")
+            return self.view_idx, self.angle, self.moving
         if len(self.views) > 1 and not self.moving:
             dwell = now - self.view_since
             limit = self.sc.dwell_s

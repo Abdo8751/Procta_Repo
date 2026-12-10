@@ -14,3 +14,6 @@ fake_yanapi_log.jsonl
 *.pt
 procta_yanshee/vendor/YanAPI.py
 robot_probe/
+focus_calib.json
+calib_a.jpg
+calib_b.jpg
