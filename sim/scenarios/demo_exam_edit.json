@@ -1,0 +1,236 @@
+{
+ "name": "demo_exam_edit",
+ "duration": 240.0,
+ "events": [
+  {
+   "kind": "fidget_turn_page",
+   "seat": "R3S5",
+   "start": 1.0,
+   "duration": 15.0
+  },
+  {
+   "kind": "fidget_drink",
+   "seat": "R2S4",
+   "start": 5.0,
+   "duration": 15.0
+  },
+  {
+   "kind": "borrow_pen",
+   "seat": "R1S1",
+   "start": 5.0,
+   "duration": 15.0,
+   "to": "right"
+  },
+  {
+   "kind": "phone",
+   "seat": "R2S5",
+   "start": 6,
+   "duration": 34,
+   "note": "cheater 1: phone hidden in the lap"
+  },
+  {
+   "kind": "fidget_turn_page",
+   "seat": "R3S2",
+   "start": 10.0,
+   "duration": 15.0
+  },
+  {
+   "kind": "head_turn",
+   "seat": "R1S5",
+   "start": 10.0,
+   "duration": 15.0,
+   "towards": "left"
+  },
+  {
+   "kind": "head_turn",
+   "seat": "R1S4",
+   "start": 15.0,
+   "duration": 15.0,
+   "towards": "left"
+  },
+  {
+   "kind": "pass_paper",
+   "seat": "R1S2",
+   "start": 25.0,
+   "duration": 15.0,
+   "to": "left"
+  },
+  {
+   "kind": "look_clock",
+   "seat": "R2S4",
+   "start": 30.0,
+   "duration": 15.0
+  },
+  {
+   "kind": "phone",
+   "seat": "R1S6",
+   "start": 50.0,
+   "duration": 15.0
+  },
+  {
+   "kind": "fidget_lean_back",
+   "seat": "R2S1",
+   "start": 50.0,
+   "duration": 15.0
+  },
+  {
+   "kind": "phone",
+   "seat": "R3S3",
+   "start": 50.0,
+   "duration": 15.0
+  },
+  {
+   "kind": "look_clock",
+   "seat": "R1S3",
+   "start": 70.0,
+   "duration": 15.0
+  },
+  {
+   "kind": "fidget_pen_pause",
+   "seat": "R3S4",
+   "start": 70.0,
+   "duration": 15.0
+  },
+  {
+   "kind": "look_clock",
+   "seat": "R4S3",
+   "start": 70.0,
+   "duration": 15.0
+  },
+  {
+   "kind": "single_look",
+   "seat": "R1S5",
+   "start": 74,
+   "duration": 5,
+   "towards": "left",
+   "note": "one look (allowed)"
+  },
+  {
+   "kind": "head_turn",
+   "seat": "R1S3",
+   "start": 90,
+   "duration": 8,
+   "towards": "right",
+   "note": "cheater 2: looks again (2/2)"
+  },
+  {
+   "kind": "fidget_turn_page",
+   "seat": "R3S5",
+   "start": 90.0,
+   "duration": 15.0
+  },
+  {
+   "kind": "glance",
+   "seat": "R4S5",
+   "start": 90.0,
+   "duration": 1.5,
+   "towards": "left"
+  },
+  {
+   "kind": "fidget_lean_back",
+   "seat": "R4S6",
+   "start": 96.5,
+   "duration": 15.0
+  },
+  {
+   "kind": "hand_to_invigilator",
+   "seat": "R2S3",
+   "start": 102,
+   "duration": 4
+  },
+  {
+   "kind": "phone",
+   "seat": "R4S2",
+   "start": 110,
+   "duration": 35,
+   "note": "cheater 3: phone hidden in the lap, row 4"
+  },
+  {
+   "kind": "fidget_rub_eyes",
+   "seat": "R5S1",
+   "start": 116.5,
+   "duration": 15.0
+  },
+  {
+   "kind": "glance",
+   "seat": "R2S6",
+   "start": 120,
+   "duration": 1.5,
+   "towards": "left",
+   "note": "short glance (allowed)"
+  },
+  {
+   "kind": "phone",
+   "seat": "R5S3",
+   "start": 136.5,
+   "duration": 15.0
+  },
+  {
+   "kind": "head_turn",
+   "seat": "R3S1",
+   "start": 150,
+   "duration": 7,
+   "towards": "right",
+   "note": "cheater 4: looks at R3S2's desk (1/2)"
+  },
+  {
+   "kind": "head_turn",
+   "seat": "R3S1",
+   "start": 164,
+   "duration": 7,
+   "towards": "right",
+   "note": "cheater 4: looks again (2/2)"
+  },
+  {
+   "kind": "pass_paper",
+   "seat": "R2S2",
+   "start": 176,
+   "duration": 5,
+   "to": "right",
+   "note": "cheater 5: passes a sheet to R2S3"
+  },
+  {
+   "kind": "look_clock",
+   "seat": "R4S1",
+   "start": 178,
+   "duration": 5
+  },
+  {
+   "kind": "hands_lap",
+   "seat": "R4S4",
+   "start": 186,
+   "duration": 12,
+   "note": "hands in the lap, no phone (allowed)"
+  },
+  {
+   "kind": "phone",
+   "seat": "R5S5",
+   "start": 200,
+   "duration": 36,
+   "note": "cheater 6: phone in the back row, lights dimmed"
+  },
+  {
+   "kind": "calculator",
+   "seat": "R3S6",
+   "start": 205,
+   "duration": 25,
+   "note": "calculator on the desk (allowed)"
+  }
+ ],
+ "invigilator_walks": [
+  {
+   "start": 60.0,
+   "aisle": 2
+  }
+ ],
+ "dim_lights": [
+  {
+   "start": 200.0,
+   "duration": 40.0,
+   "level": 0.35
+  }
+ ],
+ "blocked_aisles": [],
+ "everyday_movements": true,
+ "realistic_students": true
+}

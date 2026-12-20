@@ -3,11 +3,31 @@
  "duration": 240.0,
  "events": [
   {
+   "kind": "phone_visible",
+   "seat": "R1S3",
+   "start": 0.0,
+   "duration": 4.0
+  },
+  {
+   "kind": "pass_paper",
+   "seat": "R1S4",
+   "start": 5.0,
+   "duration": 4.0,
+   "to": "right"
+  },
+  {
    "kind": "phone",
    "seat": "R2S4",
    "start": 6,
    "duration": 34,
    "note": "cheater 1: phone hidden in the lap"
+  },
+  {
+   "kind": "pass_paper",
+   "seat": "R2S3",
+   "start": 9.0,
+   "duration": 4.0,
+   "to": "left"
   },
   {
    "kind": "calculator",
@@ -24,8 +44,39 @@
    "towards": "left"
   },
   {
+   "kind": "phone",
+   "seat": "R3S2",
+   "start": 10.0,
+   "duration": 15.0
+  },
+  {
+   "kind": "head_turn",
+   "seat": "R5S6",
+   "start": 18.0,
+   "duration": 4.0,
+   "towards": "right"
+  },
+  {
+   "kind": "phone_visible",
+   "seat": "R4S2",
+   "start": 25.0,
+   "duration": 4.0
+  },
+  {
+   "kind": "fidget_posture_shift",
+   "seat": "R5S3",
+   "start": 27.0,
+   "duration": 4.0
+  },
+  {
    "kind": "calculator",
    "seat": "R2S2",
+   "start": 30.0,
+   "duration": 15.0
+  },
+  {
+   "kind": "phone_visible",
+   "seat": "R2S6",
    "start": 30.0,
    "duration": 15.0
   },
@@ -44,11 +95,23 @@
    "towards": "left"
   },
   {
+   "kind": "phone",
+   "seat": "R2S1",
+   "start": 50.0,
+   "duration": 15.0
+  },
+  {
    "kind": "single_look",
    "seat": "R1S4",
    "start": 70.0,
    "duration": 15.0,
    "towards": "right"
+  },
+  {
+   "kind": "phone_visible",
+   "seat": "R1S2",
+   "start": 70.0,
+   "duration": 15.0
   },
   {
    "kind": "head_turn",
@@ -163,7 +226,7 @@
  "invigilator_walks": [],
  "dim_lights": [
   {
-   "start": 200.0,
+   "start": 100.0,
    "duration": 40.0,
    "level": 0.35
   }

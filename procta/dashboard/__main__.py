@@ -57,6 +57,7 @@ def main(argv=None):
     sys.stdout.flush()
 
     app = create_app(args.root, token=token, url=url)
+    app.config["LIVE_IP"] = True
     try:
         app.run(host="0.0.0.0", port=args.port, threaded=True, use_reloader=False)
     finally:

@@ -1,0 +1,158 @@
+{
+ "name": "demo_v4_edit",
+ "duration": 240.0,
+ "events": [
+  {
+   "kind": "nervous_looker",
+   "seat": "R2S2",
+   "start": 0,
+   "duration": 236,
+   "note": "honest but restless: looks around a lot"
+  },
+  {
+   "kind": "look_clock",
+   "seat": "R1S2",
+   "start": 1.0,
+   "duration": 15.0
+  },
+  {
+   "kind": "look_clock",
+   "seat": "R1S2",
+   "start": 1.0,
+   "duration": 15.0
+  },
+  {
+   "kind": "phone",
+   "seat": "R1S2",
+   "start": 5.0,
+   "duration": 15.0
+  },
+  {
+   "kind": "phone_sneaky",
+   "seat": "R2S5",
+   "start": 8,
+   "duration": 60,
+   "note": "cheater 1: phone between the knees, nervous glances"
+  },
+  {
+   "kind": "phone",
+   "seat": "R1S2",
+   "start": 10.0,
+   "duration": 15.0
+  },
+  {
+   "kind": "calculator",
+   "seat": "R2S3",
+   "start": 15,
+   "duration": 20,
+   "note": "calculator on the desk (allowed)"
+  },
+  {
+   "kind": "phone",
+   "seat": "R1S6",
+   "start": 25.0,
+   "duration": 15.0
+  },
+  {
+   "kind": "cheat_sheet",
+   "seat": "R3S2",
+   "start": 28,
+   "duration": 60,
+   "note": "cheater 2: cheat sheet under the left hand"
+  },
+  {
+   "kind": "look_clock",
+   "seat": "R1S4",
+   "start": 30.0,
+   "duration": 15.0
+  },
+  {
+   "kind": "nervous_looker",
+   "seat": "R4S6",
+   "start": 40,
+   "duration": 120,
+   "note": "honest but restless"
+  },
+  {
+   "kind": "phone",
+   "seat": "R2S1",
+   "start": 45.0,
+   "duration": 15.0
+  },
+  {
+   "kind": "borrow_pen",
+   "seat": "R3S4",
+   "start": 62,
+   "duration": 2.5,
+   "to": "left",
+   "note": "borrows a pen from R3S3 (allowed)"
+  },
+  {
+   "kind": "phone",
+   "seat": "R2S4",
+   "start": 65.0,
+   "duration": 15.0
+  },
+  {
+   "kind": "peek_neighbour",
+   "seat": "R1S3",
+   "start": 78,
+   "duration": 50,
+   "towards": "right",
+   "note": "cheater 3: short peeks at R1S4's paper"
+  },
+  {
+   "kind": "hands_lap",
+   "seat": "R5S2",
+   "start": 98,
+   "duration": 10,
+   "note": "hands in the lap, no phone (allowed)"
+  },
+  {
+   "kind": "look_clock",
+   "seat": "R3S6",
+   "start": 110,
+   "duration": 4
+  },
+  {
+   "kind": "phone_sneaky",
+   "seat": "R4S4",
+   "start": 118,
+   "duration": 70,
+   "note": "cheater 4: phone between the knees, row 4"
+  },
+  {
+   "kind": "borrow_pen",
+   "seat": "R1S5",
+   "start": 140,
+   "duration": 2.5,
+   "to": "right",
+   "note": "borrows a pen from R1S6 (allowed)"
+  },
+  {
+   "kind": "cheat_sheet",
+   "seat": "R5S5",
+   "start": 150,
+   "duration": 70,
+   "note": "cheater 5: cheat sheet, back row"
+  },
+  {
+   "kind": "calculator_lap",
+   "seat": "R1S1",
+   "start": 170,
+   "duration": 15,
+   "note": "calculator under the desk (allowed)"
+  },
+  {
+   "kind": "hand_to_invigilator",
+   "seat": "R4S2",
+   "start": 200,
+   "duration": 4
+  }
+ ],
+ "invigilator_walks": [],
+ "dim_lights": [],
+ "blocked_aisles": [],
+ "everyday_movements": true,
+ "realistic_students": true
+}

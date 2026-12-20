@@ -213,6 +213,12 @@ def create_app(root, token=None, url=None):
             store.end_session(old)
         tok = store.create_session(name)
         base = app.config.get("HOST_BASE") or request.host_url.rstrip("/")
+        if app.config.get("LIVE_IP") and base:            # the laptop may have changed network (e.g. a hotspot)
+            from .__main__ import lan_ip
+            scheme, rest = base.split("://", 1)
+            port = rest.rsplit(":", 1)[1] if ":" in rest else ""
+            base = f"{scheme}://{lan_ip()}" + (f":{port}" if port else "")
+            app.config["HOST_BASE"] = base
         url = f"{base}/s/{tok}"
         store.set_active(tok, url)
         app.config.update(HOST_TOKEN=tok, HOST_URL=url)
