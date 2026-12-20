@@ -18,6 +18,7 @@ Examples
 """
 import argparse
 import json
+import os
 import shutil
 import sys
 import threading
@@ -78,6 +79,8 @@ def parse():
     p.add_argument("--script", default="", help="the volunteers' script csv (copied into the session)")
     p.add_argument("--notes", default="", help="free text stored in meta.json")
     p.add_argument("--no-ask", action="store_true", help="don't ask for room / seat info (keep last answers)")
+    p.add_argument("--stop-file", default="", help="end the session (and save) when this file appears (demo panel)")
+    p.add_argument("--preview", default="", help="write the annotated live picture to this JPEG once a second")
     return p.parse_args()
 
 
@@ -307,6 +310,17 @@ def main():
     proc_stamps = []
     last_frame = None
     last_frame_wall = last_warn = last_reopen = time.time()
+    last_stop_check = last_preview = 0.0
+
+    def stop_requested():
+        nonlocal last_stop_check
+        if not args.stop_file or time.time() - last_stop_check < 0.5:
+            return False
+        last_stop_check = time.time()
+        if os.path.exists(args.stop_file):
+            print("Stop requested from the demo panel - saving the session ...")
+            return True
+        return False
     try:
       try:
         while True:
@@ -327,7 +341,7 @@ def main():
                 if t_end and time.time() > t_end:
                     break
                 key = cv2.waitKey(1) & 0xFF
-                if key == ord("q"):
+                if key == ord("q") or stop_requested():
                     break
                 continue
             if time.time() - last_frame_wall >= 5:
@@ -384,8 +398,13 @@ def main():
             if controller is not None and controller.active and controller.targets:
                 draw_group(shown, controller.group_box)
             cv2.imshow("PROCTA on Yanshee", shown)
+            if args.preview and time.time() - last_preview >= 1.0:   # for the demo panel (cheap: 1 JPEG/s)
+                last_preview = time.time()
+                tmp = args.preview + ".tmp.jpg"
+                if cv2.imwrite(tmp, shown, [cv2.IMWRITE_JPEG_QUALITY, 80]):
+                    os.replace(tmp, args.preview)
             key = cv2.waitKey(1) & 0xFF
-            if key == ord("q"):
+            if key == ord("q") or stop_requested():
                 break
             if key != 255 and cond and chr(key) in CONDITION_KEYS:
                 messages.insert(0, cond.key(chr(key), t))

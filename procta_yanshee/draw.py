@@ -5,8 +5,14 @@ RED, GREEN, YELLOW, WHITE, CYAN = (0, 0, 255), (0, 200, 0), (0, 220, 255), (255,
 
 
 def put(img, text, y, color=WHITE, x=10, scale=0.5):
-    cv2.putText(img, text, (x, y), cv2.FONT_HERSHEY_SIMPLEX, scale, (0, 0, 0), 3)
-    cv2.putText(img, text, (x, y), cv2.FONT_HERSHEY_SIMPLEX, scale, color, 1)
+    """Text on a dark box, drawn once. (A thick black outline under thin text looks doubled with the
+    OpenCV 5 font engine, because thick and thin text are no longer the same width.)"""
+    (tw, th), base = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, scale, 1)
+    h, w = img.shape[:2]
+    x0, y0, x1, y1 = max(0, x - 3), max(0, y - th - 3), min(w, x + tw + 3), min(h, y + base + 2)
+    if x1 > x0 and y1 > y0:
+        img[y0:y1, x0:x1] = (img[y0:y1, x0:x1] * 0.25).astype(img.dtype)   # darken behind the text
+    cv2.putText(img, text, (x, y), cv2.FONT_HERSHEY_SIMPLEX, scale, color, 1, cv2.LINE_AA)
 
 
 def overlay(frame, observations, phone_boxes, open_keys, header, lines, moving):

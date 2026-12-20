@@ -21,3 +21,6 @@ dashboard_sessions/
 results/
 experiments/
 last_session_info.json
+.demo_stop
+live_preview.jpg
+live_preview.jpg.tmp.jpg
