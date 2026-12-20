@@ -14,7 +14,9 @@ Configurations (same detections for all, see config.CONFIG_FLAGS):
   B3  + consolidation : one alert per student+event; a repeat within 30 s extends it
 
 Time is counted in OBSERVED seconds per view: when the robot looks at another view, the evidence for
-students in the old view is frozen, not reset and not counted as negative (this matters for RQ3).
+students in the old view is frozen, not reset and not counted as negative (this matters for RQ3) - but only for
+up to max_frozen_gap_s (config.MAX_FROZEN_GAP_S, 30 s): a view unobserved for longer has its open alerts closed
+(at the time it was last seen) and its evidence discarded, so nothing resumes from stale evidence.
 """
 from collections import deque, defaultdict
 from dataclasses import dataclass, field
@@ -91,6 +93,7 @@ class Verifier:
         self.frame_wh = None            # (w, h) of the camera frames; needed for ignore zones
         self.context_skips = defaultdict(int)  # what the exam context suppressed (for the thesis)
         self.recalibrations = 0                # head baselines re-learned because they were stuck
+        self.frozen_expired = 0                # views whose frozen evidence was discarded (unobserved > max gap)
 
     # ---------- helpers ----------
     def _new_alert(self, key, ev, t, reason, conf, box):
@@ -132,6 +135,9 @@ class Verifier:
         """t = capture time (s), view = active view index. Returns list of (action, Alert)."""
         events = []
         last = self.view_last_t.get(view)
+        if last is not None and t - last > self.vs.max_frozen_gap_s:
+            events += self._expire_view(view, last)   # evidence too old to resume: start this view afresh
+            last = None
         dt = 0.0 if last is None else min(max(t - last, 0.0), MAX_DT)
         self.view_last_t[view] = t
         self.view_clock[view] += dt
@@ -241,6 +247,18 @@ class Verifier:
                 out.append(("open", st.open_alert))
             if ev == E3:
                 st.episodes.clear()  # evidence used; start counting fresh
+        return out
+
+    def _expire_view(self, view, t_last_seen):
+        """The view was not observed for longer than max_frozen_gap_s: close its open alerts at the moment it was
+        last seen and discard its evidence (windows, head runs, counted deviations), so nothing resumes from stale
+        evidence. Per-student head baselines are calibration, not evidence, and are kept."""
+        out = []
+        for (key, ev) in [k for k in self.streams if k[0][0] == view]:
+            st = self.streams.pop((key, ev))
+            if st.open_alert is not None:
+                out.append(self._close(key, ev, st, t_last_seen))
+        self.frozen_expired += 1
         return out
 
     def _close(self, key, ev, st, t):

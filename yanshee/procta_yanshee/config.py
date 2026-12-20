@@ -42,6 +42,9 @@ class DetectionSettings:
     head_calib_frames: int = 15           # per-student baseline for head direction (context, B2+)
 
 
+MAX_FROZEN_GAP_S = 30.0  # per-view evidence frozen longer than this (head elsewhere / stream gap) is discarded
+
+
 @dataclass
 class VerifierSettings:
     config: str = "B3"                    # B0 | B1 | B2 | B3
@@ -55,6 +58,7 @@ class VerifierSettings:
     head_count: int = 3                   # E3: or >= 3 deviations ...
     head_count_window_s: float = 30.0     # ... within 30 s
     min_track_age_s: float = 1.0          # context: ignore people seen for < 1 s (passers-by)
+    max_frozen_gap_s: float = MAX_FROZEN_GAP_S  # a view unobserved longer than this: close + discard its evidence
 
 
 CONFIG_FLAGS = {

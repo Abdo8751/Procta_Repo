@@ -89,3 +89,40 @@ def test_wrong_head_calibration_recovers_instead_of_sticking():
     assert v3.recalibrations == 1
     assert heads[0].close_t is not None and heads[0].close_t < 30          # the stuck alert closes
     assert len(heads) == 2 and "for 5" in heads[1].reason and heads[1].open_t > 72   # the real turn is caught
+
+
+def _away(cfg, before, away, after, fps=10):
+    """Student (view 0) holds a phone `before` s, the robot looks at view 1 for `away` s, then back for `after` s."""
+    v = Verifier(VerifierSettings(config=cfg), DetectionSettings())
+    t, acts = 0.0, []
+    for dur, vw in ((4, 0), (before, 0), (away, 1), (after, 0)):
+        for _ in range(int(dur * fps)):
+            phone = vw == 0 and t >= 4
+            acts += v.update(t, vw, [ob(view=0, phone=phone)] if vw == 0 else [])
+            t += 1 / fps
+    acts += v.finish(t)
+    return v, acts
+
+
+def test_frozen_evidence_older_than_max_gap_is_discarded():
+    # 2 s of phone evidence, robot away 40 s (> 30 s): the old evidence must NOT be resumed - on return a
+    # full new window (>= 0.8 x 3 s) is needed before the alert opens
+    v, _ = _away("B3", 2, 40, 6)
+    a = [x for x in v.alerts if x.event == "E1_phone"]
+    back = 4 + 2 + 40
+    assert len(a) == 1 and a[0].open_t >= back + 2.3, a[0].open_t
+    assert v.frozen_expired == 1
+    # away only 8 s (< 30 s): evidence is kept and confirms almost at once (unchanged behaviour)
+    v, _ = _away("B3", 2, 8, 6)
+    a = [x for x in v.alerts if x.event == "E1_phone"]
+    assert len(a) == 1 and a[0].open_t <= 4 + 2 + 8 + 0.8 and v.frozen_expired == 0
+
+
+def test_open_alert_closed_at_last_sighting_when_view_unobserved_too_long():
+    # alert open on the phone, robot away 45 s, comes back: the alert is closed at the moment the student was
+    # last seen (not left open across the gap), and continued phone use opens a NEW alert (B2: no consolidation)
+    v, acts = _away("B2", 6, 45, 6)
+    a = [x for x in v.alerts if x.event == "E1_phone"]
+    assert len(a) == 2
+    assert abs(a[0].close_t - (4 + 6 - 0.1)) < 0.15, a[0].close_t
+    assert a[1].open_t > 4 + 6 + 45
