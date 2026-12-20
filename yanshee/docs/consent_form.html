@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consent form</title>
+<style>
+  @page { size: A4; margin: 14mm 16mm; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.35; color: #000; background: #fff;
+         max-width: 178mm; margin: 0 auto; padding: 0 16px; }
+  h1 { font-size: 16pt; margin: 0 0 4pt; }
+  h2 { font-size: 11.5pt; margin: 9pt 0 3pt; border-bottom: 1pt solid #000; padding-bottom: 1pt; }
+  p { margin: 3pt 0; }
+  ul { margin: 2pt 0; padding-left: 16pt; }
+  li { margin: 1.5pt 0; }
+  .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 4pt 14pt; margin: 6pt 0 2pt; }
+  .line { display: inline-block; border-bottom: 1pt solid #000; min-width: 52mm; height: 1.1em; vertical-align: bottom; }
+  .line.short { min-width: 32mm; }
+  .line.long { min-width: 95mm; }
+  .meta > div, .fill { display: flex; gap: 4pt; align-items: flex-end; white-space: nowrap; }
+  .meta .line, .fill .line { flex: 1; min-width: 0; }
+  .box { display: inline-block; width: 11pt; height: 11pt; border: 1.2pt solid #000; vertical-align: -2pt; margin-right: 6pt; }
+  .sign p { margin: 13pt 0 0; }
+  .consent { border: 1.5pt solid #000; padding: 6pt 10pt 8pt; margin-top: 10pt; }
+</style>
+</head>
+<body>
+<h1>Consent form: staged mock exam recorded by a robot camera</h1>
+<p><b>Bachelor thesis:</b> PROCTA, a robotic exam proctor</p>
+<div class="meta">
+  <div><b>Researcher:</b> <span class="line"></span></div>
+  <div><b>University:</b> <span class="line"></span></div>
+  <div><b>Thesis supervisor:</b> <span class="line"></span></div>
+  <div><b>Date of session:</b> <span class="line short"></span></div>
+</div>
+
+<h2>What this study is about</h2>
+<p>I am testing whether a small robot (UBTECH Yanshee) with a camera can notice possible exam cheating, such as
+using a phone or looking at a neighbour's paper. To do that, I need a <b>staged mock exam</b>: volunteers sit at
+desks while the robot watches and records.</p>
+
+<h2>What you will do</h2>
+<ul>
+  <li>You sit at a desk and write normally for about 15 minutes per session.</li>
+  <li>At some moments, a printed script asks you to do something on purpose: hold a phone, look sideways,
+      stretch, pass a paper, and so on. <b>All of these behaviours are scripted and acted.</b> Nobody is really cheating.</li>
+</ul>
+
+<h2>What is recorded</h2>
+<ul>
+  <li><b>Video</b> from the robot's camera (you will be visible in it).</li>
+  <li><b>Timestamps</b>: when each scripted behaviour started and ended, and when the system raised an alert.</li>
+  <li>No sound, and no names are stored with the recordings. Seats are labelled S1&ndash;S4.</li>
+</ul>
+
+<h2>Your rights and how the data is handled</h2>
+<ul>
+  <li><b>No one is judged or accused.</b> Alerts are only used to measure how well the system works. They say nothing about you.</li>
+  <li><b>Storage:</b> the recordings are stored only on the researcher's laptop. Only the researcher and the thesis
+      supervisor have access.</li>
+  <li><b>Deletion:</b> all video is deleted after the thesis has been graded.</li>
+  <li><b>Images:</b> no image showing your face will be published without your separate permission (the checkbox
+      below). Even with permission, faces are blurred.</li>
+  <li><b>Voluntary:</b> taking part is voluntary. You can <b>stop at any time</b>, without giving a reason and without
+      any consequences. You can also ask for your recordings to be deleted until the thesis is graded.</li>
+</ul>
+
+<div class="consent">
+  <p>I have read this form, my questions have been answered, and I agree to take part.</p>
+  <p style="margin-top:8pt"><span class="box"></span>I agree that <b>blurred</b> images of me may be used in the thesis.</p>
+  <div class="sign">
+    <p><b>Name:</b> <span class="line long"></span></p>
+    <p><b>Signature:</b> <span class="line"></span> &nbsp;&nbsp; <b>Date:</b> <span class="line short"></span></p>
+  </div>
+</div>
+<p class="fill" style="margin-top:8pt">Questions or withdrawal: contact the researcher at <span class="line"></span></p>
+</body>
+</html>

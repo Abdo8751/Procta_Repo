@@ -1,0 +1,32 @@
+time_mm_ss,start_s,seat,event,instruction,duration_s,tag
+01:09,69,S2,lookalike,stretch arms for 4 s,6,
+01:26,86,S1,E1_phone,"take phone out, look at it for 8 s, put away",8,
+01:43,103,S2,E3_head,turn head to neighbour's paper and hold 6 s,6,
+02:08,128,S1,E1_phone,"phone use 1 of 2: look at phone for 5 s, put away (use 2 comes 60 s later)",5,repeat-long
+02:43,163,S2,E1_phone,"take phone out, look at it for 20 s, put away",20,
+03:13,193,S1,E1_phone,"phone use 2 of 2: look at phone again for 5 s, put away",5,repeat-long
+03:38,218,S2,E1_phone,"phone use 1 of 2: look at phone for 5 s, put away (use 2 comes 10 s later)",5,repeat-short
+03:53,233,S2,E1_phone,"phone use 2 of 2: look at phone again for 5 s, put away",5,repeat-short
+04:18,258,S1,E1_phone,"take phone out, look at it for 12 s, put away",12,
+04:47,287,S3,lookalike,"drop your pen on the floor, pick it up, keep writing",6,unseen
+05:13,313,S1,lookalike,look at the clock for 3 s,6,
+05:27,327,S3,lookalike,look at the clock for 3 s,6,
+05:43,343,S1,E1_phone,"take phone out, look at it for 12 s, put away",12,
+06:29,389,S2,lookalike,short glance sideways (<1 s),6,
+06:45,405,S1,E3_head,"look at neighbour's paper 3 times, ~2 s each, within 12 s",12,
+07:04,424,S2,E1_phone,"take phone out, look at it for 20 s, put away",20,
+07:45,465,S1,E1_phone,"take phone out but keep it half covered by your hand, look at it for 8 s, put away",8,occlusion
+08:00,480,S2,E3_head,"look at neighbour's paper 3 times, ~2 s each, within 12 s",12,
+08:21,501,S1,lookalike,stretch arms for 4 s,6,
+08:34,514,S2,lookalike,short glance sideways (<1 s),6,
+08:53,533,S1,lookalike,drop pen and pick it up,6,
+09:09,549,S3,lookalike,stretch arms for 4 s,6,
+09:22,562,S2,lookalike,stretch arms for 4 s,6,
+09:38,578,S1,E3_head,"look at neighbour's paper 3 times, ~2 s each, within 12 s",12,
+10:01,601,S3,lookalike,hold calculator for 6 s,6,
+10:22,622,S1,E2_exchange,pass a sheet of paper (or an eraser) to your neighbour,6,exchange
+10:38,638,S3,lookalike,look at the clock for 3 s,6,
+10:56,656,S2,E3_head,turn head to neighbour's paper and hold 6 s,6,
+11:13,673,S1,lookalike,drop pen and pick it up,6,
+11:42,702,S1,E3_head,turn head to neighbour's paper and hold 8 s,8,
+12:03,723,S2,E1_phone,"take phone out, look at it for 12 s, put away",12,

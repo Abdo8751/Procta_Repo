@@ -1,0 +1,16 @@
+{
+  "exam": "PROCTA mock exam (staged)",
+  "notes": "Copy to exam_context.json and edit for the room. Used ONLY by B2/B3. View keys are the view numbers shown in the header (sweep: 0/1/2 = NeckLR 60/90/120; static and focus: 0); 'default' applies to every view. Sides are IMAGE sides: 'right' = the student's nose moves towards the right edge of the camera image. Zones are [x0, y0, x1, y1] as fractions of the image (0 = left/top, 1 = right/bottom); read them off snapshots/view_N.jpg (grid lines at 0.1).",
+  "views": {
+    "default": {
+      "allowed_look_sides": [],
+      "ignore_zones": []
+    },
+    "1": {
+      "allowed_look_sides": ["left"],
+      "allowed_look_reason": "wall clock on the left of the room",
+      "ignore_zones": [[0.85, 0.0, 1.0, 1.0]],
+      "ignore_reason": "invigilator desk"
+    }
+  }
+}

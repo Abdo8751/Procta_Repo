@@ -1,0 +1,26 @@
+# Python / environment
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Experiment data (video of volunteers: never commit)
+sessions/
+snapshots/
+check_frame.jpg
+fake_yanapi_log.jsonl
+
+# Large / third-party files (copy them in locally, see TOMORROW.md)
+*.pt
+procta_yanshee/vendor/YanAPI.py
+robot_probe/
+focus_calib.json
+calib_a.jpg
+calib_b.jpg
+dashboard_sessions/
+results/
+experiments/
+last_session_info.json
+.demo_stop
+live_preview.jpg
+live_preview.jpg.tmp.jpg

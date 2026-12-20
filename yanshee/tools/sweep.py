@@ -1,0 +1,230 @@
+"""
+Threshold sweep + plots from the logged observations (no YOLO; only on TEST sessions).
+
+  python tools/sweep.py sessions/T1_* sessions/T2_* sessions/T3_* sessions/T4_* sessions/T5_*
+  python tools/sweep.py sessions/T* --trace-session sessions/T1_... --trace-alert 3
+
+The verifier is re-run on observations.csv with the confirmation window (window_s) in 1..5 s and the
+minimum positive fraction (min_fraction) in 0.5..0.9 - on COPIES of the settings; config.py stays frozen
+at the pre-registered values (3 s, 0.7), which are marked in every plot. B0 (single frame) is the baseline.
+The window and fraction drive the E1 (phone) confirmation and when alerts close; the E3 head rule uses its
+own episode thresholds (unchanged).
+
+plots/
+  pr_vs_threshold.png        precision vs recall, one curve per window, points = min_fraction; B0 marked
+  false_per_hour_vs_window.png  false alerts per exam hour vs window length, one line per min_fraction
+  delay_b0_vs_b3.png         detection-delay distribution, B0 vs B3 (frozen)
+  trace_<session>_<alert>.png  raw frame -> tracked observation -> temporal rule -> clip -> alert
+  sweep.csv                  every setting: events, detected, recall, alerts, precision, false/h, delays
+"""
+import argparse
+import csv
+import glob
+import sys
+from dataclasses import replace
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+import matplotlib  # noqa: E402
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+
+import evaluate  # noqa: E402
+from procta_yanshee.config import VerifierSettings  # noqa: E402
+from replay import load_frames, run_from_obs  # noqa: E402
+
+WINDOWS = [1.0, 2.0, 3.0, 4.0, 5.0]
+FRACTIONS = [0.5, 0.6, 0.7, 0.8, 0.9]
+FROZEN = (VerifierSettings().window_s, VerifierSettings().min_fraction)
+
+
+def settings_grid():
+    base = VerifierSettings(config="B3")
+    grid = {("B3", w, f): replace(base, window_s=w, min_fraction=f) for w in WINDOWS for f in FRACTIONS}
+    grid[("B0", None, None)] = VerifierSettings(config="B0")
+    return grid
+
+
+def run(dirs):
+    grid = settings_grid()
+    names = {k: "%s_%s_%s" % k for k in grid}
+    stats = {k: dict(events=0, detected=0, alerts=0, false=0, delays=[]) for k in grid}
+    hours = 0.0
+    per_session = {}
+    for d in dirs:
+        hours += evaluate.duration_h(d)
+        vers, _ = run_from_obs(d, {names[k]: vs for k, vs in grid.items()})
+        per_session[d] = vers
+        for k in grid:
+            rows = [a.row() for a in vers[names[k]].alerts]
+            real, alerts = evaluate.match_session(d, k[0], alerts=rows)
+            s = stats[k]
+            s["events"] += len(real)
+            s["detected"] += sum(g["hit"] is not None for g in real)
+            s["delays"] += [g["delay"] for g in real if g["hit"] is not None]
+            s["alerts"] += sum(a["event"] in evaluate.EVENTS for a in alerts)
+            s["false"] += sum(a["status"] == "false" for a in alerts)
+    rows = []
+    for k, s in stats.items():
+        rows.append(dict(config=k[0], window_s=k[1], min_fraction=k[2], events=s["events"], detected=s["detected"],
+                         recall=s["detected"] / s["events"] if s["events"] else float("nan"), alerts=s["alerts"],
+                         precision=(s["alerts"] - s["false"]) / s["alerts"] if s["alerts"] else float("nan"),
+                         false_per_h=s["false"] / hours if hours else float("nan"),
+                         delay_med_s=float(np.median(s["delays"])) if s["delays"] else float("nan"),
+                         delays=s["delays"]))
+    return rows, hours, per_session, names
+
+
+def plots(rows, out):
+    out.mkdir(parents=True, exist_ok=True)
+    b3 = [r for r in rows if r["config"] == "B3"]
+    b0 = next(r for r in rows if r["config"] == "B0")
+    frozen = next(r for r in b3 if (r["window_s"], r["min_fraction"]) == FROZEN)
+
+    fig, ax = plt.subplots(figsize=(6.5, 5))
+    for w in WINDOWS:
+        pts = sorted([r for r in b3 if r["window_s"] == w], key=lambda r: r["min_fraction"])
+        ax.plot([r["recall"] for r in pts], [r["precision"] for r in pts], "o-", label="window %.0f s" % w)
+    ax.plot(frozen["recall"], frozen["precision"], "k*", ms=16, label="frozen (3 s, 0.7)")
+    ax.plot(b0["recall"], b0["precision"], "rX", ms=12, label="B0 single frame")
+    ax.set(xlabel="event recall", ylabel="event precision", title="Precision vs recall over thresholds",
+           xlim=(-0.02, 1.02), ylim=(-0.02, 1.02))
+    ax.legend(fontsize=8)
+    fig.tight_layout(); fig.savefig(out / "pr_vs_threshold.png", dpi=130); plt.close(fig)
+
+    fig, ax = plt.subplots(figsize=(6.5, 4.5))
+    for f in FRACTIONS:
+        pts = sorted([r for r in b3 if r["min_fraction"] == f], key=lambda r: r["window_s"])
+        ax.plot([r["window_s"] for r in pts], [r["false_per_h"] for r in pts], "o-", label="min fraction %.1f" % f)
+    ax.plot(FROZEN[0], frozen["false_per_h"], "k*", ms=16, label="frozen (3 s, 0.7)")
+    ax.axhline(b0["false_per_h"], color="r", ls="--", label="B0 single frame (%.0f/h)" % b0["false_per_h"])
+    ax.set(xlabel="confirmation window (s)", ylabel="false alerts per exam hour",
+           title="False alerts per hour vs confirmation window")
+    ax.legend(fontsize=8)
+    fig.tight_layout(); fig.savefig(out / "false_per_hour_vs_window.png", dpi=130); plt.close(fig)
+
+    fig, ax = plt.subplots(figsize=(6.5, 4.5))
+    data = [b0["delays"], frozen["delays"]]
+    ax.boxplot(data, tick_labels=["B0 single frame", "B3 (3 s, 0.7)"], showfliers=True)
+    for i, dl in enumerate(data, 1):
+        ax.plot(np.full(len(dl), i) + np.random.default_rng(i).uniform(-0.08, 0.08, len(dl)), dl, "o", alpha=0.5)
+    ax.set(ylabel="detection delay (s) = alert - event start", title="Detection-delay distribution")
+    fig.tight_layout(); fig.savefig(out / "delay_b0_vs_b3.png", dpi=130); plt.close(fig)
+
+
+def trace(session_dir, alert_id, vers, names, out, blur=False):
+    """One alert end to end: raw frame -> tracked observation -> temporal rule -> clip -> alert."""
+    import cv2
+    d = Path(session_dir)
+    v = vers[names[("B3",) + FROZEN]]
+    a = next((x for x in v.alerts if x.alert_id == alert_id), None)
+    if a is None:
+        print("trace: alert %d not found in B3 of %s (alerts: %s)" % (alert_id, d.name,
+                                                                     [x.alert_id for x in v.alerts]))
+        return None
+    frames = load_frames(d)
+    ts = np.array([f[0] for f in frames])
+    obs = evaluate.read_csv(d / "observations.csv")
+    mine = [o for o in obs if (int(o["view"]), int(o["track_id"])) == a.key]
+    t_ob = np.array([float(o["t"]) for o in mine])
+    lo, hi = a.open_t - 15, (a.close_t or a.last_t) + 8
+    sel = (t_ob >= lo) & (t_ob <= hi)
+    t_rel = t_ob[sel] - a.open_t
+    pos = np.array([int(o["phone_near"]) for o in mine])[sel] if a.event == "E1_phone" else \
+        np.array([abs(float(o["head_ratio"] or 0)) > 0.28 for o in mine])[sel].astype(int)
+    frac = np.array([pos[(t_rel > x - FROZEN[0]) & (t_rel <= x)].mean() if ((t_rel > x - FROZEN[0]) & (t_rel <= x)).any()
+                     else 0 for x in t_rel])
+
+    fi = int(np.argmin(np.abs(ts - a.open_t)))
+    cap = cv2.VideoCapture(str(d / "video.mp4"))
+    cap.set(cv2.CAP_PROP_POS_FRAMES, fi)
+    ok, img = cap.read()
+    cap.release()
+    fig = plt.figure(figsize=(11, 6.5))
+    ax0 = fig.add_subplot(1, 2, 1)
+    if ok and blur:   # faces: blur the top part of every person box in this frame
+        for o in obs:
+            if int(o["frame_idx"]) == fi:
+                x1, y1, x2, y2 = [int(float(o[k])) for k in ("x1", "y1", "x2", "y2")]
+                hy = y1 + int(0.45 * (y2 - y1))
+                x1, y1 = max(0, x1), max(0, y1)
+                if x2 - x1 > 4 and hy - y1 > 4:
+                    k = max(15, ((x2 - x1) // 3) | 1)
+                    img[y1:hy, x1:x2] = cv2.GaussianBlur(img[y1:hy, x1:x2], (k, k), 0)
+    if ok:
+        b = next((o for o in mine if abs(float(o["t"]) - a.open_t) < 0.3), None)
+        if b:
+            cv2.rectangle(img, (int(float(b["x1"])), int(float(b["y1"]))), (int(float(b["x2"])), int(float(b["y2"]))),
+                          (40, 170, 255), 3)
+        ax0.imshow(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
+    ax0.set_title("1 raw frame at the alert (frame %d), tracked student view%d id%d" % (fi, a.key[0], a.key[1]),
+                  fontsize=9)
+    ax0.axis("off")
+    ax1 = fig.add_subplot(3, 2, 2)
+    ax1.step(t_rel, pos, where="post")
+    ax1.set(ylabel="positive", title="2 tracked observation: %s per frame" %
+            ("phone near wrist" if a.event == "E1_phone" else "head turned"), ylim=(-0.1, 1.1))
+    ax2 = fig.add_subplot(3, 2, 4, sharex=ax1)
+    ax2.plot(t_rel, frac)
+    ax2.axhline(FROZEN[1], color="k", ls="--", lw=1, label="min fraction %.1f" % FROZEN[1])
+    ax2.set(ylabel="fraction", title="3 temporal rule: positive fraction over the last %.0f s" % FROZEN[0], ylim=(0, 1.05))
+    ax2.legend(fontsize=8)
+    ax3 = fig.add_subplot(3, 2, 6, sharex=ax1)
+    ax3.axvspan(-3, 3, color="orange", alpha=0.3, label="4 evidence clip (-3..+3 s)")
+    ax3.axvline(0, color="r", lw=2, label="5 alert opens")
+    if a.close_t:
+        ax3.axvline(a.close_t - a.open_t, color="gray", ls=":", label="alert closes")
+    ax3.set(xlabel="seconds relative to the alert", yticks=[], title="4 clip -> 5 alert: %s" % a.reason)
+    ax3.legend(fontsize=8, loc="upper left")
+    fig.suptitle("Example trace - %s alert %d (%s)" % (d.name, a.alert_id, a.event))
+    fig.tight_layout()
+    p = out / ("trace_%s_%d.png" % (d.name, a.alert_id))
+    fig.savefig(p, dpi=120)
+    plt.close(fig)
+    return p
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[1])
+    ap.add_argument("sessions", nargs="+")
+    ap.add_argument("--out", default="plots")
+    ap.add_argument("--trace-session", default=None, help="session for the example trace (default: first)")
+    ap.add_argument("--trace-alert", type=int, default=None, help="B3 alert id (default: the first alert)")
+    ap.add_argument("--allow-pilot", action="store_true", help="also sweep pilot sessions (not for the thesis)")
+    a = ap.parse_args()
+    dirs = [d for s in a.sessions for d in glob.glob(s) if Path(d, "observations.csv").exists()]
+    pilots = [d for d in dirs if evaluate.read_meta(d).get("split") == "pilot"]
+    if pilots and not a.allow_pilot:
+        print("left out %d pilot session(s): %s" % (len(pilots), ", ".join(Path(d).name for d in pilots)))
+        dirs = [d for d in dirs if d not in pilots]
+    if not dirs:
+        raise SystemExit("no sessions with observations.csv")
+    rows, hours, per_session, names = run(dirs)
+    out = Path(a.out)
+    plots(rows, out)
+    with open(out / "sweep.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["config", "window_s", "min_fraction", "events", "detected", "recall",
+                                          "alerts", "precision", "false_per_h", "delay_med_s", "delays"])
+        w.writeheader()
+        for r in rows:
+            w.writerow({**r, "delays": " ".join("%.2f" % x for x in r["delays"])})
+    td = a.trace_session or dirs[0]
+    td = next((d for d in dirs if Path(d).resolve() == Path(td).resolve()), dirs[0])
+    vers = per_session[td]
+    aid = a.trace_alert or next((x.alert_id for x in vers[names[("B3",) + FROZEN]].alerts), None)
+    tp = trace(td, aid, vers, names, out) if aid is not None else None
+    frozen = next(r for r in rows if (r["config"], r["window_s"], r["min_fraction"]) == ("B3",) + FROZEN)
+    b0 = next(r for r in rows if r["config"] == "B0")
+    print("%d session(s), %.1f min. Frozen B3 (3 s, 0.7): recall %.2f precision %.2f false/h %.1f | "
+          "B0: recall %.2f precision %.2f false/h %.1f" % (
+              len(dirs), hours * 60, frozen["recall"], frozen["precision"], frozen["false_per_h"],
+              b0["recall"], b0["precision"], b0["false_per_h"]))
+    print("plots -> %s%s" % (out, "" if tp is None else "  (trace: %s)" % tp.name))
+
+
+if __name__ == "__main__":
+    main()
