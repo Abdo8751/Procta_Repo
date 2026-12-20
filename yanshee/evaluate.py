@@ -12,8 +12,9 @@ Matching (event level, the unit an invigilator works with):
   - more alerts on the same event   -> duplicates
   - alert matching nothing          -> false alert (tagged 'look-alike' if it overlaps a look-alike)
 Metrics per configuration and event type:
-  events, detected, recall, alerts, precision (alerts that point at a real event / all alerts),
-  false alerts per hour, look-alike false alerts, duplicates per detected event,
+  events, detected, recall, alerts, precision (alerts that point at a real event / all alerts;
+  duplicates count as correct), unique precision (first alert per event / all alerts; duplicates
+  count as wrong), false alerts per hour, look-alike false alerts, duplicates per detected event,
   delay median / p90 (s), alerts per hour (= how many things the invigilator must review).
 Ground-truth-only events (E2_exchange, key 'e'): there is no E2 detector on Yanshee yet, so these
 are only counted. Their row shows the number of events and '-' everywhere else; they are not part
@@ -43,7 +44,7 @@ TOL = 2.0
 SCRIPT_TOL = 10.0
 EVENTS = ["E1_phone", "E3_head"]
 GT_ONLY = ["E2_exchange"]   # logged by the operator, no detector yet -> counted, not scored
-METRICS = ["events", "detected", "recall", "alerts", "precision", "false_per_h", "lookalike_false",
+METRICS = ["events", "detected", "recall", "alerts", "precision", "unique_precision", "false_per_h", "lookalike_false",
            "dup_per_event", "delay_med_s", "delay_p90_s", "alerts_per_h"]
 CONDITION_LABELS = ["occlusion", "viewpoint", "lighting", "unusual"]
 
@@ -213,6 +214,7 @@ def summarise(res, hours):
             "recall": r["detected"] / r["events"] if r["events"] else float("nan"),
             "alerts": r["alerts"],
             "precision": r["pointing"] / r["alerts"] if r["alerts"] else float("nan"),
+            "unique_precision": r["detected"] / r["alerts"] if r["alerts"] else float("nan"),
             "false_per_h": r["false"] / hours if hours else float("nan"),
             "lookalike_false": r["lookalike_false"],
             "dup_per_event": r["dup"] / r["detected"] if r["detected"] else float("nan"),
@@ -453,7 +455,7 @@ def write_split_report(split, dirs, configs, metas, out_root):
     md += main_markdown(dirs, table, gt_counts, hours)
     md += ["", "## Per session / scan mode / lighting / position (all events)", ""]
     md += md_table(["factor", "value", "config", "sessions", "events", "detected", "recall", "alerts", "precision",
-                    "false_per_h", "dup_per_event", "delay_med_s", "delay_p90_s"], bd)
+                    "unique_precision", "false_per_h", "dup_per_event", "delay_med_s", "delay_p90_s"], bd)
     md += ["", "## Per ground-truth tag and condition", ""]
     md += md_table(["kind", "value", "config", "events", "detected", "recall", "delay_med_s"], tc)
     md += ["", "## Error table (every false alert and missed event)", ""]
@@ -469,12 +471,13 @@ def write_split_report(split, dirs, configs, metas, out_root):
     (out / "results.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 
     print("\n=== split %s: %d session(s), %.1f min ===" % (split, len(dirs), hours * 60))
-    print("%-4s %-6s %7s %6s %6s %9s %8s %6s %9s" % ("cfg", "events", "recall", "alerts", "prec", "false/h",
-                                                    "dup/ev", "delay", "alerts/h"))
+    print("%-4s %-6s %7s %6s %6s %6s %9s %8s %6s %9s" % ("cfg", "events", "recall", "alerts", "prec", "uprec",
+                                                         "false/h", "dup/ev", "delay", "alerts/h"))
     for r in table:
         if r["event"] == "ALL":
-            print("%-4s %-6s %7s %6s %6s %9s %8s %6s %9s" % (
-                r["config"], r["events"], fmt(r["recall"]), r["alerts"], fmt(r["precision"]), fmt(r["false_per_h"]),
+            print("%-4s %-6s %7s %6s %6s %6s %9s %8s %6s %9s" % (
+                r["config"], r["events"], fmt(r["recall"]), r["alerts"], fmt(r["precision"]),
+                fmt(r["unique_precision"]), fmt(r["false_per_h"]),
                 fmt(r["dup_per_event"]), fmt(r["delay_med_s"]), fmt(r["alerts_per_h"])))
     n_false = sum(e["kind"] == "false alert" for e in errors)
     n_miss = sum(e["kind"] == "missed" for e in errors)

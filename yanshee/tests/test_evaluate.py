@@ -63,3 +63,19 @@ def test_e2_counted_without_changing_e1_e3(tmp_path, monkeypatch):
         assert with_e2[ev] == without[ev], ev
     assert without["E1_phone"]["recall"] == "1.0"
     assert without["ALL"]["events"] == "2"
+
+
+def test_unique_precision_counts_duplicates_as_wrong(tmp_path):
+    d = make_session(tmp_path / "u", GT_BASE)
+    dup = dict(ALERTS[0], alert_id=3, open_t=16.0)   # second alert on the same phone event
+    with open(d / "alerts_B3.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(ALERTS[0]))
+        w.writeheader()
+        w.writerows([ALERTS[0], dup, ALERTS[1]])
+    s = evaluate.summarise(evaluate.score_session(d, "B3"), evaluate.duration_h(d))
+    assert s["E1_phone"]["alerts"] == 2
+    assert s["E1_phone"]["precision"] == 1.0          # the duplicate points at a real event
+    assert s["E1_phone"]["unique_precision"] == 0.5   # but only the first alert is a new detection
+    assert s["E1_phone"]["dup_per_event"] == 1.0
+    assert abs(s["ALL"]["precision"] - 2 / 3) < 1e-9
+    assert abs(s["ALL"]["unique_precision"] - 1 / 3) < 1e-9
