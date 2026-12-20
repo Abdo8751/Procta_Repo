@@ -1,0 +1,272 @@
+{
+ "seed": "demo_exam",
+ "duration": 240.0,
+ "events": [
+  {
+   "kind": "phone",
+   "seat": "R2S5",
+   "start": 6.0,
+   "end": 40.0,
+   "pose": "phone_lap",
+   "item": "phone",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "phone_in_hand",
+   "gt_seat": "R2S5",
+   "note": "cheater 1: phone hidden in the lap"
+  },
+  {
+   "kind": "calculator",
+   "seat": "R1S2",
+   "start": 10.0,
+   "end": 40.0,
+   "pose": "hold_calculator",
+   "item": "calculator",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_calculator",
+   "gt_seat": "R1S2",
+   "note": "calculator on the desk (allowed)"
+  },
+  {
+   "kind": "calculator_lap",
+   "seat": "R3S3",
+   "start": 46.0,
+   "end": 64.0,
+   "pose": "phone_lap",
+   "item": "calculator",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_calculator_lap",
+   "gt_seat": "R3S3",
+   "note": "calculator under the desk (allowed)"
+  },
+  {
+   "kind": "head_turn",
+   "seat": "R1S3",
+   "start": 72.0,
+   "end": 80.0,
+   "pose": "head_right",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "head_turned",
+   "gt_seat": "R1S3",
+   "note": "cheater 2: looks at R1S4's desk (1/2)"
+  },
+  {
+   "kind": "single_look",
+   "seat": "R1S5",
+   "start": 74.0,
+   "end": 79.0,
+   "pose": "head_left",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_single_look",
+   "gt_seat": "R1S5",
+   "note": "one look (allowed)"
+  },
+  {
+   "kind": "head_turn",
+   "seat": "R1S3",
+   "start": 90.0,
+   "end": 98.0,
+   "pose": "head_right",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "head_turned",
+   "gt_seat": "R1S3",
+   "note": "cheater 2: looks again (2/2)"
+  },
+  {
+   "kind": "hand_to_invigilator",
+   "seat": "R2S3",
+   "start": 102.0,
+   "end": 106.0,
+   "pose": "pass_right",
+   "item": "paper",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_authorised_exchange",
+   "gt_seat": "R2S3+INV",
+   "note": "hand to invigilator"
+  },
+  {
+   "kind": "phone",
+   "seat": "R4S2",
+   "start": 110.0,
+   "end": 145.0,
+   "pose": "phone_lap",
+   "item": "phone",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "phone_in_hand",
+   "gt_seat": "R4S2",
+   "note": "cheater 3: phone hidden in the lap, row 4"
+  },
+  {
+   "kind": "glance",
+   "seat": "R2S6",
+   "start": 120.0,
+   "end": 121.5,
+   "pose": "head_left",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_glance",
+   "gt_seat": "R2S6",
+   "note": "short glance (allowed)"
+  },
+  {
+   "kind": "head_turn",
+   "seat": "R3S1",
+   "start": 150.0,
+   "end": 157.0,
+   "pose": "head_right",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "head_turned",
+   "gt_seat": "R3S1",
+   "note": "cheater 4: looks at R3S2's desk (1/2)"
+  },
+  {
+   "kind": "head_turn",
+   "seat": "R3S1",
+   "start": 164.0,
+   "end": 171.0,
+   "pose": "head_right",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "head_turned",
+   "gt_seat": "R3S1",
+   "note": "cheater 4: looks again (2/2)"
+  },
+  {
+   "kind": "pass_paper",
+   "seat": "R2S2",
+   "start": 176.0,
+   "end": 181.0,
+   "pose": "pass_right",
+   "item": "paper",
+   "partner": "R2S3",
+   "partner_pose": "pass_left",
+   "gt_type": "material_exchange",
+   "gt_seat": "R2S2+R2S3",
+   "note": "cheater 5: passes a sheet to R2S3"
+  },
+  {
+   "kind": "look_clock",
+   "seat": "R4S1",
+   "start": 178.0,
+   "end": 183.0,
+   "pose": "look_clock",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_clock",
+   "gt_seat": "R4S1",
+   "note": "look clock"
+  },
+  {
+   "kind": "hands_lap",
+   "seat": "R4S4",
+   "start": 186.0,
+   "end": 198.0,
+   "pose": "hands_lap",
+   "item": null,
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_hands_lap",
+   "gt_seat": "R4S4",
+   "note": "hands in the lap, no phone (allowed)"
+  },
+  {
+   "kind": "phone",
+   "seat": "R5S5",
+   "start": 200.0,
+   "end": 236.0,
+   "pose": "phone_lap",
+   "item": "phone",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "phone_in_hand",
+   "gt_seat": "R5S5",
+   "note": "cheater 6: phone in the back row, lights dimmed"
+  },
+  {
+   "kind": "calculator",
+   "seat": "R3S6",
+   "start": 205.0,
+   "end": 230.0,
+   "pose": "hold_calculator",
+   "item": "calculator",
+   "partner": null,
+   "partner_pose": null,
+   "gt_type": "lookalike_calculator",
+   "gt_seat": "R3S6",
+   "note": "calculator on the desk (allowed)"
+  }
+ ],
+ "invigilator": [
+  {
+   "start": 95.27777777777777,
+   "end": 112.72222222222223,
+   "kind": "handover",
+   "path": [
+    [
+     8.3,
+     -1.0,
+     95.27777777777777
+    ],
+    [
+     6.6,
+     -1.0,
+     97.17
+    ],
+    [
+     6.6,
+     0.0,
+     98.28
+    ],
+    [
+     3.25,
+     0.0,
+     102.0
+    ],
+    [
+     3.25,
+     0.0,
+     106.0
+    ],
+    [
+     6.6,
+     0.0,
+     109.72
+    ],
+    [
+     6.6,
+     -1.0,
+     110.83
+    ],
+    [
+     8.3,
+     -1.0,
+     112.72
+    ]
+   ],
+   "seat": "R2S3"
+  }
+ ],
+ "lights": [
+  {
+   "start": 200.0,
+   "end": 240.0,
+   "level": 0.35
+  }
+ ],
+ "blockages": []
+}

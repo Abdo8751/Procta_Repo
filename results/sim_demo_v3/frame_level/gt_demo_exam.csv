@@ -1,0 +1,17 @@
+event_type,start_s,end_s,seat,note
+phone_in_hand,6.0,40.0,R2S5,cheater 1: phone hidden in the lap
+lookalike_calculator,10.0,40.0,R1S2,calculator on the desk (allowed)
+lookalike_calculator_lap,46.0,64.0,R3S3,calculator under the desk (allowed)
+head_turned,72.0,80.0,R1S3,cheater 2: looks at R1S4's desk (1/2)
+lookalike_single_look,74.0,79.0,R1S5,one look (allowed)
+head_turned,90.0,98.0,R1S3,cheater 2: looks again (2/2)
+lookalike_authorised_exchange,102.0,106.0,R2S3+INV,hand to invigilator
+phone_in_hand,110.0,145.0,R4S2,"cheater 3: phone hidden in the lap, row 4"
+lookalike_glance,120.0,121.5,R2S6,short glance (allowed)
+head_turned,150.0,157.0,R3S1,cheater 4: looks at R3S2's desk (1/2)
+head_turned,164.0,171.0,R3S1,cheater 4: looks again (2/2)
+material_exchange,176.0,181.0,R2S2+R2S3,cheater 5: passes a sheet to R2S3
+lookalike_clock,178.0,183.0,R4S1,look clock
+lookalike_hands_lap,186.0,198.0,R4S4,"hands in the lap, no phone (allowed)"
+phone_in_hand,200.0,236.0,R5S5,"cheater 6: phone in the back row, lights dimmed"
+lookalike_calculator,205.0,230.0,R3S6,calculator on the desk (allowed)

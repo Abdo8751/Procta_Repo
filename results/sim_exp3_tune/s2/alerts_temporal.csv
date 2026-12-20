@@ -1,0 +1,3 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R2S4,phone_in_hand,26.98,25.44,0.852,1.0,3.000,-2.050,-3.142,W2_4,RE-OBSERVE watching R2S4
+R3S6,head_turned,137.44,134.43,0.705,0.936,6.500,0.000,-2.723,P0,OBSERVE pause: R3S6 (far seat)

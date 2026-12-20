@@ -1,0 +1,4 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R1S4+R1S5,material_exchange,8.03,7.01,0.758,0.875,6.500,0.000,-3.142,walking,OVERVIEW look: R1S4 (not confirmed before leaving)
+R1S4,head_turned,8.35,5.34,0.732,1.0,6.500,0.000,-3.142,walking,OVERVIEW look: R1S4 (not confirmed before leaving)
+R3S5,head_turned,57.31,54.30,0.745,0.894,2.290,2.050,0.000,P4,OBSERVE pause: R3S5 (not confirmed before leaving)

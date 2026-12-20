@@ -1,0 +1,92 @@
+{
+ "R1S2": {
+  "pose": "hold_phone",
+  "item": "phone",
+  "head": [
+   4.8,
+   3.0749999999999997,
+   1.22
+  ]
+ },
+ "R3S2": {
+  "pose": "hold_phone",
+  "item": "phone",
+  "head": [
+   1.3,
+   3.0749999999999997,
+   1.22
+  ]
+ },
+ "R5S3": {
+  "pose": "hold_phone",
+  "item": "phone",
+  "head": [
+   -2.2,
+   1.025,
+   1.22
+  ]
+ },
+ "R2S3": {
+  "pose": "head_left",
+  "item": null,
+  "head": [
+   3.05,
+   1.025,
+   1.22
+  ]
+ },
+ "R4S4": {
+  "pose": "head_right",
+  "item": null,
+  "head": [
+   -0.45,
+   -1.025,
+   1.22
+  ]
+ },
+ "R3S5": {
+  "pose": "hold_calculator",
+  "item": "calculator",
+  "head": [
+   1.3,
+   -3.0749999999999997,
+   1.22
+  ]
+ },
+ "R2S5": {
+  "pose": "pass_right",
+  "item": "paper",
+  "head": [
+   3.05,
+   -3.0749999999999997,
+   1.22
+  ]
+ },
+ "R4S1": {
+  "pose": "raise_hand",
+  "item": null,
+  "head": [
+   -0.45,
+   5.125,
+   1.22
+  ]
+ },
+ "R5S6": {
+  "pose": "look_clock",
+  "item": null,
+  "head": [
+   -2.2,
+   -5.125,
+   1.22
+  ]
+ },
+ "R1S5": {
+  "pose": "head_right",
+  "item": null,
+  "head": [
+   4.8,
+   -3.0749999999999997,
+   1.22
+  ]
+ }
+}

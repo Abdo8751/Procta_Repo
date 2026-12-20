@@ -1,0 +1,6 @@
+﻿experiment v4: seeds [1, 2, 3, 4], all students -> results/sim_exp4_tune
+  P seed 1: ok in 193 s
+  P seed 2: ok in 213 s
+  P seed 3: ok in 219 s
+  P seed 4: ok in 221 s
+finished; failed: none

@@ -1,0 +1,4 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R1S3,head_turned,87.58,79.52,0.761,1.0,6.500,-1.433,1.571,P3,OBSERVE extend: R1S2 (not confirmed before leaving)
+R4S4,head_turned,132.26,7.33,0.416,1.0,0.740,2.050,0.000,P4,OBSERVE extend: R4S4 (not confirmed before leaving)
+R2S2,head_turned,192.54,74.53,0.721,1.0,6.500,-0.079,1.571,W1_1,RE-OBSERVE R1S1 -> W1_1

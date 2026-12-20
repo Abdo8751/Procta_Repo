@@ -1,0 +1,2 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R4S2,head_turned,120.54,117.54,0.602,0.809,6.500,0.000,-3.142,walking,OVERVIEW look: R4S2 (far seat)

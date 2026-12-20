@@ -1,0 +1,155 @@
+event_type,start_s,end_s,seat,note
+lookalike_looking_around,0.0,236.0,R2S2,honest but restless: looks around a lot
+lookalike_fidget,0.48,4.28,R3S4,normal arrange_papers
+lookalike_fidget,0.61,2.84,R4S5,normal touch_face
+lookalike_fidget,1.8,4.53,R5S6,normal posture_shift
+lookalike_fidget,2.1,5.61,R5S2,normal touch_face
+lookalike_fidget,4.15,6.61,R3S2,normal posture_shift
+lookalike_fidget,4.75,8.26,R3S1,normal touch_face
+lookalike_fidget,4.93,6.16,R1S1,normal look_around
+lookalike_fidget,5.7,8.76,R4S4,normal touch_face
+lookalike_fidget,6.21,14.23,R5S3,normal head_on_hand
+lookalike_fidget,6.78,8.25,R5S4,normal look_around
+lookalike_fidget,7.02,8.64,R4S3,normal look_around
+lookalike_fidget,7.94,11.19,R5S2,normal fix_clothes
+lookalike_fidget,7.97,10.06,R1S3,normal arrange_papers
+phone_in_hand,8.0,68.0,R2S5,"cheater 1: phone between the knees, nervous glances"
+lookalike_fidget,8.33,10.14,R5S1,normal touch_face
+lookalike_fidget,8.37,9.49,R2S6,normal look_around
+lookalike_fidget,8.65,11.86,R1S2,normal fix_clothes
+lookalike_fidget,12.74,13.55,R2S1,normal look_around
+lookalike_fidget,13.84,17.55,R3S3,normal arrange_papers
+lookalike_fidget,14.92,16.68,R1S6,normal scratch_head
+lookalike_calculator,15.0,35.0,R2S3,calculator on the desk (allowed)
+lookalike_fidget,16.97,19.67,R1S5,normal posture_shift
+lookalike_fidget,17.73,20.36,R3S6,normal scratch_head
+lookalike_fidget,19.7,23.45,R5S5,normal posture_shift
+lookalike_fidget,20.44,29.25,R3S5,normal head_on_hand
+lookalike_fidget,20.58,21.58,R1S4,normal look_around
+lookalike_fidget,22.43,26.06,R4S1,normal posture_shift
+lookalike_fidget,22.72,25.19,R4S6,normal touch_face
+lookalike_fidget,23.01,25.96,R4S2,normal touch_face
+lookalike_fidget,23.17,25.8,R2S4,normal stretch
+lookalike_fidget,25.41,28.28,R1S6,normal posture_shift
+lookalike_fidget,26.59,29.17,R1S1,normal stretch
+cheat_sheet,28.0,88.0,R3S2,cheater 2: cheat sheet under the left hand
+lookalike_fidget,28.6,38.58,R1S4,normal head_on_hand
+lookalike_fidget,29.39,32.22,R2S1,normal scratch_head
+lookalike_fidget,33.13,36.51,R3S6,normal arrange_papers
+lookalike_fidget,33.49,34.59,R5S6,normal look_around
+lookalike_fidget,36.01,43.7,R2S6,normal head_on_hand
+lookalike_fidget,38.5,44.69,R5S5,normal head_on_hand
+lookalike_looking_around,40.0,160.0,R4S6,honest but restless
+lookalike_fidget,42.26,45.03,R3S6,normal touch_face
+lookalike_fidget,45.41,49.15,R3S5,normal fix_clothes
+lookalike_fidget,47.23,55.51,R1S5,normal head_on_hand
+lookalike_fidget,48.07,50.92,R5S5,normal fix_clothes
+lookalike_fidget,48.57,51.44,R3S3,normal arrange_papers
+lookalike_fidget,49.44,53.17,R4S5,normal arrange_papers
+lookalike_fidget,49.85,52.6,R2S3,normal touch_face
+lookalike_fidget,50.12,51.55,R5S2,normal look_around
+lookalike_fidget,55.43,59.05,R5S4,normal stretch
+lookalike_fidget,59.16,62.97,R3S6,normal touch_face
+lookalike_borrow,62.0,64.5,R3S3+R3S4,borrows a pen from R3S3 (allowed)
+lookalike_fidget,63.32,65.35,R1S4,normal stretch
+lookalike_fidget,64.53,74.39,R2S1,normal head_on_hand
+lookalike_fidget,65.15,69.25,R5S3,normal posture_shift
+lookalike_fidget,67.42,76.79,R4S1,normal head_on_hand
+lookalike_fidget,67.75,74.65,R2S3,normal head_on_hand
+lookalike_fidget,68.14,69.36,R3S3,normal look_around
+lookalike_fidget,72.84,75.7,R2S6,normal scratch_head
+lookalike_fidget,74.38,77.87,R4S5,normal posture_shift
+head_turned,78.0,128.0,R1S3,cheater 3: short peeks at R1S4's paper
+lookalike_fidget,82.66,86.13,R4S1,normal posture_shift
+lookalike_fidget,82.77,84.7,R4S2,normal look_around
+lookalike_fidget,82.79,84.46,R3S5,normal touch_face
+lookalike_fidget,82.99,86.56,R4S3,normal fix_clothes
+lookalike_fidget,84.65,86.0,R2S6,normal look_around
+lookalike_fidget,90.04,91.19,R1S1,normal look_around
+lookalike_fidget,95.06,96.16,R3S6,normal look_around
+lookalike_fidget,96.13,97.18,R2S5,normal look_around
+lookalike_fidget,97.41,98.35,R4S5,normal look_around
+lookalike_hands_lap,98.0,108.0,R5S2,"hands in the lap, no phone (allowed)"
+lookalike_fidget,98.46,101.67,R4S2,normal posture_shift
+lookalike_fidget,100.67,102.6,R1S4,normal look_around
+lookalike_fidget,100.92,102.69,R4S3,normal scratch_head
+lookalike_fidget,102.81,105.52,R4S2,normal stretch
+lookalike_fidget,103.23,107.0,R2S3,normal posture_shift
+lookalike_fidget,103.67,106.57,R1S1,normal fix_clothes
+lookalike_fidget,104.25,107.38,R4S5,normal fix_clothes
+lookalike_clock,110.0,114.0,R3S6,look clock
+lookalike_fidget,113.71,115.94,R1S6,normal arrange_papers
+lookalike_fidget,115.58,119.05,R1S4,normal arrange_papers
+lookalike_fidget,115.73,120.24,R3S3,normal posture_shift
+lookalike_fidget,116.04,118.03,R5S1,normal look_around
+lookalike_fidget,116.92,120.61,R2S3,normal touch_face
+lookalike_fidget,117.56,126.29,R3S4,normal head_on_hand
+phone_in_hand,118.0,188.0,R4S4,"cheater 4: phone between the knees, row 4"
+lookalike_fidget,119.12,120.41,R2S5,normal look_around
+lookalike_fidget,119.22,124.08,R2S6,normal head_on_hand
+lookalike_fidget,120.18,122.61,R1S5,normal arrange_papers
+lookalike_fidget,122.55,125.21,R2S1,normal fix_clothes
+lookalike_fidget,124.63,127.48,R1S4,normal scratch_head
+lookalike_fidget,126.27,128.59,R5S2,normal fix_clothes
+lookalike_fidget,126.51,130.14,R3S6,normal posture_shift
+lookalike_fidget,128.2,129.05,R2S6,normal look_around
+lookalike_fidget,128.37,130.49,R4S2,normal stretch
+lookalike_fidget,128.9,130.46,R5S5,normal scratch_head
+lookalike_fidget,130.02,132.54,R1S3,normal touch_face
+lookalike_fidget,132.64,135.33,R1S4,normal touch_face
+lookalike_fidget,135.09,137.34,R2S6,normal fix_clothes
+lookalike_fidget,135.87,138.24,R3S3,normal touch_face
+lookalike_fidget,138.21,139.47,R3S1,normal look_around
+lookalike_fidget,139.24,141.19,R3S6,normal scratch_head
+lookalike_borrow,140.0,142.5,R1S5+R1S6,borrows a pen from R1S6 (allowed)
+lookalike_fidget,140.24,143.14,R3S5,normal posture_shift
+cheat_sheet,150.0,220.0,R5S5,"cheater 5: cheat sheet, back row"
+lookalike_fidget,150.84,152.76,R3S4,normal touch_face
+lookalike_fidget,152.34,154.73,R2S4,normal scratch_head
+lookalike_fidget,154.56,156.38,R3S2,normal scratch_head
+lookalike_fidget,155.99,158.07,R1S3,normal stretch
+lookalike_fidget,156.46,165.65,R3S5,normal head_on_hand
+lookalike_fidget,160.16,162.66,R4S1,normal arrange_papers
+lookalike_fidget,160.83,166.14,R5S6,normal head_on_hand
+lookalike_fidget,161.96,164.33,R1S4,normal touch_face
+lookalike_fidget,164.77,168.52,R5S3,normal arrange_papers
+lookalike_calculator_lap,170.0,185.0,R1S1,calculator under the desk (allowed)
+lookalike_fidget,170.06,171.83,R2S4,normal scratch_head
+lookalike_fidget,173.76,176.89,R1S3,normal fix_clothes
+lookalike_fidget,175.24,183.96,R2S6,normal head_on_hand
+lookalike_fidget,176.47,179.26,R3S4,normal scratch_head
+lookalike_fidget,177.15,180.14,R4S1,normal stretch
+lookalike_fidget,178.01,180.22,R5S6,normal arrange_papers
+lookalike_fidget,180.25,182.41,R5S3,normal posture_shift
+lookalike_fidget,181.32,183.39,R3S6,normal arrange_papers
+lookalike_fidget,181.66,183.57,R3S1,normal look_around
+lookalike_fidget,183.61,185.67,R3S2,normal scratch_head
+lookalike_fidget,183.75,188.35,R4S1,normal posture_shift
+lookalike_fidget,185.86,187.56,R5S4,normal look_around
+lookalike_fidget,186.63,187.45,R2S3,normal look_around
+lookalike_fidget,188.63,191.04,R3S5,normal arrange_papers
+lookalike_fidget,192.13,195.86,R1S5,normal arrange_papers
+lookalike_fidget,192.72,195.06,R3S2,normal scratch_head
+lookalike_fidget,194.4,196.01,R4S1,normal scratch_head
+lookalike_fidget,196.24,199.49,R4S4,normal posture_shift
+lookalike_fidget,197.04,199.94,R3S2,normal touch_face
+lookalike_fidget,197.62,201.25,R4S5,normal stretch
+lookalike_fidget,198.26,200.56,R2S5,normal scratch_head
+lookalike_fidget,199.89,202.69,R2S3,normal touch_face
+lookalike_authorised_exchange,200.0,204.0,R4S2+INV,hand to invigilator
+lookalike_fidget,200.72,202.04,R4S1,normal look_around
+lookalike_fidget,202.69,205.15,R2S1,normal posture_shift
+lookalike_fidget,202.8,205.09,R4S6,normal arrange_papers
+lookalike_fidget,205.18,213.95,R1S1,normal head_on_hand
+lookalike_fidget,210.57,214.54,R4S1,normal posture_shift
+lookalike_fidget,213.32,215.95,R2S5,normal arrange_papers
+lookalike_fidget,215.89,222.61,R2S4,normal head_on_hand
+lookalike_fidget,216.1,218.2,R4S1,normal touch_face
+lookalike_fidget,217.03,219.65,R5S2,normal touch_face
+lookalike_fidget,219.75,223.17,R2S5,normal touch_face
+lookalike_fidget,223.34,225.44,R2S6,normal arrange_papers
+lookalike_fidget,224.07,225.83,R3S1,normal look_around
+lookalike_fidget,224.73,226.94,R5S6,normal scratch_head
+lookalike_fidget,224.8,228.45,R4S2,normal touch_face
+lookalike_fidget,230.77,235.62,R2S6,normal posture_shift
+lookalike_fidget,235.08,237.65,R5S3,normal fix_clothes

@@ -1,0 +1,22 @@
+﻿experiment: seeds [201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220] -> results/sim_exp
+  P seed 201: ok in 78 s
+  P seed 202: ok in 83 s
+  P seed 203: ok in 83 s
+  P seed 204: ok in 83 s
+  P seed 205: ok in 82 s
+  P seed 206: ok in 79 s
+  P seed 207: ok in 83 s
+  P seed 208: ok in 86 s
+  P seed 209: ok in 80 s
+  P seed 210: ok in 82 s
+  P seed 211: ok in 87 s
+  P seed 212: ok in 84 s
+  P seed 213: ok in 86 s
+  P seed 214: ok in 86 s
+  P seed 215: ok in 85 s
+  P seed 216: ok in 80 s
+  P seed 217: ok in 79 s
+  P seed 218: ok in 88 s
+  P seed 219: ok in 82 s
+  P seed 220: ok in 86 s
+finished; failed: none

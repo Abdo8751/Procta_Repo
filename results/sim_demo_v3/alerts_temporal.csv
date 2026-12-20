@@ -1,0 +1,6 @@
+track_id,event_type,t_alert,t_start,confidence,positive_ratio,robot_x,robot_y,robot_yaw,point,state
+R2S5,phone_in_hand,16.16,14.50,0.475,0.615,6.500,0.000,-3.142,walking,OVERVIEW sweeping the hall
+R1S3,head_turned,76.19,73.18,0.892,1.0,4.152,0.000,0.000,P0,OBSERVE pause: R1S3 (not confirmed before leaving)
+R3S1,head_turned,167.58,164.58,0.476,0.66,6.500,0.000,-3.142,walking,OVERVIEW look: R3S1 (far seat)
+R2S2,head_turned,179.23,176.22,0.506,0.723,6.500,0.000,-3.142,walking,OVERVIEW watching R3S1 (head turned once)
+R2S2+R2S3,material_exchange,180.58,176.22,0.479,0.603,6.500,0.000,-3.142,walking,OVERVIEW look: R2S2 (not confirmed before leaving)
