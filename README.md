@@ -7,6 +7,11 @@ The system never concludes that a student cheated.
 Events: `phone_in_hand`, `phone_on_desk`, `body_movement`, `unusual_seat_movement`, `head_turned`
 (definitions and non-examples: [docs/event_definitions.md](docs/event_definitions.md)).
 
+**Real robot:** the deployment on the UBTECH Yanshee humanoid (laptop runs YOLO + the B0-B3 verification layer, the
+robot turns its head and streams its camera; phone dashboard, evaluation logs, live-demo control panel) is in
+[`yanshee/`](yanshee/) - start with [yanshee/DEMO.md](yanshee/DEMO.md). It is a separate code base with its own
+`requirements_yanshee.txt` and its own decision module (`yanshee/procta_yanshee/verifier.py`).
+
 ## Setup
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
