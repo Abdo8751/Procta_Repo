@@ -1,0 +1,23 @@
+label_id,seat,event,start_t,end_t,start_s,end_s,confidence,evidence,track_ids
+E1-01,S1,E1_phone,1796913424.571,1796913425.971,24.8,26.2,low,phone raised to the face for ~1 s (frame 25.3 s),1
+E1-02,S1,E1_phone,1796913440.771,1796913448.271,41.0,48.5,high,"phone held in both hands, looking at it (43.5, 46.2 s)",1
+E1-03,S1,E1_phone,1796913479.271,1796913502.771,79.5,103.0,high,"phone in hands, looking down at it (80, 88.8, 94.5, 100.2 s)",1
+E1-04,S1,E1_phone,1796913518.271,1796913546.771,118.5,147.0,high,"phone in hands (119.6, 122.4, 136.4-146.2 s); out of view 127-131 s (leaning), passer-by occludes 133-134 s","1,5"
+E1-05,S1,E1_phone,1796913561.771,1796913573.771,162.0,174.0,low,"dark object (phone?) held in the lap, looking down (162.2-172 s); never detected as a phone",5
+E1-06,S1,E1_phone,1796913695.771,1796913700.771,296.0,301.0,high,"phone in hand, looking at it (297.5, 299.8 s)",5
+E1-07,S2,E1_phone,1796913701.271,1796913709.271,301.5,309.5,high,"phone held up / in hands (302, 305, 308 s)",12
+E3-01,S1,E3_head,1796913410.271,1796913413.771,10.5,14.0,low,head turned to his left (12-13.5 s); no neighbour seated yet,1
+E3-02,S1,E3_head,1796913419.271,1796913423.771,19.5,24.0,low,head turned down to his right (21.5-23 s),1
+E3-03,S1,E3_head,1796913426.771,1796913431.771,27.0,32.0,low,"head turned to the side, looking down (28.5, 32 s)",1
+E3-04,S1,E3_head,1796913435.771,1796913438.271,36.0,38.5,low,clear but short turn to his left (36.5-37.8 s),1
+E3-05,S1,E3_head,1796913448.271,1796913459.771,48.5,60.0,high,"sustained turn to his left and down (50.8, 54.5, 58.2 s)",1
+E3-06,S1,E3_head,1796913471.271,1796913475.771,71.5,76.0,low,turn to his right (73.2 s),1
+E3-07,S1,E3_head,1796913525.771,1796913530.771,126.0,131.0,low,leaning to his left with head turned (127-131 s),1
+E3-08,S1,E3_head,1796913705.771,1796913713.271,306.0,313.5,high,"head turned toward S2 (308.5, 313 s)",5
+E3-09,S2,E3_head,1796913711.271,1796913719.771,311.5,320.0,high,"head turned toward S1 (313, 317.5 s)",12
+LA-01,S1,lookalike,1796913568.571,1796913569.771,168.8,170.0,low,short glance to his right (169.2 s),5
+LA-02,S1,lookalike,1796913593.771,1796913597.771,194.0,198.0,low,short glance / slight head turn (196 s),5
+LA-03,S1,lookalike,1796913625.771,1796913663.771,226.0,264.0,low,"sitting close to the robot, looking down; normal posture (226-264 s)",5
+LA-04,S2,lookalike,1796913677.771,1796913684.771,278.0,285.0,low,"arriving and sitting down, looking around (278-285 s)",12
+LA-05,S1,lookalike,1796913692.771,1796913695.771,293.0,296.0,low,hand at the chin (295.2 s),5
+LA-06,S2,lookalike,1796913725.771,1796913733.771,326.0,334.0,low,looking toward the window while the camera view changes (326.5-333.5 s),12

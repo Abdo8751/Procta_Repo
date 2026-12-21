@@ -1,0 +1,65 @@
+config,session,kind,seat,event,start_s,end_s,tag,conditions,alert_id,detail
+B0,run3_20261210-163639,missed,S1,E1_phone,162.0,174.0,,,,
+B0,run3_20261210-163639,false alert,,E3_head,66.7,,,,10,Head turned away (single frame)
+B0,run3_20261210-163639,false alert,,E3_head,110.7,,,,15,Head turned away (single frame)
+B0,run3_20261210-163639,false alert,,E3_head,116.2,,,,16,Head turned away (single frame)
+B0,run3_20261210-163639,false alert,,E3_head,138.0,,,,20,Head turned away (single frame)
+B0,run3_20261210-163639,false alert,,E3_head,147.9,,,,23,Head turned away (single frame)
+B0,run3_20261210-163639,false alert,,E3_head,149.2,,,,24,Head turned away (single frame)
+B0,run3_20261210-163639,false alert,,E3_head,151.1,,,,25,Head turned away (single frame)
+B0,run3_20261210-163639,false alert,,E3_head,168.5,,lookalike,,26,Head turned away (single frame)
+B0,run3_20261210-163639,false alert,,E3_head,174.2,,,,27,Head turned away (single frame)
+B0,run3_20261210-163639,false alert,,E3_head,189.4,,,,28,Head turned away (single frame)
+B0,run3_20261210-163639,false alert,,E3_head,195.6,,lookalike,,29,Head turned away (single frame)
+B0,run3_20261210-163639,false alert,,E3_head,201.9,,,,30,Head turned away (single frame)
+B0,run3_20261210-163639,false alert,,E3_head,232.3,,lookalike,,31,Head turned away (single frame)
+B0,run3_20261210-163639,false alert,,E3_head,237.4,,lookalike,,32,Head turned away (single frame)
+B0,run3_20261210-163639,false alert,,E3_head,242.6,,lookalike,,33,Head turned away (single frame)
+B0,run3_20261210-163639,false alert,,E3_head,256.7,,lookalike,,34,Head turned away (single frame)
+B0,run3_20261210-163639,false alert,,E3_head,262.8,,lookalike,,35,Head turned away (single frame)
+B0,run3_20261210-163639,false alert,,E3_head,267.9,,,,36,Head turned away (single frame)
+B0,run3_20261210-163639,false alert,,E3_head,270.0,,,,37,Head turned away (single frame)
+B0,run3_20261210-163639,false alert,,E3_head,275.0,,,,38,Head turned away (single frame)
+B0,run3_20261210-163639,false alert,,E3_head,281.0,,lookalike,,39,Head turned away (single frame)
+B0,run3_20261210-163639,false alert,,E3_head,286.0,,lookalike,,40,Head turned away (single frame)
+B0,run3_20261210-163639,false alert,,E3_head,289.3,,,,41,Head turned away (single frame)
+B0,run3_20261210-163639,false alert,,E3_head,291.0,,lookalike,,42,Head turned away (single frame)
+B0,run3_20261210-163639,false alert,,E3_head,296.0,,lookalike,,43,Head turned away (single frame)
+B0,run3_20261210-163639,false alert,,E3_head,301.1,,,,45,Head turned away (single frame)
+B0,run3_20261210-163639,false alert,,E3_head,323.4,,,,54,Head turned away (single frame)
+B0,run3_20261210-163639,false alert,,E3_head,328.5,,lookalike,,55,Head turned away (single frame)
+B0,run3_20261210-163639,false alert,,E3_head,333.6,,lookalike,,56,Head turned away (single frame)
+B0,run3_20261210-163639,false alert,,E3_head,340.2,,,,57,Head turned away (single frame)
+B0,run3_20261210-163639,false alert,,E3_head,344.6,,,,58,Head turned away (single frame)
+B1,run3_20261210-163639,missed,S1,E1_phone,24.8,26.2,,,,
+B1,run3_20261210-163639,missed,S1,E1_phone,162.0,174.0,,,,
+B1,run3_20261210-163639,missed,S1,E3_head,10.5,14.0,,,,
+B1,run3_20261210-163639,missed,S1,E3_head,19.5,24.0,,,,
+B1,run3_20261210-163639,missed,S1,E3_head,36.0,38.5,,,,
+B1,run3_20261210-163639,missed,S2,E3_head,311.5,320.0,,,,
+B1,run3_20261210-163639,false alert,,E3_head,237.4,,lookalike,,8,Head turned away for 5.1 s
+B1,run3_20261210-163639,false alert,,E3_head,267.7,,,,9,Head turned away 3 times within 30 s
+B1,run3_20261210-163639,false alert,,E3_head,275.0,,,,10,Head turned away for 5.0 s
+B1,run3_20261210-163639,false alert,,E3_head,300.3,,,,12,Head turned away for 5.8 s
+B1,run3_20261210-163639,false alert,,E3_head,324.6,,lookalike,,15,Head turned away 3 times within 30 s
+B2,run3_20261210-163639,missed,S1,E1_phone,24.8,26.2,,,,
+B2,run3_20261210-163639,missed,S1,E1_phone,162.0,174.0,,,,
+B2,run3_20261210-163639,missed,S1,E3_head,10.5,14.0,,,,
+B2,run3_20261210-163639,missed,S1,E3_head,27.0,32.0,,,,
+B2,run3_20261210-163639,missed,S1,E3_head,36.0,38.5,,,,
+B2,run3_20261210-163639,missed,S1,E3_head,71.5,76.0,,,,
+B2,run3_20261210-163639,false alert,,E3_head,199.7,,lookalike,,7,Head turned away for 5.1 s
+B2,run3_20261210-163639,false alert,,E3_head,254.3,,lookalike,,8,Head turned away for 5.0 s
+B2,run3_20261210-163639,false alert,,E3_head,281.8,,lookalike,,9,Head turned away for 5.1 s
+B2,run3_20261210-163639,false alert,,E3_head,328.7,,lookalike,,14,Head turned away for 5.1 s
+B3,run3_20261210-163639,missed,S1,E1_phone,24.8,26.2,,,,
+B3,run3_20261210-163639,missed,S1,E1_phone,162.0,174.0,,,,
+B3,run3_20261210-163639,missed,S1,E3_head,10.5,14.0,,,,
+B3,run3_20261210-163639,missed,S1,E3_head,27.0,32.0,,,,
+B3,run3_20261210-163639,missed,S1,E3_head,36.0,38.5,,,,
+B3,run3_20261210-163639,missed,S1,E3_head,48.5,60.0,,,,
+B3,run3_20261210-163639,missed,S1,E3_head,71.5,76.0,,,,
+B3,run3_20261210-163639,missed,S2,E3_head,311.5,320.0,,,,
+B3,run3_20261210-163639,false alert,,E3_head,199.7,,lookalike,,6,Head turned away for 5.1 s
+B3,run3_20261210-163639,false alert,,E3_head,254.3,,lookalike,,7,Head turned away for 5.0 s
+B3,run3_20261210-163639,false alert,,E3_head,281.8,,lookalike,,8,Head turned away for 5.1 s (repeat 3)
