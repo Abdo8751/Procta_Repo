@@ -40,9 +40,10 @@ def load_context(session_dir, path=None):
     return ExamContext.load(path or "exam_context.json")
 
 
-def run_from_obs(session_dir, settings, seats=None, context=None):
+def run_from_obs(session_dir, settings, seats=None, context=None, detection=None):
     """Re-run the verifier on the logged observations (observations.csv), no YOLO.
-    settings: {name: VerifierSettings}. Returns ({name: Verifier}, {name: [(t, action, Alert)]}).
+    settings: {name: VerifierSettings}; detection: DetectionSettings (default: config.py values, e.g. a copy
+    with another head_turn_ratio for tools/sweep.py --head-ratio). Returns ({name: Verifier}, {name: [(t, action, Alert)]}).
     The verifier sees exactly what it saw live: the same processed frames, times, views and observations."""
     session_dir = Path(session_dir)
     frames = load_frames(session_dir)
@@ -52,7 +53,7 @@ def run_from_obs(session_dir, settings, seats=None, context=None):
     fw = meta.get("frame_size")
     exam_context = load_context(session_dir, context)
     seat_map = load_seat_map(seats or session_dir / "seats.json") or load_seat_map("seats.json")
-    ds = DetectionSettings()
+    ds = detection or DetectionSettings()
     vers = {n: Verifier(vs, ds, exam_context=exam_context) for n, vs in settings.items()}
     for v in vers.values():
         if fw:

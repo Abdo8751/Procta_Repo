@@ -16,6 +16,16 @@ plots/
   delay_b0_vs_b3.png         detection-delay distribution, B0 vs B3 (frozen)
   trace_<session>_<alert>.png  raw frame -> tracked observation -> temporal rule -> clip -> alert
   sweep.csv                  every setting: events, detected, recall, alerts, precision, false/h, delays
+
+Head-turn threshold sweep (E3), also from observations.csv only (head_ratio is logged raw):
+
+  python tools/sweep.py sessions/T* --head-ratio 0.15 0.40 0.01
+
+re-runs B1/B2/B3 with DetectionSettings.head_turn_ratio in [lo, hi] (copies; config.py stays at 0.28) and writes
+  head_ratio_sweep.csv          per ratio and config: E3 and ALL recall, alerts, precision, unique precision, false/h
+  head_ratio_recall_vs_false.png  E3 recall vs E3 false alerts per hour, one curve per config, 0.28 marked
+"Best" = highest E3 F1 of recall and unique precision (ties: the value closest to 0.28). Tuning and testing on the
+same sessions makes this optimistic: use it as an indication, or sweep on pilot sessions and test on the others.
 """
 import argparse
 import csv
@@ -34,7 +44,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 import evaluate  # noqa: E402
-from procta_yanshee.config import VerifierSettings  # noqa: E402
+from procta_yanshee.config import DetectionSettings, VerifierSettings  # noqa: E402
 from replay import load_frames, run_from_obs  # noqa: E402
 
 WINDOWS = [1.0, 2.0, 3.0, 4.0, 5.0]
@@ -77,6 +87,75 @@ def run(dirs):
                          delay_med_s=float(np.median(s["delays"])) if s["delays"] else float("nan"),
                          delays=s["delays"]))
     return rows, hours, per_session, names
+
+
+HEAD_CONFIGS = ["B1", "B2", "B3"]
+
+
+def head_ratio_sweep(dirs, ratios, configs=HEAD_CONFIGS):
+    """E3 head-turn threshold sweep: re-run the verifier from observations.csv once per ratio.
+    -> rows: ratio, config, event (E3_head / ALL), events, detected, recall, alerts, precision,
+       unique_precision, false_per_h, f1 (recall x unique precision)."""
+    hours = sum(evaluate.duration_h(d) for d in dirs)
+    rows = []
+    for r in ratios:
+        ds = replace(DetectionSettings(), head_turn_ratio=float(r))
+        stats = {(c, ev): dict(events=0, detected=0, alerts=0, false=0) for c in configs for ev in ("E3_head", "ALL")}
+        for d in dirs:
+            vers, _ = run_from_obs(d, {c: VerifierSettings(config=c) for c in configs}, detection=ds)
+            for c in configs:
+                real, alerts = evaluate.match_session(d, c, alerts=[a.row() for a in vers[c].alerts])
+                for ev in ("E3_head", "ALL"):
+                    s = stats[(c, ev)]
+                    keep = (lambda e: e in evaluate.EVENTS) if ev == "ALL" else (lambda e: e == ev)
+                    s["events"] += sum(keep(g["event"]) for g in real)
+                    s["detected"] += sum(keep(g["event"]) and g["hit"] is not None for g in real)
+                    s["alerts"] += sum(keep(a["event"]) for a in alerts)
+                    s["false"] += sum(keep(a["event"]) and a["status"] == "false" for a in alerts)
+        for (c, ev), s in stats.items():
+            rec = s["detected"] / s["events"] if s["events"] else float("nan")
+            up = s["detected"] / s["alerts"] if s["alerts"] else float("nan")
+            rows.append(dict(ratio=round(float(r), 4), config=c, event=ev, events=s["events"], detected=s["detected"],
+                             recall=rec, alerts=s["alerts"],
+                             precision=(s["alerts"] - s["false"]) / s["alerts"] if s["alerts"] else float("nan"),
+                             unique_precision=up, false_per_h=s["false"] / hours if hours else float("nan"),
+                             f1=2 * rec * up / (rec + up) if s["alerts"] and rec + up > 0 else 0.0))
+    return rows, hours
+
+
+def best_ratio(rows, config="B3", event="E3_head", current=None):
+    current = DetectionSettings().head_turn_ratio if current is None else current
+    pts = [r for r in rows if r["config"] == config and r["event"] == event]
+    return max(pts, key=lambda r: (round(r["f1"], 9), -abs(r["ratio"] - current)))
+
+
+def head_ratio_plot(rows, out, current=None):
+    current = DetectionSettings().head_turn_ratio if current is None else current
+    out.mkdir(parents=True, exist_ok=True)
+    fig, ax = plt.subplots(figsize=(7, 5))
+    for c in HEAD_CONFIGS:
+        pts = sorted([r for r in rows if r["config"] == c and r["event"] == "E3_head"], key=lambda r: r["ratio"])
+        if not pts:
+            continue
+        line, = ax.plot([r["false_per_h"] for r in pts], [r["recall"] for r in pts], "o-", ms=3, label=c)
+        for r in pts:
+            if abs(r["ratio"] * 100 - round(r["ratio"] * 100)) < 1e-6 and round(r["ratio"] * 100) % 5 == 0:
+                ax.annotate("%.2f" % r["ratio"], (r["false_per_h"], r["recall"]), fontsize=7,
+                            textcoords="offset points", xytext=(4, 3), color=line.get_color())
+        cur = min(pts, key=lambda r: abs(r["ratio"] - current))
+        ax.plot(cur["false_per_h"], cur["recall"], "k*", ms=14, label="%s at %.2f (current)" % (c, cur["ratio"])
+                if c == "B3" else None)
+        best = best_ratio(rows, c)
+        ax.plot(best["false_per_h"], best["recall"], "s", mfc="none", mec=line.get_color(), ms=11,
+                label="%s best F1 at %.2f" % (c, best["ratio"]))
+    ax.set(xlabel="E3 false alerts per hour", ylabel="E3 event recall", ylim=(-0.02, 1.02),
+           title="Head-turn threshold sweep (labels = head_turn_ratio)")
+    ax.legend(fontsize=8)
+    fig.tight_layout()
+    p = out / "head_ratio_recall_vs_false.png"
+    fig.savefig(p, dpi=130)
+    plt.close(fig)
+    return p
 
 
 def plots(rows, out):
@@ -195,6 +274,8 @@ def main():
     ap.add_argument("--trace-session", default=None, help="session for the example trace (default: first)")
     ap.add_argument("--trace-alert", type=int, default=None, help="B3 alert id (default: the first alert)")
     ap.add_argument("--allow-pilot", action="store_true", help="also sweep pilot sessions (not for the thesis)")
+    ap.add_argument("--head-ratio", nargs=3, type=float, metavar=("LO", "HI", "STEP"), default=None,
+                    help="sweep the E3 head_turn_ratio instead of the window/fraction grid")
     a = ap.parse_args()
     dirs = [d for s in a.sessions for d in glob.glob(s) if Path(d, "observations.csv").exists()]
     pilots = [d for d in dirs if evaluate.read_meta(d).get("split") == "pilot"]
@@ -203,8 +284,30 @@ def main():
         dirs = [d for d in dirs if d not in pilots]
     if not dirs:
         raise SystemExit("no sessions with observations.csv")
-    rows, hours, per_session, names = run(dirs)
     out = Path(a.out)
+    if a.head_ratio:
+        lo, hi, step = a.head_ratio
+        ratios = np.round(np.arange(lo, hi + step / 2, step), 4)
+        rows, hours = head_ratio_sweep(dirs, ratios)
+        out.mkdir(parents=True, exist_ok=True)
+        cols = ["ratio", "config", "event", "events", "detected", "recall", "alerts", "precision",
+                "unique_precision", "false_per_h", "f1"]
+        with open(out / "head_ratio_sweep.csv", "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=cols)
+            w.writeheader()
+            w.writerows([{k: ("%.4f" % r[k] if isinstance(r[k], float) else r[k]) for k in cols} for r in rows])
+        p = head_ratio_plot(rows, out)
+        cur = DetectionSettings().head_turn_ratio
+        for c in HEAD_CONFIGS:
+            b = best_ratio(rows, c)
+            now = min((r for r in rows if r["config"] == c and r["event"] == "E3_head"),
+                      key=lambda r: abs(r["ratio"] - cur))
+            print("%s E3: best F1 %.2f at ratio %.2f (recall %.2f, false/h %.1f) | at %.2f: F1 %.2f recall %.2f "
+                  "false/h %.1f" % (c, b["f1"], b["ratio"], b["recall"], b["false_per_h"], cur, now["f1"],
+                                    now["recall"], now["false_per_h"]))
+        print("%d session(s), %.1f min -> %s, %s" % (len(dirs), hours * 60, out / "head_ratio_sweep.csv", p))
+        return
+    rows, hours, per_session, names = run(dirs)
     plots(rows, out)
     with open(out / "sweep.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["config", "window_s", "min_fraction", "events", "detected", "recall",
