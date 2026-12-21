@@ -49,7 +49,7 @@ def session_detection_settings(meta):
     return DetectionSettings(**{k: v for k, v in rec.items() if k in known})
 
 
-def run_from_obs(session_dir, settings, seats=None, context=None, detection=None):
+def run_from_obs(session_dir, settings, seats=None, context=None, detection=None, record=False):
     """Re-run the verifier on the logged observations (observations.csv), no YOLO.
     settings: {name: VerifierSettings}; detection: DetectionSettings (default: config.py values, e.g. a copy
     with another head_turn_ratio for tools/sweep.py --head-ratio). Returns ({name: Verifier}, {name: [(t, action, Alert)]}).
@@ -69,6 +69,9 @@ def run_from_obs(session_dir, settings, seats=None, context=None, detection=None
         ds = session_detection_settings(meta)
         changes = head_thr.changes(session_dir)
     vers = {n: Verifier(vs, ds, exam_context=exam_context) for n, vs in settings.items()}
+    if record:   # keep every per-frame decision (for trace figures)
+        for v in vers.values():
+            v.decisions = []
     for v in vers.values():
         if fw:
             v.frame_wh = tuple(fw)

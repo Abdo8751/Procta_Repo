@@ -3,6 +3,7 @@ Write a self-contained report of one session, with frames and figures (for the t
 
   python tools/make_report.py sessions/run3_20261210-163639
   python tools/make_report.py sessions/run3_... --no-blur        # only with the volunteers' permission
+  python tools/make_report.py sessions/run3_... --trace-event E3_head --trace-alert 11   # head-turn trace
 
 Creates  <session>/report/report.html  (all images embedded: open it, print it, copy from it)
          <session>/report/report.pdf   (if Microsoft Edge is installed)
@@ -106,6 +107,9 @@ def main():
     ap.add_argument("session")
     ap.add_argument("--no-blur", action="store_true", help="show faces (only with the volunteers' permission)")
     ap.add_argument("--max-alerts", type=int, default=30)
+    ap.add_argument("--trace-event", default="E1_phone", choices=["E1_phone", "E3_head"],
+                    help="event of the example trace: the first B3 alert of this event (default E1_phone)")
+    ap.add_argument("--trace-alert", type=int, default=None, help="B3 alert id for the example trace")
     a = ap.parse_args()
     d = Path(a.session)
     meta = json.loads((d / "meta.json").read_text()) if (d / "meta.json").exists() else {}
@@ -201,11 +205,21 @@ def main():
     try:
         from tools import sweep
         from replay import run_from_obs
-        vers, _ = run_from_obs(d, {"B3_%s_%s" % sweep.FROZEN: sweep.settings_grid()[("B3",) + sweep.FROZEN]})
+        vers, _ = run_from_obs(d, {"B3_%s_%s" % sweep.FROZEN: sweep.settings_grid()[("B3",) + sweep.FROZEN]},
+                               record=True)
         names = {("B3",) + sweep.FROZEN: "B3_%s_%s" % sweep.FROZEN}
-        pick = next((x.alert_id for x in vers[names[("B3",) + sweep.FROZEN]].alerts if x.event == "E1_phone"),
-                    None) or (vers[names[("B3",) + sweep.FROZEN]].alerts[0].alert_id
-                              if vers[names[("B3",) + sweep.FROZEN]].alerts else None)
+        b3 = vers[names[("B3",) + sweep.FROZEN]].alerts
+        print("B3 (%.0f s, %.1f) alerts for the trace:" % sweep.FROZEN)
+        for x in b3:
+            print("  id %2d  %-8s  view%d id%-3d  open %6.1f s  close %s" % (
+                x.alert_id, x.event, x.key[0], x.key[1], x.open_t - t0,
+                "-" if x.close_t is None else "%.1f s" % (x.close_t - t0)))
+        if a.trace_alert is not None:
+            pick = a.trace_alert
+        else:
+            pick = next((x.alert_id for x in b3 if x.event == a.trace_event), None) or \
+                (b3[0].alert_id if b3 else None)
+        print("trace: B3 alert %s (%s)" % (pick, a.trace_event if a.trace_alert is None else "--trace-alert"))
         if pick is not None:
             trace_png = sweep.trace(str(d), pick, vers, names, img_dir, blur=blur)
     except Exception as e:   # the report must not fail because of the trace

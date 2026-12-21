@@ -75,6 +75,7 @@ class _Track:
     recent: deque = field(default_factory=deque)   # (clock, head_ratio, turned) of the last BASELINE_WINDOW_S
     pitches: list = field(default_factory=list)    # head_pitch of the first frames (looking-down baseline)
     pitch_base: object = None
+    last_deviation: object = None                  # head_ratio - "straight" of the last frame (for traces)
 
 
 @dataclass
@@ -108,6 +109,7 @@ class Verifier:
         self.context_skips = defaultdict(int)  # what the exam context suppressed (for the thesis)
         self.recalibrations = 0                # head baselines re-learned because they were stuck
         self.frozen_expired = 0                # views whose frozen evidence was discarded (unobserved > max gap)
+        self.decisions = None   # set to [] to record every per-frame decision (key, event, t, clock, yes/no, value)
 
     # ##################################################################################################################
     #   THE RECIPE - called once per camera frame
@@ -125,10 +127,12 @@ class Verifier:
                 continue
 
             phone = self.rule3_phone_in_this_frame(ob)
+            self._record(ob, E1, t, clock, phone, None)
             actions += self._decide_over_time(ob, E1, phone, t, clock)
 
             head_away = self.rule4_head_away_in_this_frame(ob, student, view, clock)
             if head_away is not None:                             # None = no head measurement / still calibrating
+                self._record(ob, E3, t, clock, head_away, student.last_deviation)
                 actions += self._decide_over_time(ob, E3, head_away, t, clock)
 
         actions += self.rule8_end_alerts(view, t, clock)
@@ -216,6 +220,7 @@ class Verifier:
             straight = student.baseline
 
         deviation = ob.head_ratio - straight
+        student.last_deviation = deviation
         turned = deviation > self.ds.right_thr() or deviation < -self.ds.left_thr()     # THE head threshold test
 
         if self.context:
@@ -330,6 +335,11 @@ class Verifier:
         if ev == E3:
             st.episodes.clear()  # these looks have been used for an alert; start counting fresh
         return out
+
+    def _record(self, ob, ev, t, clock, positive, value):
+        """Optional log of the per-frame decisions (tools/sweep.py trace figures). Changes nothing."""
+        if self.decisions is not None:
+            self.decisions.append((ob.key, ev, t, clock, bool(positive), value))
 
     def _track_of(self, ob, clock):
         tr = self.tracks.get(ob.key)

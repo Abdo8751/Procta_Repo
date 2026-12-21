@@ -195,28 +195,47 @@ def plots(rows, out):
     fig.tight_layout(); fig.savefig(out / "delay_b0_vs_b3.png", dpi=130); plt.close(fig)
 
 
-def trace(session_dir, alert_id, vers, names, out, blur=False):
-    """One alert end to end: raw frame -> tracked observation -> temporal rule -> clip -> alert."""
+def trace(session_dir, alert_id, vers, names, out, blur=False, name=None, filename=None):
+    """One alert end to end: raw frame -> tracked observation -> temporal rule -> clip -> alert.
+    name: which verifier in vers (default: B3 at the frozen setting). If the verifier recorded its decisions
+    (run_from_obs(..., record=True)), panels 2-3 show exactly what the rules saw: for a head alert the deviation
+    from the student's own "straight" (RULE 4) and the length of the current look (RULE 7)."""
     import cv2
     d = Path(session_dir)
-    v = vers[names[("B3",) + FROZEN]]
+    v = vers[name or names[("B3",) + FROZEN]]
     a = next((x for x in v.alerts if x.alert_id == alert_id), None)
     if a is None:
-        print("trace: alert %d not found in B3 of %s (alerts: %s)" % (alert_id, d.name,
+        print("trace: alert %d not found in %s of %s (alerts: %s)" % (alert_id, v.config, d.name,
                                                                      [x.alert_id for x in v.alerts]))
         return None
+    head = a.event == "E3_head"
     frames = load_frames(d)
     ts = np.array([f[0] for f in frames])
     obs = evaluate.read_csv(d / "observations.csv")
-    mine = [o for o in obs if (int(o["view"]), int(o["track_id"])) == a.key]
-    t_ob = np.array([float(o["t"]) for o in mine])
     lo, hi = a.open_t - 15, (a.close_t or a.last_t) + 8
-    sel = (t_ob >= lo) & (t_ob <= hi)
-    t_rel = t_ob[sel] - a.open_t
-    pos = np.array([int(o["phone_near"]) for o in mine])[sel] if a.event == "E1_phone" else \
-        np.array([abs(float(o["head_ratio"] or 0)) > 0.28 for o in mine])[sel].astype(int)
-    frac = np.array([pos[(t_rel > x - FROZEN[0]) & (t_rel <= x)].mean() if ((t_rel > x - FROZEN[0]) & (t_rel <= x)).any()
-                     else 0 for x in t_rel])
+    if getattr(v, "decisions", None):
+        rows = [r for r in v.decisions if r[0] == a.key and r[1] == a.event and lo <= r[2] <= hi]
+        t_rel = np.array([r[2] for r in rows]) - a.open_t
+        clocks = np.array([r[3] for r in rows])
+        pos = np.array([int(r[4]) for r in rows])
+        val = np.array([np.nan if r[5] is None else r[5] for r in rows], dtype=float)
+    else:   # older verifier without a decision log: approximate from the observations
+        mine = [o for o in obs if (int(o["view"]), int(o["track_id"])) == a.key]
+        t_ob = np.array([float(o["t"]) for o in mine])
+        sel = (t_ob >= lo) & (t_ob <= hi)
+        t_rel = t_ob[sel] - a.open_t
+        clocks = t_ob[sel]
+        val = np.array([float(o["head_ratio"] or "nan") for o in mine])[sel]
+        pos = np.array([int(o["phone_near"]) for o in mine])[sel] if not head else \
+            (np.abs(np.nan_to_num(val)) > v.ds.head_turn_ratio).astype(int)
+    if head:   # RULE 7: length of the current look (resets on every negative frame)
+        run, start = np.zeros(len(pos)), None
+        for i, p in enumerate(pos):
+            start = (start if start is not None else clocks[i]) if p else None
+            run[i] = clocks[i] - start if p else 0.0
+    else:      # RULE 6: share of positive frames over the last window
+        frac = np.array([pos[(t_rel > x - FROZEN[0]) & (t_rel <= x)].mean()
+                         if ((t_rel > x - FROZEN[0]) & (t_rel <= x)).any() else 0 for x in t_rel])
 
     fi = int(np.argmin(np.abs(ts - a.open_t)))
     cap = cv2.VideoCapture(str(d / "video.mp4"))
@@ -235,7 +254,8 @@ def trace(session_dir, alert_id, vers, names, out, blur=False):
                     k = max(15, ((x2 - x1) // 3) | 1)
                     img[y1:hy, x1:x2] = cv2.GaussianBlur(img[y1:hy, x1:x2], (k, k), 0)
     if ok:
-        b = next((o for o in mine if abs(float(o["t"]) - a.open_t) < 0.3), None)
+        b = next((o for o in obs if int(o["frame_idx"]) == fi and (int(o["view"]), int(o["track_id"])) == a.key),
+                 None)
         if b:
             cv2.rectangle(img, (int(float(b["x1"])), int(float(b["y1"]))), (int(float(b["x2"])), int(float(b["y2"]))),
                           (40, 170, 255), 3)
@@ -244,13 +264,33 @@ def trace(session_dir, alert_id, vers, names, out, blur=False):
                   fontsize=9)
     ax0.axis("off")
     ax1 = fig.add_subplot(3, 2, 2)
-    ax1.step(t_rel, pos, where="post")
-    ax1.set(ylabel="positive", title="2 tracked observation: %s per frame" %
-            ("phone near wrist" if a.event == "E1_phone" else "head turned"), ylim=(-0.1, 1.1))
+    if head:
+        ax1.plot(t_rel, val, lw=1, color="0.35")
+        ax1.axhline(v.ds.right_thr(), color="k", ls="--", lw=1)
+        ax1.axhline(-v.ds.left_thr(), color="k", ls="--", lw=1, label="threshold +/-%.2f" % v.ds.right_thr())
+        ax1.fill_between(t_rel, -1, 1, where=pos.astype(bool), step="post", color="orange", alpha=0.3,
+                         label="head turned (positive)")
+        lim = max(0.6, float(np.nanmax(np.abs(val))) + 0.05) if np.isfinite(val).any() else 1.0
+        ax1.set(ylabel="deviation", ylim=(-lim, lim),
+                title="2 tracked observation: head deviation from own straight")
+        ax1.legend(fontsize=7, loc="upper left")
+    else:
+        ax1.step(t_rel, pos, where="post")
+        ax1.set(ylabel="positive", title="2 tracked observation: phone near wrist per frame", ylim=(-0.1, 1.1))
     ax2 = fig.add_subplot(3, 2, 4, sharex=ax1)
-    ax2.plot(t_rel, frac)
-    ax2.axhline(FROZEN[1], color="k", ls="--", lw=1, label="min fraction %.1f" % FROZEN[1])
-    ax2.set(ylabel="fraction", title="3 temporal rule: positive fraction over the last %.0f s" % FROZEN[0], ylim=(0, 1.05))
+    if head:
+        ax2.plot(t_rel, run)
+        ax2.axhline(v.vs.head_episode_min_s, color="0.5", ls=":", lw=1,
+                    label="%.0f s = one look" % v.vs.head_episode_min_s)
+        ax2.axhline(v.vs.head_long_s, color="k", ls="--", lw=1, label="%.0f s = alert" % v.vs.head_long_s)
+        ax2.set(ylabel="seconds", ylim=(0, max(v.vs.head_long_s + 1, float(run.max()) + 0.5 if len(run) else 0)),
+                title="3 temporal rule: length of the current look (or %d looks in %.0f s)"
+                      % (v.vs.head_count, v.vs.head_count_window_s))
+    else:
+        ax2.plot(t_rel, frac)
+        ax2.axhline(FROZEN[1], color="k", ls="--", lw=1, label="min fraction %.1f" % FROZEN[1])
+        ax2.set(ylabel="fraction", ylim=(0, 1.05),
+                title="3 temporal rule: positive fraction over the last %.0f s" % FROZEN[0])
     ax2.legend(fontsize=8)
     ax3 = fig.add_subplot(3, 2, 6, sharex=ax1)
     ax3.axvspan(-3, 3, color="orange", alpha=0.3, label="4 evidence clip (-3..+3 s)")
@@ -259,9 +299,9 @@ def trace(session_dir, alert_id, vers, names, out, blur=False):
         ax3.axvline(a.close_t - a.open_t, color="gray", ls=":", label="alert closes")
     ax3.set(xlabel="seconds relative to the alert", yticks=[], title="4 clip -> 5 alert: %s" % a.reason)
     ax3.legend(fontsize=8, loc="upper left")
-    fig.suptitle("Example trace - %s alert %d (%s)" % (d.name, a.alert_id, a.event))
+    fig.suptitle("Example trace - %s %s alert %d (%s)" % (d.name, v.config, a.alert_id, a.event))
     fig.tight_layout()
-    p = out / ("trace_%s_%d.png" % (d.name, a.alert_id))
+    p = out / (filename or "trace_%s_%d.png" % (d.name, a.alert_id))
     fig.savefig(p, dpi=120)
     plt.close(fig)
     return p
