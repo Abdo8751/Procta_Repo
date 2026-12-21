@@ -12,10 +12,12 @@ configuration sees identical video, identical head positions and identical times
 import argparse
 import csv
 import json
+from dataclasses import fields
 from pathlib import Path
 
 import cv2
 
+from procta_yanshee import thresholds as head_thr
 from procta_yanshee.config import DetectionSettings, VerifierSettings
 from procta_yanshee.context import ExamContext
 from procta_yanshee.session import EventLog, load_seat_map, read_observations, write_alerts
@@ -40,6 +42,13 @@ def load_context(session_dir, path=None):
     return ExamContext.load(path or "exam_context.json")
 
 
+def session_detection_settings(meta):
+    """DetectionSettings as recorded in meta.json (unknown / missing fields: config.py defaults)."""
+    rec = (meta.get("settings") or {}).get("DetectionSettings") or {}
+    known = {f.name for f in fields(DetectionSettings)}
+    return DetectionSettings(**{k: v for k, v in rec.items() if k in known})
+
+
 def run_from_obs(session_dir, settings, seats=None, context=None, detection=None):
     """Re-run the verifier on the logged observations (observations.csv), no YOLO.
     settings: {name: VerifierSettings}; detection: DetectionSettings (default: config.py values, e.g. a copy
@@ -53,7 +62,12 @@ def run_from_obs(session_dir, settings, seats=None, context=None, detection=None
     fw = meta.get("frame_size")
     exam_context = load_context(session_dir, context)
     seat_map = load_seat_map(seats or session_dir / "seats.json") or load_seat_map("seats.json")
-    ds = detection or DetectionSettings()
+    changes = []
+    if detection is not None:
+        ds = detection
+    else:   # the thresholds the live session used (meta.json), and any changes made live from the panel
+        ds = session_detection_settings(meta)
+        changes = head_thr.changes(session_dir)
     vers = {n: Verifier(vs, ds, exam_context=exam_context) for n, vs in settings.items()}
     for v in vers.values():
         if fw:
@@ -63,6 +77,8 @@ def run_from_obs(session_dir, settings, seats=None, context=None, detection=None
     events = {n: [] for n in settings}
     t = 0.0
     for i, (t, view, moving, _crop) in enumerate(frames):
+        while changes and changes[0][0] <= t:
+            head_thr.apply(ds, changes.pop(0)[1])
         if moving:
             continue
         o = obs.get(i, [])

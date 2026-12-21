@@ -40,6 +40,20 @@ class DetectionSettings:
     phone_proximity_factor: float = 1.5   # wrist within 1.5 x phone-box diagonal -> "phone in hand"
     head_turn_ratio: float = 0.28         # |nose offset| / shoulder width above this -> head turned
     head_calib_frames: int = 15           # per-student baseline for head direction (context, B2+)
+    # Optional per-direction thresholds (editable live in the demo panel). "left"/"right" = as seen in the camera
+    # picture (nose moves toward the image left / right). None = use head_turn_ratio for that side.
+    head_left_ratio: object = None
+    head_right_ratio: object = None
+    # Looking down: nose height above the shoulder line / shoulder width drops by more than this below the
+    # student's own baseline (median of the first head_calib_frames frames). 0 = off (the default: the thesis
+    # results use left/right only). Counts as an E3 head deviation, with the reason "Head down".
+    head_down_ratio: float = 0.0
+
+    def left_thr(self):
+        return self.head_turn_ratio if self.head_left_ratio is None else float(self.head_left_ratio)
+
+    def right_thr(self):
+        return self.head_turn_ratio if self.head_right_ratio is None else float(self.head_right_ratio)
 
 
 MAX_FROZEN_GAP_S = 30.0  # per-view evidence frozen longer than this (head elsewhere / stream gap) is discarded

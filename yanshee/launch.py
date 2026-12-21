@@ -36,9 +36,10 @@ from procta_yanshee.config import (DetectionSettings, RobotSettings, ScanSetting
 from procta_yanshee.draw import overlay, put
 from procta_yanshee.head import HeadScanner
 from procta_yanshee.health import HealthMonitor
-from procta_yanshee.session import (CONDITION_KEYS, ConditionKeys, EventLog, GroundTruthKeys, ObservationLog,
-                                    Session, load_seat_map, save_meta,
+from procta_yanshee.session import (CONDITION_KEYS, ConditionKeys, CsvLog, EventLog, GroundTruthKeys,
+                                    ObservationLog, Session, load_seat_map, save_meta,
                                     write_alerts)
+from procta_yanshee import thresholds as head_thr
 from procta_yanshee.verifier import Verifier
 from procta_yanshee.yanshee_link import FakeLink, YansheeError, YansheeLink
 
@@ -80,6 +81,14 @@ def parse():
     p.add_argument("--notes", default="", help="free text stored in meta.json")
     p.add_argument("--no-ask", action="store_true", help="don't ask for room / seat info (keep last answers)")
     p.add_argument("--stop-file", default="", help="end the session (and save) when this file appears (demo panel)")
+    p.add_argument("--head-left", type=float, default=None,
+                   help="head-turn threshold toward the image left (default: head_turn_ratio %.2f)"
+                        % DetectionSettings.head_turn_ratio)
+    p.add_argument("--head-right", type=float, default=None, help="same, toward the image right")
+    p.add_argument("--head-down", type=float, default=None,
+                   help="looking-down threshold (nose-height drop / shoulder width; 0 = off, the default)")
+    p.add_argument("--thresholds", default="",
+                   help="JSON file with left/right/down, re-read every second while running (demo panel)")
     p.add_argument("--preview", default="", help="write the annotated live picture to this JPEG once a second")
     return p.parse_args()
 
@@ -233,6 +242,12 @@ def main():
                       static_angle=args.static_angle, dwell_s=args.dwell)
     ds = DetectionSettings(imgsz=args.imgsz)
     vs = VerifierSettings(config=args.config)
+    try:
+        head_thr.apply(ds, {k: v for k, v in (("left", args.head_left), ("right", args.head_right),
+                                              ("down", args.head_down)) if v is not None})
+    except ValueError as e:
+        print("[FAIL] %s" % e)
+        sys.exit(1)
 
     link, cam = connect(args, rs)
     scanner = HeadScanner(link, sc, rs)
@@ -284,6 +299,9 @@ def main():
     obslog = ObservationLog(session.dir / "observations.csv") if session and detector is not None else None
     health = HealthMonitor(session.dir / "health.csv", link, cam) if session else None
     cond = ConditionKeys(session.dir / "conditions.csv") if session else None
+    thr_log = CsvLog(session.dir / "thresholds.csv", head_thr.COLS) if session else None
+    live_thr = head_thr.LiveThresholds(args.thresholds, ds, thr_log)
+    live_thr._check(force=True)   # the panel's saved values apply from the first frame
     if session and args.script:
         if Path(args.script).exists():
             shutil.copy(args.script, session.dir / "script.csv")
@@ -301,6 +319,10 @@ def main():
     scanner.start()
     t_begin = time.time()  # the script's 00:00 (the volunteers' script times count from here)
     meta["t_begin"] = t_begin
+    c = live_thr.start(t_begin)
+    meta["settings"]["DetectionSettings"] = to_dict(ds)["DetectionSettings"]   # incl. the panel's values
+    print("[ OK ] head thresholds: left %.2f  right %.2f  down %s" % (
+        c["left"], c["right"], "off" if not c["down"] else "%.2f" % c["down"]))
     if health:
         health.start(meta["battery_start"])
     dash = YansheeDashboard(vs, t_begin, has_seats=seat_map is not None, enabled=not args.no_dashboard)
@@ -366,6 +388,10 @@ def main():
                 if obslog:
                     obslog.log(session.frame_idx - 1, t, observations, len(phone_boxes))
                 dash.frame(t, frame, observations)
+                thr_msg = live_thr.poll(t, time.time())
+                if thr_msg:
+                    print(thr_msg)
+                    messages.insert(0, "%s %s" % (time.strftime("%H:%M:%S"), thr_msg))
                 for action, a in verifier.update(t, view, observations):
                     if evlog:
                         evlog.log(t, action, a)
@@ -436,6 +462,8 @@ def main():
             health.close(t_now)
             if obslog:
                 obslog.close()
+            if thr_log:
+                thr_log.close()
             with open(session.dir / "head_log.csv", "w") as f:
                 f.write("t,view,angle,reason\n")
                 for r in scanner.log:

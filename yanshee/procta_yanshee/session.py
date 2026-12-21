@@ -186,7 +186,7 @@ class CsvLog:
 
 
 OBS_COLS = ["frame_idx", "t", "view", "track_id", "x1", "y1", "x2", "y2", "phone_near", "phone_in_box",
-            "head_ratio", "n_phone_boxes", "person_conf"]
+            "head_ratio", "n_phone_boxes", "person_conf", "head_pitch"]
 HEALTH_COLS = ["t", "kind", "value", "detail"]
 COND_COLS = ["t", "key", "label", "state"]
 
@@ -205,7 +205,8 @@ class ObservationLog(CsvLog):
             self.row(frame_idx, "%.3f" % t, ob.key[0], ob.key[1], "%.1f" % b[0], "%.1f" % b[1], "%.1f" % b[2],
                      "%.1f" % b[3], int(bool(ob.phone_near)), int(bool(ob.phone_in_box)),
                      "" if ob.head_ratio is None else "%.4f" % ob.head_ratio, int(n_phone_boxes),
-                     "" if conf is None else "%.3f" % conf)
+                     "" if conf is None else "%.3f" % conf,
+                     "" if getattr(ob, "head_pitch", None) is None else "%.4f" % ob.head_pitch)
 
 
 def read_observations(path):
@@ -220,6 +221,7 @@ def read_observations(path):
                              r["phone_near"] == "1", r["phone_in_box"] == "1",
                              float(r["head_ratio"]) if r["head_ratio"] else None)
             ob.person_conf = float(r["person_conf"]) if r.get("person_conf") else None
+            ob.head_pitch = float(r["head_pitch"]) if r.get("head_pitch") else None   # older sessions: absent
             out.setdefault(int(r["frame_idx"]), []).append(ob)
     return out
 

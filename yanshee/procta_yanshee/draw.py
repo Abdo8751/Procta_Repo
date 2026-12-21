@@ -29,6 +29,8 @@ def overlay(frame, observations, phone_boxes, open_keys, header, lines, moving):
             tag += " PHONE"
         if ob.head_ratio is not None:
             tag += " h%+.2f" % ob.head_ratio
+        if getattr(ob, "head_pitch", None) is not None:
+            tag += " up%.2f" % ob.head_pitch
         put(img, tag, max(y1 - 6, 12), RED if alerting else GREEN, x=x1, scale=0.45)
     h = img.shape[0]
     put(img, header, 18, CYAN)

@@ -24,10 +24,14 @@ from pathlib import Path
 
 from flask import Flask, Response, jsonify, request, send_file
 
+from procta_yanshee import thresholds as head_thr
+from procta_yanshee.config import DetectionSettings
+
 ROOT = Path(__file__).resolve().parent
 PY = sys.executable
 STOP_FILE = ROOT / ".demo_stop"
 PREVIEW = ROOT / "live_preview.jpg"
+THRESH_FILE = ROOT / "head_thresholds.json"   # left / right / down, read by launch.py every second
 LOG = deque(maxlen=500)
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))   # localhost: never via a proxy
 REQUEST_LINE = re.compile(r'"(GET|POST|PATCH|HEAD) [^"]* HTTP/1\.[01]" (2|3)\d\d')
@@ -197,7 +201,7 @@ def start_session(name, minutes, scan):
         start_dashboard()
     cmd = [PY, "-u", "launch.py", "--ip", S["robot_ip"], "--name", name, "--scan", scan, "--config", "B3",
            "--minutes", str(minutes), "--no-ask", "--split", "pilot", "--notes", "live demo",
-           "--stop-file", str(STOP_FILE), "--preview", str(PREVIEW)]
+           "--stop-file", str(STOP_FILE), "--preview", str(PREVIEW), "--thresholds", str(THRESH_FILE)]
     if scan in ("sweep", "adaptive"):
         cmd += ["--dwell", "8"]
     if scan == "focus":
@@ -402,6 +406,39 @@ def api_start():
     return ok("session started")
 
 
+def head_thresholds():
+    """Values the next / running session uses: the panel's file over the config.py defaults."""
+    ds = DetectionSettings()
+    try:
+        head_thr.apply(ds, head_thr.load(THRESH_FILE))
+    except ValueError:
+        pass
+    return head_thr.current(ds)
+
+
+@app.get("/api/thresholds")
+def api_thresholds():
+    return jsonify(values=head_thresholds(), defaults=head_thr.current(DetectionSettings()),
+                   limits=head_thr.LIMITS)
+
+
+@app.post("/api/thresholds")
+def api_set_thresholds():
+    b = request.get_json(silent=True) or {}
+    if b.get("reset"):
+        b = head_thr.current(DetectionSettings())
+    try:
+        head_thr.save(THRESH_FILE, {k: b[k] for k in ("left", "right", "down") if k in b})
+    except ValueError as e:
+        return fail(str(e))
+    c = head_thresholds()
+    log("panel", "head thresholds: left %.2f right %.2f down %s" % (c["left"], c["right"],
+                                                                     "off" if not c["down"] else "%.2f" % c["down"]))
+    running = S.get("session") is not None and S["session"].running
+    return ok("thresholds saved - %s" % ("the running session uses them within 1 s" if running
+                                         else "used from the next session"))
+
+
 @app.post("/api/session/stop")
 def api_stop():
     threading.Thread(target=stop_session, daemon=True).start()
@@ -489,6 +526,8 @@ input,select{font:inherit;width:100%;padding:7px;border:1px solid var(--line);bo
 #qr{width:100%;max-width:260px;display:block;margin:6px auto;image-rendering:pixelated}
 #url{font-size:12px;word-break:break-all;color:var(--mut);text-align:center}
 #log{font-family:Consolas,monospace;font-size:12px;background:#111;color:#d6e2d6;height:230px;overflow:auto;padding:8px;border-radius:8px;white-space:pre-wrap}
+.thr{display:grid;grid-template-columns:64px 1fr 62px;gap:6px;align-items:center}
+.thr input[type=range]{padding:0;margin:0} .thr b{font-size:13px}
 .banner{padding:10px 14px;border-radius:8px;margin-bottom:10px;font-weight:600;display:none}
 .banner.bad{background:#fde5e5;color:var(--bad);display:block} .banner.warn{background:#fff1d6;color:var(--warn);display:block}
 .banner.good{background:#ddf3e7;color:var(--ok);display:block}
@@ -516,6 +555,15 @@ input,select{font:inherit;width:100%;padding:7px;border:1px solid var(--line);bo
   <button id="b-restart" onclick="post('/api/session/restart')">Restart session</button>
   <button id="b-report" onclick="post('/api/report')">5 &middot; Make report of the last session</button>
   <button id="b-open" onclick="window.open('/report','_blank')">Open report</button>
+ </div>
+ <div class="card" style="margin-top:12px"><h2>Head thresholds</h2>
+  <div style="font-size:12.5px;color:var(--mut);margin-bottom:6px">How far the head may move before it counts as
+   <b>turned</b>, as a fraction of the shoulder width. Lower = more sensitive (more alerts). Left / right as seen in
+   the camera picture. Changes reach a running session within a second.</div>
+  <div id="thr"></div>
+  <div class="row"><button class="pri" onclick="saveThr()">Apply</button><button onclick="post('/api/thresholds',{reset:true}).then(loadThr)">Defaults</button></div>
+  <div style="font-size:12px;color:var(--mut)">Tip: the live picture shows <b>h</b> (sideways, 0 = straight) and
+   <b>up</b> (nose height above the shoulders) for every student.</div>
  </div>
 </section>
 <section>
@@ -546,6 +594,13 @@ let qrToken=null, lastLogLen=0;
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',3500)}
 async function post(u,body){try{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})});
  const j=await r.json();toast(j.msg||'');}catch(e){toast('panel not reachable')} setTimeout(refresh,300)}
+const THR=[['left','Left',''],['right','Right',''],['down','Down','0 = off']];
+async function loadThr(){let j;try{j=await (await fetch('/api/thresholds')).json()}catch(e){return}
+ document.getElementById('thr').innerHTML=THR.map(([k,l,n])=>{const [lo,hi]=j.limits[k];return `<div class="thr"><b>${l}</b>
+  <input type="range" id="r-${k}" min="${lo}" max="${Math.min(hi,0.8)}" step="0.01" value="${j.values[k]}" oninput="document.getElementById('t-${k}').value=this.value">
+  <input type="number" id="t-${k}" min="${lo}" max="${hi}" step="0.01" value="${j.values[k]}" oninput="document.getElementById('r-${k}').value=this.value"></div>
+  <div style="font-size:11.5px;color:var(--mut);margin:-2px 0 4px 70px">default ${j.defaults[k]}${n?' ('+n+')':''}</div>`}).join('')}
+function saveThr(){const b={};THR.forEach(([k])=>b[k]=document.getElementById('t-'+k).value);post('/api/thresholds',b).then(loadThr)}
 function startSession(){post('/api/session/start',{name:document.getElementById('name').value,
  minutes:document.getElementById('minutes').value,scan:document.getElementById('scan').value})}
 function mmss(s){if(s==null)return'-';return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
@@ -583,7 +638,7 @@ async function refresh(){let s;try{s=await (await fetch('/api/status')).json()}c
  const L=document.getElementById('log'); const atEnd=L.scrollTop+L.clientHeight>=L.scrollHeight-20;
  L.textContent=s.log.join('\n'); if(atEnd)L.scrollTop=L.scrollHeight;
  if(X.running){document.getElementById('preview').src='/preview.jpg?'+Date.now()}}
-setInterval(refresh,1000);refresh();
+setInterval(refresh,1000);refresh();loadThr();
 </script></body></html>"""
 
 

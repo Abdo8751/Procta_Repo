@@ -24,3 +24,5 @@ last_session_info.json
 .demo_stop
 live_preview.jpg
 live_preview.jpg.tmp.jpg
+head_thresholds.json
+head_thresholds.json.tmp

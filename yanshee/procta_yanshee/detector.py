@@ -13,6 +13,7 @@ Per person it returns an Observation:
   phone_in_box    a phone anywhere inside the (slightly enlarged) person box
   head_ratio      horizontal nose offset from the shoulder midpoint / shoulder width
                   (0 = facing the camera; +/- = turned right/left; None = not measurable)
+  head_pitch      nose height above the shoulder line / shoulder width (drops when the head goes down)
 """
 from dataclasses import dataclass
 
@@ -32,6 +33,7 @@ class Observation:
     head_ratio: object    # float or None
     kps: object = None    # (17,2) array for drawing, optional
     person_conf: object = None  # pose model's person-box confidence (logged; not used by the rules)
+    head_pitch: object = None   # nose height above the shoulder line / shoulder width (lower = head down)
 
 
 def _diag(b):
@@ -61,15 +63,17 @@ def features_from(view_idx, track_ids, boxes, kxy, kconf, phone_boxes, proximity
             if any(np.linalg.norm(wr - pc) < thr for wr in wrists):
                 phone_near = True
 
-        head_ratio = None
+        head_ratio = head_pitch = None
         if cf[NOSE] >= KP_MIN_CONF and cf[L_SH] >= KP_MIN_CONF and cf[R_SH] >= KP_MIN_CONF:
             width = abs(xy[L_SH][0] - xy[R_SH][0])
             if width >= 10:
                 mid = (xy[L_SH][0] + xy[R_SH][0]) / 2.0
                 head_ratio = float((xy[NOSE][0] - mid) / width)
+                mid_y = (xy[L_SH][1] + xy[R_SH][1]) / 2.0
+                head_pitch = float((mid_y - xy[NOSE][1]) / width)   # image y grows downward
 
         pc = float(person_confs[i]) if person_confs is not None else None
-        obs.append(Observation((view_idx, int(tid)), box, phone_near, phone_in_box, head_ratio, xy, pc))
+        obs.append(Observation((view_idx, int(tid)), box, phone_near, phone_in_box, head_ratio, xy, pc, head_pitch))
     return obs
 
 

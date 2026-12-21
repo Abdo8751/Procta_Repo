@@ -63,6 +63,8 @@ class _Track:
     ratios: list = field(default_factory=list)
     baseline: object = None
     recent: deque = field(default_factory=deque)   # (clock, head_ratio, turned) of the last BASELINE_WINDOW_S
+    pitches: list = field(default_factory=list)    # head_pitch of the first frames (looking-down baseline)
+    pitch_base: object = None
 
 
 @dataclass
@@ -72,6 +74,7 @@ class _Stream:
     run_start: object = None                       # E3: clock when the current positive run began
     run_counted: bool = False
     episodes: deque = field(default_factory=deque) # E3: clocks of counted deviations
+    head_what: str = "Head turned away"            # E3: wording of the current deviation (turned / down)
     open_alert: object = None
     last_b0_t: float = -1e9
 
@@ -161,6 +164,7 @@ class Verifier:
 
             # E3 head direction
             if ob.head_ratio is not None:
+                down = self._looking_down(tr, ob)
                 base = 0.0
                 if self.context:
                     if tr.baseline is None:
@@ -169,14 +173,17 @@ class Verifier:
                             tr.baseline = float(np.median(tr.ratios))
                         continue
                     base = tr.baseline
-                turned = abs(ob.head_ratio - base) > self.ds.head_turn_ratio
+                dev = ob.head_ratio - base
+                turned = dev > self.ds.right_thr() or dev < -self.ds.left_thr()
                 if self.context:
                     self._maintain_baseline(tr, clock, ob.head_ratio, turned)
                 if turned and self.context and self.exam_context is not None \
                         and self.exam_context.look_allowed(view, ob.head_ratio - base):
                     self.context_skips["head turn to an allowed side"] += 1
                     turned = False
-                events += self._feed(ob, E3, turned, t, clock)
+                if turned or down:
+                    self.streams[(ob.key, E3)].head_what = "Head turned away" if turned else "Head down"
+                events += self._feed(ob, E3, turned or down, t, clock)
 
         # close stale open alerts of this view (nobody positive for close_after_s observed seconds)
         if self.temporal:
@@ -196,7 +203,7 @@ class Verifier:
         if not self.temporal:  # ---- B0: frame level ----
             if val and t - st.last_b0_t >= vs.b0_cooldown_s:
                 st.last_b0_t = t
-                what = "Phone near hand or in view" if ev == E1 else "Head turned away"
+                what = "Phone near hand or in view" if ev == E1 else st.head_what
                 a = self._new_alert(ob.key, ev, t, what + " (single frame)", 1.0, ob.box)
                 a.close_t = t
                 out.append(("open", a))
@@ -223,9 +230,10 @@ class Verifier:
                 while st.episodes and st.episodes[0] < clock - vs.head_count_window_s:
                     st.episodes.popleft()
                 if run >= vs.head_long_s:
-                    fire, reason = True, "Head turned away for %.1f s" % run
+                    fire, reason = True, "%s for %.1f s" % (st.head_what, run)
                 elif len(st.episodes) >= vs.head_count:
-                    fire, reason = True, "Head turned away %d times within %d s" % (len(st.episodes), vs.head_count_window_s)
+                    fire, reason = True, "%s %d times within %d s" % (st.head_what, len(st.episodes),
+                                                                     vs.head_count_window_s)
                 frac = max(frac, 0.7 if fire else frac)
             else:
                 st.run_start = None
@@ -248,6 +256,20 @@ class Verifier:
             if ev == E3:
                 st.episodes.clear()  # evidence used; start counting fresh
         return out
+
+    def _looking_down(self, tr, ob):
+        """Head lowered compared with this student's own baseline (off when head_down_ratio is 0). Works in every
+        config: there is no camera-independent 'level' value for the pitch, so the baseline is always per student."""
+        thr = self.ds.head_down_ratio
+        pitch = getattr(ob, "head_pitch", None)
+        if not thr or thr <= 0 or pitch is None:
+            return False
+        if tr.pitch_base is None:
+            tr.pitches.append(pitch)
+            if len(tr.pitches) >= self.ds.head_calib_frames:
+                tr.pitch_base = float(np.median(tr.pitches))
+            return False
+        return tr.pitch_base - pitch > thr
 
     def _expire_view(self, view, t_last_seen):
         """The view was not observed for longer than max_frozen_gap_s: close its open alerts at the moment it was
