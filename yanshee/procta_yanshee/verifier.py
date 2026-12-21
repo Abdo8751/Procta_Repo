@@ -1,6 +1,14 @@
 """
 Turns per-frame observations into alerts. This is the part of PROCTA the thesis evaluates.
 
+ALL DECISION RULES ARE IN THIS FILE, marked with "RULE 1" ... "RULE 9" banners (search for "RULE ").
+Their numbers (thresholds) are in config.py; the plain-language guide is DECISION_RULES.md.
+  RULE 1 observed time + frozen evidence     RULE 6 phone confirmation (70% of 3 s)
+  RULE 2 who counts as a student (context)   RULE 7 head confirmation (1 s looks: 3 in 30 s, or one 5 s)
+  RULE 3 phone-positive frame                RULE 8 alert end (2 s without evidence)
+  RULE 4 head-turned frame                   RULE 9 consolidation (repeat within 30 s extends, B3)
+  RULE 5 B0 frame-level baseline (5 s cooldown)
+
 Configurations (same detections for all, see config.CONFIG_FLAGS):
   B0  frame-level : an alert for any positive frame (5 s cooldown per student+event)
   B1  + temporal  : E1 needs >= 70% positive frames over a 3 s window; E3 needs a head deviation of
@@ -137,6 +145,13 @@ class Verifier:
     def update(self, t, view, observations):
         """t = capture time (s), view = active view index. Returns list of (action, Alert)."""
         events = []
+        # ======================================================================================================
+        # RULE 1 - OBSERVED TIME + FROZEN EVIDENCE                                       (all configs, B0-B3)
+        #   Every view has its own clock that only runs while the robot looks at that view. A gap between two
+        #   frames counts as at most MAX_DT = 0.5 s, so evidence is frozen (not reset, not counted as "honest")
+        #   while the robot looks elsewhere. Limit: a view unseen for more than max_frozen_gap_s = 30 s has its
+        #   alerts closed and its evidence thrown away (_expire_view).
+        # ======================================================================================================
         last = self.view_last_t.get(view)
         if last is not None and t - last > self.vs.max_frozen_gap_s:
             events += self._expire_view(view, last)   # evidence too old to resume: start this view afresh
@@ -150,6 +165,11 @@ class Verifier:
             tr = self.tracks.get(ob.key)
             if tr is None:
                 tr = self.tracks[ob.key] = _Track(first_clock=clock)
+            # ==================================================================================================
+            # RULE 2 - WHO COUNTS AS A STUDENT (context)                                      (B2, B3 only)
+            #   a) people seen for less than min_track_age_s = 1 s are ignored (passers-by, invigilator)
+            #   b) with exam_context.json: people inside an ignore zone (invigilator desk, door) are ignored
+            # ==================================================================================================
             if self.context and clock - tr.first_clock < self.vs.min_track_age_s:
                 continue
             if self.context and self.exam_context is not None and self.frame_wh:
@@ -158,11 +178,25 @@ class Verifier:
                     self.context_skips["ignored person (%s)" % why] += 1
                     continue
 
-            # E1 phone interaction
+            # ==================================================================================================
+            # RULE 3 - IS THIS FRAME "PHONE-POSITIVE"? (E1)
+            #   B0, B1: yes if a phone is near a wrist OR anywhere in the person's box
+            #   B2, B3: yes ONLY if the phone is near a wrist (a phone lying on the desk is not phone use)
+            #   ("near a wrist" is measured in detector.py: wrist within 1.5 x the phone box diagonal)
+            # ==================================================================================================
             e1 = ob.phone_near if self.context else (ob.phone_near or ob.phone_in_box)
             events += self._feed(ob, E1, bool(e1), t, clock)
 
-            # E3 head direction
+            # ==================================================================================================
+            # RULE 4 - IS THIS FRAME "HEAD-TURNED"? (E3)
+            #   head_ratio = (nose x - shoulder middle x) / shoulder width      (0 = looking straight at camera)
+            #   B0, B1: deviation = head_ratio                (straight = 0)
+            #   B2, B3: deviation = head_ratio - baseline     (baseline = this student's own "straight",
+            #           the median of their first 15 frames, kept up to date by _maintain_baseline)
+            #   turned  = deviation > right threshold (0.28)  or  deviation < -left threshold (0.28)
+            #   B2, B3 with exam_context.json: a turn to an allowed side (clock, board) is not counted
+            #   optional "down" (off by default): nose height drops below the student's own level
+            # ==================================================================================================
             if ob.head_ratio is not None:
                 down = self._looking_down(tr, ob)
                 base = 0.0
@@ -185,7 +219,11 @@ class Verifier:
                     self.streams[(ob.key, E3)].head_what = "Head turned away" if turned else "Head down"
                 events += self._feed(ob, E3, turned or down, t, clock)
 
-        # close stale open alerts of this view (nobody positive for close_after_s observed seconds)
+        # ======================================================================================================
+        # RULE 8 - WHEN DOES AN ALERT END? (hysteresis)                                   (B1, B2, B3)
+        #   An open alert closes after close_after_s = 2 s (observed time) without a single positive frame,
+        #   so one missed detection does not end it and start a new one.
+        # ======================================================================================================
         if self.temporal:
             for (key, ev), st in self.streams.items():
                 if key[0] != view or st.open_alert is None:
@@ -200,7 +238,12 @@ class Verifier:
         vs = self.vs
         out = []
 
-        if not self.temporal:  # ---- B0: frame level ----
+        # ======================================================================================================
+        # RULE 5 - B0 FRAME-LEVEL BASELINE                                                      (B0 only)
+        #   Any positive frame raises an alert at once. The only limit: at most one alert per student and event
+        #   every b0_cooldown_s = 5 s. This is how published per-frame systems behave; PROCTA is compared to it.
+        # ======================================================================================================
+        if not self.temporal:
             if val and t - st.last_b0_t >= vs.b0_cooldown_s:
                 st.last_b0_t = t
                 what = "Phone near hand or in view" if ev == E1 else st.head_what
@@ -215,11 +258,23 @@ class Verifier:
             st.last_pos_clock = clock
 
         fire, reason = False, ""
+        # ======================================================================================================
+        # RULE 6 - PHONE CONFIRMATION (temporal window)                                   (B1, B2, B3)
+        #   Look at the last window_s = 3 s (observed time). Fire when at least min_fraction = 70% of those
+        #   frames were phone-positive AND the window is at least 80% full (2.4 s), so a 1-frame flicker or a
+        #   brief touch never becomes an alert.
+        # ======================================================================================================
         if ev == E1:
             if span >= 0.8 * vs.window_s and frac >= vs.min_fraction:
                 fire = True
                 reason = "Phone near hand in %d%% of frames over %.1f s" % (round(frac * 100), span)
-        else:  # E3 episodes
+        # ======================================================================================================
+        # RULE 7 - HEAD-TURN CONFIRMATION (episodes + repetition)                         (B1, B2, B3)
+        #   A continuous turned run of >= head_episode_min_s = 1 s counts as ONE look (shorter = a glance,
+        #   ignored). Fire when EITHER  one look lasts >= head_long_s = 5 s
+        #                          OR   head_count = 3 looks happen within head_count_window_s = 30 s.
+        # ======================================================================================================
+        else:
             if val:
                 if st.run_start is None:
                     st.run_start, st.run_counted = clock, False
@@ -243,6 +298,12 @@ class Verifier:
             if fire:
                 st.open_alert.confidence = max(st.open_alert.confidence, frac)
         elif fire:
+            # ==================================================================================================
+            # RULE 9 - CONSOLIDATION: ONE ALERT PER BEHAVIOUR                                     (B3 only)
+            #   If the same student had an alert for the same event that closed less than consolidate_s = 30 s
+            #   ago, re-open and EXTEND that alert ("repeat 2", "repeat 3") instead of creating a new one.
+            #   Otherwise (B1, B2, or a first/late repeat) a new alert opens.
+            # ==================================================================================================
             prev = self.recent_closed.get((ob.key, ev)) if self.consolidate else None
             if prev is not None and t - prev.close_t <= vs.consolidate_s:
                 prev.close_t, prev.last_t = None, t

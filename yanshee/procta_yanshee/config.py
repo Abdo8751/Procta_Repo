@@ -37,9 +37,9 @@ class DetectionSettings:
     imgsz: int = 416
     phone_conf: float = 0.25
     person_conf: float = 0.35
-    phone_proximity_factor: float = 1.5   # wrist within 1.5 x phone-box diagonal -> "phone in hand"
-    head_turn_ratio: float = 0.28         # |nose offset| / shoulder width above this -> head turned
-    head_calib_frames: int = 15           # per-student baseline for head direction (context, B2+)
+    phone_proximity_factor: float = 1.5   # [INPUT A] wrist within 1.5 x phone-box diagonal -> "phone in hand"
+    head_turn_ratio: float = 0.28         # [RULE 4] |nose offset| / shoulder width above this -> head turned
+    head_calib_frames: int = 15           # [RULE 4] per-student baseline for head direction (context, B2+)
     # Optional per-direction thresholds (editable live in the demo panel). "left"/"right" = as seen in the camera
     # picture (nose moves toward the image left / right). None = use head_turn_ratio for that side.
     head_left_ratio: object = None
@@ -47,7 +47,7 @@ class DetectionSettings:
     # Looking down: nose height above the shoulder line / shoulder width drops by more than this below the
     # student's own baseline (median of the first head_calib_frames frames). 0 = off (the default: the thesis
     # results use left/right only). Counts as an E3 head deviation, with the reason "Head down".
-    head_down_ratio: float = 0.0
+    head_down_ratio: float = 0.0          # [RULE 4, optional]
 
     def left_thr(self):
         return self.head_turn_ratio if self.head_left_ratio is None else float(self.head_left_ratio)
@@ -59,22 +59,31 @@ class DetectionSettings:
 MAX_FROZEN_GAP_S = 30.0  # per-view evidence frozen longer than this (head elsewhere / stream gap) is discarded
 
 
+# ==========================================================================================================
+# DECISION THRESHOLDS - the [RULE n] tag says which rule in verifier.py uses each number
+# ==========================================================================================================
 @dataclass
 class VerifierSettings:
     config: str = "B3"                    # B0 | B1 | B2 | B3
-    window_s: float = 3.0                 # temporal confirmation window (observed seconds)
-    min_fraction: float = 0.70            # >= 70% of frames in the window must be positive
-    close_after_s: float = 2.0            # hysteresis: close after 2 s with no positive frame
-    consolidate_s: float = 30.0           # repeats within 30 s extend the same alert (B3)
-    b0_cooldown_s: float = 5.0            # frame-level baseline: max one alert per 5 s per student+event
-    head_episode_min_s: float = 1.0       # E3: a deviation counts if it lasts >= 1 s
-    head_long_s: float = 5.0              # E3: one deviation of >= 5 s is enough
-    head_count: int = 3                   # E3: or >= 3 deviations ...
-    head_count_window_s: float = 30.0     # ... within 30 s
-    min_track_age_s: float = 1.0          # context: ignore people seen for < 1 s (passers-by)
-    max_frozen_gap_s: float = MAX_FROZEN_GAP_S  # a view unobserved longer than this: close + discard its evidence
+    window_s: float = 3.0                 # [RULE 6] temporal confirmation window (observed seconds)
+    min_fraction: float = 0.70            # [RULE 6] >= 70% of frames in the window must be positive
+    close_after_s: float = 2.0            # [RULE 8] hysteresis: close after 2 s with no positive frame
+    consolidate_s: float = 30.0           # [RULE 9] repeats within 30 s extend the same alert (B3)
+    b0_cooldown_s: float = 5.0            # [RULE 5] frame-level baseline: max one alert per 5 s per student+event
+    head_episode_min_s: float = 1.0       # [RULE 7] E3: a deviation counts if it lasts >= 1 s
+    head_long_s: float = 5.0              # [RULE 7] E3: one deviation of >= 5 s is enough
+    head_count: int = 3                   # [RULE 7] E3: or >= 3 deviations ...
+    head_count_window_s: float = 30.0     # [RULE 7] ... within 30 s
+    min_track_age_s: float = 1.0          # [RULE 2] context: ignore people seen for < 1 s (passers-by)
+    max_frozen_gap_s: float = MAX_FROZEN_GAP_S  # [RULE 1] a view unobserved longer than this: close + discard its evidence
 
 
+# ==========================================================================================================
+# THE CONFIGURATION SWITCH - which rules of verifier.py each configuration uses
+#   temporal    -> RULES 6, 7, 8 (confirmation over time, alert end); without it: RULE 5 (frame level)
+#   context     -> RULES 2, 3 (phone near wrist only), 4 (per-student baseline, allowed sides)
+#   consolidate -> RULE 9 (repeat within 30 s extends the same alert)
+# ==========================================================================================================
 CONFIG_FLAGS = {
     #       temporal  context  consolidate
     "B0": (False,     False,   False),

@@ -54,6 +54,11 @@ def features_from(view_idx, track_ids, boxes, kxy, kconf, phone_boxes, proximity
 
         w, h = box[2] - box[0], box[3] - box[1]
         big = np.array([box[0] - 0.2 * w, box[1] - 0.2 * h, box[2] + 0.2 * w, box[3] + 0.2 * h])
+        # ======================================================================================================
+        # INPUT A - PHONE MEASUREMENTS (facts only; the decision is RULE 3 in verifier.py)
+        #   phone_in_box : the phone's centre is inside this person's box (enlarged by 20%)
+        #   phone_near   : a wrist is closer to the phone's centre than 1.5 x the phone box diagonal
+        # ======================================================================================================
         phone_near = phone_in_box = False
         for pb in phone_boxes:
             pc = _center(pb)
@@ -63,6 +68,12 @@ def features_from(view_idx, track_ids, boxes, kxy, kconf, phone_boxes, proximity
             if any(np.linalg.norm(wr - pc) < thr for wr in wrists):
                 phone_near = True
 
+        # ======================================================================================================
+        # INPUT B - HEAD MEASUREMENTS (facts only; the decision is RULE 4 in verifier.py)
+        #   needs nose + both shoulders visible (confidence >= 0.3) and shoulders >= 10 px apart
+        #   head_ratio = (nose x - shoulder middle x) / shoulder width   -> left/right (0 = straight)
+        #   head_pitch = (shoulder middle y - nose y) / shoulder width   -> drops when the head goes down
+        # ======================================================================================================
         head_ratio = head_pitch = None
         if cf[NOSE] >= KP_MIN_CONF and cf[L_SH] >= KP_MIN_CONF and cf[R_SH] >= KP_MIN_CONF:
             width = abs(xy[L_SH][0] - xy[R_SH][0])
